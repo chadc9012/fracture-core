@@ -15,13 +15,15 @@ const Skills := preload("res://scripts/sports/operator_skills.gd")
 const GRADE_NEX := { "bronze": 500, "silver": 1500, "gold": 5000, "platinum": 25000 }
 const GRADE_COLOR := { "bronze": Color(0.8, 0.5, 0.28), "silver": Color(0.78, 0.8, 0.84), "gold": Color(1.0, 0.82, 0.3), "platinum": Color(0.7, 0.85, 1.0) }
 
-## the story's chapters (tools/campaign/story/ch*.py): the mission that closes each
+## the story's chapters (the Canon Bible, tools/campaign/canon.py, Jan 2 2027): the mission that closes each
+## (Chapter 10's finale, The Last Boundary, is still to be written: The Authorization Origin closes it until then)
 const CHAPTERS := [
 	[1, "The Awakening", "10"], [2, "The War Beyond the Seal", "16"], [3, "Echoes of the Fallen", "25"],
 	[4, "The Origin of the Signal", "40"], [5, "The World That Answers", "52"], [6, "The World Responds", "70"],
-	[7, "The Unwritten Beginning", "88"], [8, "The Voices Beyond", "100"], [9, "The First Keeper", "112"],
-	[10, "The Dominion of the Unnamed", "123"],
+	[7, "The Unwritten Beginning", "88"], [8, "The First Keeper", "112"], [9, "The Dominion of the Unnamed", "124"],
+	[10, "The Convergence", "137"],
 ]
+const STORY_LAST := "137"
 
 ## [id, name, description, grade, hidden, rule, arg, title]
 ##   rule: chapter (arg: chapter number) · story_all · enc (arg: encounter id) · enc_count (arg: n) · title_claim · level (arg)
@@ -146,7 +148,7 @@ static func met(t: Array, p: Dictionary, inv: Dictionary) -> bool:
 					return _done(p, String(c[2]))
 			return false
 		"story_all":
-			return _done(p, "123")
+			return _done(p, STORY_LAST)
 		"enc":
 			return _enc_done(p).has(String(arg))
 		"enc_count":

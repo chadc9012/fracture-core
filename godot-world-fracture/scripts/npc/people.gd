@@ -74,7 +74,7 @@ const PEOPLE := [
 	{ "id": "voss", "name": "Commander Elias Voss", "age": 49, "body": "male", "build": "athletic", "job": "Frontier Defense Initiative commander", "personality": "gruff",
 		"outfit": "npc-swat", "tier": 3, "needs": "aftershock_done:10", "beat": [-30.0, 30.0], "schedule": [[8, 20, "precinct", "patrol"]] },
 	{ "id": "seraphine", "name": "Dr. Seraphine Vale", "age": 38, "body": "female", "build": "slim", "job": "Fracture researcher", "personality": "proud",
-		"outfit": "npc-doctor", "tier": 3, "needs": "aftershock_done:10", "away": [["36", "62"]], "schedule": [[9, 18, "plaza", "work"]] },
+		"outfit": "npc-doctor", "tier": 3, "needs": "aftershock_done:10", "away": [["37", "63"]], "schedule": [[9, 18, "plaza", "work"]] },
 	{ "id": "ward", "name": "Director Helena Ward", "age": 55, "body": "female", "build": "slim", "job": "Frontier Defense Initiative director", "personality": "cynical",
 		"outfit": "npc-business", "tier": 3, "needs": "aftershock_done:10", "away": [["43", ""]], "schedule": [[10, 16, "precinct", "work"]] },
 	{ "id": "kael", "name": "Kael Draven", "age": 36, "body": "male", "build": "athletic", "job": "Free Operators leader", "personality": "cynical",

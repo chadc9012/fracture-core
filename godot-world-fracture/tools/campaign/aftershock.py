@@ -45,6 +45,7 @@ def load_story():
     import glob, importlib.util, sys
     here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "story")
     sys.path.insert(0, here)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))     # canon.py
     for m in MISSIONS:
         m.setdefault("chapter", [1, "The Aftershock"])
     bosses = {}
@@ -59,6 +60,56 @@ def load_story():
         ACTS.update(getattr(mod, "ACTS", {}))
         bosses.update(getattr(mod, "BOSSES", {}))
     return bosses
+
+
+def apply_canon(out):
+    """the Canon Bible (tools/campaign/canon.py, owner Jan 2 2027): the main story keeps only its 70-mission spine, in the
+    bible's order, each mission stamped with its new number and chapter; the missions that left it go to
+    data/dialogue/story_side.json (played from the SIDE MISSIONS board, side_missions.py merges them in, each opening
+    after the main mission it used to follow) or data/dialogue/story_dlc.json (kept for the space DLC); a mission written
+    twice is dropped for the one it merged into. Ids, lines and voices stay as they are."""
+    import canon
+    written = [m["id"] for m in out["missions"]]
+    canon.check(written)
+    order = {mid: i for i, mid in enumerate(canon.main_order())}
+    main, side, dlc = [], [], []
+    for m in out["missions"]:
+        pl = canon.place(m["id"])
+        if pl["track"] == "main":
+            m["no"] = pl["no"]
+            m["chapter"] = pl["chapter"]
+            main.append(m)
+        elif pl["track"] == "dlc":
+            dlc.append(m)
+        elif pl["track"] != "merged":
+            m["category"] = "origin" if pl["track"] == "origin" else ("story" if pl["track"] == "story" else pl["track"])
+            m["story_id"] = m["id"]
+            before = [x for x in canon.main_order() if x.isdigit() and int(x) < int(m["id"])]
+            m["after"] = before[-1]
+            m["giver"] = next((l["speaker"] for c in m["chapters"] for lid in c["open"] for l in [line_of(out, lid)]
+                               if l["speaker"] not in ("NOVA", "PLAYER")), "NOVA")
+            m["id"] = "A" + m["id"]
+            side.append(m)
+    main.sort(key=lambda m: order[m["id"]])
+    keep = lambda ms: {m.get("story_id", m["id"]) for m in ms}
+    lines_of = lambda ms: [l for l in out["lines"] if l["mission"] in keep(ms)]
+    side_doc = {"version": 1, "source": "tools/campaign/aftershock.py apply_canon: the story missions that left the main story",
+                "bosses": out["bosses"], "missions": side, "lines": lines_of(side)}
+    dlc_doc = {"version": 1, "source": "tools/campaign/aftershock.py apply_canon: kept for the space DLC, The Voices Beyond",
+               "bosses": out["bosses"], "missions": dlc, "lines": lines_of(dlc)}
+    out["missions"] = main
+    out["lines"] = lines_of(main)
+    out["canon"] = {"bible": "docs/story/CANON_BIBLE.md", "unwritten": canon.UNWRITTEN}
+    return out, side_doc, dlc_doc
+
+
+_LINE = {}
+
+
+def line_of(out, lid):
+    if not _LINE:
+        _LINE.update({l["id"]: l for l in out["lines"]})
+    return _LINE[lid]
 
 
 def main():
@@ -103,6 +154,9 @@ def main():
                 co["acts"] = {by_text[t]: a for t, a in ACTS[c["id"]].items()}
             mo["chapters"].append(co)
         out["missions"].append(mo)
+    out, side, dlc = apply_canon(out)
+    for name, doc in (("story_side.json", side), ("story_dlc.json", dlc)):
+        json.dump(doc, open(os.path.join(ROOT, "data", "dialogue", name), "w"), indent=1, ensure_ascii=False)
     path = os.path.join(ROOT, "data", "dialogue", "aftershock.json")
     json.dump(out, open(path, "w"), indent=1, ensure_ascii=False)
     ids = [c["id"] for m in out["missions"] for c in m["chapters"]]
@@ -111,6 +165,7 @@ def main():
         for c in m["chapters"]:
             if c["kind"] == "boss":
                 assert c["boss"] in bosses or c["boss"] in KNOWN_BOSSES, c["boss"]
+    print("story side: %d missions, DLC: %d missions" % (len(side["missions"]), len(dlc["missions"])))
     print("aftershock: %d missions, %d chapters, %d lines" % (len(out["missions"]), sum(len(m["chapters"]) for m in out["missions"]), len(out["lines"])))
 
 

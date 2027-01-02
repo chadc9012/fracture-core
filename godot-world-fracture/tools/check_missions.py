@@ -156,8 +156,13 @@ def main():
     line_ids, chapter_ids = {}, set()
     main_d = json.load(open(os.path.join(DLG, "aftershock.json")))
     main_ids = [mi["id"] for mi in main_d["missions"]]
-    want = ["%02d" % n for n in range(2, 71)]
+    # the Canon Bible's main story (tools/campaign/canon.py, Jan 2 2027): its written missions after Mission 01
+    sys.path.insert(0, os.path.join(ROOT, "tools", "campaign"))
+    import canon
+    want = [x for x in canon.main_order() if x != "01" and x not in canon.UNWRITTEN]
     nums = [x for x in main_ids if x.isdigit()]
+    if [x for x in nums if x not in want]:
+        bad("main story", "missions outside the canon's main story %s" % [x for x in nums if x not in want])
     if [x for x in want if x not in nums]:
         bad("main story", "missing missions %s" % [x for x in want if x not in nums])
     if nums != sorted(nums, key=int):

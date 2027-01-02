@@ -12,7 +12,7 @@ const Tutor := preload("res://scripts/front/tutor.gd")   # the tutorial lessons 
 const Campaign := preload("res://scripts/mission/campaign.gd")
 const Aftershock := preload("res://scripts/mission/aftershock.gd")
 const STALL := 120.0      # seconds of game time a chapter may take before it counts as stuck
-const BETA_LAST := "20"   # the main story's last beta mission
+const BETA_LAST := "22"   # the main story's 20th mission (the Canon Bible, Jan 2 2027: Mission 20 is a side mission now)
 var _line: GDScript = Campaign
 
 func _clean() -> void:
@@ -84,7 +84,9 @@ func _run(line: GDScript, last: String) -> void:
 	ok(stuck == "", "%s: no chapter stalls%s" % [name, "" if stuck == "" else ": stuck on %s (%s)" % [stuck, _state()]])
 	ok(seen.size() == chapters, "%s: every chapter played: %d of %d" % [name, seen.size(), chapters])
 	for m in missions:
-		ok(toasted.has(m) and credited.has(m), "%s: Mission %s complete (toasted %s) and in the profile (%s)" % [name, m, str(toasted.has(m)), str(credited.has(m))])
+		# the toast shows the Canon Bible's number (campaign.gd number_of), the profile keeps the id
+		var shown := Campaign.number_of(m, d._story())
+		ok(toasted.has(shown) and credited.has(m), "%s: Mission %s complete (toasted %s) and in the profile (%s)" % [name, m, str(toasted.has(shown)), str(credited.has(m))])
 	if last == "":
 		ok(d != null and d._done_panel != null, "%s: ends on its closing panel" % name)
 	print("     %s: %d missions, %d chapters in %.0f s" % [name, missions.size(), seen.size(), (Time.get_ticks_msec() - t0) / 1000.0])

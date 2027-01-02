@@ -82,7 +82,7 @@ func _run() -> void:
 	qf = null
 	ok(Title.story_line(p).begins_with("Mission 11 · "), "then Mission 11 (%s)" % Title.story_line(p))
 	p.aftershock_done = p.aftershock_done + ["11", "12", "13"]
-	ok(Title.story_line(p) == "Mission 14 · Solmara Sands", "the next one by number and name (%s)" % Title.story_line(p))
+	ok(Title.story_line(p) == "Mission 14 · Beneath the Burning Sky", "the next one by number and name (%s)" % Title.story_line(p))
 	Gear.profile_save(p)
 	# STORY from the real front door: the main story over the street
 	var m := Main.new()

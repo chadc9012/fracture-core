@@ -14,8 +14,21 @@ const AFTERSHOCK_SAVE := "user://aftershock.json"
 
 ## (roll_on — declared in descent.gd — hands the story on to the next view: the Fracture Descent after Chapter 1)
 
+## the space DLC's missions (Canon Bible, Jan 2 2027: kept in data/dialogue/story_dlc.json, not in the main story); on
+## when the DLC opens, and for look-dev and the DLC missions' own tests (m146_play) — they then follow the main story in
+## their old order
+const DLC_DATA := "res://data/dialogue/story_dlc.json"
+static var with_dlc := false
+
 func _story() -> Dictionary:
-	return data_of(AFTERSHOCK_DATA)
+	if not with_dlc:
+		return data_of(AFTERSHOCK_DATA)
+	var main: Dictionary = data_of(AFTERSHOCK_DATA)
+	var dlc: Dictionary = data_of(DLC_DATA)
+	var both := main.duplicate()
+	both.missions = (main.missions as Array) + (dlc.get("missions", []) as Array)
+	both.lines = (main.lines as Array) + (dlc.get("lines", []) as Array)
+	return both
 
 func _save_path() -> String:
 	return AFTERSHOCK_SAVE
@@ -305,6 +318,28 @@ static func finished() -> bool:
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	return d is Dictionary and String(d.get("current", "")) == ACT_END
 
+## an old save standing in a mission the Canon Bible (Jan 2 2027) moved off the main story goes on to the next main
+## mission after it, not back to the start
+func _load() -> void:
+	var was := ""
+	var f := FileAccess.open(_save_path(), FileAccess.READ)
+	if f:
+		var d: Variant = JSON.parse_string(f.get_as_text())
+		if d is Dictionary:
+			was = String(d.get("current", ""))
+	super()
+	if was == "" or was == ACT_END or progress.current == was:
+		return
+	progress.current = resume_after(was, _quests())
+
+## the first chapter of the first main mission whose old number comes after the save's ("A20C" -> Mission 21's first)
+static func resume_after(was: String, quests: Array) -> String:
+	var old := int(was.substr(1, was.length() - 2))
+	for q in quests:
+		if int(String(q.mission)) > old:
+			return String(q.id)
+	return ACT_END
+
 ## the next main-story mission to play ("" when the story is done)
 static func next_mission() -> String:
 	var f := FileAccess.open(AFTERSHOCK_SAVE, FileAccess.READ)
@@ -313,5 +348,16 @@ static func next_mission() -> String:
 	var d: Variant = JSON.parse_string(f.get_as_text())
 	if d is Dictionary:
 		var cur := String(d.get("current", ""))
-		return "" if cur == ACT_END else cur.substr(1, cur.length() - 2)   # "A07J" -> "07", "A100A" -> "100"
+		if cur == ACT_END:
+			return ""
+		var mid := cur.substr(1, cur.length() - 2)   # "A07J" -> "07", "A100A" -> "100"
+		# a save in a mission that left the main story (Canon Bible): the next main mission after it
+		var ms: Array = data_of(AFTERSHOCK_DATA).get("missions", [])
+		for m in ms:
+			if String(m.id) == mid:
+				return mid
+		for m in ms:
+			if int(String(m.id)) > int(mid):
+				return String(m.id)
+		return ""
 	return "02"

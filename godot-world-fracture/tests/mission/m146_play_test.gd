@@ -15,8 +15,12 @@ var _kept := {}
 var sl: Node
 
 func _open() -> void:
+	# Mission 146 is kept for the space DLC (Canon Bible, Jan 2 2027): the runner with the DLC's missions on
+	Aftershock.with_dlc = true
 	# the story saved just before Mission 146: every chapter before it done, the Descent cleared
-	var story: Dictionary = Campaign.data_of(Aftershock.AFTERSHOCK_DATA)
+	var tmp = Aftershock.new()
+	var story: Dictionary = tmp._story()
+	tmp.free()
 	var done: Array = []
 	for m in story.missions:
 		if String(m.id) == "146":

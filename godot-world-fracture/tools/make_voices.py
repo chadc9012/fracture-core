@@ -840,6 +840,12 @@ def load_lines():
     if os.path.exists(side):
         for l in json.load(open(side))["lines"]:
             lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"]})
+    # the story missions kept for the space DLC (Canon Bible, Jan 2 2027; aftershock.py apply_canon): still voiced, so
+    # their recorded takes are kept, not removed as stale
+    dlc = os.path.join(ROOT, "data", "dialogue", "story_dlc.json")
+    if os.path.exists(dlc):
+        for l in json.load(open(dlc))["lines"]:
+            lines.append({"id": l["id"], "speaker": l["speaker"], "text": l["text"]})
     # the unique encounters (tools/campaign/unique_encounters.py)
     uniq = os.path.join(ROOT, "data", "dialogue", "unique_encounters.json")
     if os.path.exists(uniq):

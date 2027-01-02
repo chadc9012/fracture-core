@@ -10,7 +10,7 @@ const SideMission := preload("res://scripts/mission/side_mission.gd")
 const Army := preload("res://scripts/military/army.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Underworld := preload("res://scripts/progress/underworld.gd")
-const TITLES := { "underworld": "THE UNDERWORLD · heists, a gang, a syndicate (open from the start)", "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS", "heist": "HEISTS · THE GRAND CASINO" }
+const TITLES := { "underworld": "THE UNDERWORLD · heists, a gang, a syndicate (open from the start)", "character": "CHARACTER QUESTS", "faction": "FACTION MISSIONS", "army": "THE ARMY · FRONTIER DEFENSE INITIATIVE (optional)", "event": "WORLD EVENTS", "heist": "HEISTS · THE GRAND CASINO", "story": "STORY SIDE MISSIONS · scenes from the main story's regions", "origin": "THE ORIGIN ARCHIVE · more of how the Fracture began (optional)" }
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

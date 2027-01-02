@@ -335,6 +335,14 @@ func _complete() -> void:
 	if last:
 		_mission_done(String(def2.mission), String(def2.mission_title))
 
+## the number a mission shows: its place in the Canon Bible's 70-mission main story (`no`, aftershock.py apply_canon);
+## a mission without one (a side mission) shows its id
+static func number_of(mission: String, story: Dictionary) -> String:
+	for m in story.get("missions", []):
+		if String(m.id) == mission:
+			return str(int(m.no)) if m.has("no") else mission.trim_prefix("0")
+	return mission.trim_prefix("0")
+
 ## a mission finished: the profile remembers (the people's news changes), and the next mission's card
 func _mission_done(mission: String, title: String) -> void:
 	var p := _profile()
@@ -343,7 +351,7 @@ func _mission_done(mission: String, title: String) -> void:
 		done.append(mission)
 	p[_done_key()] = done
 	_profile_save(p)
-	controls.toast("MISSION %s COMPLETE · %s" % [mission, title])
+	controls.toast("MISSION %s COMPLETE · %s" % [number_of(mission, _story()), title])
 	# the story hands over the unique encounters' story clues it has reached (encounters.gd)
 	for l in Encounters.with_profile(func(pp: Dictionary) -> Array: return Encounters.on_story(pp)):
 		controls.toast(String(l))
