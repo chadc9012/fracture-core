@@ -58,6 +58,53 @@ func _init() -> void:
 	ok(not cr.blast(Vector3(101.0, land.terrain(101.0, 100.0), 100.0), 6.0), "no crater on a road or under a building")
 	for i in 30:
 		cr.blast(Vector3(-300.0 + i * 30.0, 0.0, 200.0), 5.0)
-	ok(cr.craters.size() == Craters.MAX, "the land's crater budget holds at %d" % Craters.MAX)
+	ok(cr.holes.size() == Craters.MAX, "the land's budget of holes holds at %d" % Craters.MAX)
+	await _cliff(cam)
 	print("craters: %d failed" % failed)
 	quit(1 if failed else 0)
+
+## a land with a cliff: flat at 10 m for x < 0, a 30 m rock face over x 0..2, a plateau at 40 m
+class CliffLand extends Node3D:
+	func terrain(x: float, _z: float) -> float:
+		return 10.0 + 15.0 * clampf(x, 0.0, 2.0)
+	func water_level() -> float:
+		return -3.0
+
+func _cliff(cam: Camera3D) -> void:
+	var land := CliffLand.new()
+	root.add_child(land)
+	await process_frame
+	var mat := ShaderMaterial.new()
+	mat.shader = Craters.ground_variant(load("res://shaders/terrain3d.gdshader"))
+	var cr: Node3D = Craters.new()
+	land.add_child(cr)
+	cr.setup(land, mat, cam, 1000.0)
+	var at := Vector3(-0.5, 15.0, 0.0)          # a rocket into the face, 5 m up it
+	ok(cr.blast(at, 6.0), "a rocket into a cliff face digs in")
+	var c0: Vector3 = cr.craters[0].c
+	var r: float = cr.craters[0].r
+	ok(cr.craters[0].cave and c0.x > at.x + 0.5, "... as a cave: the sphere pushed into the rock (%.2f → %.2f)" % [at.x, c0.x])
+	ok(not cr.solid(c0) and cr.solid(c0 + Vector3(r + 1.0, 0, 0)), "the cave is air, the rock behind it is still rock")
+	var top := land.terrain(c0.x, 0.0)
+	ok(absf(cr.floor_at(c0.x, 0.0, top) - top) < 0.01, "from above, the clifftop over the cave is still the ground")
+	var cave_floor: float = cr.floor_at(c0.x, 0.0, top, c0.y - r + 0.3)
+	ok(absf(cave_floor - (c0.y - r)) < 0.05, "from inside, the cave's floor is the ground (%.2f)" % cave_floor)
+	ok(cr.wall_at(c0.x + r + 1.0, 0.0, cave_floor), "walking on into the rock is a wall, not a step up onto the clifftop")
+	ok(not cr.wall_at(-6.0, 0.0, 10.0), "out on the open ground there is no wall")
+	# the next rocket flies in and hits the back wall: the tunnel goes deeper
+	var back := c0 + Vector3(r - 0.4, 0.0, 0.0)
+	ok(cr.blast(back, 6.0), "a rocket against the cave's back wall digs on")
+	var c1: Vector3 = cr.craters[1].c
+	ok(c1.x > c0.x + 1.5, "... deeper into the cliff: a tunnel (%.2f → %.2f)" % [c0.x, c1.x])
+	ok(not cr.solid(Vector3(c0.x + r, c0.y, 0.0)), "the old back wall is open now")
+	var t := 0
+	while not cr._pending.is_empty() and t < 600:
+		await process_frame
+		t += 1
+	ok(cr._pending.is_empty(), "the cave and tunnel are carved in the voxels (%d frames)" % t)
+	var vt: Node3D = cr.patches[int(cr.craters[0].patch)].node
+	var tool: Object = vt.call("get_voxel_tool")
+	tool.call("set_channel", 1)
+	var inside: float = tool.call("get_voxel_f", Vector3(roundf(c0.x), roundf(c0.y), 0.0) - vt.position)
+	var above: float = tool.call("get_voxel_f", Vector3(roundf(c0.x), roundf(c0.y + r + 2.0), 0.0) - vt.position)
+	ok(inside > 0.0 and above < 0.0, "voxels: air in the cave (%.2f), rock in its roof (%.2f) — an overhang" % [inside, above])

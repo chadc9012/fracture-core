@@ -118,6 +118,8 @@ func _ready() -> void:
 	operator.bounds = Rect2(-half, -half, half * 2.0, half * 2.0)
 	operator.ground_at = func(x: float, z: float) -> float: return region.ground(x, z)
 	operator.ground_below = func(x: float, z: float, y: float) -> float: return region.ground_below(x, z, y)
+	if region.has_method("cave_wall"):
+		operator.wall_at = func(x: float, z: float, y: float) -> bool: return region.cave_wall(x, z, y)
 	# what the feet land on (sand, grass, dirt, snow, water: the footstep's sound), and the owner's footprints on the
 	# beaches (Dec 6: his track spawner, picture 01)
 	operator.surface_at = func(x: float, z: float) -> String: return region.surface(x, z)
@@ -174,6 +176,8 @@ func _ready() -> void:
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
 	# rockets, shells and grenades leave craters in the land (region_3d.crater → world/craters.gd, computers)
+	if region.has_method("carved"):
+		gunplay.ordnance.carved_at = func(p: Vector3) -> bool: return region.carved(p)
 	gunplay.ordnance.exploded.connect(func(at: Vector3, r: float) -> void: if region.has_method("crater"): region.crater(at, r))
 	gunplay.grenades.exploded.connect(func(at: Vector3, r: float, _d: float) -> void: if region.has_method("crater"): region.crater(at, r))
 	# what the rounds hit out here, for their sound (gunplay.impact_surface): rock and dirt in the wild, the street in town

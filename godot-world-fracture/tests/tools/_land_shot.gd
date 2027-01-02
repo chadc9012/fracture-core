@@ -32,6 +32,38 @@ func _ready() -> void:
 		var wk: Node3D = v.region.works[int(OS.get_environment("WORKS")) % v.region.works.size()]
 		var tgt := wk.global_position + Vector3(0, 4, 0)
 		v.look_from(tgt + wk.global_transform.basis * Vector3(10, 6, 26), tgt)
+	# CAVE=n: the steepest face within 70 m of the operator takes n rockets, each flying level at it from 16 m out (through
+	# the air the earlier ones carved) until it meets rock; the camera looks into the cave
+	if OS.get_environment("CAVE") != "":
+		var rg: Node = v.region
+		var best := Vector3.ZERO
+		var best_s := 0.0
+		for j in 36:
+			for i in 36:
+				var q := op.position + Vector3((i - 18) * 4.0, 0.0, (j - 18) * 4.0)
+				var gx: float = rg.terrain(q.x + 1.5, q.z) - rg.terrain(q.x - 1.5, q.z)
+				var gz: float = rg.terrain(q.x, q.z + 1.5) - rg.terrain(q.x, q.z - 1.5)
+				var sl := Vector2(gx, gz).length() / 3.0
+				if sl > best_s and not rg.crater_blocked(Vector2(q.x, q.z), 6.0):
+					best_s = sl
+					best = q
+		var gx2: float = rg.terrain(best.x + 1.5, best.z) - rg.terrain(best.x - 1.5, best.z)
+		var gz2: float = rg.terrain(best.x, best.z + 1.5) - rg.terrain(best.x, best.z - 1.5)
+		var down := Vector3(-gx2, 0.0, -gz2).normalized()
+		var foot := best + down * 6.0
+		var y0: float = rg.terrain(foot.x, foot.z) + 1.6
+		var from := Vector3(foot.x, y0, foot.z) + down * 10.0
+		print("CAVE face slope ", best_s, " at ", best)
+		for k in int(OS.get_environment("CAVE")):
+			var p := from
+			for st in 400:
+				p = from - down * (st * 0.1)
+				if p.y < rg.terrain(p.x, p.z) and not rg.carved(p):
+					break
+			print("CAVE ", k, " hit ", p, " ", rg.crater(p, 8.0))
+		for i in 90:
+			await get_tree().process_frame
+		v.look_from(from + Vector3(0, 1.0, 0) + down * 4.0, from - down * 16.0)
 	# CRATER=n: n rocket blasts on the ground 18 m ahead (world/craters.gd), the camera looking down at them
 	if OS.get_environment("CRATER") != "":
 		var flat := Vector3(dir.x, 0.0, dir.z).normalized()

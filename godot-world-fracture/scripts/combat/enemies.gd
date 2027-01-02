@@ -302,6 +302,8 @@ func spawn(type: String, at: Vector3, beat: Array = [], team := -1) -> Enemy:
 	e.mover.bounds = player.bounds
 	e.mover.ground_at = player.ground_at
 	e.mover.ground_below = player.ground_below
+	if player.get("wall_at") is Callable:
+		e.mover.wall_at = player.wall_at
 	e.mover.surface_at = player.surface_at
 	e.mover.listener = player    # their footsteps, heard within 16 m (operator_player.gd)
 	e.mover.obstacles = player.obstacles

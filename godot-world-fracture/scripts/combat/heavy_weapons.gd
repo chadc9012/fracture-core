@@ -28,6 +28,8 @@ var gunplay: Node3D = null       # gunplay.gd (targets, grenade_hit, debris)
 var traffic: Node3D = null       # traffic.gd (cars, wreck)
 var obstacles: Array[AABB] = []
 var ground_at := Callable()
+## inside a blasted crater / cave / tunnel (region.carved): a round flies on through there instead of meeting the ground
+var carved_at := Callable()
 var listener := Callable()       # -> Vector3: where the ears (and the camera) are
 var shake := Callable()          # (amount: float): kicks the camera
 var skip_box := -1               # the firing vehicle's own box
@@ -313,8 +315,20 @@ func _sweep(from: Vector3, to: Vector3, want: Variant) -> Variant:
 					any = true
 	if ground_at.is_valid():
 		var g: float = ground_at.call(to.x, to.z)
-		if to.y <= g:
+		if to.y <= g and not (carved_at.is_valid() and bool(carved_at.call(to))):
 			var k := clampf((from.y - g) / maxf(from.y - to.y, 0.0001), 0.0, 1.0)
+			if carved_at.is_valid() and (from.y <= g or bool(carved_at.call(from))):
+				# from inside a cave into its rock: the first solid point along the step
+				var lo := 0.0
+				var hi := 1.0
+				for _i in 6:
+					var mid := (lo + hi) * 0.5
+					var q := from + d * mid
+					if q.y <= float(ground_at.call(q.x, q.z)) and not bool(carved_at.call(q)):
+						hi = mid
+					else:
+						lo = mid
+				k = hi
 			var dd3 := len * k
 			if dd3 < best:
 				best = dd3
@@ -343,6 +357,8 @@ func _explode(at: Vector3, radius: float, dmg: float, big: bool) -> void:
 	var g := at.y
 	if ground_at.is_valid():
 		g = ground_at.call(at.x, at.z)
+		if g > at.y + 1.0:
+			g = at.y - 0.2   # in a blasted cave under the rock: the shockwave on the cave's floor, not the clifftop
 	# white flash, the fireball, its dark-orange skin, the shockwave on the ground, rolling smoke, embers
 	_puff(at, Color(1.0, 0.97, 0.85, 1.0), 0.4, radius * 0.75, 0.09, true, Vector3.ZERO, 0.0)
 	_puff(at, Color(1.0, 0.62, 0.18, 0.95), 0.6, radius * 0.95, 0.35, true, Vector3(0, 1.2, 0))

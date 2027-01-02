@@ -42,6 +42,9 @@ var ground_at: Callable = func(_x: float, _z: float) -> float: return 0.0
 ## the ground for feet at a height (x, z, y): a region's `ground_below`, so a deck overhead is not stood on from under
 ## it; when unset, `ground_at`
 var ground_below: Callable
+## (x, z, feet) → the rock ahead is a wall (a blasted cave's: region.cave_wall): the body stops there instead of stepping
+## up onto the clifftop
+var wall_at: Callable
 ## what the feet land on (region_3d.gd `surface`): the footstep cue; unset = the paving step
 var surface_at: Callable
 ## each footfall of the operator the camera follows: (position, cue, heading, left foot) — the beaches lay the owner's
@@ -1101,6 +1104,8 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	var nx := position.x + flat.x * dt
 	var nz := position.z + flat.z * dt
 	var p := _slide(Vector2(nx, nz), Vector2(position.x, position.z), ny)
+	if wall_at.is_valid() and bool(wall_at.call(p.x, p.y, ny)):
+		p = Vector2(position.x, position.z)   # a cave's rock wall
 	if slide_t > 0.0 and (p - Vector2(position.x, position.z)).length() < flat.length() * dt * 0.3:
 		slide_t = 0.0   # slid into something: the slide ends there
 	nx = p.x

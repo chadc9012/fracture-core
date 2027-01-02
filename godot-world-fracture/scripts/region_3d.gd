@@ -2816,9 +2816,18 @@ func crater_blocked(q: Vector2, pad: float) -> bool:
 			return true
 	return false
 
-## a blast on the land (region-local): a crater where it meets open ground (craters.gd; computers with Voxel Tools)
+## a blast on the land (region-local): a crater where it meets open ground, a cave where it meets a cliff, a tunnel's next
+## bite inside one (craters.gd; computers with Voxel Tools)
 func crater(at: Vector3, radius: float) -> bool:
 	return _craters != null and _craters.blast(at, radius)
+
+## the rock ahead is a wall for a walker in a blasted cave, feet at `feet` (not a step up onto the clifftop)
+func cave_wall(lx: float, lz: float, feet: float) -> bool:
+	return _craters != null and _craters.wall_at(lx, lz, feet)
+
+## inside a blast's carving (a crater, a cave, a tunnel): rockets and grenades fly on through
+func carved(p: Vector3) -> bool:
+	return _craters != null and not _craters.craters.is_empty() and p.y < _h(p.x, p.z) and not _craters.solid(p)
 
 ## what a foot lands on here (operator_player.gd footsteps, Nov 22): "step" (paving, rock, the city), "step_grass",
 ## "step_dirt", "step_sand", "step_snow" or "step_water", from the map's land cover
@@ -2989,7 +2998,7 @@ func _ground(lx: float, lz: float, feet := INF) -> float:
 		return fl
 	var th := _h(lx, lz)
 	if _craters:
-		th = _craters.floor_at(lx, lz, th)   # down into an explosion's crater
+		th = _craters.floor_at(lx, lz, th, feet)   # into a crater's bowl, onto a cave's floor under the rock
 	var g := maxf(th, _water + 0.4)
 	# a bridge's deck carries you over the river (or the gap between Skyhaven's pinnacles); highways add hundreds of
 	# deck pieces, so look only at the pieces bucketed in this 32 m cell

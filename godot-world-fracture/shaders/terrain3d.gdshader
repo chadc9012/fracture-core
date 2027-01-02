@@ -75,6 +75,10 @@ uniform float crater_pad = 0.0;   // the voxel patch reaches this far past the g
 #endif
 #ifdef WF_VOXEL
 uniform vec2 vox_map_min = vec2(0.0);   // the map's engine-space corner (UV 0,0)
+// the spheres this patch carved (engine x, y, z, radius): the land's baked normals and shade hold on the patch's untouched
+// ground (so it matches the ground round the hole) and give way on the carved rock, which takes a cave's darker shade
+uniform vec4 carves[32];
+uniform int carve_n = 0;
 #endif
 
 void vertex() {
@@ -142,18 +146,26 @@ void fragment() {
 	vec3 gn = normalize(wnorm);
 	float silt = 0.0;
 	float flowv = 0.0;
+	float carve_w = 0.0;
+#ifdef WF_VOXEL
+	for (int k = 0; k < carve_n; k++) {
+		float dd = distance(vec3(ewpos.x, wy, ewpos.y), carves[k].xyz);
+		carve_w = max(carve_w, 1.0 - smoothstep(carves[k].w - 0.25, carves[k].w + 0.9, dd));
+	}
+#endif
 	if (bake_on > 0.5) {
 		vec4 bk = texture(bake_tex, UV);
 		vec2 nxz = bk.rg * 2.0 - 1.0;
 		gn = normalize(vec3(nxz.x, sqrt(max(1.0 - dot(nxz, nxz), 0.03)), nxz.y));
+		gn = normalize(mix(gn, normalize(wnorm), carve_w));   // carved rock: its own shape
 		// where the beaches reshaped the ground (shore_tex B) the bake's normals are of the old bank: the mesh's take over
 		if (shore_on > 0.5) {
 			float moved = texture(shore_tex, UV).b;
 			gn = normalize(mix(gn, normalize(wnorm), clamp(moved * 1.5, 0.0, 1.0)));
 		}
 		NORMAL = normalize((VIEW_MATRIX * vec4(gn, 0.0)).xyz);
-		silt = bk.b;
-		flowv = bk.a;
+		silt = bk.b * (1.0 - carve_w);
+		flowv = bk.a * (1.0 - carve_w);
 	}
 	// smooth grain (two octaves of value noise): the hashed 33 cm cells it replaced read as pixel squares up close
 	// (Verdant Forest pass, Nov 18)
@@ -438,6 +450,11 @@ void fragment() {
 		c = mix(c, seam, rock_w * detail_on);
 	}
 	float occ = mix(1.0, texture(occ_tex, (wpos - bounds.xy) / bounds.z).r, occ_amt);
+#ifdef WF_VOXEL
+	// the carved rock: the land's shade map is of the ground before the blast; the blast's walls take a cave's shade, the
+	// same wherever it opened them (the map has no record of how deep the rock over a cave runs)
+	occ = mix(occ, 0.55, carve_w);
+#endif
 #ifdef WF_CRATERS
 	// the blast's scorch, fading out past the hole onto the ground (the same on both sides of the seam)
 	for (int k = 0; k < crater_n; k++) {

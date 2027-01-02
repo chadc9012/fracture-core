@@ -223,9 +223,20 @@ func step(dt: float, cam: Camera3D, throw := false, cycle_now := false) -> void:
 		_step_one(gr, dt)
 	_step_fx(dt)
 
-func _ground(x: float, z: float) -> float:
+## the floor under (x, z) for a grenade at height `y`: the player's ground_below where it has one (a blasted cave's floor
+## under the rock counts from inside the cave), else the ground
+func _ground(x: float, z: float, y := INF) -> float:
 	var p: Node3D = gunplay.player
-	return float(p.ground_at.call(x, z)) if p and p.get("ground_at") else 0.0
+	if p == null:
+		return 0.0
+	if y < INF and p.get("ground_below") is Callable and (p.ground_below as Callable).is_valid():
+		return float(p.ground_below.call(x, z, y))
+	return float(p.ground_at.call(x, z)) if p.get("ground_at") else 0.0
+
+## a blasted cave's rock (region.cave_wall through the player's wall_at): a grenade in a cave bounces off its walls
+func _cave_rock(p: Vector3) -> bool:
+	var pl: Node3D = gunplay.player
+	return pl != null and pl.get("wall_at") is Callable and (pl.wall_at as Callable).is_valid() and bool(pl.wall_at.call(p.x, p.z, p.y - 0.9))
 
 func _fly(gr: Dictionary, dt: float) -> void:
 	if gr.rest or gr.zone or gr.armed:
@@ -258,8 +269,12 @@ func _fly(gr: Dictionary, dt: float) -> void:
 			gr.vel.z = -gr.vel.z * float(THROW.bounce)
 		next = gr.pos
 		break
+	# a cave's rock wall ahead: bounce back off it
+	if _cave_rock(next) and not _cave_rock(gr.pos):
+		gr.vel = Vector3(-gr.vel.x * float(THROW.bounce), gr.vel.y, -gr.vel.z * float(THROW.bounce))
+		next = gr.pos
 	gr.pos = next
-	var floor_y := _ground(gr.pos.x, gr.pos.z) + 0.12
+	var floor_y := _ground(gr.pos.x, gr.pos.z, gr.pos.y) + 0.12
 	if gr.pos.y <= floor_y:
 		gr.pos.y = floor_y
 		if g.sticky:
@@ -521,7 +536,7 @@ func _zone_look(gr: Dictionary) -> void:
 	root.add_child(ring)
 	match g.effect:
 		"SMOKE":
-			var base := Vector3(gr.pos.x, _ground(gr.pos.x, gr.pos.z) + 0.05, gr.pos.z)
+			var base := Vector3(gr.pos.x, _ground(gr.pos.x, gr.pos.z, gr.pos.y) + 0.05, gr.pos.z)
 			var fld = SmokeField.make(base, r, 22, 7)
 			gr["field"] = fld
 			for i in fld.puffs.size():
@@ -583,7 +598,7 @@ func _place(gr: Dictionary, dt: float) -> void:
 				ring.position.y = -0.06
 				n.add_child(ring)
 		return
-	n.position = Vector3(gr.pos.x, _ground(gr.pos.x, gr.pos.z) + 0.05, gr.pos.z)
+	n.position = Vector3(gr.pos.x, _ground(gr.pos.x, gr.pos.z, gr.pos.y) + 0.05, gr.pos.z)
 	n.rotation = Vector3.ZERO
 	var g2: Dictionary = GRENADES[gr.kind]
 	var knot: Node3D = n.get_node_or_null("knot")
