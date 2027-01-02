@@ -496,4 +496,76 @@ export const AZURE_ISLES: KillboxArena = {
   modes: MODES,
 };
 
-export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS, FROST_SPIRE, AZURE_ISLES] as const;
+/* ---------------- Shattered Expanse ---------------- */
+// The Fracture: an unstable reality zone, 112 x 92 m of floating rock platforms over the void (a fall is a death), under a
+// violet storm (the map's card on docs/reference/pvp-arena-series.png; the rock and the glowing fissures from the owner's
+// world reference 18, lava badlands, in the Fracture's violet). A ring of platforms round the core:
+//  core   the Fracture Core (zone B): a broad platform under the standing ring, four spokes out to the platforms
+//  west   your Floating Platform (zone A) with a raised basalt shelf up a ramp, a shard walkway along the west edge to
+//         their side
+//  east   the Gravity Shift Zone: a platform with a raised crescent of rock, and the long Shard Walkway straight from your
+//         spawn to the core between them
+// Their side is the same turned round the centre. When reality shifts sight drops and shard walls rise across the
+// walkways.
+const SE_HALF_ROOFS: ArenaRoof[] = [
+  { id: "spawn-plat", name: "Spawn Platform", x0: -22, x1: 22, z0: 34, z1: 46, top: 20 },
+  { id: "floating-plat", name: "Floating Platform", x0: -46, x1: -24, z0: 6, z1: 32, top: 20 },
+  { id: "gravity-plat", name: "Gravity Shift Zone", x0: 24, x1: 46, z0: 6, z1: 30, top: 20 },
+  { id: "walk-spawn-w", name: "Shard Walkway", x0: -28, x1: -22, z0: 30, z1: 38, top: 20 },
+  { id: "walk-spawn-e", name: "Shard Walkway", x0: 22, x1: 28, z0: 28, z1: 38, top: 20 },
+  { id: "walk-spawn-core", name: "Shard Walkway", x0: -2.5, x1: 2.5, z0: 12, z1: 34, top: 20 },
+  { id: "spoke-w", name: "Core Spoke", x0: -24, x1: -12, z0: 6, z1: 11, top: 20 },
+  { id: "spoke-e", name: "Core Spoke", x0: 12, x1: 24, z0: 6, z1: 11, top: 20 },
+  { id: "walk-edge", name: "Edge Walkway", x0: -38, x1: -32, z0: -6, z1: 6, top: 20 },
+  { id: "basalt-shelf", name: "Basalt Shelf", x0: -43, x1: -35, z0: 20, z1: 30, top: 23.5 },
+  { id: "crescent", name: "Crescent", x0: 37, x1: 45, z0: 8, z1: 17, top: 23 },
+];
+const SE_WALKS_HALF: ArenaWalk[] = [
+  { id: "shelf-ramp", x: -39, z: 16, along: "z", length: 8, width: 4, top: 20, topB: 23.5, rails: false },
+  { id: "crescent-ramp", x: 33, z: 12.5, along: "x", length: 8, width: 4, top: 20, topB: 23, rails: false },
+];
+const SE_COVER_HALF: ArenaCover[] = [
+  // the Fracture Core: the ring's two piers, shards and boulders round it
+  { id: "ring-pier", kind: "arch", x: -9, z: 0, w: 2, d: 2.6, h: 3 },
+  { id: "core-shards", kind: "shard", x: -4, z: 7, w: 1.6, d: 1.6, h: 2.2 },
+  { id: "core-rock", kind: "rock", x: 5, z: 6, w: 2.6, d: 2, h: 1.4 },
+  // your spawn platform
+  { id: "spawn-rock-w", kind: "rock", x: -12, z: 38, w: 3, d: 1.6, h: 1.6 },
+  { id: "spawn-pillar", kind: "pillar", x: 12, z: 38.5, w: 1.6, d: 1.6, h: 3.5 },
+  // the Floating Platform: boulders, a monolith, shards; crates of rock on the shelf
+  { id: "float-monolith", kind: "monolith", x: -30, z: 24, w: 1.6, d: 1.6, h: 5.5 },
+  { id: "float-rock-a", kind: "rock", x: -31, z: 9, w: 2.8, d: 2.2, h: 1.4 },
+  { id: "float-shards", kind: "shard", x: -28, z: 14, w: 1.8, d: 1.8, h: 2.4 },
+  { id: "shelf-rock", kind: "rock", x: -38, z: 27, w: 2, d: 1.6, h: 1.1 },
+  // the Gravity Shift Zone: shards, a pillar, boulders; a rock on the crescent
+  { id: "grav-shards", kind: "shard", x: 30, z: 22, w: 2, d: 2, h: 2.6 },
+  { id: "grav-pillar", kind: "pillar", x: 40, z: 25, w: 1.6, d: 1.6, h: 3.2 },
+  { id: "grav-rock", kind: "rock", x: 28, z: 9, w: 2.4, d: 2, h: 1.3 },
+  { id: "crescent-rock", kind: "rock", x: 41, z: 14, w: 1.8, d: 1.4, h: 1 },
+  // a shard on the long walkway, and one on the edge walkway
+  { id: "walk-shard", kind: "shard", x: 0.8, z: 22, w: 1.2, d: 1.2, h: 1.6 },
+  { id: "edge-shard", kind: "shard", x: -34.5, z: 2, w: 1.2, d: 1.2, h: 1.6 },
+];
+const SE_SHIFTERS_HALF: ArenaShifter[] = [
+  // shard walls rise across the walkways when reality shifts
+  { id: "shift-walk", x: 0, z: 17, w: 5, d: 0.8, h: 2.6, phase: "down" },
+  { id: "shift-spoke", x: 18, z: 8.5, w: 0.8, d: 5, h: 2.6, phase: "down" },
+];
+
+export const SHATTERED_EXPANSE: KillboxArena = {
+  id: "shattered-expanse", name: "Shattered Expanse", region: "The Fracture · Unstable Reality Zone", size: "large",
+  blurb: "Floating platforms of shattered rock over the void, round the Fracture Core and its standing ring. Fight across the long Shard Walkway, hold your Floating Platform and its basalt shelf, or the raised crescent in the Gravity Shift Zone; the edge walkways lead round to their side. When reality shifts sight drops and shard walls rise across the walkways.",
+  site: { x: 4700, z: 1180 }, base: BASE, look: "shattered-expanse",
+  roofs: [{ id: "core", name: "Fracture Core", x0: -12, x1: 12, z0: -12, z1: 12, top: 20 }, ...roofs(SE_HALF_ROOFS)],
+  walks: walks(SE_WALKS_HALF), cover: cover(SE_COVER_HALF), ledges: [], shifters: shifters(SE_SHIFTERS_HALF),
+  spawns: {
+    us: [[-16, 42], [-6, 42], [6, 42], [16, 42], [-19, 44], [19, 44]],
+    them: [[16, -42], [6, -42], [-6, -42], [-16, -42], [19, -44], [-19, -44]],
+  },
+  zones: [{ id: "A", dx: -34, dz: 18 }, { id: "B", dx: 0, dz: 0 }, { id: "C", dx: 34, dz: -18 }], objective: [0, 0],
+  killPlane: 10,
+  fracture: { name: "Reality Shift", brief: "The Fracture convulses: sight drops and shard walls tear up across the walkways.", first: 90, every: 150, length: 25, warn: 10, visibility: 0.6 },
+  modes: MODES,
+};
+
+export const SERIES = [NEON_SKYLINE, SOLARA_CANYON, VERDANT_RUINS, FROST_SPIRE, AZURE_ISLES, SHATTERED_EXPANSE] as const;
