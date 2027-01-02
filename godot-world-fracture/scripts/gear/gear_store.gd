@@ -192,6 +192,11 @@ static func clean(d: Dictionary) -> Dictionary:
 		for k in parts:
 			if int(parts[k]) > 0:
 				out.parts[str(k)] = int(parts[k])
+	# the Fault Mods (gear/rivens.gd)
+	out.faults = []
+	for f in d.get("faults", []):
+		if f is Dictionary and f.has("id") and f.has("frame"):
+			out.faults.append(f)
 	out.foundry = []
 	for job in d.get("foundry", []):
 		if job is Dictionary and job.has("bp") and job.has("done"):

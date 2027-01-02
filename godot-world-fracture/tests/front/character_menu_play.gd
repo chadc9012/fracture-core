@@ -463,6 +463,19 @@ func _ready() -> void:
 		claim.pressed.emit()
 		await get_tree().process_frame
 	check("claimed into the consumables (%s)" % m._col_said, int((Gear.profile_load().get("consumables", {}) as Dictionary).get("special-synth", 0)) == syn0 + 1)
+	# Fault Mods (Jan 2): an unveiled one listed with REROLL, and ATTACH on a weapon card of its type
+	var Rv := load("res://scripts/gear/rivens.gd")
+	var fm: Dictionary = Rv.grant(m.gear, 77, "AUTO")
+	Rv.unveil(fm)
+	m.gear.parts.fracture_shard = 10
+	m._refresh()
+	await get_tree().process_frame
+	var rr := m._picker.find_child("FaultReroll_" + String(fm.id), true, false) as Button
+	check("the sheet lists the Fault Mod with REROLL", rr != null)
+	if rr:
+		rr.pressed.emit()
+		await get_tree().process_frame
+	check("rerolled for 2 shards (%s)" % m._col_said, int(Gear.load_save().parts.get("fracture_shard", 0)) == 8)
 	# the strike armory: buy one at its level, upgrade it, swap it into a slot
 	check("the sheet carries the Supply Pod and the armory", m._picker.find_child("StrikeSlot_0", true, false) != null and m._picker.find_child("StrikeBuy_sky_lance", true, false) != null)
 	m.profile.xp = maxi(int(m.profile.get("xp", 0)), Progression.total_for_level(12))

@@ -156,6 +156,7 @@ var falls := 0
 var checkpoint := Vector3.ZERO
 var loot_found := 0
 var relics := 0                  # (tests) relics a lost sector's keeper paid
+var faults_found := 0            # (tests) Fault Mods a boss dropped
 ## the course's fights (owner, Dec 1: "Dungeon fights on courses"): a squad on each checkpoint landing, woken as you reach
 ## the one before and firing across the gap while you climb; the gate landing held by a heavier guard that must fall
 ## before the gate opens. Each squad holds its landing (kept inside its rect, the edge never walked off).
@@ -1401,6 +1402,12 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 	# the foundry's parts: the boss's Neural Core; the last boss's clear, Fracture Shards
 	var gp := Gear.load_save()
 	Foundry.add_part(gp, "neural_core", 1)
+	# a veiled Fault Mod, now and then (rivens.gd)
+	var Rv := load("res://scripts/gear/rivens.gd")
+	if randf() < (Rv.DROP_KEEPER if LostSectors.is_sector(dungeon_id) else Rv.DROP_BOSS):
+		Rv.grant(gp, randi())
+		faults_found += 1
+		controls.toast("VEILED FAULT MOD — unveil it with kills")
 	if stage + 1 >= _stages().size():
 		Foundry.add_part(gp, "fracture_shard", 1 if LostSectors.is_sector(dungeon_id) else 3)
 	Gear.save(gp)

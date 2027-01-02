@@ -42,6 +42,7 @@ const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down
 const Companion := preload("res://scripts/combat/companion.gd")  # the companion at your side (Jan 2)
 const Mastery := preload("res://scripts/gear/mastery.gd")        # weapon ranks, reforges, Mastery Rank (Jan 2)
 const Foundry := preload("res://scripts/gear/foundry.gd")        # blueprints, parts, builds on a clock (Jan 2)
+const Rivens := preload("res://scripts/gear/rivens.gd")          # Fault Mods (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1137,6 +1138,7 @@ func _collections_panel(body: VBoxContainer) -> void:
 			ub.size_flags_horizontal = Control.SIZE_FILL
 			ub.custom_minimum_size.x = 110
 	_foundry_panel(body)
+	_faults_panel(body)
 	_heading("CONSUMABLES", body)
 	for id in Collections.CONSUMABLES:
 		var c: Dictionary = Collections.CONSUMABLES[id]
@@ -1241,6 +1243,54 @@ func _foundry_panel(body: VBoxContainer) -> void:
 			ub.name = "FndBuy_" + String(bp)
 			ub.size_flags_horizontal = Control.SIZE_FILL
 			ub.custom_minimum_size.x = 130
+
+## every Fault Mod: the veiled ones' challenges, the rolls of the others with REROLL (Fracture Shards)
+func _faults_panel(body: VBoxContainer) -> void:
+	var fs := Rivens.faults(gear)
+	_heading("FAULT MODS  ·  %d  ·  OPEN AT MASTERY RANK %d" % [fs.size(), Rivens.MR_GATE], body)
+	if fs.is_empty():
+		var nl := Label.new()
+		nl.text = "Bosses and lost-sector keepers drop them veiled; kills with a weapon of their type unveil them."
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nl.add_theme_font_size_override("font_size", 12)
+		body.add_child(nl)
+	for f in fs:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "Fault_" + String(f.id)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 12)
+		l.text = Rivens.text(f)
+		l.modulate = Color(0.85, 0.6, 1.0) if not bool(f.veiled) else Color(0.75, 0.75, 0.8)
+		row.add_child(l)
+		if not bool(f.veiled):
+			var fid := String(f.id)
+			var rb := _small(row, "REROLL %d" % Rivens.reroll_cost(f), func() -> void: fault_reroll(fid))
+			rb.name = "FaultReroll_" + fid
+			rb.size_flags_horizontal = Control.SIZE_FILL
+			rb.custom_minimum_size.x = 100
+
+func fault_reroll(fid: String) -> void:
+	var why := Rivens.reroll(gear, fid, randi())
+	_col_said = why if why != "" else "Rerolled: " + Rivens.text(Rivens.find(gear, fid))
+	if why == "":
+		Gear.save(gear)
+		gear_dirty = true
+	_refresh()
+
+func fault_attach(fid: String, item_id: String) -> void:
+	var at := Gear.find_any(gear, item_id)
+	if at.is_empty():
+		return
+	var why := Rivens.attach(gear, profile, fid, at.item)
+	_col_said = why if why != "" else "Attached."
+	if why == "":
+		Gear.save(gear)
+		gear_dirty = true
+	_refresh()
 
 func foundry_buy(bp: String) -> void:
 	var why := Foundry.buy(profile, bp)
@@ -1957,6 +2007,48 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 			fb.focus_mode = Control.FOCUS_NONE
 			fb.pressed.connect(func() -> void: reforge(String(it.id)))
 			body.add_child(fb)
+	# the weapon's Fault Mod (rivens.gd): the one on it (DETACH), or the unveiled ones of its type (ATTACH)
+	if Mastery.ranks(it):
+		_heading("FAULT MOD", body)
+		var on_f := Rivens.find(gear, String(it.get("fault", "")))
+		if not on_f.is_empty():
+			var fl := Label.new()
+			fl.name = "FaultOn"
+			fl.text = Rivens.text(on_f)
+			fl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			fl.add_theme_font_size_override("font_size", 13)
+			fl.modulate = Color(0.85, 0.6, 1.0)
+			body.add_child(fl)
+			var db := Button.new()
+			db.name = "FaultDetach"
+			db.text = "DETACH"
+			db.focus_mode = Control.FOCUS_NONE
+			db.pressed.connect(func() -> void:
+				Rivens.detach(it)
+				Gear.save(gear)
+				gear_dirty = true
+				_refresh())
+			body.add_child(db)
+		else:
+			var any := false
+			for f in Rivens.faults(gear):
+				if bool(f.veiled) or String(f.frame) != Rivens.frame_of(it):
+					continue
+				any = true
+				var fb := Button.new()
+				fb.name = "FaultAttach_" + String(f.id)
+				fb.text = "ATTACH  " + Rivens.text(f)
+				fb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				fb.focus_mode = Control.FOCUS_NONE
+				var fid := String(f.id)
+				fb.pressed.connect(func() -> void: fault_attach(fid, String(it.id)))
+				body.add_child(fb)
+			if not any:
+				var nl := Label.new()
+				nl.text = "None for a %s yet: bosses and lost-sector keepers drop them veiled." % Rivens._frame_name(Rivens.frame_of(it))
+				nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				nl.add_theme_font_size_override("font_size", 12)
+				body.add_child(nl)
 	if not Gear.ornaments_for(it).is_empty() and (slot in Gear.WEAPON_SLOTS or slot == "melee"):
 		_ornament_row(body, it)
 	if slot not in Gear.WEAPON_SLOTS:
