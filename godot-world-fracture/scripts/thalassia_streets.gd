@@ -10,8 +10,10 @@ const Crowd := preload("res://scripts/city/crowd.gd")
 
 const PAVER_SHADER := """
 shader_type spatial;
-// the dome deck: pale stone pavers with a dark joint, a little grain per paver, and the sea's light rippling across it
-uniform vec3 stone : source_color = vec3(0.55, 0.56, 0.54);
+// the dome deck: dark polished slate pavers with a dark joint, a little grain per paver, and the sea's light rippling
+// across it (Jan 2, against the THALASSIA board: pale stone under the cyan light read as a bright teal hall; the board's
+// decks are dark and glossy under the glowing city)
+uniform vec3 stone : source_color = vec3(0.2, 0.24, 0.29);
 uniform float tile = 2.4;
 varying vec3 wpos;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -28,7 +30,7 @@ void fragment() {
 	float b = sin(wpos.z * 1.1 - TIME * 0.7 + sin(wpos.x * 0.8 - TIME * 0.4) * 1.4);
 	float ca = pow(clamp(0.5 + 0.5 * a * b, 0.0, 1.0), 4.0);
 	ALBEDO = c;
-	ROUGHNESS = mix(0.8, 0.45, v * 0.5);
+	ROUGHNESS = mix(0.42, 0.24, v);
 	EMISSION = vec3(0.35, 0.8, 0.95) * ca * 0.5;
 }
 """

@@ -163,7 +163,10 @@ static func _land_building(b: Node3D, look: Dictionary, mats: Dictionary) -> voi
 	for px in [-1.6, 1.6]:
 		_box(b, Vector3(0.16, 2.8, 0.16), Vector3(px, 1.55, D * 0.5 + 1.7), trim)
 	_box(b, Vector3(2.6, 0.55, 0.08), Vector3(0, 3.05, D * 0.5 + 0.16), _flat(Color(0.14, 0.11, 0.08)))
-	var warm := _glow(Color(1.0, 0.7, 0.4), 0.45)
+	# the glass dark with a warm lamp behind it: a bright albedo in full sun blew the pane out white (Wastelands, Jan 2)
+	var warm := _glow(Color(1.0, 0.7, 0.4), 0.55)
+	warm.albedo_color = Color(0.2, 0.15, 0.1)
+	warm.roughness = 0.15
 	for wx in [-2.6, 2.6]:
 		_box(b, Vector3(1.3, 1.0, 0.06), Vector3(wx, 0.2 + 1.9, D * 0.5 + 0.03), warm)
 		_box(b, Vector3(1.5, 0.12, 0.2), Vector3(wx, 0.2 + 1.35, D * 0.5 + 0.1), trim)

@@ -27,6 +27,11 @@ func _ready() -> void:
 		for we in v.find_children("*", "WorldEnvironment", true, false):
 			var e: Environment = (we as WorldEnvironment).environment
 			print("ENV tonemap ", e.tonemap_mode, " exp ", e.tonemap_exposure, " white ", e.tonemap_white, " glow ", e.glow_enabled, " ", e.glow_intensity, " fog ", e.fog_enabled, " d ", e.fog_density, " sky_aff ", e.fog_sky_affect, " col ", e.fog_light_color, " aerial ", e.fog_aerial_perspective, " hfog ", e.fog_height_density, " depthfog ", e.fog_depth_begin, " vfog ", e.volumetric_fog_enabled, " adj ", e.adjustment_enabled, " c ", e.adjustment_contrast, " s ", e.adjustment_saturation, " b ", e.adjustment_brightness, " amb ", e.ambient_light_energy, " src ", e.ambient_light_source, " sky ", e.background_mode, " mode ", e.fog_mode)
+	# HIDE=<name>,<name>: hide every node whose name starts with one of them (to find which mesh a still's fault is on)
+	for hn in OS.get_environment("HIDE").split(",", false):
+		for nd in v.find_children(hn + "*", "Node3D", true, false):
+			(nd as Node3D).visible = false
+			print("HID ", nd.name)
 	var op: Node3D = v.operator
 	var pitch := deg_to_rad(float(OS.get_environment("PITCH")) if OS.get_environment("PITCH") != "" else 4.0)
 	var eye := op.position + Vector3(0, float(OS.get_environment("EYE")) if OS.get_environment("EYE") != "" else 3.0, 0)

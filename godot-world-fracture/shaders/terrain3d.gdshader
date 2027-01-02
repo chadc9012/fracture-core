@@ -21,6 +21,16 @@ uniform float sea = 0.0; // the sea floor (Thalassia): ripples, silt, shell flec
 // `_contact_occlusion`), white open sky to dark under a footprint — the towers stood on the ground like boxes set on a table
 uniform sampler2D occ_tex : filter_linear, repeat_disable, hint_default_white;
 uniform float occ_amt = 0.0;
+// the land's own shadow from the sun, swept once over the height grid (region_3d.gd _terrain_sun_shadow): 1 lit, 0 shade
+uniform sampler2D sun_tex : filter_linear, repeat_disable, hint_default_white;
+uniform float sun_n = 2.0;
+uniform float sun_on = 0.0;
+// bounce light off the region's own big source (Ember's lava, a snowfield, the sand): the engine's ambient comes out at a
+// small fraction of the style's figure on this renderer, so ground out of the sun (the land's own shadow, a slope turned
+// away) went near black, where every board's shade is lit and readable. Added to the ground's colour, under its occlusion.
+uniform vec3 fill_light = vec3(0.0);
+varying float sun_vis;
+varying float spec_v;
 // the 3D grass field's reach round the camera (grass_field.gd; 0 = none): inside it the sward's ground is the dark soil and
 // thatch between the blades (owner, Dec 25: "Give grass dark roots, dark ground"), fading back to the painted sward
 // where the blades melt away
@@ -318,8 +328,23 @@ void fragment() {
 		float steep = 1.0 - gn.y;
 		float streaks = vnoise(vec2(w.x * 0.15, w.y * 0.15) + vnoise(w * 0.03) * 4.0);
 		float bare = smoothstep(0.22, 0.42, steep + (streaks - 0.5) * 0.25);
-		c = mix(c * (0.94 + 0.06 * sin(w.x * 0.8 + vnoise(w * 0.05) * 6.0)), vec3(0.16, 0.16, 0.18) * (0.8 + 0.4 * streaks), bare);
+		// wind-carved relief (Jan 2, against the Frostspire / Frostveil boards: the snow was a flat white with no shape):
+		// sastrugi ridges across the wind, softer drifts and fine crust, as a bump on the normal so they catch the low sun
+		// and hold blue shade; the albedo off pure white so the shading reads; a few sparkling crystals
+		vec2 qa = vec2(w.x * 0.8 + w.y * 0.6, -w.x * 0.6 + w.y * 0.8);
+		float fade_n = 1.0 - smoothstep(60.0, 220.0, distance(ewpos, CAMERA_POSITION_WORLD.xz));
+		vec2 eb = vec2(0.35, 0.0);
+		float s0 = vnoise(vec2(qa.x * 0.9, qa.y * 0.22)) * 0.6 + vnoise(qa * 2.3) * 0.25 + vnoise(qa * 7.0) * 0.15;
+		float sx = vnoise(vec2((qa.x + eb.x) * 0.9, qa.y * 0.22)) * 0.6 + vnoise((qa + eb.xy) * 2.3) * 0.25 + vnoise((qa + eb.xy) * 7.0) * 0.15;
+		float sy = vnoise(vec2(qa.x * 0.9, (qa.y + eb.x) * 0.22)) * 0.6 + vnoise((qa + eb.yx) * 2.3) * 0.25 + vnoise((qa + eb.yx) * 7.0) * 0.15;
+		vec2 dq = vec2(sx - s0, sy - s0) / eb.x * 0.55 * fade_n * (1.0 - bare);
+		vec2 dw = vec2(dq.x * 0.8 - dq.y * 0.6, dq.x * 0.6 + dq.y * 0.8);   // back from the wind's frame to the map's
+		vec3 gs = normalize(gn + vec3(-dw.x, 0.0, -dw.y));
+		NORMAL = normalize((VIEW_MATRIX * vec4(gs, 0.0)).xyz);
+		vec3 snow = min(c, vec3(0.86, 0.89, 0.93)) * (0.95 + 0.05 * s0);
+		c = mix(snow * (0.96 + 0.04 * sin(w.x * 0.8 + vnoise(w * 0.05) * 6.0)), vec3(0.16, 0.16, 0.18) * (0.8 + 0.4 * streaks), bare);
 		rough = mix(rough, 0.9, bare);
+		emit += vec3(0.8, 0.9, 1.0) * step(0.9988, hash2(floor(w * 11.0))) * 0.9 * (1.0 - bare) * fade_n;
 	} else {
 		c += vec3(16.0, 15.0, 14.0) / 255.0 * grain;
 	}
@@ -474,10 +499,37 @@ void fragment() {
 		rough = mix(rough, 0.95, sc);
 	}
 #endif
+	// volcanic ground reads as dark rock, not coal (owner, Jan 2, lighting to the boards): the palette's basalt, the cooled
+	// plates and the detail layer together left it at ~4% - black in any shade, where the Ember Peaks board's rock is a
+	// readable grey-brown lit warm by the fire
+	if (cover == i_ash || cover == i_basalt) {
+		c = c * 2.0 + vec3(0.03, 0.024, 0.02);
+	}
+	// the map's grid points sit at i / (n - 1); a texel's centre at (i + 0.5) / n
+	vec2 suv = (wpos - bounds.xy) / bounds.z;
+	sun_vis = sun_on > 0.5 ? texture(sun_tex, (suv * (sun_n - 1.0) + 0.5) / sun_n).r : 1.0;
 	ALBEDO = clamp(c * tint * mix(0.55, 1.0, occ), 0.0, 1.0);
 	AO = occ;
 	AO_LIGHT_AFFECT = 0.35;
 	ROUGHNESS = rough;
 	SPECULAR = mix(0.5, 0.78, spec_wet);
-	EMISSION = emit;
+	spec_v = SPECULAR;
+	EMISSION = emit + ALBEDO * fill_light * AO;
+}
+
+// the engine's own light, with the sun held back where the land shades itself (sun_vis); lamps and fire unchanged.
+// Lambert diffuse and a GGX highlight, as the default ground looked (rough, with the wet and ice sheen of SPECULAR)
+void light() {
+	float att = ATTENUATION * (LIGHT_IS_DIRECTIONAL ? sun_vis : 1.0);
+	float ndl = clamp(dot(NORMAL, LIGHT), 0.0, 1.0);
+	DIFFUSE_LIGHT += ndl * att * LIGHT_COLOR / PI;
+	vec3 hv = normalize(VIEW + LIGHT);
+	float ndh = clamp(dot(NORMAL, hv), 0.0, 1.0);
+	float a = max(ROUGHNESS * ROUGHNESS, 0.02);
+	float a2 = a * a;
+	float dd = ndh * ndh * (a2 - 1.0) + 1.0;
+	float ggx = a2 / (PI * dd * dd);
+	float f0 = 0.08 * spec_v * SPECULAR_AMOUNT;
+	float fr = f0 + (1.0 - f0) * pow(1.0 - clamp(dot(VIEW, hv), 0.0, 1.0), 5.0);
+	SPECULAR_LIGHT += ggx * fr * 0.25 * ndl * att * LIGHT_COLOR;
 }

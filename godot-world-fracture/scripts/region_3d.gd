@@ -52,6 +52,7 @@ static var season := -1
 const SEASONS := ["SPRING", "SUMMER", "AUTUMN", "WINTER"]
 ## the lands that stay as they are all year: the tropics, the deserts, the fire, the ice, the deep
 const NO_WINTER := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire", "neon-city", "nexus"]
+const SNOW_LANDS := ["frostspire", "frostveil"]
 const EVERGREEN := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire"]
 var _season_btn: Button
 var _ground_mat: ShaderMaterial
@@ -786,10 +787,11 @@ func _style_for(id: String) -> Dictionary:
 			# (first render: one red wash over everything — a darker violet zenith, a grey-brown haze, more contrast)
 			# (Jan 2, against the "EMBER PEAKS" profile: the land was near black away from the lava - the board's whole
 			# scene is lit from below by the fire, so a warm ambient off the glow and the sun a little higher)
-			s.merge({"top": "#1a0e2a", "hor": "#f0642a", "fog": "#4a2a24", "fog_d": 0.0014, "sun": 1.35, "sun_col": "#ff9a58", "sun_el": 12.0, "sun_az": 150.0,
-				"amb": 0.95, "amb_col": "#8a5448", "night": 0.25, "sat": 1.08, "exp": 1.15, "planet": false, "sky": "sunset",
+			s.merge({"top": "#1a0e2a", "hor": "#f0642a", "fog": "#4a2a24", "fog_d": 0.0014, "sun": 1.5, "sun_col": "#ff9a58", "sun_el": 20.0, "sun_az": 150.0,
+				# the shade's light: #8a5448 at 0.95 left the slopes out of the sun black
+				"amb": 1.3, "amb_col": "#d4947c", "night": 0.25, "sat": 1.08, "exp": 1.15, "planet": false, "sky": "sunset",
 				"sky_set": {"cover": 0.55, "cloud_dark": Color("#1e0e1c"), "cloud_lit": Color("#ff8a48"), "streak": 0.5},
-				"glow": "#ff4a14", "glow_amt": 0.32, "embers": 1.0}, true)
+				"glow": "#ff4a14", "glow_amt": 0.32, "embers": 1.0, "fill": "#e0aa90", "fill_amt": 1.3}, true)
 		"frostspire":
 			# the owner's "NIGHT / MOON - FROSTSPIRE MOUNTAINS" photos: a big moon over the peaks, deep blue night, the snow
 			# lit blue-white, the dark rock showing on the steep faces, the settlements' lights warm in the valleys (it was
@@ -797,9 +799,12 @@ func _style_for(id: String) -> Dictionary:
 			# (first render: the snow blew out to flat white — lower exposure and moon so it keeps its blue shading)
 			# Nov 22, the owner's Frostspire / Frostveil boards: polar twilight rather than full night — a deep blue zenith
 			# over a lighter horizon, the aurora green across the north, the snow lit blue-white, the Fracture spire glowing
-			s.merge({"top": "#081640", "hor": "#5a7cc4", "fog": "#36508a", "fog_d": 0.0014, "sun": 0.8, "sun_col": "#b4c8ff", "sun_el": 22.0, "sun_az": 120.0,
-				"amb": 0.36, "amb_col": "#4a62a8", "night": 0.55, "sat": 1.15, "exp": 0.72, "planet": false, "sky": "moon", "glow": "#4a7ad0", "glow_amt": 0.3,
-				"aurora": 1.0}, true)
+			# Jan 2, owner: "I want each area to match the reference images lighting ..." - the FROSTSPIRE MOUNTAINS board is
+			# a bright snow day (blue sky, the aurora still across it, white snow with blue shade, the peaks sunlit), not the
+			# moonlit night of the earlier photo
+			s.merge({"top": "#2a5cb4", "hor": "#c4dcf2", "fog": "#b0c8e4", "fog_d": 0.0015, "sun": 1.3, "sun_col": "#fff2e0", "sun_el": 26.0, "sun_az": 120.0,
+				"amb": 0.6, "amb_col": "#8aa8dc", "sat": 1.1, "exp": 0.8, "planet": false, "sky": "day", "sky_set": {"cover": 0.3, "cloud_scale": 0.8},
+				"glow": "#cfe0ff", "glow_amt": 0.2, "aurora": 1.0, "tint": Vector3(0.88, 0.93, 1.0), "fill": "#a8c4f0", "fill_amt": 0.12}, true)
 		"swamps":
 			# the Shrouded Swamps (owner's world board: bioluminescent wetlands, mangroves, the sunken temple, a High Risk
 			# Fracture Zone): a misty green twilight under the moon, standing water through the marsh, glowing fungi and
@@ -810,16 +815,22 @@ func _style_for(id: String) -> Dictionary:
 		"veridan":
 			# the owner's Verdant Forest / Eldergrove boards (Nov 22, docs/reference/regions): a bright clear day, deep blue
 			# sky with big white cumulus, the sun high and warm, saturated greens, turquoise water
-			s.merge({"top": "#2f6fc4", "hor": "#cfe2ec", "fog": "#9ab6ae", "fog_d": 0.0016, "sun": 1.45, "sun_col": "#fff0d0", "sun_el": 40.0, "sun_az": 140.0,
-				"amb": 0.6, "amb_col": "#6a8a74", "sat": 1.22, "exp": 0.72, "sky": "day", "sky_set": {"cover": 0.42, "cloud_scale": 0.85},
-				"tint": Vector3(0.8, 1.0, 0.68)}, true)
+			# (Jan 2, owner "match the reference images lighting texture detail shadows shader": the greens were lime next to
+			# the board's emerald, the light clean and flat - a warmer, lower sun for longer shadows, the waterfall mist in
+			# the valley, less green push, and a green bounce in the shade)
+			s.merge({"top": "#2f6fc4", "hor": "#d6e4e0", "fog": "#a8c2b6", "fog_d": 0.0021, "sun": 1.45, "sun_col": "#ffe6b8", "sun_el": 33.0, "sun_az": 140.0,
+				"amb": 0.6, "amb_col": "#6a8a74", "sat": 1.08, "exp": 0.74, "sky": "day", "sky_set": {"cover": 0.42, "cloud_scale": 0.85},
+				"tint": Vector3(0.76, 0.9, 0.64), "fill": "#9cc49a", "fill_amt": 0.14}, true)
 		"riverdale":
 			s.merge({"top": "#6a879e", "hor": "#c6cdc8", "fog": "#a3ada7", "fog_d": 0.0019, "sun": 0.95, "sun_col": "#fff0d8", "sun_el": 34.0, "amb": 0.6}, true)
 		"wastelands":
 			# the owner's "SUNSET - THE WASTELANDS" photo: the sun on the horizon, an orange sky under streaked cloud, red
 			# earth in long shadows (it was a white noon: the ground bleached to cream, no shadow, no shape)
-			s.merge({"top": "#2e3f7a", "hor": "#f08a48", "fog": "#b8704a", "fog_d": 0.0014, "sun": 1.7, "sun_col": "#ffa45c", "sun_el": 8.0, "sun_az": 150.0,
-				"amb": 0.42, "sat": 1.05, "exp": 0.95, "planet": true, "sky": "sunset", "glow": "#ff7a30", "glow_amt": 0.35, "tint": Vector3(0.92, 0.7, 0.52)}, true)
+			# (Jan 2, against THE WASTELANDS board: a dusty late afternoon - the earth a sun-baked tan-brown rather than red,
+			# dust hanging in the air down the road, the sun higher so the ruins stand in it)
+			s.merge({"top": "#3a5286", "hor": "#f0a468", "fog": "#c89a6a", "fog_d": 0.0022, "sun": 1.6, "sun_col": "#ffb46c", "sun_el": 17.0, "sun_az": 150.0,
+				"amb": 0.45, "sat": 1.0, "exp": 0.9, "planet": true, "sky": "sunset", "glow": "#ff8a40", "glow_amt": 0.3, "tint": Vector3(0.92, 0.8, 0.64),
+				"fill": "#e0b080", "fill_amt": 0.12}, true)
 		"solara":
 			# the owner's Solmara boards (Nov 22, docs/reference/regions/solmara-*.jpg): late golden hour — the sun low
 			# over the dunes, a blue zenith over gold and coral cloud, orange sand and red rock in long shadow (the Nov 18
@@ -858,8 +869,8 @@ func _style_for(id: String) -> Dictionary:
 		"azure-isles":
 			# the owner's "OCEAN" photo: a deep blue sky with white cloud, a bright sun, turquoise water
 			s.merge({"top": "#1d68cc", "hor": "#bfe2f4", "fog": "#a8d8ea", "fog_d": 0.0006, "sun": 1.45, "sun_col": "#fff6e2", "sun_el": 48.0, "sun_az": 150.0,
-				"amb": 0.5, "sat": 1.15, "exp": 0.6, "sky": "day", "hdri_amt": 0.5,
-				"tint": Vector3(0.96, 0.9, 0.78)}, true)   # the beaches blew out to white (Nov 18); Dec 6: the owner's cove
+				"amb": 0.6, "sat": 1.1, "exp": 0.76, "sky": "day", "hdri_amt": 0.5,
+				"tint": Vector3(0.96, 0.9, 0.78), "fill": "#bfe6d0", "fill_amt": 0.12}, true)   # Jan 2: the AZURE ISLES board is bright tropical sun; at 0.6 the grass went near black   # the beaches blew out to white (Nov 18); Dec 6: the owner's cove
 				# picture 15 — the painted bright blue carries the sky, the photographed cloud only half over it (the full
 				# panorama read as a dark storm top)
 		"frostveil":
@@ -867,16 +878,16 @@ func _style_for(id: String) -> Dictionary:
 			# (region-vs-reference pass, Jan 2: at exposure 0.48 and an 11° sun the land rendered as a moonlit night — the
 			# Frostveil board is a bright snow day under an aurora; the sun up to 22°, the exposure near the other lands')
 			s.merge({"top": "#3a64a0", "hor": "#d8e6f2", "fog": "#b8cade", "fog_d": 0.0016, "sun": 1.15, "sun_col": "#ffe8d4", "sun_el": 22.0, "sun_az": 150.0,
-				"amb": 0.55, "exp": 0.85, "sat": 1.1, "sky": "day", "sky_set": {"cover": 0.22, "cloud_scale": 0.7}, "glow": "#ffd2b0", "glow_amt": 0.2,
-				"tint": Vector3(0.84, 0.9, 1.0)}, true)
+				"amb": 0.55, "exp": 0.78, "sat": 1.1, "sky": "day", "sky_set": {"cover": 0.22, "cloud_scale": 0.7}, "glow": "#ffd2b0", "glow_amt": 0.2,
+				"tint": Vector3(0.84, 0.9, 1.0), "fill": "#a8c4f0", "fill_amt": 0.12}, true)
 		"eldergrove":
 			# the 12-airport board's Eldergrove (Nov 22): an old forest in late-afternoon light — sun shafts low through
 			# the canopy, a green-gold haze down the valley, the falls' spray catching the light
 			# (Jan 2, against the Eldergrove key art in clear weather: the valley haze a little thinner and greener, the
 			# meadow's lime pulled back toward the art's deep, mossy greens)
-			s.merge({"top": "#4579ae", "hor": "#d0dcc0", "fog": "#8aa48a", "fog_d": 0.0016, "sun": 1.2, "sun_col": "#ffe2b0", "sun_el": 24.0, "sun_az": 140.0,
-				"amb": 0.55, "amb_col": "#5d7458", "sat": 1.05, "exp": 0.78, "sky": "day", "glow": "#ffd08a", "glow_amt": 0.2,
-				"tint": Vector3(0.7, 0.82, 0.6)}, true)
+			s.merge({"top": "#4579ae", "hor": "#d8dcc0", "fog": "#9aae92", "fog_d": 0.0019, "sun": 1.3, "sun_col": "#ffdca4", "sun_el": 24.0, "sun_az": 140.0,
+				"amb": 0.55, "amb_col": "#5d7458", "sat": 1.02, "exp": 0.8, "sky": "day", "glow": "#ffd08a", "glow_amt": 0.2,
+				"tint": Vector3(0.72, 0.8, 0.6), "fill": "#a8c090", "fill_amt": 0.14}, true)
 		"skyhaven":
 			# the board's Skyhaven: bright high air over the Sea of Gales, cloud below the pinnacles' tops, a clean sun
 			s.merge({"top": "#2f6fc6", "hor": "#d6e8f6", "fog": "#c4d8ea", "fog_d": 0.0013, "sun": 1.35, "sun_col": "#fff4e0", "sun_el": 36.0, "sun_az": 140.0,
@@ -897,7 +908,8 @@ func _style_for(id: String) -> Dictionary:
 				"amb": 0.5, "sat": 1.12, "exp": 0.6, "sky": "day"}, true)   # Nov 21: the ground washed out at street level
 		"thalassia":
 			# the city inside the dome carries its own lights: a dimmer, bluer deep so they read (it was blown out to white)
-			s.merge({"fog": "#07506c", "fog_d": 0.018, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.45, "amb_col": "#2f86a6", "planet": false, "under": true, "night": 0.6, "exp": 0.8, "tint": Vector3(1.9, 1.8, 1.55)}, true)
+			s.merge({"fog": "#063f6c", "fog_d": 0.018, "sun": 0.45, "sun_col": "#a8e6ff", "sun_el": 70.0, "amb": 0.34, "amb_col": "#2a78a0", "planet": false, "under": true, "night": 0.6, "exp": 0.66, "tint": Vector3(1.15, 1.2, 1.25),
+				"glow": "#4ad8ff", "glow_amt": 0.4}, true)   # Jan 2, the THALASSIA board: a deep blue sea round a city that glows, not a bright teal hall
 	# the owner's env presets by biome (Dec 5): warm gold for Miami, soft marine haze for Long Beach, crisp tropical light
 	# for the Caribbean — by day (the night keeps its moon)
 	var bp := Switcher.for_land(id)
@@ -1090,6 +1102,14 @@ func _build_ground() -> void:
 	if occ:
 		mat.set_shader_parameter("occ_tex", occ)
 		mat.set_shader_parameter("occ_amt", 1.0)
+	if _style.has("fill"):
+		var fc := Color(_style.fill)
+		mat.set_shader_parameter("fill_light", Vector3(fc.r, fc.g, fc.b) * float(_style.get("fill_amt", 0.3)))
+	var sunmap := _terrain_sun_shadow()
+	if sunmap:
+		mat.set_shader_parameter("sun_tex", sunmap)
+		mat.set_shader_parameter("sun_n", float(sunmap.get_width()))
+		mat.set_shader_parameter("sun_on", 1.0)
 	for pair in [["i_forest", "forest"], ["i_dense", "denseForest"], ["i_marsh", "marsh"], ["i_meadow", "meadow"], ["i_grass", "grass"], ["i_scrub", "scrub"],
 			["i_desert", "desert"], ["i_dunes", "dunes"], ["i_sandstone", "sandstone"], ["i_wash", "wash"], ["i_lava", "lava"], ["i_magma", "magma"],
 			["i_urban", "urban"], ["i_paved", "paved"], ["i_town", "town"], ["i_snow", "snow"], ["i_ice", "ice"], ["i_crystal", "crystal"], ["i_rift", "rift"],
@@ -1499,8 +1519,13 @@ func _build_tracks() -> void:
 		mat.shader = Shader.new()
 		mat.shader.code = TRACK_SHADER
 		var sc := Color(ROAD[cls]).lightened(0.12)
+		var vg := verge
+		if map_id in SNOW_LANDS:
+			# packed snow with the dirt only faintly through it, the verge snow-covered (the Frostspire board's tracks)
+			sc = sc.lerp(Color(0.74, 0.76, 0.8), 0.7)
+			vg = Color(0.82, 0.85, 0.9)
 		mat.set_shader_parameter("soil", sc)
-		mat.set_shader_parameter("verge", verge)
+		mat.set_shader_parameter("verge", vg)
 		mat.set_shader_parameter("ruts", 1.0 if cls == "track" else 0.0)
 		var mi := MeshInstance3D.new()
 		mi.mesh = st.commit()
@@ -2235,6 +2260,11 @@ func _apply_season() -> void:
 				3: c = c.lerp(Vector3(0.9, 0.93, 0.97), 0.0 if map_id in NO_WINTER else 0.8)
 		if sn == 3 and map_id not in NO_WINTER and cv in bare:
 			c = c.lerp(Vector3(0.88, 0.9, 0.94), 0.55)
+		# the snow lands lie under snow all year (Jan 2, against the Frostspire / Frostveil boards: green grass and brown
+		# dirt bands ran through the snowfield at the spawn): their meadows and bare ground snow-covered, a little of the
+		# ground's own colour still through it
+		if map_id in SNOW_LANDS and (cv in green or cv in bare):
+			c = c.lerp(Vector3(0.84, 0.87, 0.92), 0.82)
 		pal[i] = c
 	_ground_mat.set_shader_parameter("pal", pal)
 	if _grass_field and is_instance_valid(_grass_field):
@@ -3066,6 +3096,59 @@ func _contact_occlusion() -> ImageTexture:
 	for k in n * n:
 		bytes[k] = int(clampf(occ[k], 0.0, 1.0) * 255.0)
 	return ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_L8, bytes))
+
+## the land's own shadow from the sun (owner, Jan 2: "match the reference images ... shadows"): the ground casts no shadow
+## map (its triangles in every cascade cost more than the rest of a region), so ridges, mesas and cliffs threw no shade and
+## the long mountain shadows of every board were missing. The sun is fixed once a region loads, so the shade is swept once
+## over the height grid: walking from the sun's side, each point keeps the highest line of sight a ridge upstream left
+## (dropping by tan(elevation) a metre), and is in shadow where that line passes over it. terrain3d.gdshader `sun_tex`
+## masks only the sun (light()), so the shade keeps the sky light and stays blue-grey, not black.
+func _terrain_sun_shadow() -> ImageTexture:
+	if _hn < 16 or _heights.size() < _hn * _hn:
+		return null
+	var el := deg_to_rad(clampf(float(_style.sun_el), 2.0, 89.0))
+	var b := Basis.from_euler(Vector3(-el, deg_to_rad(-float(_style.get("sun_az", 35.0))), 0.0))
+	var to_sun := Vector2(b.z.x, b.z.z)
+	if to_sun.length() < 0.01:
+		return null
+	to_sun = to_sun.normalized()
+	var n := _hn
+	var cell := _span / float(n - 1)
+	var along_x := absf(to_sun.x) >= absf(to_sun.y)
+	# one step goes a whole cell along the main axis and a fraction across it
+	var st := to_sun / (absf(to_sun.x) if along_x else absf(to_sun.y))
+	var drop := st.length() * cell * tan(el)
+	var line := PackedFloat32Array()   # the sight line height at each grid point
+	line.resize(n * n)
+	var out := PackedByteArray()
+	out.resize(n * n)
+	var si := 1 if st.x > 0.0 else -1
+	var sj := 1 if st.y > 0.0 else -1
+	for a in n:
+		# the main axis runs from the sun's side inward
+		var m0 := (n - 1 - a) if (si if along_x else sj) > 0 else a
+		for c in n:
+			var i := m0 if along_x else c
+			var j := c if along_x else m0
+			var h := _heights[j * n + i]
+			# the upstream point, toward the sun: one cell along, a fraction across (linear between two grid points)
+			var ui := float(i) + st.x
+			var uj := float(j) + st.y
+			var up := -INF
+			if ui >= 0.0 and uj >= 0.0 and ui <= n - 1 and uj <= n - 1:
+				var i0 := int(ui)
+				var j0 := int(uj)
+				var i1 := mini(i0 + 1, n - 1)
+				var j1 := mini(j0 + 1, n - 1)
+				if along_x:
+					up = lerpf(line[j0 * n + i0], line[j1 * n + i0], uj - j0)
+				else:
+					up = lerpf(line[j0 * n + i0], line[j0 * n + i1], ui - i0)
+				up -= drop
+			line[j * n + i] = maxf(h, up)
+			# soft edge over the first two metres under the line (the grid is coarse; a hard step would show its cells)
+			out[j * n + i] = int(255.0 * (1.0 - smoothstep(0.0, 2.0 + cell * 0.15, up - h)))
+	return ImageTexture.create_from_image(Image.create_from_data(n, n, false, Image.FORMAT_L8, out))
 
 ## bridge decks you can walk: [from, to, deck y at each end, half width] in local metres (the bridge roads)
 var _decks: Array = []

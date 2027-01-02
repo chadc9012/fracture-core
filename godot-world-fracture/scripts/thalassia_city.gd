@@ -203,7 +203,7 @@ func _floor(c: Vector2, r: float) -> void:
 		g.inner_radius = rr + 2.3
 		g.outer_radius = rr + 2.6
 		g.rings = 64
-		_put(g, Vector3(c.x, y + 0.1, c.y), _mat("road_glow", Color("#5fe4ff"), 2.2), Vector3.ZERO, Vector3(1, 0.08, 1))
+		_put(g, Vector3(c.x, y + 0.1, c.y), _mat("road_glow", Color("#38c8f0"), 1.3), Vector3.ZERO, Vector3(1, 0.08, 1))
 	# the dome's frame: glowing rings of latitude and a base ring, so the glass reads as a structure
 	for k in range(1, 5):
 		var lat := k * (PI / 2.0) / 5.0
