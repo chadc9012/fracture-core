@@ -4,7 +4,7 @@ mid=sys.argv[1]
 t=open('/home/claude/fracture-core/docs/story/fracture-descent/'+(sys.argv[2] if len(sys.argv)>2 else 'conv-14.txt')).read()
 seg=t[t.index('Mission %s —'%mid):]
 body=seg[:seg.find('Rewards')]
-m=re.search(r'\*\*BOSS ENCOUNTER:\s*([^*]+)\*\*',body) or re.search(r'^#+\s*Boss\s*[—:-]\s*(.+)$',body,re.M)
+m=re.search(r'\*\*BOSS ENCOUNTER:\s*([^*]+)\*\*',body) or re.search(r'^#+\s*Boss\s*[—:-]\s*(.+)$',body,re.M|re.I)
 if not m: print('no boss heading'); sys.exit()
 name=m.group(1).strip().title().replace("'S","'s")
 p='/home/claude/fracture-core/godot-world-fracture/tools/campaign/story/ch15.py'; s=open(p).read()

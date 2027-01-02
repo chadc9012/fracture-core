@@ -142,6 +142,23 @@ CAST = {
     "ESHARA": (LT, 251, "plain"),
     "TESTIMONY": (LT, 186, "tv"),
     "ORIGIN VOICE": ("en-us-amy-low", None, "fracture"),
+    # Missions 191-193
+    "PRESENCE": ("en-us-amy-low", None, "fracture"),
+    "FIRST ASSUMPTION": ("en-gb-alan-low", None, "fracture"),
+    "ORIN": (LT, 178, "plain"),
+    "FIRST INHERITOR": (LT, 92, "tv"),
+    "SECOND INHERITOR": (LT, 314, "tv"),
+    "THIRD INHERITOR": (LT, 48, "tv"),
+    "COUNCIL SPEAKER": (LT, 267, "plain"),
+    "LEGACY EXECUTOR": ("en-gb-alan-low", None, "fracture"),
+    "SETTLEMENT RESIDENT": (LT, 231, "plain"),
+    "SETTLEMENT ENGINEER": (LT, 113, "plain"),
+    "UNKNOWN RECORDED WITNESS": (LT, 296, "tv"),
+    # Mission 194
+    "RECORDED OBSERVATION": (LT, 145, "tv"),
+    "UNKNOWN WITNESS": (LT, 328, "radio"),
+    "WITNESS ZERO": (LT, 71, "tv"),
+    "FIRST WITNESS SENTINEL": ("en-gb-alan-low", None, "fracture"),
     # Missions 173-175 (Jan 1, conv-13/conv-14)
     "ANCIENT REPRESENTATIVE": (LT, 133, "tv"),
     "ASSEMBLY DEFENDER": ("en-gb-alan-low", None, "fracture"),

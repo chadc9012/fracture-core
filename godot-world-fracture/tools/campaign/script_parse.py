@@ -95,7 +95,7 @@ _FIELDS = {"location", "chapter", "mission", "mission type", "objective", "objec
            "tone", "theme", "goal", "purpose", "type", "status", "level", "difficulty", "unlock", "unlocks", "next mission",
            "consequence", "consequences", "discovery", "record", "environment", "visual", "audio", "sound", "action",
            "player action", "ui", "hud", "prompt", "title", "estimated playtime", "primary characters", "characters",
-           "classification", "designation", "threat level", "origin", "appearance", "boss mechanic"}
+           "classification", "designation", "threat level", "origin", "appearance", "boss mechanic", "combat waves", "boss identity", "boss type", "arena"}
 def _speakerish(label):
     l = label.strip()
     if not l or l.lower() in _FIELDS or len(l.split()) > 5 or not l[0].isupper():
@@ -134,7 +134,7 @@ def sections(path, mid):
         if who and line[0] in "\"“":
             out[-1]["lines"].append((who, _clean(line)))
             continue
-        if who and int(mid) >= 188 and line[0] not in "*-<|>#":
+        if who and int(mid) >= 188 and line[0] not in "*-<|>#" and not re.match(r"\d+[.)]\s", line):
             out[-1]["lines"].append((who, _clean(line)))    # from Mission 188 the name stands alone and the line follows unquoted
             continue
         who = None

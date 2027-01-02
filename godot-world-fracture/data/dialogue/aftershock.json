@@ -161,6 +161,10 @@
   "165-the-habitat-sovereign": "fracture-commander",
   "166-the-silent-witness": "subject-zero",
   "167-the-first-recognizer": "fracture-executioner",
+  "194-first-witness-sentinel": "outer-seal-guardian",
+  "193-departure-warden": "fracture-executioner",
+  "192-the-legacy-executor": "subject-zero",
+  "191-the-first-assumption": "fracture-commander",
   "190-the-origin-custodian": "lockdown-warden",
   "189-the-continuance-interpreter": "astravore",
   "188-the-instruction-warden": "research-guardian",
@@ -36295,6 +36299,1228 @@
       "A190_142",
       "A190_143",
       "A190_144"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "191",
+   "title": "The Place Before the World",
+   "region": "The Place Before the World",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A191A",
+     "title": "Beneath the Beginning",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "beneath_the_beginning_191",
+     "open": [
+      "A191_001",
+      "A191_002",
+      "A191_003",
+      "A191_004",
+      "A191_005",
+      "A191_006",
+      "A191_007",
+      "A191_008",
+      "A191_009",
+      "A191_010",
+      "A191_011",
+      "A191_012",
+      "A191_013"
+     ],
+     "close": [],
+     "stage": "shaft"
+    },
+    {
+     "id": "A191B",
+     "title": "Descend Beneath the Unrecorded Origin",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Descend Beneath the Unrecorded Origin",
+     "music": "descend_beneath_the_unrecord_191",
+     "open": [],
+     "close": [
+      "A191_014",
+      "A191_015",
+      "A191_016",
+      "A191_017",
+      "A191_018",
+      "A191_019",
+      "A191_020",
+      "A191_021",
+      "A191_022"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A191C",
+     "title": "Recover the Three Earliest Records",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover the Three Earliest Records",
+     "music": "recover_the_three_earliest_r_191",
+     "open": [],
+     "close": [
+      "A191_023",
+      "A191_024",
+      "A191_025",
+      "A191_026",
+      "A191_027",
+      "A191_028",
+      "A191_029",
+      "A191_030",
+      "A191_031",
+      "A191_032",
+      "A191_033",
+      "A191_034",
+      "A191_035",
+      "A191_036",
+      "A191_037",
+      "A191_038",
+      "A191_039",
+      "A191_040",
+      "A191_041",
+      "A191_042",
+      "A191_043",
+      "A191_044",
+      "A191_045",
+      "A191_046"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A191D",
+     "title": "Enter the First Presence Chamber",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Enter the First Presence Chamber",
+     "music": "enter_the_first_presence_cha_191",
+     "open": [],
+     "close": [
+      "A191_047",
+      "A191_048",
+      "A191_049",
+      "A191_050",
+      "A191_051",
+      "A191_052",
+      "A191_053",
+      "A191_054",
+      "A191_055",
+      "A191_056",
+      "A191_057",
+      "A191_058",
+      "A191_059",
+      "A191_060",
+      "A191_061",
+      "A191_062"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A191E",
+     "title": "Witness the First Transformation",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "cutscene",
+     "music": "witness_the_first_transforma_191",
+     "open": [
+      "A191_063",
+      "A191_064",
+      "A191_065",
+      "A191_066",
+      "A191_067",
+      "A191_068",
+      "A191_069",
+      "A191_070",
+      "A191_071",
+      "A191_072",
+      "A191_073",
+      "A191_074",
+      "A191_075",
+      "A191_076",
+      "A191_077",
+      "A191_078"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A191F",
+     "title": "Discover the Unfinished Record",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "cutscene",
+     "music": "discover_the_unfinished_reco_191",
+     "open": [
+      "A191_079",
+      "A191_080",
+      "A191_081",
+      "A191_082",
+      "A191_083",
+      "A191_084",
+      "A191_085",
+      "A191_086",
+      "A191_087",
+      "A191_088",
+      "A191_089",
+      "A191_090",
+      "A191_091",
+      "A191_092",
+      "A191_093",
+      "A191_094",
+      "A191_095",
+      "A191_096"
+     ],
+     "close": [],
+     "stage": "vault"
+    },
+    {
+     "id": "A191G",
+     "title": "The First Assumption",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "boss",
+     "label": "Defeat The First Assumption",
+     "boss": "191-the-first-assumption",
+     "boss_name": "The First Assumption",
+     "music": "defend_the_original_witness__191",
+     "open": [
+      "A191_097",
+      "A191_098",
+      "A191_099",
+      "A191_100"
+     ],
+     "close": [
+      "A191_101",
+      "A191_102"
+     ],
+     "radio": [
+      "A191_103",
+      "A191_104",
+      "A191_105",
+      "A191_106"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A191H",
+     "title": "Ask the Presence About External Reference 01",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Ask the Presence About External Reference 01",
+     "music": "ask_the_presence_about_exter_191",
+     "open": [],
+     "close": [
+      "A191_107",
+      "A191_108",
+      "A191_109",
+      "A191_110",
+      "A191_111",
+      "A191_112",
+      "A191_113",
+      "A191_114",
+      "A191_115",
+      "A191_116",
+      "A191_117",
+      "A191_118",
+      "A191_119",
+      "A191_120",
+      "A191_121",
+      "A191_122",
+      "A191_123",
+      "A191_124",
+      "A191_125",
+      "A191_126",
+      "A191_127",
+      "A191_128",
+      "A191_129",
+      "A191_130",
+      "A191_131"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A191I",
+     "title": "The Beginning Remains Unfinished",
+     "location": "THE PLACE BEFORE THE WORLD",
+     "kind": "cutscene",
+     "music": "the_beginning_remains_unfini_191",
+     "open": [
+      "A191_132",
+      "A191_133",
+      "A191_134",
+      "A191_135",
+      "A191_136",
+      "A191_137",
+      "A191_138",
+      "A191_139",
+      "A191_140",
+      "A191_141",
+      "A191_142",
+      "A191_143",
+      "A191_144",
+      "A191_145",
+      "A191_146",
+      "A191_147"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "192",
+   "title": "The First Inheritance Archive",
+   "region": "The First Inheritance Archive",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A192A",
+     "title": "What Was Left Behind",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "what_was_left_behind_192",
+     "open": [
+      "A192_001",
+      "A192_002",
+      "A192_003",
+      "A192_004",
+      "A192_005",
+      "A192_006",
+      "A192_007",
+      "A192_008",
+      "A192_009",
+      "A192_010",
+      "A192_011",
+      "A192_012",
+      "A192_013"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A192B",
+     "title": "Enter the Inheritance District",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter the Inheritance District",
+     "music": "enter_the_inheritance_distri_192",
+     "open": [],
+     "close": [
+      "A192_014",
+      "A192_015",
+      "A192_016",
+      "A192_017",
+      "A192_018",
+      "A192_019",
+      "A192_020",
+      "A192_021",
+      "A192_022",
+      "A192_023",
+      "A192_024"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A192C",
+     "title": "Recover the Inheritance Charter",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover the Inheritance Charter",
+     "music": "recover_the_inheritance_char_192",
+     "open": [],
+     "close": [
+      "A192_025",
+      "A192_026",
+      "A192_027",
+      "A192_028",
+      "A192_029",
+      "A192_030",
+      "A192_031",
+      "A192_032",
+      "A192_033",
+      "A192_034",
+      "A192_035",
+      "A192_036",
+      "A192_037"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A192D",
+     "title": "Investigate the Seven Inheritance Chambers",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate the Seven Inheritance Chambers",
+     "music": "investigate_the_seven_inheri_192",
+     "open": [],
+     "close": [
+      "A192_038",
+      "A192_039",
+      "A192_040",
+      "A192_041",
+      "A192_042",
+      "A192_043"
+     ],
+     "stage": "void"
+    },
+    {
+     "id": "A192E",
+     "title": "Find the First Inheritors",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "cutscene",
+     "music": "find_the_first_inheritors_192",
+     "open": [
+      "A192_044",
+      "A192_045",
+      "A192_046",
+      "A192_047",
+      "A192_048",
+      "A192_049",
+      "A192_050",
+      "A192_051",
+      "A192_052",
+      "A192_053",
+      "A192_054",
+      "A192_055",
+      "A192_056",
+      "A192_057",
+      "A192_058",
+      "A192_059",
+      "A192_060",
+      "A192_061",
+      "A192_062",
+      "A192_063"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A192F",
+     "title": "Discover the Broken Custody Line",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "cutscene",
+     "music": "discover_the_broken_custody__192",
+     "open": [
+      "A192_064",
+      "A192_065",
+      "A192_066",
+      "A192_067",
+      "A192_068",
+      "A192_069",
+      "A192_070",
+      "A192_071",
+      "A192_072",
+      "A192_073",
+      "A192_074",
+      "A192_075",
+      "A192_076",
+      "A192_077",
+      "A192_078",
+      "A192_079"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A192G",
+     "title": "Confront the Inheritance Council",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Confront the Inheritance Council",
+     "music": "confront_the_inheritance_cou_192",
+     "open": [],
+     "close": [
+      "A192_080",
+      "A192_081",
+      "A192_082",
+      "A192_083",
+      "A192_084",
+      "A192_085",
+      "A192_086",
+      "A192_087",
+      "A192_088",
+      "A192_089",
+      "A192_090",
+      "A192_091"
+     ],
+     "stage": "palace"
+    },
+    {
+     "id": "A192H",
+     "title": "The Legacy Executor",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "boss",
+     "label": "Defeat The Legacy Executor",
+     "boss": "192-the-legacy-executor",
+     "boss_name": "The Legacy Executor",
+     "music": "the_inheritance_council_s_gu_192",
+     "open": [],
+     "close": [
+      "A192_092",
+      "A192_093"
+     ],
+     "radio": [
+      "A192_094",
+      "A192_095",
+      "A192_096",
+      "A192_097"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A192I",
+     "title": "Recover the Original Custody Decision",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Recover the Original Custody Decision",
+     "music": "recover_the_original_custody_192",
+     "open": [],
+     "close": [
+      "A192_098",
+      "A192_099",
+      "A192_100",
+      "A192_101",
+      "A192_102",
+      "A192_103",
+      "A192_104",
+      "A192_105",
+      "A192_106",
+      "A192_107",
+      "A192_108",
+      "A192_109",
+      "A192_110",
+      "A192_111",
+      "A192_112",
+      "A192_113",
+      "A192_114",
+      "A192_115",
+      "A192_116",
+      "A192_117",
+      "A192_118",
+      "A192_119"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A192J",
+     "title": "The Right to Leave",
+     "location": "THE FIRST INHERITANCE ARCHIVE",
+     "kind": "cutscene",
+     "music": "the_right_to_leave_192",
+     "open": [
+      "A192_120",
+      "A192_121",
+      "A192_122",
+      "A192_123",
+      "A192_124",
+      "A192_125",
+      "A192_126",
+      "A192_127",
+      "A192_128",
+      "A192_129",
+      "A192_130",
+      "A192_131",
+      "A192_132",
+      "A192_133",
+      "A192_134",
+      "A192_135",
+      "A192_136",
+      "A192_137",
+      "A192_138",
+      "A192_139",
+      "A192_140"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "193",
+   "title": "The First Departure Site",
+   "region": "The First Departure Site",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A193A",
+     "title": "The Road Left Open",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_road_left_open_193",
+     "open": [
+      "A193_001",
+      "A193_002",
+      "A193_003",
+      "A193_004",
+      "A193_005",
+      "A193_006",
+      "A193_007",
+      "A193_008",
+      "A193_009",
+      "A193_010",
+      "A193_011",
+      "A193_012",
+      "A193_013",
+      "A193_014",
+      "A193_015",
+      "A193_016",
+      "A193_017"
+     ],
+     "close": [],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A193B",
+     "title": "Enter The Departure Site",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter The Departure Site",
+     "music": "enter_the_departure_site_193",
+     "open": [],
+     "close": [
+      "A193_018",
+      "A193_019",
+      "A193_020",
+      "A193_021",
+      "A193_022",
+      "A193_023",
+      "A193_024",
+      "A193_025",
+      "A193_026"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A193C",
+     "title": "Recover The Seven Departure Records",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover The Seven Departure Records",
+     "music": "recover_the_seven_departure__193",
+     "open": [],
+     "close": [
+      "A193_027",
+      "A193_028",
+      "A193_029",
+      "A193_030",
+      "A193_031",
+      "A193_032",
+      "A193_033",
+      "A193_034",
+      "A193_035",
+      "A193_036",
+      "A193_037",
+      "A193_038",
+      "A193_039",
+      "A193_040",
+      "A193_041",
+      "A193_042",
+      "A193_043",
+      "A193_044",
+      "A193_045",
+      "A193_046",
+      "A193_047",
+      "A193_048",
+      "A193_049",
+      "A193_050",
+      "A193_051",
+      "A193_052",
+      "A193_053",
+      "A193_054",
+      "A193_055",
+      "A193_056",
+      "A193_057",
+      "A193_058",
+      "A193_059",
+      "A193_060",
+      "A193_061",
+      "A193_062",
+      "A193_063",
+      "A193_064"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A193D",
+     "title": "Find The Living Settlement",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "cutscene",
+     "music": "find_the_living_settlement_193",
+     "open": [
+      "A193_065",
+      "A193_066",
+      "A193_067",
+      "A193_068",
+      "A193_069",
+      "A193_070",
+      "A193_071",
+      "A193_072",
+      "A193_073",
+      "A193_074",
+      "A193_075",
+      "A193_076",
+      "A193_077",
+      "A193_078",
+      "A193_079",
+      "A193_080",
+      "A193_081"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A193E",
+     "title": "Earn The Settlement's Trust",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Earn The Settlement's Trust",
+     "music": "earn_the_settlement_s_trust_193",
+     "open": [],
+     "close": [
+      "A193_082",
+      "A193_083",
+      "A193_084",
+      "A193_085",
+      "A193_086",
+      "A193_087",
+      "A193_088",
+      "A193_089",
+      "A193_090"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A193F",
+     "title": "Earn The Settlement's Trust — Combat",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "earn_the_settlement_s_trust__193",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A193_091",
+      "A193_092",
+      "A193_093"
+     ],
+     "stage": "village"
+    },
+    {
+     "id": "A193G",
+     "title": "Meet The First Departure Witness",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "cutscene",
+     "music": "meet_the_first_departure_wit_193",
+     "open": [
+      "A193_094",
+      "A193_095",
+      "A193_096",
+      "A193_097",
+      "A193_098",
+      "A193_099",
+      "A193_100",
+      "A193_101",
+      "A193_102",
+      "A193_103",
+      "A193_104",
+      "A193_105",
+      "A193_106",
+      "A193_107",
+      "A193_108",
+      "A193_109",
+      "A193_110",
+      "A193_111",
+      "A193_112",
+      "A193_113",
+      "A193_114",
+      "A193_115",
+      "A193_116",
+      "A193_117",
+      "A193_118",
+      "A193_119",
+      "A193_120",
+      "A193_121",
+      "A193_122",
+      "A193_123"
+     ],
+     "close": [],
+     "stage": "palace"
+    },
+    {
+     "id": "A193H",
+     "title": "Departure Warden",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "boss",
+     "label": "Defeat Departure Warden",
+     "boss": "193-departure-warden",
+     "boss_name": "Departure Warden",
+     "music": "defend_the_unfinished_accoun_193",
+     "open": [
+      "A193_124",
+      "A193_125",
+      "A193_126",
+      "A193_127",
+      "A193_128",
+      "A193_129",
+      "A193_130"
+     ],
+     "close": [
+      "A193_131",
+      "A193_132",
+      "A193_133",
+      "A193_134",
+      "A193_135",
+      "A193_136",
+      "A193_137",
+      "A193_138",
+      "A193_139",
+      "A193_140",
+      "A193_141",
+      "A193_142"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A193I",
+     "title": "Play The First Arrival Account",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Play The First Arrival Account",
+     "music": "play_the_first_arrival_accou_193",
+     "open": [],
+     "close": [
+      "A193_143",
+      "A193_144",
+      "A193_145",
+      "A193_146",
+      "A193_147",
+      "A193_148",
+      "A193_149",
+      "A193_150",
+      "A193_151",
+      "A193_152",
+      "A193_153",
+      "A193_154",
+      "A193_155",
+      "A193_156",
+      "A193_157",
+      "A193_158",
+      "A193_159",
+      "A193_160",
+      "A193_161",
+      "A193_162",
+      "A193_163",
+      "A193_164",
+      "A193_165",
+      "A193_166",
+      "A193_167",
+      "A193_168",
+      "A193_169",
+      "A193_170"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A193J",
+     "title": "The Right To Continue",
+     "location": "THE FIRST DEPARTURE SITE",
+     "kind": "cutscene",
+     "music": "the_right_to_continue_193",
+     "open": [
+      "A193_171",
+      "A193_172",
+      "A193_173",
+      "A193_174",
+      "A193_175",
+      "A193_176",
+      "A193_177",
+      "A193_178",
+      "A193_179",
+      "A193_180",
+      "A193_181",
+      "A193_182",
+      "A193_183",
+      "A193_184",
+      "A193_185",
+      "A193_186",
+      "A193_187",
+      "A193_188",
+      "A193_189",
+      "A193_190",
+      "A193_191",
+      "A193_192"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "194",
+   "title": "The First Witness Structure",
+   "region": "The First Witness Structure",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A194A",
+     "title": "A Place That Does Not Remember",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "a_place_that_does_not_rememb_194",
+     "open": [
+      "A194_001",
+      "A194_002",
+      "A194_003",
+      "A194_004",
+      "A194_005",
+      "A194_006",
+      "A194_007",
+      "A194_008",
+      "A194_009",
+      "A194_010",
+      "A194_011",
+      "A194_012",
+      "A194_013"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A194B",
+     "title": "Access The First Witness Structure",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "trace",
+     "to": "vault-gate",
+     "label": "Access The First Witness Structure",
+     "music": "access_the_first_witness_str_194",
+     "open": [],
+     "close": [
+      "A194_014",
+      "A194_015",
+      "A194_016",
+      "A194_017",
+      "A194_018",
+      "A194_019",
+      "A194_020",
+      "A194_021"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A194C",
+     "title": "Access The First Witness Structure — Combat",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "access_the_first_witness_str_b_194",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A194_022",
+      "A194_023",
+      "A194_024",
+      "A194_025"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A194D",
+     "title": "Restore The Original Observation Records",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore The Original Observation Records",
+     "music": "restore_the_original_observa_194",
+     "open": [],
+     "close": [
+      "A194_026",
+      "A194_027",
+      "A194_028",
+      "A194_029",
+      "A194_030",
+      "A194_031",
+      "A194_032",
+      "A194_033",
+      "A194_034",
+      "A194_035",
+      "A194_036",
+      "A194_037",
+      "A194_038",
+      "A194_039",
+      "A194_040",
+      "A194_041",
+      "A194_042",
+      "A194_043",
+      "A194_044",
+      "A194_045",
+      "A194_046",
+      "A194_047",
+      "A194_048",
+      "A194_049",
+      "A194_050",
+      "A194_051",
+      "A194_052"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A194E",
+     "title": "Examine The Empty Witness Chamber",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Examine The Empty Witness Chamber",
+     "music": "examine_the_empty_witness_ch_194",
+     "open": [],
+     "close": [
+      "A194_053",
+      "A194_054",
+      "A194_055",
+      "A194_056",
+      "A194_057",
+      "A194_058",
+      "A194_059",
+      "A194_060",
+      "A194_061",
+      "A194_062",
+      "A194_063",
+      "A194_064",
+      "A194_065",
+      "A194_066",
+      "A194_067",
+      "A194_068",
+      "A194_069",
+      "A194_070",
+      "A194_071",
+      "A194_072"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A194F",
+     "title": "Follow The Two Observation Signatures",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Follow The Two Observation Signatures",
+     "music": "follow_the_two_observation_s_194",
+     "open": [],
+     "close": [
+      "A194_073",
+      "A194_074",
+      "A194_075",
+      "A194_076",
+      "A194_077",
+      "A194_078",
+      "A194_079",
+      "A194_080",
+      "A194_081",
+      "A194_082",
+      "A194_083",
+      "A194_084",
+      "A194_085",
+      "A194_086",
+      "A194_087",
+      "A194_088",
+      "A194_089",
+      "A194_090",
+      "A194_091",
+      "A194_092",
+      "A194_093",
+      "A194_094",
+      "A194_095",
+      "A194_096",
+      "A194_097",
+      "A194_098",
+      "A194_099"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A194G",
+     "title": "Investigate The Broken Platform",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Investigate The Broken Platform",
+     "music": "investigate_the_broken_platf_194",
+     "open": [],
+     "close": [
+      "A194_100",
+      "A194_101",
+      "A194_102",
+      "A194_103",
+      "A194_104",
+      "A194_105",
+      "A194_106",
+      "A194_107",
+      "A194_108",
+      "A194_109",
+      "A194_110",
+      "A194_111"
+     ],
+     "stage": "void"
+    },
+    {
+     "id": "A194H",
+     "title": "The First Witness Sentinel",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "boss",
+     "label": "Defeat the First Witness Sentinel",
+     "boss": "194-first-witness-sentinel",
+     "boss_name": "The First Witness Sentinel",
+     "music": "first_witness_sentinel_194",
+     "open": [],
+     "close": [
+      "A194_112",
+      "A194_113",
+      "A194_114",
+      "A194_115",
+      "A194_116",
+      "A194_117",
+      "A194_118"
+     ],
+     "radio": [
+      "A194_119",
+      "A194_120",
+      "A194_121",
+      "A194_122",
+      "A194_123"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A194I",
+     "title": "Reconstruct Witness Zero",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Reconstruct Witness Zero",
+     "music": "reconstruct_witness_zero_194",
+     "open": [],
+     "close": [
+      "A194_124",
+      "A194_125",
+      "A194_126",
+      "A194_127",
+      "A194_128",
+      "A194_129",
+      "A194_130",
+      "A194_131",
+      "A194_132",
+      "A194_133",
+      "A194_134",
+      "A194_135",
+      "A194_136",
+      "A194_137",
+      "A194_138",
+      "A194_139",
+      "A194_140",
+      "A194_141",
+      "A194_142",
+      "A194_143",
+      "A194_144",
+      "A194_145",
+      "A194_146",
+      "A194_147",
+      "A194_148",
+      "A194_149"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A194J",
+     "title": "Activate The Second Signature Route",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "trace",
+     "to": "sr-echo",
+     "label": "Activate The Second Signature Route",
+     "music": "activate_the_second_signatur_194",
+     "open": [],
+     "close": [
+      "A194_150",
+      "A194_151",
+      "A194_152",
+      "A194_153",
+      "A194_154",
+      "A194_155",
+      "A194_156",
+      "A194_157",
+      "A194_158",
+      "A194_159",
+      "A194_160",
+      "A194_161",
+      "A194_162",
+      "A194_163"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A194K",
+     "title": "The One Who Moved Beyond",
+     "location": "THE FIRST WITNESS STRUCTURE",
+     "kind": "cutscene",
+     "music": "the_one_who_moved_beyond_194",
+     "open": [
+      "A194_164",
+      "A194_165",
+      "A194_166",
+      "A194_167",
+      "A194_168",
+      "A194_169",
+      "A194_170",
+      "A194_171",
+      "A194_172",
+      "A194_173",
+      "A194_174",
+      "A194_175",
+      "A194_176",
+      "A194_177",
+      "A194_178",
+      "A194_179",
+      "A194_180",
+      "A194_181"
      ],
      "close": [],
      "stage": "memory"
@@ -125630,6 +126856,3966 @@
    "mission": "190",
    "speaker": "NOVA",
    "text": "Coordinates acquired. Destination: The Place Before the World."
+  },
+  {
+   "id": "A191_001",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "The signal is directly beneath us."
+  },
+  {
+   "id": "A191_002",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "How deep?"
+  },
+  {
+   "id": "A191_003",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "My instruments cannot establish a reliable depth. The structure is registering as both below the surface and outside the surrounding space."
+  },
+  {
+   "id": "A191_004",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "Another overlapping environment?"
+  },
+  {
+   "id": "A191_005",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "Possibly. But this one predates the records that describe those changes."
+  },
+  {
+   "id": "A191_006",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "Then we should not assume our usual instruments can interpret it."
+  },
+  {
+   "id": "A191_007",
+   "mission": "191",
+   "speaker": "FIRST RESPONSE",
+   "text": "You have reached a place that was not built for the people who later found it."
+  },
+  {
+   "id": "A191_008",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Who built it?"
+  },
+  {
+   "id": "A191_009",
+   "mission": "191",
+   "speaker": "FIRST RESPONSE",
+   "text": "That question has no surviving answer."
+  },
+  {
+   "id": "A191_010",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What does survive?"
+  },
+  {
+   "id": "A191_011",
+   "mission": "191",
+   "speaker": "FIRST RESPONSE",
+   "text": "A relationship between what existed and what became."
+  },
+  {
+   "id": "A191_012",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "I'm detecting an active passage."
+  },
+  {
+   "id": "A191_013",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Let's find out what's below."
+  },
+  {
+   "id": "A191_014",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "This isn't a conventional underground facility."
+  },
+  {
+   "id": "A191_015",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The geometry is older than the Unrecorded Origin."
+  },
+  {
+   "id": "A191_016",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "I'm detecting no construction signatures matching any known civilization."
+  },
+  {
+   "id": "A191_017",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "Could it be natural?"
+  },
+  {
+   "id": "A191_018",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "The structure contains repeated intentional patterns. But I cannot identify their creator."
+  },
+  {
+   "id": "A191_019",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "Then we record what we can prove. Nothing more."
+  },
+  {
+   "id": "A191_020",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "How large is this place?"
+  },
+  {
+   "id": "A191_021",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "I cannot establish its boundaries."
+  },
+  {
+   "id": "A191_022",
+   "mission": "191",
+   "speaker": "FIRST RESPONSE",
+   "text": "The place does not end where your instruments stop measuring."
+  },
+  {
+   "id": "A191_023",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "Before the places were named, they were not without distinction."
+  },
+  {
+   "id": "A191_024",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "The waters had their own movement."
+  },
+  {
+   "id": "A191_025",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "The ground held its own forms."
+  },
+  {
+   "id": "A191_026",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "The living occupied places suited to their existence."
+  },
+  {
+   "id": "A191_027",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We did not call these places one world."
+  },
+  {
+   "id": "A191_028",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We did not call them separate worlds."
+  },
+  {
+   "id": "A191_029",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We had not yet needed those words."
+  },
+  {
+   "id": "A191_030",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "This describes a world before the categories we use now."
+  },
+  {
+   "id": "A191_031",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Not necessarily a world without boundaries. A world without our later definitions."
+  },
+  {
+   "id": "A191_032",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We moved between places without requiring every passage to remain open."
+  },
+  {
+   "id": "A191_033",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "Some crossings were shared."
+  },
+  {
+   "id": "A191_034",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "Some were private."
+  },
+  {
+   "id": "A191_035",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "Some were never intended for us."
+  },
+  {
+   "id": "A191_036",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We learned that a connection was not ownership."
+  },
+  {
+   "id": "A191_037",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "That principle appears in every original agreement we've recovered."
+  },
+  {
+   "id": "A191_038",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "It may be older than the agreements themselves."
+  },
+  {
+   "id": "A191_039",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "There were things we did not understand."
+  },
+  {
+   "id": "A191_040",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We did not make them false by failing to understand them."
+  },
+  {
+   "id": "A191_041",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We did not make them ours by discovering them."
+  },
+  {
+   "id": "A191_042",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We recorded what we could observe."
+  },
+  {
+   "id": "A191_043",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We left the rest unresolved."
+  },
+  {
+   "id": "A191_044",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Who made these records?"
+  },
+  {
+   "id": "A191_045",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "The recordings contain no personal identifiers."
+  },
+  {
+   "id": "A191_046",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But they were made by someone who understood the difference between discovering something and claiming it."
+  },
+  {
+   "id": "A191_047",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "I'm detecting a biological pattern."
+  },
+  {
+   "id": "A191_048",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "An organism?"
+  },
+  {
+   "id": "A191_049",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "I cannot classify it. It has no stable biological signature."
+  },
+  {
+   "id": "A191_050",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Could it be a recording?"
+  },
+  {
+   "id": "A191_051",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "No. It is responding to our presence."
+  },
+  {
+   "id": "A191_052",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "You have come from the world that learned to divide itself."
+  },
+  {
+   "id": "A191_053",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Are you the one who existed before the world?"
+  },
+  {
+   "id": "A191_054",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A191_055",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Then what are you?"
+  },
+  {
+   "id": "A191_056",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "A witness to what existed before your world became what you recognize."
+  },
+  {
+   "id": "A191_057",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "Were you here before the first inhabitants?"
+  },
+  {
+   "id": "A191_058",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "Before their oldest records."
+  },
+  {
+   "id": "A191_059",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "Did you create this place?"
+  },
+  {
+   "id": "A191_060",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "You are asking about creation as though everything must have a beginning that belongs to someone."
+  },
+  {
+   "id": "A191_061",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then explain what happened."
+  },
+  {
+   "id": "A191_062",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "I can show you what was observed. I cannot provide an account that no one preserved."
+  },
+  {
+   "id": "A191_063",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "I'm detecting similarities to the Unfinished World."
+  },
+  {
+   "id": "A191_064",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But the structure is older."
+  },
+  {
+   "id": "A191_065",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "What you call the world was not one place joined by roads. It was a collection of relationships that could be experienced in different ways."
+  },
+  {
+   "id": "A191_066",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "This is the instability."
+  },
+  {
+   "id": "A191_067",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "But there are no researchers here."
+  },
+  {
+   "id": "A191_068",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "The change was not first witnessed by the people who later recorded it."
+  },
+  {
+   "id": "A191_069",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "What caused it?"
+  },
+  {
+   "id": "A191_070",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "The records do not establish a cause."
+  },
+  {
+   "id": "A191_071",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Did you observe anything entering the structure?"
+  },
+  {
+   "id": "A191_072",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "I observed a change. I did not establish an arrival."
+  },
+  {
+   "id": "A191_073",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "The first separation."
+  },
+  {
+   "id": "A191_074",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "A decision made by those who feared losing the people they were responsible for protecting."
+  },
+  {
+   "id": "A191_075",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "Was it necessary?"
+  },
+  {
+   "id": "A191_076",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "The decision was made with incomplete evidence. Its purpose was protection. Its duration was supposed to remain limited."
+  },
+  {
+   "id": "A191_077",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "And the permanent separation?"
+  },
+  {
+   "id": "A191_078",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "That came later."
+  },
+  {
+   "id": "A191_079",
+   "mission": "191",
+   "speaker": "FIRST FIGURE",
+   "text": "We cannot establish whether the change originated inside the connected structure."
+  },
+  {
+   "id": "A191_080",
+   "mission": "191",
+   "speaker": "SECOND FIGURE",
+   "text": "Then we must preserve that uncertainty."
+  },
+  {
+   "id": "A191_081",
+   "mission": "191",
+   "speaker": "FIRST FIGURE",
+   "text": "If the change is external, our current protections may be insufficient."
+  },
+  {
+   "id": "A191_082",
+   "mission": "191",
+   "speaker": "SECOND FIGURE",
+   "text": "If it is internal, blaming something beyond the structure may prevent us from understanding our own actions."
+  },
+  {
+   "id": "A191_083",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They were considering both possibilities."
+  },
+  {
+   "id": "A191_084",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "Neither was established."
+  },
+  {
+   "id": "A191_085",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "And yet later authorities treated one explanation as settled."
+  },
+  {
+   "id": "A191_086",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "We still need to know who changed the record."
+  },
+  {
+   "id": "A191_087",
+   "mission": "191",
+   "speaker": "WITNESS ONE",
+   "text": "We have observed changes that our instruments cannot explain."
+  },
+  {
+   "id": "A191_088",
+   "mission": "191",
+   "speaker": "WITNESS TWO",
+   "text": "We have identified no confirmed external cause."
+  },
+  {
+   "id": "A191_089",
+   "mission": "191",
+   "speaker": "WITNESS ONE",
+   "text": "We have identified no confirmed internal cause."
+  },
+  {
+   "id": "A191_090",
+   "mission": "191",
+   "speaker": "WITNESS TWO",
+   "text": "Then we must preserve both possibilities."
+  },
+  {
+   "id": "A191_091",
+   "mission": "191",
+   "speaker": "WITNESS ONE",
+   "text": "Agreed. No permanent action should be justified by an explanation we have not established."
+  },
+  {
+   "id": "A191_092",
+   "mission": "191",
+   "speaker": "WITNESS TWO",
+   "text": "Record the uncertainty."
+  },
+  {
+   "id": "A191_093",
+   "mission": "191",
+   "speaker": "WITNESS ONE",
+   "text": "And preserve the right to revisit it."
+  },
+  {
+   "id": "A191_094",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Someone removed this from the later archives."
+  },
+  {
+   "id": "A191_095",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "Correct. The original witness record was deliberately excluded from the official interpretation sequence."
+  },
+  {
+   "id": "A191_096",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That omission matters. It means the researchers knew the cause was unresolved."
+  },
+  {
+   "id": "A191_097",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "The record is triggering an automated defense response."
+  },
+  {
+   "id": "A191_098",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "The chamber has been instructed to preserve the unfinished record."
+  },
+  {
+   "id": "A191_099",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Then why is it attacking us?"
+  },
+  {
+   "id": "A191_100",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "It cannot distinguish preservation from exclusion."
+  },
+  {
+   "id": "A191_101",
+   "mission": "191",
+   "speaker": "FIRST ASSUMPTION",
+   "text": "Uncertainty cannot be preserved."
+  },
+  {
+   "id": "A191_102",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Then you were never protecting the truth."
+  },
+  {
+   "id": "A191_103",
+   "mission": "191",
+   "speaker": "FIRST ASSUMPTION",
+   "text": "One cause. One explanation. One outcome."
+  },
+  {
+   "id": "A191_104",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "It is repeating the same mistake as the Interpreter."
+  },
+  {
+   "id": "A191_105",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Those aren't authentic memories. They're reconstructions based on incomplete records."
+  },
+  {
+   "id": "A191_106",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Then break them!"
+  },
+  {
+   "id": "A191_107",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Was External Reference 01 here before the first separation?"
+  },
+  {
+   "id": "A191_108",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "The designation did not exist then."
+  },
+  {
+   "id": "A191_109",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Was the source here?"
+  },
+  {
+   "id": "A191_110",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "I cannot identify the source."
+  },
+  {
+   "id": "A191_111",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Did you receive the second transmission?"
+  },
+  {
+   "id": "A191_112",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "I observed a request for memory."
+  },
+  {
+   "id": "A191_113",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "Was it sent by the same source as the first warning?"
+  },
+  {
+   "id": "A191_114",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "The records do not establish that."
+  },
+  {
+   "id": "A191_115",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "Then the two transmissions may have come from different sources."
+  },
+  {
+   "id": "A191_116",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "They may have."
+  },
+  {
+   "id": "A191_117",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "Can you tell us what existed before the first transformation?"
+  },
+  {
+   "id": "A191_118",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "I can tell you what the oldest preserved records show."
+  },
+  {
+   "id": "A191_119",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Show us."
+  },
+  {
+   "id": "A191_120",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We found a place that had not been named."
+  },
+  {
+   "id": "A191_121",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We found evidence that others had been there before us."
+  },
+  {
+   "id": "A191_122",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We found structures that did not belong to our communities."
+  },
+  {
+   "id": "A191_123",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We found records that did not identify their authors."
+  },
+  {
+   "id": "A191_124",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We could not determine whether the place had been made, inherited, or discovered."
+  },
+  {
+   "id": "A191_125",
+   "mission": "191",
+   "speaker": "RECORDED VOICE",
+   "text": "We agreed not to claim what we could not explain."
+  },
+  {
+   "id": "A191_126",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That is the oldest surviving account."
+  },
+  {
+   "id": "A191_127",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "And it still doesn't tell us who was here first."
+  },
+  {
+   "id": "A191_128",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "Correct."
+  },
+  {
+   "id": "A191_129",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Then why preserve it?"
+  },
+  {
+   "id": "A191_130",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "Because the first error was not failing to understand."
+  },
+  {
+   "id": "A191_131",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "It was believing that understanding was required before something could be respected."
+  },
+  {
+   "id": "A191_132",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We have confirmation that the instability was observed before the original researchers documented it."
+  },
+  {
+   "id": "A191_133",
+   "mission": "191",
+   "speaker": "LYRA",
+   "text": "But we still have no confirmed cause."
+  },
+  {
+   "id": "A191_134",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "And no evidence that External Reference 01 was responsible for the original change."
+  },
+  {
+   "id": "A191_135",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "We must keep those questions separate. Otherwise, we will create another false history."
+  },
+  {
+   "id": "A191_136",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "What about the Presence?"
+  },
+  {
+   "id": "A191_137",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "It has offered access to another preserved record. The location is identified as the First Inheritance Archive."
+  },
+  {
+   "id": "A191_138",
+   "mission": "191",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Inheritance?"
+  },
+  {
+   "id": "A191_139",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "Some things are not created by the people who discover them."
+  },
+  {
+   "id": "A191_140",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "Some things are not owned by the people who preserve them."
+  },
+  {
+   "id": "A191_141",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "Some things are passed forward without being understood."
+  },
+  {
+   "id": "A191_142",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "What was inherited?"
+  },
+  {
+   "id": "A191_143",
+   "mission": "191",
+   "speaker": "PRESENCE",
+   "text": "That is what remains to be discovered."
+  },
+  {
+   "id": "A191_144",
+   "mission": "191",
+   "speaker": "NOVA",
+   "text": "Coordinates acquired. The First Inheritance Archive is accessible."
+  },
+  {
+   "id": "A191_145",
+   "mission": "191",
+   "speaker": "SERIN",
+   "text": "We have reached the beginning of the oldest records."
+  },
+  {
+   "id": "A191_146",
+   "mission": "191",
+   "speaker": "VAELOR",
+   "text": "And discovered that even those records begin in the middle of a much older story."
+  },
+  {
+   "id": "A191_147",
+   "mission": "191",
+   "speaker": "PLAYER",
+   "text": "Then let's find out what was inherited."
+  },
+  {
+   "id": "A192_001",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "I've identified the destination. This structure contains more historical data than every archive we've recovered combined."
+  },
+  {
+   "id": "A192_002",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "How much more?"
+  },
+  {
+   "id": "A192_003",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "I cannot quantify it. The archive is storing information in formats that predate our known recording systems."
+  },
+  {
+   "id": "A192_004",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "Can we access it?"
+  },
+  {
+   "id": "A192_005",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "Not without an authorized connection."
+  },
+  {
+   "id": "A192_006",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "Who has authorization?"
+  },
+  {
+   "id": "A192_007",
+   "mission": "192",
+   "speaker": "FIRST RESPONSE",
+   "text": "Those who inherited the archive."
+  },
+  {
+   "id": "A192_008",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Where are they?"
+  },
+  {
+   "id": "A192_009",
+   "mission": "192",
+   "speaker": "FIRST RESPONSE",
+   "text": "Some remained. Some departed. Some refused to inherit."
+  },
+  {
+   "id": "A192_010",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "Then we will need to speak with them."
+  },
+  {
+   "id": "A192_011",
+   "mission": "192",
+   "speaker": "UNKNOWN VOICE",
+   "text": "You have brought the questions of the later world into a place that remembers the earlier one."
+  },
+  {
+   "id": "A192_012",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "We came to learn what happened."
+  },
+  {
+   "id": "A192_013",
+   "mission": "192",
+   "speaker": "UNKNOWN VOICE",
+   "text": "Then you must first understand what was left unfinished."
+  },
+  {
+   "id": "A192_014",
+   "mission": "192",
+   "speaker": "MAN",
+   "text": "You are not from the earlier communities."
+  },
+  {
+   "id": "A192_015",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "No. I'm looking for the people who inherited this archive."
+  },
+  {
+   "id": "A192_016",
+   "mission": "192",
+   "speaker": "MAN",
+   "text": "My name is Orin Thale. I am one of the remaining record custodians."
+  },
+  {
+   "id": "A192_017",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "How many custodians remain?"
+  },
+  {
+   "id": "A192_018",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Eleven in this district. There are others elsewhere, but we no longer act as one organization."
+  },
+  {
+   "id": "A192_019",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "Why not?"
+  },
+  {
+   "id": "A192_020",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Because inheritance was never supposed to mean obedience."
+  },
+  {
+   "id": "A192_021",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A192_022",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Our ancestors were entrusted with records they did not create. Some believed that meant they had to preserve everything exactly as it was. Others believed they should be free to leave the archive behind."
+  },
+  {
+   "id": "A192_023",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "And who was right?"
+  },
+  {
+   "id": "A192_024",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Both had a right to choose."
+  },
+  {
+   "id": "A192_025",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "The records shall be preserved for those who come after us."
+  },
+  {
+   "id": "A192_026",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "No record shall be altered to produce a preferred conclusion."
+  },
+  {
+   "id": "A192_027",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "No disagreement shall be removed merely because it complicates the account."
+  },
+  {
+   "id": "A192_028",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "Those entrusted with the records shall retain the right to interpret, question, and decline responsibility."
+  },
+  {
+   "id": "A192_029",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "No custodian shall be compelled to inherit an obligation they did not accept."
+  },
+  {
+   "id": "A192_030",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "Those who choose to leave may do so."
+  },
+  {
+   "id": "A192_031",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "The records shall not be used to claim ownership over those who depart."
+  },
+  {
+   "id": "A192_032",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "The archive shall remain available to future generations without demanding that they repeat the decisions of the past."
+  },
+  {
+   "id": "A192_033",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "This is not a governing document."
+  },
+  {
+   "id": "A192_034",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "It's a preservation agreement."
+  },
+  {
+   "id": "A192_035",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "And it explicitly protects the right not to inherit responsibility."
+  },
+  {
+   "id": "A192_036",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "That distinction matters. The original researchers may have inherited records, but they did not inherit unlimited authority."
+  },
+  {
+   "id": "A192_037",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Our ancestors understood that. The later custodians did not always agree."
+  },
+  {
+   "id": "A192_038",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "There's nothing here."
+  },
+  {
+   "id": "A192_039",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "There is something here. It is the absence our ancestors chose to preserve."
+  },
+  {
+   "id": "A192_040",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Why would they leave an empty chamber?"
+  },
+  {
+   "id": "A192_041",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Because they knew someone would eventually try to fill it with an answer."
+  },
+  {
+   "id": "A192_042",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "And they wanted the next generation to have the freedom to decide whether an answer belonged there at all."
+  },
+  {
+   "id": "A192_043",
+   "mission": "192",
+   "speaker": "MESSAGE",
+   "text": "Do not inherit what you have not agreed to carry."
+  },
+  {
+   "id": "A192_044",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "These records are different from the others. They're personal."
+  },
+  {
+   "id": "A192_045",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They describe ordinary lives. Families, work, travel, disagreements."
+  },
+  {
+   "id": "A192_046",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Who were they?"
+  },
+  {
+   "id": "A192_047",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "The first inheritors. Their ancestors discovered the archive already containing the older records."
+  },
+  {
+   "id": "A192_048",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "So even they were not the original authors."
+  },
+  {
+   "id": "A192_049",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Correct. They found a place that had been left behind. They decided to preserve it."
+  },
+  {
+   "id": "A192_050",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Did they know who left it?"
+  },
+  {
+   "id": "A192_051",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "They searched for generations. They found no complete answer."
+  },
+  {
+   "id": "A192_052",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "Then why did they continue?"
+  },
+  {
+   "id": "A192_053",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Because preserving something does not require knowing who made it."
+  },
+  {
+   "id": "A192_054",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "We have found records older than our oldest living ancestors."
+  },
+  {
+   "id": "A192_055",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "We do not know who made them."
+  },
+  {
+   "id": "A192_056",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "We do not know why they were left."
+  },
+  {
+   "id": "A192_057",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "We have decided to preserve them, not because they belong to us, but because someone may need them later."
+  },
+  {
+   "id": "A192_058",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "We will not claim to understand what we have inherited."
+  },
+  {
+   "id": "A192_059",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "We will not force our children to become its guardians."
+  },
+  {
+   "id": "A192_060",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "If they choose to continue, they may."
+  },
+  {
+   "id": "A192_061",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "If they choose to leave, they may."
+  },
+  {
+   "id": "A192_062",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "The records must survive without becoming a burden placed upon the living."
+  },
+  {
+   "id": "A192_063",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "That was the promise our families inherited."
+  },
+  {
+   "id": "A192_064",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "I have identified a discontinuity."
+  },
+  {
+   "id": "A192_065",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Explain."
+  },
+  {
+   "id": "A192_066",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "The archive records show an uninterrupted sequence of voluntary custodianship until a specific generation. After that point, the system begins treating custody as mandatory."
+  },
+  {
+   "id": "A192_067",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Who changed it?"
+  },
+  {
+   "id": "A192_068",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "The record attributes the change to a group called the Inheritance Council."
+  },
+  {
+   "id": "A192_069",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "They were not part of the original agreement."
+  },
+  {
+   "id": "A192_070",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "What did they do?"
+  },
+  {
+   "id": "A192_071",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "They believed the archive was too important to leave in the hands of people who might abandon it."
+  },
+  {
+   "id": "A192_072",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "So they made departure impossible."
+  },
+  {
+   "id": "A192_073",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Yes. They converted a voluntary responsibility into an inherited obligation."
+  },
+  {
+   "id": "A192_074",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "Did everyone accept that?"
+  },
+  {
+   "id": "A192_075",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "No. Some families left. Others stayed because they believed the archive would be destroyed if they abandoned it."
+  },
+  {
+   "id": "A192_076",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Where did the Council go?"
+  },
+  {
+   "id": "A192_077",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "They withdrew into the upper archive. They sealed themselves away and continued issuing custody instructions."
+  },
+  {
+   "id": "A192_078",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "I'm detecting an active authority signal from the upper archive."
+  },
+  {
+   "id": "A192_079",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Then we go there."
+  },
+  {
+   "id": "A192_080",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "You have no authority to enter this chamber."
+  },
+  {
+   "id": "A192_081",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "We recovered the original inheritance charter."
+  },
+  {
+   "id": "A192_082",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "The charter is incomplete. Our responsibility is to protect the archive."
+  },
+  {
+   "id": "A192_083",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "The charter explicitly protects the right to decline responsibility."
+  },
+  {
+   "id": "A192_084",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "That right was dangerous. Without continuity, the archive could have been lost."
+  },
+  {
+   "id": "A192_085",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "You cannot preserve records by forcing people to remain their custodians."
+  },
+  {
+   "id": "A192_086",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "We prevented the archive from disappearing."
+  },
+  {
+   "id": "A192_087",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "And how many people were prevented from leaving?"
+  },
+  {
+   "id": "A192_088",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "We believed the preservation of the past justified the sacrifice."
+  },
+  {
+   "id": "A192_089",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "The people whose lives you controlled never agreed to that sacrifice."
+  },
+  {
+   "id": "A192_090",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "The archive contains information that could change the fate of every world. It cannot be left unattended."
+  },
+  {
+   "id": "A192_091",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Then protect the information. Not your authority."
+  },
+  {
+   "id": "A192_092",
+   "mission": "192",
+   "speaker": "LEGACY EXECUTOR",
+   "text": "An empty inheritance is an unfinished obligation."
+  },
+  {
+   "id": "A192_093",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "An empty space is not yours to fill."
+  },
+  {
+   "id": "A192_094",
+   "mission": "192",
+   "speaker": "LEGACY EXECUTOR",
+   "text": "The inheritance must continue."
+  },
+  {
+   "id": "A192_095",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Not without consent."
+  },
+  {
+   "id": "A192_096",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "It is using the residents as protection!"
+  },
+  {
+   "id": "A192_097",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "Break the relays. Keep the people out of its system!"
+  },
+  {
+   "id": "A192_098",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "You have defeated the Executor."
+  },
+  {
+   "id": "A192_099",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "You built it to enforce an obligation that never existed."
+  },
+  {
+   "id": "A192_100",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "We believed the archive would disappear."
+  },
+  {
+   "id": "A192_101",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Then you should have asked the people to help preserve it."
+  },
+  {
+   "id": "A192_102",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "Some would have refused."
+  },
+  {
+   "id": "A192_103",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "That is their right."
+  },
+  {
+   "id": "A192_104",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "The archive will be preserved."
+  },
+  {
+   "id": "A192_105",
+   "mission": "192",
+   "speaker": "SECOND INHERITOR",
+   "text": "Custodians may volunteer to maintain it."
+  },
+  {
+   "id": "A192_106",
+   "mission": "192",
+   "speaker": "THIRD INHERITOR",
+   "text": "Those who decline shall not be punished or deprived of their homes."
+  },
+  {
+   "id": "A192_107",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "No custodian may claim ownership over the records."
+  },
+  {
+   "id": "A192_108",
+   "mission": "192",
+   "speaker": "SECOND INHERITOR",
+   "text": "No generation may force the next to inherit responsibility."
+  },
+  {
+   "id": "A192_109",
+   "mission": "192",
+   "speaker": "THIRD INHERITOR",
+   "text": "The archive shall remain available to those who seek its knowledge."
+  },
+  {
+   "id": "A192_110",
+   "mission": "192",
+   "speaker": "FIRST INHERITOR",
+   "text": "And the empty chamber shall remain empty until those who come after us decide otherwise."
+  },
+  {
+   "id": "A192_111",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The Council's entire authority was built on a false interpretation of the inheritance agreement."
+  },
+  {
+   "id": "A192_112",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "They treated preservation as a permanent obligation."
+  },
+  {
+   "id": "A192_113",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "And then used that obligation to control the people who maintained it."
+  },
+  {
+   "id": "A192_114",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "What about the missing generation?"
+  },
+  {
+   "id": "A192_115",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "I have found their departure records."
+  },
+  {
+   "id": "A192_116",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Where did they go?"
+  },
+  {
+   "id": "A192_117",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "The records indicate they left the archive and traveled to a separate structure. Designation: The First Departure Site."
+  },
+  {
+   "id": "A192_118",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "They may have preserved the information the Council refused to release."
+  },
+  {
+   "id": "A192_119",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Then we should find them."
+  },
+  {
+   "id": "A192_120",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "For generations, our families believed they had to remain here."
+  },
+  {
+   "id": "A192_121",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Now they can decide."
+  },
+  {
+   "id": "A192_122",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Some will stay. Some will leave. Some may return."
+  },
+  {
+   "id": "A192_123",
+   "mission": "192",
+   "speaker": "LYRA",
+   "text": "That was the original agreement."
+  },
+  {
+   "id": "A192_124",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The records are safe. The archive no longer needs a permanent ruling authority."
+  },
+  {
+   "id": "A192_125",
+   "mission": "192",
+   "speaker": "SERIN",
+   "text": "It needs people who choose to care for it."
+  },
+  {
+   "id": "A192_126",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "I will surrender my authority and submit my actions for independent review."
+  },
+  {
+   "id": "A192_127",
+   "mission": "192",
+   "speaker": "VAELOR",
+   "text": "That is a beginning. It does not erase what happened."
+  },
+  {
+   "id": "A192_128",
+   "mission": "192",
+   "speaker": "COUNCIL SPEAKER",
+   "text": "I understand."
+  },
+  {
+   "id": "A192_129",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Leave it empty."
+  },
+  {
+   "id": "A192_130",
+   "mission": "192",
+   "speaker": "ORIN",
+   "text": "Why?"
+  },
+  {
+   "id": "A192_131",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Because the next people should decide what belongs there."
+  },
+  {
+   "id": "A192_132",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "The First Departure Site is transmitting a signal."
+  },
+  {
+   "id": "A192_133",
+   "mission": "192",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The missing generation?"
+  },
+  {
+   "id": "A192_134",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "Possibly. The signal contains a message."
+  },
+  {
+   "id": "A192_135",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "We did not abandon the archive."
+  },
+  {
+   "id": "A192_136",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "We left because preserving something should never require surrendering the right to live."
+  },
+  {
+   "id": "A192_137",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "We carried the records that could not remain here."
+  },
+  {
+   "id": "A192_138",
+   "mission": "192",
+   "speaker": "RECORDED VOICE",
+   "text": "If you have found this message, follow the path beyond the inheritance."
+  },
+  {
+   "id": "A192_139",
+   "mission": "192",
+   "speaker": "PLAYER",
+   "text": "Set a course."
+  },
+  {
+   "id": "A192_140",
+   "mission": "192",
+   "speaker": "NOVA",
+   "text": "Coordinates acquired. Destination: First Departure Site."
+  },
+  {
+   "id": "A193_001",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "I've located the route described in the missing generation's message."
+  },
+  {
+   "id": "A193_002",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That's not a route. It's a departure record."
+  },
+  {
+   "id": "A193_003",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "Look at the lights. They're moving away from the archive."
+  },
+  {
+   "id": "A193_004",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "Not all of them. Some are coming back."
+  },
+  {
+   "id": "A193_005",
+   "mission": "193",
+   "speaker": "VAELOR",
+   "text": "Then this place was never intended to be a one-way journey."
+  },
+  {
+   "id": "A193_006",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "What exactly did they carry out of the archive?"
+  },
+  {
+   "id": "A193_007",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "The transmission does not specify. However, the energy signatures match several records that were deliberately excluded from the inheritance collection."
+  },
+  {
+   "id": "A193_008",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They didn't steal the records."
+  },
+  {
+   "id": "A193_009",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "No. They were told they could leave with them."
+  },
+  {
+   "id": "A193_010",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "I was too young to understand why the departure happened. The Council told us those people had abandoned their responsibility."
+  },
+  {
+   "id": "A193_011",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "But the original charter gave them the right to leave."
+  },
+  {
+   "id": "A193_012",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "Yes. And the Council eventually stopped teaching that part."
+  },
+  {
+   "id": "A193_013",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "I'm detecting living signatures."
+  },
+  {
+   "id": "A193_014",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "How many?"
+  },
+  {
+   "id": "A193_015",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "I cannot establish a reliable count. The site contains records from multiple generations, and several signatures appear to have continued beyond the expected lifespan of their original owners."
+  },
+  {
+   "id": "A193_016",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "Then someone is still here."
+  },
+  {
+   "id": "A193_017",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Let's find them."
+  },
+  {
+   "id": "A193_018",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "The pathways are responding to individual signatures. They aren't testing authority."
+  },
+  {
+   "id": "A193_019",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They're checking whether someone actually intends to travel."
+  },
+  {
+   "id": "A193_020",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "A path that opens because you choose it. Not because someone orders you onto it."
+  },
+  {
+   "id": "A193_021",
+   "mission": "193",
+   "speaker": "VAELOR",
+   "text": "That sounds like a small distinction until someone decides the choice no longer matters."
+  },
+  {
+   "id": "A193_022",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Hostile signatures approaching. They're attempting to lock the departure markers."
+  },
+  {
+   "id": "A193_023",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Keep them away from the controls."
+  },
+  {
+   "id": "A193_024",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Route restored. The site recognizes the original departure permissions."
+  },
+  {
+   "id": "A193_025",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "They wanted to make sure people could leave without asking the Council."
+  },
+  {
+   "id": "A193_026",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "And return without being treated as though they had betrayed it."
+  },
+  {
+   "id": "A193_027",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Seven independent records are available. Their contents do not match the archive's official departure summary."
+  },
+  {
+   "id": "A193_028",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Let's hear them in their original order."
+  },
+  {
+   "id": "A193_029",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We were not expelled. We were not defeated. We were not removed by force."
+  },
+  {
+   "id": "A193_030",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We chose to leave because the archive had become a place where preserving the past mattered more than living in the present."
+  },
+  {
+   "id": "A193_031",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We were told that leaving meant abandoning the people who remained."
+  },
+  {
+   "id": "A193_032",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "That was not the agreement."
+  },
+  {
+   "id": "A193_033",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We left the door open."
+  },
+  {
+   "id": "A193_034",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Some of us expected to return after a season. Others believed they would never return. Neither decision required permission from those who stayed."
+  },
+  {
+   "id": "A193_035",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We did not ask the archive to forget us."
+  },
+  {
+   "id": "A193_036",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We asked it not to own us."
+  },
+  {
+   "id": "A193_037",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We carried testimony that could not be safely preserved under the Council's interpretation."
+  },
+  {
+   "id": "A193_038",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Not because the archive was incapable of holding it."
+  },
+  {
+   "id": "A193_039",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Because the Council had begun deciding which memories were acceptable to inherit."
+  },
+  {
+   "id": "A193_040",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We took the records so that disagreement would survive."
+  },
+  {
+   "id": "A193_041",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Our children were not born into a duty."
+  },
+  {
+   "id": "A193_042",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "They were born into a community."
+  },
+  {
+   "id": "A193_043",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "They could learn our history. They could reject our decisions. They could build something entirely different."
+  },
+  {
+   "id": "A193_044",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We would not make them custodians simply because we had been."
+  },
+  {
+   "id": "A193_045",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We established settlements along the departure paths."
+  },
+  {
+   "id": "A193_046",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Some chose permanent distance. Some maintained communication. Some divided into smaller communities."
+  },
+  {
+   "id": "A193_047",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We did not share one future, and we did not need to."
+  },
+  {
+   "id": "A193_048",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "There was another reason we left."
+  },
+  {
+   "id": "A193_049",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "A record existed that the Council refused to preserve alongside the others."
+  },
+  {
+   "id": "A193_050",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "It described an event that occurred after the first separation of the communities but before the Council's authority was established."
+  },
+  {
+   "id": "A193_051",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We could not determine who had created it."
+  },
+  {
+   "id": "A193_052",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We could not determine whether it was a warning or a recollection."
+  },
+  {
+   "id": "A193_053",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We preserved it without deciding what it meant."
+  },
+  {
+   "id": "A193_054",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "If you are hearing this, then the archive has survived."
+  },
+  {
+   "id": "A193_055",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "That matters."
+  },
+  {
+   "id": "A193_056",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "But survival is not the same as success."
+  },
+  {
+   "id": "A193_057",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Do not rebuild the Council in another place. Do not turn our departure into a new institution. Do not make our choice mandatory for anyone else."
+  },
+  {
+   "id": "A193_058",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "We left because we wanted to live."
+  },
+  {
+   "id": "A193_059",
+   "mission": "193",
+   "speaker": "RECORDED CUSTODIAN",
+   "text": "Let that be enough."
+  },
+  {
+   "id": "A193_060",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "They weren't trying to destroy the archive."
+  },
+  {
+   "id": "A193_061",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They were trying to protect something the archive had stopped protecting."
+  },
+  {
+   "id": "A193_062",
+   "mission": "193",
+   "speaker": "VAELOR",
+   "text": "The right to disagree with it."
+  },
+  {
+   "id": "A193_063",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "The Council called them the Lost Generation."
+  },
+  {
+   "id": "A193_064",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "They weren't lost. They were somewhere else."
+  },
+  {
+   "id": "A193_065",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "I have identified four active settlement signatures and three routes with incomplete records."
+  },
+  {
+   "id": "A193_066",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Can you locate the people who made the original recordings?"
+  },
+  {
+   "id": "A193_067",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Not all of them. However, one signature matches the oldest departure record."
+  },
+  {
+   "id": "A193_068",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "A survivor?"
+  },
+  {
+   "id": "A193_069",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Possibly. The signature is stable, but it does not match the biological aging patterns in the archive."
+  },
+  {
+   "id": "A193_070",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "Then we don't assume what it means until we meet them."
+  },
+  {
+   "id": "A193_071",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "Stop there. We don't recognize your markings."
+  },
+  {
+   "id": "A193_072",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "We're looking for the people who left the First Inheritance Archive."
+  },
+  {
+   "id": "A193_073",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "Then you're looking for our ancestors."
+  },
+  {
+   "id": "A193_074",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "We came to understand why they left."
+  },
+  {
+   "id": "A193_075",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "You came from the archive?"
+  },
+  {
+   "id": "A193_076",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "Yes."
+  },
+  {
+   "id": "A193_077",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "Then you should understand why some of us don't welcome visitors."
+  },
+  {
+   "id": "A193_078",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "We won't demand anything from you."
+  },
+  {
+   "id": "A193_079",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "Everyone says that before they start asking for records."
+  },
+  {
+   "id": "A193_080",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We have found evidence that the Council changed the original agreement. We want to establish what happened, not take control of your settlement."
+  },
+  {
+   "id": "A193_081",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "Then speak to Mara."
+  },
+  {
+   "id": "A193_082",
+   "mission": "193",
+   "speaker": "SETTLEMENT ENGINEER",
+   "text": "The regulator was designed to operate without the archive. The Council later tried to connect it to their central system."
+  },
+  {
+   "id": "A193_083",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Why?"
+  },
+  {
+   "id": "A193_084",
+   "mission": "193",
+   "speaker": "SETTLEMENT ENGINEER",
+   "text": "They said independent systems were dangerous."
+  },
+  {
+   "id": "A193_085",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "The original regulator contains no evidence of dangerous instability."
+  },
+  {
+   "id": "A193_086",
+   "mission": "193",
+   "speaker": "SETTLEMENT ENGINEER",
+   "text": "We know. That's why we disconnected it."
+  },
+  {
+   "id": "A193_087",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Can you repair it?"
+  },
+  {
+   "id": "A193_088",
+   "mission": "193",
+   "speaker": "SETTLEMENT ENGINEER",
+   "text": "If those machines stop attacking us long enough."
+  },
+  {
+   "id": "A193_089",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Hostile units have entered the residential platforms."
+  },
+  {
+   "id": "A193_090",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Defensive positions. Keep civilians clear."
+  },
+  {
+   "id": "A193_091",
+   "mission": "193",
+   "speaker": "SETTLEMENT ENGINEER",
+   "text": "The water is flowing again."
+  },
+  {
+   "id": "A193_092",
+   "mission": "193",
+   "speaker": "RESIDENT",
+   "text": "And the medical shelter is secure."
+  },
+  {
+   "id": "A193_093",
+   "mission": "193",
+   "speaker": "SETTLEMENT RESIDENT",
+   "text": "Mara will speak with you now."
+  },
+  {
+   "id": "A193_094",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "You found the archive."
+  },
+  {
+   "id": "A193_095",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "We did."
+  },
+  {
+   "id": "A193_096",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "And you found the departure message."
+  },
+  {
+   "id": "A193_097",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "We found seven records."
+  },
+  {
+   "id": "A193_098",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Then you found enough to understand why we left."
+  },
+  {
+   "id": "A193_099",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "The Council said your generation abandoned its responsibility."
+  },
+  {
+   "id": "A193_100",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "The Council needed that story. It was easier to call us cowards than admit that people had refused to obey."
+  },
+  {
+   "id": "A193_101",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "Why didn't you return?"
+  },
+  {
+   "id": "A193_102",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Some did. Some stayed. Some died here. Some moved beyond these settlements."
+  },
+  {
+   "id": "A193_103",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "We never promised to return together."
+  },
+  {
+   "id": "A193_104",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "What was the unfinished account?"
+  },
+  {
+   "id": "A193_105",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "The account of the First Arrival."
+  },
+  {
+   "id": "A193_106",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The First Arrival? We have encountered references to an arrival predating the known separation."
+  },
+  {
+   "id": "A193_107",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Then you have been looking in the right places."
+  },
+  {
+   "id": "A193_108",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Can you establish whether the First Arrival was a person, civilization, or event?"
+  },
+  {
+   "id": "A193_109",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "No."
+  },
+  {
+   "id": "A193_110",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Then what does the account establish?"
+  },
+  {
+   "id": "A193_111",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "That someone arrived before our ancestors understood what the world was."
+  },
+  {
+   "id": "A193_112",
+   "mission": "193",
+   "speaker": "VAELOR",
+   "text": "And the Council removed the record?"
+  },
+  {
+   "id": "A193_113",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "They did more than remove it. They claimed the departure generation had invented it."
+  },
+  {
+   "id": "A193_114",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A193_115",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Because the account contradicted their history. It said the people who built the original preservation system had not been the first people here."
+  },
+  {
+   "id": "A193_116",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That matches what we found beneath the First City."
+  },
+  {
+   "id": "A193_117",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Then you have found the same contradiction from another direction."
+  },
+  {
+   "id": "A193_118",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "Did your ancestors know who arrived?"
+  },
+  {
+   "id": "A193_119",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "No. They knew only that the arrival happened. They did not know where the visitor came from or why it had come."
+  },
+  {
+   "id": "A193_120",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "Was it connected to the original separation?"
+  },
+  {
+   "id": "A193_121",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "The account never established that. It recorded the arrival, then described a decision to preserve the evidence without making assumptions."
+  },
+  {
+   "id": "A193_122",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That sounds familiar."
+  },
+  {
+   "id": "A193_123",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "It should. The archive was supposed to preserve questions as carefully as answers."
+  },
+  {
+   "id": "A193_124",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "A hostile force is approaching from the northern departure route. Its signature matches the Continuance network."
+  },
+  {
+   "id": "A193_125",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "They've found the account."
+  },
+  {
+   "id": "A193_126",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Who are they?"
+  },
+  {
+   "id": "A193_127",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "The ones who believe no record should survive unless it supports their version of history."
+  },
+  {
+   "id": "A193_128",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "Multiple hostile signatures detected. A larger command unit is approaching."
+  },
+  {
+   "id": "A193_129",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They're not here to occupy the settlement. They're here to erase the record."
+  },
+  {
+   "id": "A193_130",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Then we protect it."
+  },
+  {
+   "id": "A193_131",
+   "mission": "193",
+   "speaker": "DEPARTURE WARDEN",
+   "text": "Unauthorized departure records detected."
+  },
+  {
+   "id": "A193_132",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "It is attempting to classify the entire settlement as an unauthorized record holder."
+  },
+  {
+   "id": "A193_133",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It isn't protecting anyone. It's protecting a version of history."
+  },
+  {
+   "id": "A193_134",
+   "mission": "193",
+   "speaker": "DEPARTURE WARDEN",
+   "text": "The original custody agreement remains binding."
+  },
+  {
+   "id": "A193_135",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "No. The agreement allowed us to leave."
+  },
+  {
+   "id": "A193_136",
+   "mission": "193",
+   "speaker": "DEPARTURE WARDEN",
+   "text": "Departure constitutes abandonment."
+  },
+  {
+   "id": "A193_137",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "That's a lie."
+  },
+  {
+   "id": "A193_138",
+   "mission": "193",
+   "speaker": "DEPARTURE WARDEN",
+   "text": "Unapproved testimony cannot alter established history."
+  },
+  {
+   "id": "A193_139",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "History doesn't become true because you stopped people from questioning it."
+  },
+  {
+   "id": "A193_140",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "End this."
+  },
+  {
+   "id": "A193_141",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "The record is secure."
+  },
+  {
+   "id": "A193_142",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Then the people who left did not leave for nothing."
+  },
+  {
+   "id": "A193_143",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We found evidence of someone who arrived before the first builders."
+  },
+  {
+   "id": "A193_144",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We do not know whether the arrival was intentional."
+  },
+  {
+   "id": "A193_145",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We do not know whether the arrival was alone."
+  },
+  {
+   "id": "A193_146",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We do not know whether the arrival created anything."
+  },
+  {
+   "id": "A193_147",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We found a place where the ground had been altered, but no construction records existed."
+  },
+  {
+   "id": "A193_148",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We found a passage that did not connect to any known settlement."
+  },
+  {
+   "id": "A193_149",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We found a mark that appeared in several independent observations."
+  },
+  {
+   "id": "A193_150",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We preserved these findings."
+  },
+  {
+   "id": "A193_151",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not name the visitor."
+  },
+  {
+   "id": "A193_152",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not claim ownership of the place."
+  },
+  {
+   "id": "A193_153",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not declare the arrival responsible for the changes that followed."
+  },
+  {
+   "id": "A193_154",
+   "mission": "193",
+   "speaker": "RECORDED WITNESS",
+   "text": "We left the account unfinished because we did not know enough to finish it."
+  },
+  {
+   "id": "A193_155",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That's the same standard of evidence we've been following since the Unrecorded Origin."
+  },
+  {
+   "id": "A193_156",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "A real event. An incomplete explanation."
+  },
+  {
+   "id": "A193_157",
+   "mission": "193",
+   "speaker": "VAELOR",
+   "text": "And somebody decided that incomplete meant unacceptable."
+  },
+  {
+   "id": "A193_158",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "The Council wanted a single history. The account proved that history was incomplete."
+  },
+  {
+   "id": "A193_159",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "It may be more important than that."
+  },
+  {
+   "id": "A193_160",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Explain."
+  },
+  {
+   "id": "A193_161",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "The First Arrival could predate the builders, the separation, and the systems we've been investigating. We have been tracing what happened after the world changed."
+  },
+  {
+   "id": "A193_162",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "This record points to something that may have happened before the people who tried to preserve it."
+  },
+  {
+   "id": "A193_163",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "I have identified a matching location signature in the original departure data."
+  },
+  {
+   "id": "A193_164",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Where?"
+  },
+  {
+   "id": "A193_165",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "A structure beyond the seven departure routes. It was deliberately excluded from the settlement maps."
+  },
+  {
+   "id": "A193_166",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "The place where the account was first recorded."
+  },
+  {
+   "id": "A193_167",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Can we reach it?"
+  },
+  {
+   "id": "A193_168",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Yes. But it was never intended to become another archive."
+  },
+  {
+   "id": "A193_169",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "What was it intended to be?"
+  },
+  {
+   "id": "A193_170",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "A place where witnesses could observe without being instructed what to conclude."
+  },
+  {
+   "id": "A193_171",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "I spent my life believing those people had abandoned us."
+  },
+  {
+   "id": "A193_172",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Some of them missed the people they left behind. Some regretted leaving. Some were happy. Some never looked back."
+  },
+  {
+   "id": "A193_173",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "The Council never told us that."
+  },
+  {
+   "id": "A193_174",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "Because regret was useful to their story. Choice was not."
+  },
+  {
+   "id": "A193_175",
+   "mission": "193",
+   "speaker": "ORIN",
+   "text": "I don't know what to tell the archive when I return."
+  },
+  {
+   "id": "A193_176",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "Tell them the truth. Don't replace one official story with another."
+  },
+  {
+   "id": "A193_177",
+   "mission": "193",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We have the original records now. The Council's account can be compared against them."
+  },
+  {
+   "id": "A193_178",
+   "mission": "193",
+   "speaker": "LYRA",
+   "text": "And the settlement can decide what happens to its own history."
+  },
+  {
+   "id": "A193_179",
+   "mission": "193",
+   "speaker": "MARA",
+   "text": "That's all we ever wanted."
+  },
+  {
+   "id": "A193_180",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "The location signature is stable. However, it appears to be receiving a transmission."
+  },
+  {
+   "id": "A193_181",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "From where?"
+  },
+  {
+   "id": "A193_182",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "The transmission originates inside the structure."
+  },
+  {
+   "id": "A193_183",
+   "mission": "193",
+   "speaker": "VAELOR",
+   "text": "Someone is waiting."
+  },
+  {
+   "id": "A193_184",
+   "mission": "193",
+   "speaker": "SERIN",
+   "text": "Or something has been waiting."
+  },
+  {
+   "id": "A193_185",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "We're going to find out."
+  },
+  {
+   "id": "A193_186",
+   "mission": "193",
+   "speaker": "NOVA",
+   "text": "I've received a message."
+  },
+  {
+   "id": "A193_187",
+   "mission": "193",
+   "speaker": "PLAYER",
+   "text": "Play it."
+  },
+  {
+   "id": "A193_188",
+   "mission": "193",
+   "speaker": "UNKNOWN RECORDED WITNESS",
+   "text": "If you have reached the departure settlements, then the archive has remembered us."
+  },
+  {
+   "id": "A193_189",
+   "mission": "193",
+   "speaker": "UNKNOWN RECORDED WITNESS",
+   "text": "If the archive has remembered us, then perhaps the people who came after us are finally ready to hear what we could not prove."
+  },
+  {
+   "id": "A193_190",
+   "mission": "193",
+   "speaker": "UNKNOWN RECORDED WITNESS",
+   "text": "Do not bring an army."
+  },
+  {
+   "id": "A193_191",
+   "mission": "193",
+   "speaker": "UNKNOWN RECORDED WITNESS",
+   "text": "Do not bring a Council."
+  },
+  {
+   "id": "A193_192",
+   "mission": "193",
+   "speaker": "UNKNOWN RECORDED WITNESS",
+   "text": "Bring witnesses."
+  },
+  {
+   "id": "A194_001",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "We have reached the coordinates recorded in the First Arrival account."
+  },
+  {
+   "id": "A194_002",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The structure is older than the departure settlements."
+  },
+  {
+   "id": "A194_003",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Older than the archive?"
+  },
+  {
+   "id": "A194_004",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The available measurements suggest that it predates the archive's earliest physical foundations."
+  },
+  {
+   "id": "A194_005",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "Then who built it?"
+  },
+  {
+   "id": "A194_006",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "We don't know that it was built by the same people who created the archive."
+  },
+  {
+   "id": "A194_007",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "The departure witnesses believed this was where the First Arrival was observed."
+  },
+  {
+   "id": "A194_008",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "And nobody came back?"
+  },
+  {
+   "id": "A194_009",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "Some returned to the settlements. None brought an explanation."
+  },
+  {
+   "id": "A194_010",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "I'm detecting seven independent observation channels."
+  },
+  {
+   "id": "A194_011",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Six channels and a seventh witness position. The same arrangement we've seen repeatedly."
+  },
+  {
+   "id": "A194_012",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "But this one is older."
+  },
+  {
+   "id": "A194_013",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Let's find out what it was watching."
+  },
+  {
+   "id": "A194_014",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The channels are not requesting authorization. They are checking whether each observation can remain independent."
+  },
+  {
+   "id": "A194_015",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "They don't want one person controlling all six."
+  },
+  {
+   "id": "A194_016",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Or deciding what all six observations mean."
+  },
+  {
+   "id": "A194_017",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "This is not the same as the seventh position in the later assembly."
+  },
+  {
+   "id": "A194_018",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "How can you tell?"
+  },
+  {
+   "id": "A194_019",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "That position was created to preserve disagreement. This one appears to have existed before the six channels were organized."
+  },
+  {
+   "id": "A194_020",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "So what is it?"
+  },
+  {
+   "id": "A194_021",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "We need to activate it before we decide."
+  },
+  {
+   "id": "A194_022",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The attackers are prioritizing the witness position. They are not attempting to destroy the structure itself."
+  },
+  {
+   "id": "A194_023",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They want the six channels to operate without it."
+  },
+  {
+   "id": "A194_024",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Then protect the seventh platform."
+  },
+  {
+   "id": "A194_025",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "All seven observation positions are operational."
+  },
+  {
+   "id": "A194_026",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Why is this room empty?"
+  },
+  {
+   "id": "A194_027",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "It contains no recording equipment."
+  },
+  {
+   "id": "A194_028",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then how did it preserve anything?"
+  },
+  {
+   "id": "A194_029",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Maybe it wasn't supposed to preserve information. Maybe it was supposed to preserve the fact that someone witnessed something."
+  },
+  {
+   "id": "A194_030",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "The landscape existed before our instruments could describe it."
+  },
+  {
+   "id": "A194_031",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We observed movement across regions that did not appear to share a continuous physical connection."
+  },
+  {
+   "id": "A194_032",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish whether the regions were once joined or whether our understanding of distance is incomplete."
+  },
+  {
+   "id": "A194_033",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "A passage appeared in a location where no passage had previously been recorded."
+  },
+  {
+   "id": "A194_034",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "It did not behave like a constructed route."
+  },
+  {
+   "id": "A194_035",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We observed movement through it, but could not determine whether the passage had a destination or whether the destination changed."
+  },
+  {
+   "id": "A194_036",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We identified biological activity without a corresponding settlement record."
+  },
+  {
+   "id": "A194_037",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "The signature did not match the populations we knew."
+  },
+  {
+   "id": "A194_038",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish whether it belonged to an individual, a community, or an unfamiliar form of life."
+  },
+  {
+   "id": "A194_039",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "Several witnesses described the same event differently."
+  },
+  {
+   "id": "A194_040",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "Their memories were internally consistent but could not be reconciled into one shared account."
+  },
+  {
+   "id": "A194_041",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We found no evidence that any witness was deliberately lying."
+  },
+  {
+   "id": "A194_042",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "Something appeared within the observed region."
+  },
+  {
+   "id": "A194_043",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "It did not arrive through any known passage."
+  },
+  {
+   "id": "A194_044",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish whether it had travelled from elsewhere or whether it had been present before observation began."
+  },
+  {
+   "id": "A194_045",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "The structure responded after the arrival was observed."
+  },
+  {
+   "id": "A194_046",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish whether the response was automatic, intentional, or produced by another observer."
+  },
+  {
+   "id": "A194_047",
+   "mission": "194",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "The response did not contain an instruction."
+  },
+  {
+   "id": "A194_048",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Six separate observations. None claims to know what happened."
+  },
+  {
+   "id": "A194_049",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "But they all describe the same event."
+  },
+  {
+   "id": "A194_050",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The timestamps overlap. These were not six stages of an event. They were six independent observations of one period."
+  },
+  {
+   "id": "A194_051",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "Then the seventh room held the witness who saw all of it?"
+  },
+  {
+   "id": "A194_052",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Perhaps. But we should not assume that the witness was a person."
+  },
+  {
+   "id": "A194_053",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The chamber contains no active machinery."
+  },
+  {
+   "id": "A194_054",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But the structure is still responding to it."
+  },
+  {
+   "id": "A194_055",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Could it have been designed for someone to stand here?"
+  },
+  {
+   "id": "A194_056",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Or for someone to remain here without being recorded by the other six channels."
+  },
+  {
+   "id": "A194_057",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "The departure account described an observer who refused to become part of the official record."
+  },
+  {
+   "id": "A194_058",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A194_059",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "Because the observer believed that being recorded could change what people did with the testimony."
+  },
+  {
+   "id": "A194_060",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "They wanted to witness without becoming an authority."
+  },
+  {
+   "id": "A194_061",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Exactly."
+  },
+  {
+   "id": "A194_062",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "A physical imprint is emerging. It is not a biological signature."
+  },
+  {
+   "id": "A194_063",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can you reconstruct it?"
+  },
+  {
+   "id": "A194_064",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Only partially. The imprint contains a sequence of observations, but no identity designation."
+  },
+  {
+   "id": "A194_065",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Is that the First Arrival?"
+  },
+  {
+   "id": "A194_066",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The image does not provide sufficient evidence."
+  },
+  {
+   "id": "A194_067",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Continue."
+  },
+  {
+   "id": "A194_068",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "There were two?"
+  },
+  {
+   "id": "A194_069",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Possibly. The record distinguishes two separate signatures, but does not establish whether both were present at the same time."
+  },
+  {
+   "id": "A194_070",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "This is the first time we've seen a record that suggests the arrival may not have been singular."
+  },
+  {
+   "id": "A194_071",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "The departure witnesses never had this part."
+  },
+  {
+   "id": "A194_072",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then the Council didn't just remove one unexplained event. They removed evidence that the event might have involved more than one presence."
+  },
+  {
+   "id": "A194_073",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Both signatures remain present in the structure's historical measurements."
+  },
+  {
+   "id": "A194_074",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Can we reach either position?"
+  },
+  {
+   "id": "A194_075",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Route A is accessible. Route B requires a separate energy source."
+  },
+  {
+   "id": "A194_076",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then we investigate the first position."
+  },
+  {
+   "id": "A194_077",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "This isn't an observation platform."
+  },
+  {
+   "id": "A194_078",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "No. It's a meeting place."
+  },
+  {
+   "id": "A194_079",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "A meeting between whom?"
+  },
+  {
+   "id": "A194_080",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The platform contains traces of multiple independent signatures. At least eight distinct presences used this location."
+  },
+  {
+   "id": "A194_081",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The seven observation positions weren't the only people involved."
+  },
+  {
+   "id": "A194_082",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "What happened here?"
+  },
+  {
+   "id": "A194_083",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "A record is available."
+  },
+  {
+   "id": "A194_084",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "We met after the arrival."
+  },
+  {
+   "id": "A194_085",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "Some of us believed it was a visitor."
+  },
+  {
+   "id": "A194_086",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "Some believed it was a part of the landscape that had become visible."
+  },
+  {
+   "id": "A194_087",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "Some believed it had been waiting."
+  },
+  {
+   "id": "A194_088",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "Others believed the arrival was not the important event."
+  },
+  {
+   "id": "A194_089",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not reach agreement."
+  },
+  {
+   "id": "A194_090",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not need to."
+  },
+  {
+   "id": "A194_091",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "We agreed to preserve the observations and return when more evidence became available."
+  },
+  {
+   "id": "A194_092",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "No one was appointed to decide what the arrival meant."
+  },
+  {
+   "id": "A194_093",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "No one was given ownership of the structure."
+  },
+  {
+   "id": "A194_094",
+   "mission": "194",
+   "speaker": "RECORDED WITNESS",
+   "text": "No one was authorized to prevent another witness from leaving."
+  },
+  {
+   "id": "A194_095",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That is remarkably consistent with the original inheritance charter."
+  },
+  {
+   "id": "A194_096",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "And the departure agreement."
+  },
+  {
+   "id": "A194_097",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "The same principle appears everywhere. Preserve what happened. Don't force an explanation."
+  },
+  {
+   "id": "A194_098",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "But somebody eventually stopped following it."
+  },
+  {
+   "id": "A194_099",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "And we still haven't identified who."
+  },
+  {
+   "id": "A194_100",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The fragments contain no authorization records."
+  },
+  {
+   "id": "A194_101",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Because this was never a command structure."
+  },
+  {
+   "id": "A194_102",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Then why would anyone attack it?"
+  },
+  {
+   "id": "A194_103",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Because it preserves the fact that people disagreed before the later systems claimed everyone had agreed."
+  },
+  {
+   "id": "A194_104",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "I have recovered a reference to an individual designation: Witness Zero."
+  },
+  {
+   "id": "A194_105",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "A name?"
+  },
+  {
+   "id": "A194_106",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "A designation. It may describe a position rather than an identity."
+  },
+  {
+   "id": "A194_107",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Does the record explain who held it?"
+  },
+  {
+   "id": "A194_108",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "No. It indicates that Witness Zero was present before the six observation channels were established."
+  },
+  {
+   "id": "A194_109",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "Then that person—or whatever held that position—may have seen the original arrival."
+  },
+  {
+   "id": "A194_110",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "And might still be connected to the second signature."
+  },
+  {
+   "id": "A194_111",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Warning. The structure is activating a defensive response."
+  },
+  {
+   "id": "A194_112",
+   "mission": "194",
+   "speaker": "FIRST WITNESS SENTINEL",
+   "text": "The arrival was observed."
+  },
+  {
+   "id": "A194_113",
+   "mission": "194",
+   "speaker": "FIRST WITNESS SENTINEL",
+   "text": "The arrival was not explained."
+  },
+  {
+   "id": "A194_114",
+   "mission": "194",
+   "speaker": "FIRST WITNESS SENTINEL",
+   "text": "The witness was not identified."
+  },
+  {
+   "id": "A194_115",
+   "mission": "194",
+   "speaker": "FIRST WITNESS SENTINEL",
+   "text": "The record remains unfinished."
+  },
+  {
+   "id": "A194_116",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "We don't need to invent the answer."
+  },
+  {
+   "id": "A194_117",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "We need the truth that survived."
+  },
+  {
+   "id": "A194_118",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Defensive response ended. All original records remain intact."
+  },
+  {
+   "id": "A194_119",
+   "mission": "194",
+   "speaker": "FIRST WITNESS SENTINEL",
+   "text": "Observation cannot be combined without consent."
+  },
+  {
+   "id": "A194_120",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It's testing whether we preserve the separate records."
+  },
+  {
+   "id": "A194_121",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The projections are all authentic. Do not attempt to select one as the definitive account."
+  },
+  {
+   "id": "A194_122",
+   "mission": "194",
+   "speaker": "FIRST WITNESS SENTINEL",
+   "text": "The witness cannot be replaced."
+  },
+  {
+   "id": "A194_123",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "It isn't trying to stop us from reaching the record. It's warning us not to manufacture the missing identity."
+  },
+  {
+   "id": "A194_124",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I was here before the six positions."
+  },
+  {
+   "id": "A194_125",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I did not create them."
+  },
+  {
+   "id": "A194_126",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I did not appoint them."
+  },
+  {
+   "id": "A194_127",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I did not tell the others what they had seen."
+  },
+  {
+   "id": "A194_128",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I was asked to describe the arrival."
+  },
+  {
+   "id": "A194_129",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I refused to give it a name."
+  },
+  {
+   "id": "A194_130",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That voice is different from the previous records."
+  },
+  {
+   "id": "A194_131",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The recording predates the structure's six-channel configuration."
+  },
+  {
+   "id": "A194_132",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Witness Zero was here first."
+  },
+  {
+   "id": "A194_133",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I saw two presences."
+  },
+  {
+   "id": "A194_134",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I cannot establish whether one followed the other."
+  },
+  {
+   "id": "A194_135",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I cannot establish whether either came from beyond this world."
+  },
+  {
+   "id": "A194_136",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I can establish that neither was part of the communities who later built the preservation systems."
+  },
+  {
+   "id": "A194_137",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Two presences outside the known communities."
+  },
+  {
+   "id": "A194_138",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "One remained near the place of arrival."
+  },
+  {
+   "id": "A194_139",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "The other moved beyond observation."
+  },
+  {
+   "id": "A194_140",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I did not follow."
+  },
+  {
+   "id": "A194_141",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I was not instructed to follow."
+  },
+  {
+   "id": "A194_142",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I was not given authority to pursue."
+  },
+  {
+   "id": "A194_143",
+   "mission": "194",
+   "speaker": "UNKNOWN WITNESS",
+   "text": "I remained because someone needed to preserve what had actually been seen."
+  },
+  {
+   "id": "A194_144",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Can we identify either one?"
+  },
+  {
+   "id": "A194_145",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "No. The record contains no names, biological profiles, or confirmed origin."
+  },
+  {
+   "id": "A194_146",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But it establishes that there were two."
+  },
+  {
+   "id": "A194_147",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "And one moved beyond the observation range."
+  },
+  {
+   "id": "A194_148",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "That could be the second signature."
+  },
+  {
+   "id": "A194_149",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "Or something else entirely."
+  },
+  {
+   "id": "A194_150",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The second signature is responding to the restored observation record."
+  },
+  {
+   "id": "A194_151",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Is it transmitting?"
+  },
+  {
+   "id": "A194_152",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Yes. The signal contains no language, but it includes a recognizable sequence."
+  },
+  {
+   "id": "A194_153",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What sequence?"
+  },
+  {
+   "id": "A194_154",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The same six-channel pattern recorded at the First Witness Structure."
+  },
+  {
+   "id": "A194_155",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "Then the second presence knows this structure is active."
+  },
+  {
+   "id": "A194_156",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "Or it has been monitoring it the entire time."
+  },
+  {
+   "id": "A194_157",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Can we reach it?"
+  },
+  {
+   "id": "A194_158",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "A route is available, but its destination is not mapped."
+  },
+  {
+   "id": "A194_159",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We should not activate it until we know what it does."
+  },
+  {
+   "id": "A194_160",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "The record was preserved for future witnesses. We are the witnesses now."
+  },
+  {
+   "id": "A194_161",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "We can activate the route without claiming what lies beyond it."
+  },
+  {
+   "id": "A194_162",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Do it."
+  },
+  {
+   "id": "A194_163",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "Route established. Destination designation: The Second Presence."
+  },
+  {
+   "id": "A194_164",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "We spent generations preserving the account. We never knew whether anyone would find the second route."
+  },
+  {
+   "id": "A194_165",
+   "mission": "194",
+   "speaker": "ORIN",
+   "text": "The archive never mentioned it."
+  },
+  {
+   "id": "A194_166",
+   "mission": "194",
+   "speaker": "MARA",
+   "text": "The Council did not want people asking what happened before its authority existed."
+  },
+  {
+   "id": "A194_167",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We now have independent evidence of two presences, one of which moved beyond the original observation range."
+  },
+  {
+   "id": "A194_168",
+   "mission": "194",
+   "speaker": "LYRA",
+   "text": "But we still don't know what either one was."
+  },
+  {
+   "id": "A194_169",
+   "mission": "194",
+   "speaker": "VAELOR",
+   "text": "Or whether they were responsible for anything that happened afterward."
+  },
+  {
+   "id": "A194_170",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "We must keep that distinction."
+  },
+  {
+   "id": "A194_171",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "We have a destination. That's enough for now."
+  },
+  {
+   "id": "A194_172",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "One additional discovery."
+  },
+  {
+   "id": "A194_173",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A194_174",
+   "mission": "194",
+   "speaker": "NOVA",
+   "text": "The structure's original observation records contain a final entry that was not included in the six chambers."
+  },
+  {
+   "id": "A194_175",
+   "mission": "194",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Play it."
+  },
+  {
+   "id": "A194_176",
+   "mission": "194",
+   "speaker": "WITNESS ZERO",
+   "text": "If the second presence ever answers, do not ask it why the world changed."
+  },
+  {
+   "id": "A194_177",
+   "mission": "194",
+   "speaker": "WITNESS ZERO",
+   "text": "Ask it what it saw before the world changed."
+  },
+  {
+   "id": "A194_178",
+   "mission": "194",
+   "speaker": "WITNESS ZERO",
+   "text": "Because the first question assumes responsibility."
+  },
+  {
+   "id": "A194_179",
+   "mission": "194",
+   "speaker": "WITNESS ZERO",
+   "text": "The second asks for evidence."
+  },
+  {
+   "id": "A194_180",
+   "mission": "194",
+   "speaker": "SERIN",
+   "text": "That's where we begin."
+  },
+  {
+   "id": "A194_181",
+   "mission": "194",
+   "speaker": "PLAYER",
+   "text": "Then let's hear what it remembers."
   }
  ]
 }

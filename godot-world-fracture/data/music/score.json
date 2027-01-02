@@ -9666,6 +9666,266 @@
      "prompt": "Mysterious cinematic exploration music, the people before the researchers in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
+  },
+  "191": {
+   "title": "The Place Before the World",
+   "cues": {
+    "beneath_the_beginning_191": {
+     "scene": "Beneath the Beginning",
+     "type": "mystery",
+     "direction": "Beneath the Beginning",
+     "prompt": "Mysterious cinematic exploration music, beneath the beginning in The Place Before the World, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "descend_beneath_the_unrecord_191": {
+     "scene": "Descend Beneath the Unrecorded Origin",
+     "type": "tension",
+     "direction": "Descend Beneath the Unrecorded Origin",
+     "prompt": "Cinematic tension, descend beneath the unrecorded origin in The Place Before the World, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_three_earliest_r_191": {
+     "scene": "Recover the Three Earliest Records",
+     "type": "mystery",
+     "direction": "Recover the Three Earliest Records",
+     "prompt": "Mysterious cinematic exploration music, recover the three earliest records in The Place Before the World, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_first_presence_cha_191": {
+     "scene": "Enter the First Presence Chamber",
+     "type": "tension",
+     "direction": "Enter the First Presence Chamber",
+     "prompt": "Cinematic tension, enter the first presence chamber in The Place Before the World, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "witness_the_first_transforma_191": {
+     "scene": "Witness the First Transformation",
+     "type": "mystery",
+     "direction": "Witness the First Transformation",
+     "prompt": "Mysterious cinematic exploration music, witness the first transformation in The Place Before the World, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_the_unfinished_reco_191": {
+     "scene": "Discover the Unfinished Record",
+     "type": "mystery",
+     "direction": "Discover the Unfinished Record",
+     "prompt": "Mysterious cinematic exploration music, discover the unfinished record in The Place Before the World, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_original_witness__191": {
+     "scene": "The First Assumption",
+     "type": "boss",
+     "direction": "The First Assumption",
+     "prompt": "Epic cinematic boss battle music, the first assumption in The Place Before the World, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "ask_the_presence_about_exter_191": {
+     "scene": "Ask the Presence About External Reference 01",
+     "type": "mystery",
+     "direction": "Ask the Presence About External Reference 01",
+     "prompt": "Mysterious cinematic exploration music, ask the presence about external reference 01 in The Place Before the World, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_beginning_remains_unfini_191": {
+     "scene": "The Beginning Remains Unfinished",
+     "type": "mystery",
+     "direction": "The Beginning Remains Unfinished",
+     "prompt": "Mysterious cinematic exploration music, the beginning remains unfinished in The Place Before the World, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "192": {
+   "title": "The First Inheritance Archive",
+   "cues": {
+    "what_was_left_behind_192": {
+     "scene": "What Was Left Behind",
+     "type": "mystery",
+     "direction": "What Was Left Behind",
+     "prompt": "Mysterious cinematic exploration music, what was left behind in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_inheritance_distri_192": {
+     "scene": "Enter the Inheritance District",
+     "type": "tension",
+     "direction": "Enter the Inheritance District",
+     "prompt": "Cinematic tension, enter the inheritance district in The First Inheritance Archive, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_inheritance_char_192": {
+     "scene": "Recover the Inheritance Charter",
+     "type": "mystery",
+     "direction": "Recover the Inheritance Charter",
+     "prompt": "Mysterious cinematic exploration music, recover the inheritance charter in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_seven_inheri_192": {
+     "scene": "Investigate the Seven Inheritance Chambers",
+     "type": "mystery",
+     "direction": "Investigate the Seven Inheritance Chambers",
+     "prompt": "Mysterious cinematic exploration music, investigate the seven inheritance chambers in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_first_inheritors_192": {
+     "scene": "Find the First Inheritors",
+     "type": "mystery",
+     "direction": "Find the First Inheritors",
+     "prompt": "Mysterious cinematic exploration music, find the first inheritors in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "discover_the_broken_custody__192": {
+     "scene": "Discover the Broken Custody Line",
+     "type": "mystery",
+     "direction": "Discover the Broken Custody Line",
+     "prompt": "Mysterious cinematic exploration music, discover the broken custody line in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "confront_the_inheritance_cou_192": {
+     "scene": "Confront the Inheritance Council",
+     "type": "action",
+     "direction": "Confront the Inheritance Council",
+     "prompt": "Driving hybrid orchestral combat music, confront the inheritance council in The First Inheritance Archive, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "the_inheritance_council_s_gu_192": {
+     "scene": "The Legacy Executor",
+     "type": "boss",
+     "direction": "The Legacy Executor",
+     "prompt": "Epic cinematic boss battle music, the legacy executor in The First Inheritance Archive, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recover_the_original_custody_192": {
+     "scene": "Recover the Original Custody Decision",
+     "type": "mystery",
+     "direction": "Recover the Original Custody Decision",
+     "prompt": "Mysterious cinematic exploration music, recover the original custody decision in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_right_to_leave_192": {
+     "scene": "The Right to Leave",
+     "type": "mystery",
+     "direction": "The Right to Leave",
+     "prompt": "Mysterious cinematic exploration music, the right to leave in The First Inheritance Archive, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "193": {
+   "title": "The First Departure Site",
+   "cues": {
+    "the_road_left_open_193": {
+     "scene": "The Road Left Open",
+     "type": "mystery",
+     "direction": "The Road Left Open",
+     "prompt": "Mysterious cinematic exploration music, the road left open in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_departure_site_193": {
+     "scene": "Enter The Departure Site",
+     "type": "tension",
+     "direction": "Enter The Departure Site",
+     "prompt": "Cinematic tension, enter the departure site in The First Departure Site, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_seven_departure__193": {
+     "scene": "Recover The Seven Departure Records",
+     "type": "mystery",
+     "direction": "Recover The Seven Departure Records",
+     "prompt": "Mysterious cinematic exploration music, recover the seven departure records in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_living_settlement_193": {
+     "scene": "Find The Living Settlement",
+     "type": "mystery",
+     "direction": "Find The Living Settlement",
+     "prompt": "Mysterious cinematic exploration music, find the living settlement in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "earn_the_settlement_s_trust_193": {
+     "scene": "Earn The Settlement's Trust",
+     "type": "mystery",
+     "direction": "Earn The Settlement's Trust",
+     "prompt": "Mysterious cinematic exploration music, earn the settlement's trust in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "earn_the_settlement_s_trust__193": {
+     "scene": "Earn The Settlement's Trust — Combat",
+     "type": "action",
+     "direction": "Earn The Settlement's Trust — Combat",
+     "prompt": "Driving hybrid orchestral combat music, earn the settlement's trust — combat in The First Departure Site, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "meet_the_first_departure_wit_193": {
+     "scene": "Meet The First Departure Witness",
+     "type": "mystery",
+     "direction": "Meet The First Departure Witness",
+     "prompt": "Mysterious cinematic exploration music, meet the first departure witness in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_unfinished_accoun_193": {
+     "scene": "Departure Warden",
+     "type": "boss",
+     "direction": "Departure Warden",
+     "prompt": "Epic cinematic boss battle music, departure warden in The First Departure Site, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "play_the_first_arrival_accou_193": {
+     "scene": "Play The First Arrival Account",
+     "type": "mystery",
+     "direction": "Play The First Arrival Account",
+     "prompt": "Mysterious cinematic exploration music, play the first arrival account in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_right_to_continue_193": {
+     "scene": "The Right To Continue",
+     "type": "mystery",
+     "direction": "The Right To Continue",
+     "prompt": "Mysterious cinematic exploration music, the right to continue in The First Departure Site, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "194": {
+   "title": "The First Witness Structure",
+   "cues": {
+    "a_place_that_does_not_rememb_194": {
+     "scene": "A Place That Does Not Remember",
+     "type": "mystery",
+     "direction": "A Place That Does Not Remember",
+     "prompt": "Mysterious cinematic exploration music, a place that does not remember in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "access_the_first_witness_str_194": {
+     "scene": "Access The First Witness Structure",
+     "type": "mystery",
+     "direction": "Access The First Witness Structure",
+     "prompt": "Mysterious cinematic exploration music, access the first witness structure in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "access_the_first_witness_str_b_194": {
+     "scene": "Access The First Witness Structure — Combat",
+     "type": "action",
+     "direction": "Access The First Witness Structure — Combat",
+     "prompt": "Driving hybrid orchestral combat music, access the first witness structure — combat in The First Witness Structure, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "restore_the_original_observa_194": {
+     "scene": "Restore The Original Observation Records",
+     "type": "mystery",
+     "direction": "Restore The Original Observation Records",
+     "prompt": "Mysterious cinematic exploration music, restore the original observation records in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "examine_the_empty_witness_ch_194": {
+     "scene": "Examine The Empty Witness Chamber",
+     "type": "mystery",
+     "direction": "Examine The Empty Witness Chamber",
+     "prompt": "Mysterious cinematic exploration music, examine the empty witness chamber in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "follow_the_two_observation_s_194": {
+     "scene": "Follow The Two Observation Signatures",
+     "type": "tension",
+     "direction": "Follow The Two Observation Signatures",
+     "prompt": "Cinematic tension, follow the two observation signatures in The First Witness Structure, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "investigate_the_broken_platf_194": {
+     "scene": "Investigate The Broken Platform",
+     "type": "mystery",
+     "direction": "Investigate The Broken Platform",
+     "prompt": "Mysterious cinematic exploration music, investigate the broken platform in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "first_witness_sentinel_194": {
+     "scene": "The First Witness Sentinel",
+     "type": "boss",
+     "direction": "The First Witness Sentinel",
+     "prompt": "Epic cinematic boss battle music, the first witness sentinel in The First Witness Structure, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "reconstruct_witness_zero_194": {
+     "scene": "Reconstruct Witness Zero",
+     "type": "mystery",
+     "direction": "Reconstruct Witness Zero",
+     "prompt": "Mysterious cinematic exploration music, reconstruct witness zero in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "activate_the_second_signatur_194": {
+     "scene": "Activate The Second Signature Route",
+     "type": "mystery",
+     "direction": "Activate The Second Signature Route",
+     "prompt": "Mysterious cinematic exploration music, activate the second signature route in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_one_who_moved_beyond_194": {
+     "scene": "The One Who Moved Beyond",
+     "type": "mystery",
+     "direction": "The One Who Moved Beyond",
+     "prompt": "Mysterious cinematic exploration music, the one who moved beyond in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
   }
  }
 }

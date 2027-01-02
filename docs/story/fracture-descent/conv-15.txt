@@ -6496,3 +6496,737 @@ Bring witnesses.
 The team follows the original departure record to a structure that predates the known archive systems. Its purpose was not to preserve history, enforce custody, or determine what the world should become.
 
 It was built to witness something that happened before the first builders.</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+**Mission 194 — The First Witness Structure**  
+Chapter 13: *The Terms of Continuance*
+
+<WritingBlock id="72941" variant="document"># WORLD FRACTURE
+## Chapter 13 — The Terms of Continuance
+### Mission 194: The First Witness Structure
+
+**Mission Type:** Main Story  
+**Location:** The First Witness Structure, beyond the seven departure routes  
+**Primary Characters:** Operator, Serin, Lyra, Elian Voss, NOVA, Vaelor, Mara, First Response
+
+---
+
+## OPENING CINEMATIC — A PLACE THAT DOES NOT REMEMBER
+
+*The Operator and the team travel beyond Wayfarer's Rest. The departure settlements disappear behind a field of enormous stone formations. Ahead, a structure stands suspended above a dark, motionless landscape.*
+
+*It has no entrance, no visible power source, and no recognizable construction pattern.*
+
+**NOVA:**  
+We have reached the coordinates recorded in the First Arrival account.
+
+**ELIAN:**  
+The structure is older than the departure settlements.
+
+**LYRA:**  
+Older than the archive?
+
+**NOVA:**  
+The available measurements suggest that it predates the archive's earliest physical foundations.
+
+**VAELOR:**  
+Then who built it?
+
+**SERIN:**  
+We don't know that it was built by the same people who created the archive.
+
+**MARA:**  
+The departure witnesses believed this was where the First Arrival was observed.
+
+**OPERATOR:**  
+And nobody came back?
+
+**MARA:**  
+Some returned to the settlements. None brought an explanation.
+
+*The structure emits a low vibration. Seven narrow platforms appear around its exterior.*
+
+**NOVA:**  
+I'm detecting seven independent observation channels.
+
+**ELIAN:**  
+Six channels and a seventh witness position. The same arrangement we've seen repeatedly.
+
+**SERIN:**  
+But this one is older.
+
+**OPERATOR:**  
+Let's find out what it was watching.
+
+---
+
+## OBJECTIVE 1 — ACCESS THE FIRST WITNESS STRUCTURE
+
+**Gameplay:**
+- Cross the exterior platforms.
+- Activate six observation channels.
+- Locate the seventh witness position.
+- Defend the structure against incoming Continuance forces.
+
+*Each channel responds to a different member of the team.*
+
+**NOVA:**  
+The channels are not requesting authorization. They are checking whether each observation can remain independent.
+
+**LYRA:**  
+They don't want one person controlling all six.
+
+**ELIAN:**  
+Or deciding what all six observations mean.
+
+*The seventh platform remains inactive.*
+
+**SERIN:**  
+This is not the same as the seventh position in the later assembly.
+
+**VAELOR:**  
+How can you tell?
+
+**SERIN:**  
+That position was created to preserve disagreement. This one appears to have existed before the six channels were organized.
+
+**OPERATOR:**  
+So what is it?
+
+**SERIN:**  
+We need to activate it before we decide.
+
+*The structure shakes. Hostile forces enter through the exterior platforms.*
+
+### Combat Encounter — The Observation Perimeter
+
+**Wave One:**
+- Continuance Pursuers attack the six channels.
+- Suppressor units attempt to interrupt activation.
+
+**Wave Two:**
+- Observation Interceptors deploy barriers between the platforms.
+- Players must destroy the barrier anchors to restore access.
+
+**Wave Three:**
+- A heavy enforcement unit attempts to disable the seventh platform.
+
+**NOVA:**  
+The attackers are prioritizing the witness position. They are not attempting to destroy the structure itself.
+
+**ELIAN:**  
+They want the six channels to operate without it.
+
+**OPERATOR:**  
+Then protect the seventh platform.
+
+*The team defeats the final attackers. The seventh platform activates.*
+
+**NOVA:**  
+All seven observation positions are operational.
+
+---
+
+## OBJECTIVE 2 — RESTORE THE ORIGINAL OBSERVATION RECORDS
+
+*The structure opens. Inside are six independent chambers and a seventh room with no machinery, furniture, or storage equipment.*
+
+**LYRA:**  
+Why is this room empty?
+
+**NOVA:**  
+It contains no recording equipment.
+
+**ELIAN:**  
+Then how did it preserve anything?
+
+**SERIN:**  
+Maybe it wasn't supposed to preserve information. Maybe it was supposed to preserve the fact that someone witnessed something.
+
+*The six chambers activate.*
+
+### CHAMBER ONE — THE LANDSCAPE
+
+**Recorded Observation:**  
+The landscape existed before our instruments could describe it.
+
+We observed movement across regions that did not appear to share a continuous physical connection.
+
+We cannot establish whether the regions were once joined or whether our understanding of distance is incomplete.
+
+### CHAMBER TWO — THE PASSAGE
+
+**Recorded Observation:**  
+A passage appeared in a location where no passage had previously been recorded.
+
+It did not behave like a constructed route.
+
+We observed movement through it, but could not determine whether the passage had a destination or whether the destination changed.
+
+### CHAMBER THREE — THE LIVING SIGNATURE
+
+**Recorded Observation:**  
+We identified biological activity without a corresponding settlement record.
+
+The signature did not match the populations we knew.
+
+We cannot establish whether it belonged to an individual, a community, or an unfamiliar form of life.
+
+### CHAMBER FOUR — THE MEMORY
+
+**Recorded Observation:**  
+Several witnesses described the same event differently.
+
+Their memories were internally consistent but could not be reconciled into one shared account.
+
+We found no evidence that any witness was deliberately lying.
+
+### CHAMBER FIVE — THE ARRIVAL
+
+**Recorded Observation:**  
+Something appeared within the observed region.
+
+It did not arrive through any known passage.
+
+We cannot establish whether it had travelled from elsewhere or whether it had been present before observation began.
+
+### CHAMBER SIX — THE RESPONSE
+
+**Recorded Observation:**  
+The structure responded after the arrival was observed.
+
+We cannot establish whether the response was automatic, intentional, or produced by another observer.
+
+The response did not contain an instruction.
+
+*The chambers fall silent.*
+
+**ELIAN:**  
+Six separate observations. None claims to know what happened.
+
+**LYRA:**  
+But they all describe the same event.
+
+**NOVA:**  
+The timestamps overlap. These were not six stages of an event. They were six independent observations of one period.
+
+**VAELOR:**  
+Then the seventh room held the witness who saw all of it?
+
+**SERIN:**  
+Perhaps. But we should not assume that the witness was a person.
+
+---
+
+## OBJECTIVE 3 — EXAMINE THE EMPTY WITNESS CHAMBER
+
+*The team enters the seventh room.*
+
+*There is no console. No holographic archive. No recognizable technology.*
+
+*At the center is a circular indentation in the floor.*
+
+**NOVA:**  
+The chamber contains no active machinery.
+
+**ELIAN:**  
+But the structure is still responding to it.
+
+**LYRA:**  
+Could it have been designed for someone to stand here?
+
+**SERIN:**  
+Or for someone to remain here without being recorded by the other six channels.
+
+**MARA:**  
+The departure account described an observer who refused to become part of the official record.
+
+**OPERATOR:**  
+Why?
+
+**MARA:**  
+Because the observer believed that being recorded could change what people did with the testimony.
+
+**VAELOR:**  
+They wanted to witness without becoming an authority.
+
+**SERIN:**  
+Exactly.
+
+*The floor indentation illuminates.*
+
+**NOVA:**  
+A physical imprint is emerging. It is not a biological signature.
+
+**ELIAN:**  
+Can you reconstruct it?
+
+**NOVA:**  
+Only partially. The imprint contains a sequence of observations, but no identity designation.
+
+*A projection forms. It shows the structure from outside, then the landscape, then a figure-like shape standing beyond the six observation channels.*
+
+**LYRA:**  
+Is that the First Arrival?
+
+**NOVA:**  
+The image does not provide sufficient evidence.
+
+**OPERATOR:**  
+Continue.
+
+*The projection changes. A second shape appears, farther away from the first.*
+
+**ELIAN:**  
+There were two?
+
+**NOVA:**  
+Possibly. The record distinguishes two separate signatures, but does not establish whether both were present at the same time.
+
+**SERIN:**  
+This is the first time we've seen a record that suggests the arrival may not have been singular.
+
+**MARA:**  
+The departure witnesses never had this part.
+
+**ELIAN:**  
+Then the Council didn't just remove one unexplained event. They removed evidence that the event might have involved more than one presence.
+
+---
+
+## OBJECTIVE 4 — FOLLOW THE TWO OBSERVATION SIGNATURES
+
+*The structure projects two routes.*
+
+- **Route A:** The First Arrival's recorded position.
+- **Route B:** A second position beyond the original observation range.
+
+**NOVA:**  
+Both signatures remain present in the structure's historical measurements.
+
+**OPERATOR:**  
+Can we reach either position?
+
+**NOVA:**  
+Route A is accessible. Route B requires a separate energy source.
+
+**ELIAN:**  
+Then we investigate the first position.
+
+*The team travels through a narrow passage that opens into a vast chamber.*
+
+*At its center is a broken circular platform. Six marks are carved into its surface. A seventh mark sits apart from the others.*
+
+**LYRA:**  
+This isn't an observation platform.
+
+**SERIN:**  
+No. It's a meeting place.
+
+**VAELOR:**  
+A meeting between whom?
+
+**NOVA:**  
+The platform contains traces of multiple independent signatures. At least eight distinct presences used this location.
+
+**ELIAN:**  
+The seven observation positions weren't the only people involved.
+
+**OPERATOR:**  
+What happened here?
+
+**NOVA:**  
+A record is available.
+
+### RECORD — THE FIRST MEETING
+
+**Recorded Witness:**  
+We met after the arrival.
+
+Some of us believed it was a visitor.
+
+Some believed it was a part of the landscape that had become visible.
+
+Some believed it had been waiting.
+
+Others believed the arrival was not the important event.
+
+We did not reach agreement.
+
+We did not need to.
+
+We agreed to preserve the observations and return when more evidence became available.
+
+No one was appointed to decide what the arrival meant.
+
+No one was given ownership of the structure.
+
+No one was authorized to prevent another witness from leaving.
+
+*The record ends.*
+
+**ELIAN:**  
+That is remarkably consistent with the original inheritance charter.
+
+**MARA:**  
+And the departure agreement.
+
+**SERIN:**  
+The same principle appears everywhere. Preserve what happened. Don't force an explanation.
+
+**LYRA:**  
+But somebody eventually stopped following it.
+
+**VAELOR:**  
+And we still haven't identified who.
+
+---
+
+## OBJECTIVE 5 — INVESTIGATE THE BROKEN PLATFORM
+
+*The platform has six damaged sections. Each contains a different record fragment.*
+
+**Gameplay:**
+- Recover the six physical fragments.
+- Restore the original meeting configuration.
+- Defend the platform against the First Witness Sentinel.
+
+### Exploration Dialogue
+
+**NOVA:**  
+The fragments contain no authorization records.
+
+**ELIAN:**  
+Because this was never a command structure.
+
+**LYRA:**  
+Then why would anyone attack it?
+
+**SERIN:**  
+Because it preserves the fact that people disagreed before the later systems claimed everyone had agreed.
+
+*The sixth fragment activates.*
+
+**NOVA:**  
+I have recovered a reference to an individual designation: Witness Zero.
+
+**OPERATOR:**  
+A name?
+
+**NOVA:**  
+A designation. It may describe a position rather than an identity.
+
+**ELIAN:**  
+Does the record explain who held it?
+
+**NOVA:**  
+No. It indicates that Witness Zero was present before the six observation channels were established.
+
+**MARA:**  
+Then that person—or whatever held that position—may have seen the original arrival.
+
+**VAELOR:**  
+And might still be connected to the second signature.
+
+*The broken platform begins to shake.*
+
+**NOVA:**  
+Warning. The structure is activating a defensive response.
+
+---
+
+## BOSS ENCOUNTER — FIRST WITNESS SENTINEL
+
+**Boss Type:** Ancient observation defense construct  
+**Arena:** The Broken Meeting Platform
+
+**Purpose:** Protect the original observation records from forced interpretation or alteration.
+
+### Phase One — Independent Observations
+
+- The Sentinel divides the arena into six observation zones.
+- Each zone displays a different version of the same event.
+- Players must activate the correct independent record markers.
+- Attacking the wrong projection causes the Sentinel to gain temporary resistance.
+
+**First Witness Sentinel:**  
+Observation cannot be combined without consent.
+
+**ELIAN:**  
+It's testing whether we preserve the separate records.
+
+**NOVA:**  
+The projections are all authentic. Do not attempt to select one as the definitive account.
+
+### Phase Two — The Missing Witness
+
+- The Sentinel removes the seventh platform from the active arena.
+- Players must locate three hidden anchors.
+- Each anchor reveals a fragment of the missing witness position.
+- Destroying the anchors restores the seventh platform.
+
+**First Witness Sentinel:**  
+The witness cannot be replaced.
+
+**SERIN:**  
+It isn't trying to stop us from reaching the record. It's warning us not to manufacture the missing identity.
+
+### Phase Three — The Unfinished Event
+
+- The Sentinel projects the two arrival signatures.
+- The arena shifts between two overlapping versions.
+- Players must disable the projection emitters without destroying the original records.
+- The Sentinel becomes vulnerable when both signatures are visible simultaneously.
+
+**First Witness Sentinel:**  
+The arrival was observed.
+
+The arrival was not explained.
+
+The witness was not identified.
+
+The record remains unfinished.
+
+**OPERATOR:**  
+We don't need to invent the answer.
+
+**LYRA:**  
+We need the truth that survived.
+
+*The Operator destroys the Sentinel's final core.*
+
+**NOVA:**  
+Defensive response ended. All original records remain intact.
+
+---
+
+## OBJECTIVE 6 — RECONSTRUCT WITNESS ZERO
+
+*The six fragments align around the seventh mark.*
+
+*A projection appears, showing the same structure before the observation channels existed.*
+
+*A figure stands alone in the empty chamber.*
+
+**Unknown Witness:**  
+I was here before the six positions.
+
+I did not create them.
+
+I did not appoint them.
+
+I did not tell the others what they had seen.
+
+I was asked to describe the arrival.
+
+I refused to give it a name.
+
+**ELIAN:**  
+That voice is different from the previous records.
+
+**NOVA:**  
+The recording predates the structure's six-channel configuration.
+
+**SERIN:**  
+Witness Zero was here first.
+
+**Unknown Witness:**  
+I saw two presences.
+
+I cannot establish whether one followed the other.
+
+I cannot establish whether either came from beyond this world.
+
+I can establish that neither was part of the communities who later built the preservation systems.
+
+**LYRA:**  
+Two presences outside the known communities.
+
+**Unknown Witness:**  
+One remained near the place of arrival.
+
+The other moved beyond observation.
+
+I did not follow.
+
+I was not instructed to follow.
+
+I was not given authority to pursue.
+
+I remained because someone needed to preserve what had actually been seen.
+
+*The projection fades.*
+
+**OPERATOR:**  
+Can we identify either one?
+
+**NOVA:**  
+No. The record contains no names, biological profiles, or confirmed origin.
+
+**ELIAN:**  
+But it establishes that there were two.
+
+**SERIN:**  
+And one moved beyond the observation range.
+
+**VAELOR:**  
+That could be the second signature.
+
+**MARA:**  
+Or something else entirely.
+
+---
+
+## OBJECTIVE 7 — ACTIVATE THE SECOND SIGNATURE ROUTE
+
+*The seventh chamber opens a new route. A distant structure becomes visible beyond the edge of the known landscape.*
+
+**NOVA:**  
+The second signature is responding to the restored observation record.
+
+**OPERATOR:**  
+Is it transmitting?
+
+**NOVA:**  
+Yes. The signal contains no language, but it includes a recognizable sequence.
+
+**ELIAN:**  
+What sequence?
+
+**NOVA:**  
+The same six-channel pattern recorded at the First Witness Structure.
+
+**SERIN:**  
+Then the second presence knows this structure is active.
+
+**LYRA:**  
+Or it has been monitoring it the entire time.
+
+**OPERATOR:**  
+Can we reach it?
+
+**NOVA:**  
+A route is available, but its destination is not mapped.
+
+**ELIAN:**  
+We should not activate it until we know what it does.
+
+**VAELOR:**  
+The record was preserved for future witnesses. We are the witnesses now.
+
+**SERIN:**  
+We can activate the route without claiming what lies beyond it.
+
+**OPERATOR:**  
+Do it.
+
+*The Operator activates the seventh platform.*
+
+*The distant structure illuminates. A path appears, extending into a region where the landscape seems to bend away from the known world.*
+
+**NOVA:**  
+Route established. Destination designation: The Second Presence.
+
+---
+
+## ENDING CINEMATIC — THE ONE WHO MOVED BEYOND
+
+*The team gathers at the edge of the structure.*
+
+**MARA:**  
+We spent generations preserving the account. We never knew whether anyone would find the second route.
+
+**ORIN:**  
+The archive never mentioned it.
+
+**MARA:**  
+The Council did not want people asking what happened before its authority existed.
+
+**ELIAN:**  
+We now have independent evidence of two presences, one of which moved beyond the original observation range.
+
+**LYRA:**  
+But we still don't know what either one was.
+
+**VAELOR:**  
+Or whether they were responsible for anything that happened afterward.
+
+**SERIN:**  
+We must keep that distinction.
+
+**OPERATOR:**  
+We have a destination. That's enough for now.
+
+**NOVA:**  
+One additional discovery.
+
+**OPERATOR:**  
+What?
+
+**NOVA:**  
+The structure's original observation records contain a final entry that was not included in the six chambers.
+
+**ELIAN:**  
+Play it.
+
+*The projection returns. Witness Zero appears again.*
+
+**Witness Zero:**  
+If the second presence ever answers, do not ask it why the world changed.
+
+Ask it what it saw before the world changed.
+
+Because the first question assumes responsibility.
+
+The second asks for evidence.
+
+*The projection ends.*
+
+**SERIN:**  
+That's where we begin.
+
+*The Operator looks toward the distant route.*
+
+**OPERATOR:**  
+Then let's hear what it remembers.
+
+**MISSION COMPLETE.**
+
+---
+
+## REWARDS
+
+- First Witness Structure access.
+- Six independent observation records.
+- Witness Zero testimony.
+- First Meeting record.
+- Two Presence observation confirmed.
+- First Witness Sentinel defeated.
+- New codex entries:
+  - The Six Observations
+  - The First Meeting
+  - Witness Zero
+  - The Two Presences
+  - The Unfinished Event
+- New route unlocked: The Second Presence.
+
+## PERSISTENT CONSEQUENCES
+
+1. The First Witness Structure is restored without assigning it a governing authority.
+2. The six observation channels remain independent.
+3. The seventh witness position is preserved without inventing an identity for its original holder.
+4. The First Arrival is established as an observed event, not an explained cause.
+5. Two distinct presences are confirmed in the original witness record.
+6. One presence remained near the arrival location; the other moved beyond the original observation range.
+7. The First Departure settlements receive the restored records.
+8. The second signature route becomes accessible.
+9. No evidence establishes that either presence caused the Fracture or the original separation.
+
+## NEXT MISSION UNLOCKED
+
+**Mission 195 — The Second Presence**
+
+The Operator follows the second signature beyond the First Witness Structure. For the first time, the investigation moves toward the presence that left the original observation range.
+
+The team must establish whether it was a visitor, an observer, or something the original witnesses never understood.</WritingBlock>

@@ -129306,6 +129306,5434 @@
 ""
 ]
 },
+"A191_001": {
+"speaker": "NOVA",
+"text": "The signal is directly beneath us.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A191_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "How deep?",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A191_003": {
+"speaker": "NOVA",
+"text": "My instruments cannot establish a reliable depth. The structure is registering as both below the surface and outside the surrounding space.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"A191_004": {
+"speaker": "LYRA",
+"text": "Another overlapping environment?",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A191_005": {
+"speaker": "SERIN",
+"text": "Possibly. But this one predates the records that describe those changes.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A191_006": {
+"speaker": "VAELOR",
+"text": "Then we should not assume our usual instruments can interpret it.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"A191_007": {
+"speaker": "FIRST RESPONSE",
+"text": "You have reached a place that was not built for the people who later found it.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A191_008": {
+"speaker": "PLAYER",
+"text": "Who built it?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_009": {
+"speaker": "FIRST RESPONSE",
+"text": "That question has no surviving answer.",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"A191_010": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What does survive?",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A191_011": {
+"speaker": "FIRST RESPONSE",
+"text": "A relationship between what existed and what became.",
+"dur": 3.3,
+"variants": [
+""
+]
+},
+"A191_012": {
+"speaker": "NOVA",
+"text": "I'm detecting an active passage.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A191_013": {
+"speaker": "PLAYER",
+"text": "Let's find out what's below.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_014": {
+"speaker": "LYRA",
+"text": "This isn't a conventional underground facility.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A191_015": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The geometry is older than the Unrecorded Origin.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"A191_016": {
+"speaker": "NOVA",
+"text": "I'm detecting no construction signatures matching any known civilization.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A191_017": {
+"speaker": "VAELOR",
+"text": "Could it be natural?",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A191_018": {
+"speaker": "NOVA",
+"text": "The structure contains repeated intentional patterns. But I cannot identify their creator.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A191_019": {
+"speaker": "SERIN",
+"text": "Then we record what we can prove. Nothing more.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A191_020": {
+"speaker": "PLAYER",
+"text": "How large is this place?",
+"dur": 1.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_021": {
+"speaker": "NOVA",
+"text": "I cannot establish its boundaries.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A191_022": {
+"speaker": "FIRST RESPONSE",
+"text": "The place does not end where your instruments stop measuring.",
+"dur": 3.3,
+"variants": [
+""
+]
+},
+"A191_023": {
+"speaker": "RECORDED VOICE",
+"text": "Before the places were named, they were not without distinction.",
+"dur": 4.02,
+"variants": [
+""
+]
+},
+"A191_024": {
+"speaker": "RECORDED VOICE",
+"text": "The waters had their own movement.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A191_025": {
+"speaker": "RECORDED VOICE",
+"text": "The ground held its own forms.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A191_026": {
+"speaker": "RECORDED VOICE",
+"text": "The living occupied places suited to their existence.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A191_027": {
+"speaker": "RECORDED VOICE",
+"text": "We did not call these places one world.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A191_028": {
+"speaker": "RECORDED VOICE",
+"text": "We did not call them separate worlds.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A191_029": {
+"speaker": "RECORDED VOICE",
+"text": "We had not yet needed those words.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A191_030": {
+"speaker": "LYRA",
+"text": "This describes a world before the categories we use now.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"A191_031": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Not necessarily a world without boundaries. A world without our later definitions.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"A191_032": {
+"speaker": "RECORDED VOICE",
+"text": "We moved between places without requiring every passage to remain open.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"A191_033": {
+"speaker": "RECORDED VOICE",
+"text": "Some crossings were shared.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A191_034": {
+"speaker": "RECORDED VOICE",
+"text": "Some were private.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A191_035": {
+"speaker": "RECORDED VOICE",
+"text": "Some were never intended for us.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A191_036": {
+"speaker": "RECORDED VOICE",
+"text": "We learned that a connection was not ownership.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A191_037": {
+"speaker": "VAELOR",
+"text": "That principle appears in every original agreement we've recovered.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"A191_038": {
+"speaker": "SERIN",
+"text": "It may be older than the agreements themselves.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A191_039": {
+"speaker": "RECORDED VOICE",
+"text": "There were things we did not understand.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A191_040": {
+"speaker": "RECORDED VOICE",
+"text": "We did not make them false by failing to understand them.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A191_041": {
+"speaker": "RECORDED VOICE",
+"text": "We did not make them ours by discovering them.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A191_042": {
+"speaker": "RECORDED VOICE",
+"text": "We recorded what we could observe.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A191_043": {
+"speaker": "RECORDED VOICE",
+"text": "We left the rest unresolved.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A191_044": {
+"speaker": "PLAYER",
+"text": "Who made these records?",
+"dur": 1.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_045": {
+"speaker": "NOVA",
+"text": "The recordings contain no personal identifiers.",
+"dur": 3.2,
+"variants": [
+""
+]
+},
+"A191_046": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But they were made by someone who understood the difference between discovering something and claiming it.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"A191_047": {
+"speaker": "NOVA",
+"text": "I'm detecting a biological pattern.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A191_048": {
+"speaker": "LYRA",
+"text": "An organism?",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A191_049": {
+"speaker": "NOVA",
+"text": "I cannot classify it. It has no stable biological signature.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A191_050": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Could it be a recording?",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A191_051": {
+"speaker": "NOVA",
+"text": "No. It is responding to our presence.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A191_052": {
+"speaker": "PRESENCE",
+"text": "You have come from the world that learned to divide itself.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A191_053": {
+"speaker": "PLAYER",
+"text": "Are you the one who existed before the world?",
+"dur": 2.91,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_054": {
+"speaker": "PRESENCE",
+"text": "No.",
+"dur": 0.95,
+"variants": [
+""
+]
+},
+"A191_055": {
+"speaker": "PLAYER",
+"text": "Then what are you?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_056": {
+"speaker": "PRESENCE",
+"text": "A witness to what existed before your world became what you recognize.",
+"dur": 3.92,
+"variants": [
+""
+]
+},
+"A191_057": {
+"speaker": "SERIN",
+"text": "Were you here before the first inhabitants?",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A191_058": {
+"speaker": "PRESENCE",
+"text": "Before their oldest records.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A191_059": {
+"speaker": "VAELOR",
+"text": "Did you create this place?",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A191_060": {
+"speaker": "PRESENCE",
+"text": "You are asking about creation as though everything must have a beginning that belongs to someone.",
+"dur": 4.92,
+"variants": [
+""
+]
+},
+"A191_061": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then explain what happened.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A191_062": {
+"speaker": "PRESENCE",
+"text": "I can show you what was observed. I cannot provide an account that no one preserved.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A191_063": {
+"speaker": "NOVA",
+"text": "I'm detecting similarities to the Unfinished World.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A191_064": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But the structure is older.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A191_065": {
+"speaker": "PRESENCE",
+"text": "What you call the world was not one place joined by roads. It was a collection of relationships that could be experienced in different ways.",
+"dur": 7.51,
+"variants": [
+""
+]
+},
+"A191_066": {
+"speaker": "LYRA",
+"text": "This is the instability.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A191_067": {
+"speaker": "SERIN",
+"text": "But there are no researchers here.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A191_068": {
+"speaker": "PRESENCE",
+"text": "The change was not first witnessed by the people who later recorded it.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A191_069": {
+"speaker": "PLAYER",
+"text": "What caused it?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_070": {
+"speaker": "PRESENCE",
+"text": "The records do not establish a cause.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A191_071": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Did you observe anything entering the structure?",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A191_072": {
+"speaker": "PRESENCE",
+"text": "I observed a change. I did not establish an arrival.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A191_073": {
+"speaker": "VAELOR",
+"text": "The first separation.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A191_074": {
+"speaker": "PRESENCE",
+"text": "A decision made by those who feared losing the people they were responsible for protecting.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A191_075": {
+"speaker": "SERIN",
+"text": "Was it necessary?",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A191_076": {
+"speaker": "PRESENCE",
+"text": "The decision was made with incomplete evidence. Its purpose was protection. Its duration was supposed to remain limited.",
+"dur": 6.66,
+"variants": [
+""
+]
+},
+"A191_077": {
+"speaker": "PLAYER",
+"text": "And the permanent separation?",
+"dur": 2.05,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_078": {
+"speaker": "PRESENCE",
+"text": "That came later.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A191_079": {
+"speaker": "FIRST FIGURE",
+"text": "We cannot establish whether the change originated inside the connected structure.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"A191_080": {
+"speaker": "SECOND FIGURE",
+"text": "Then we must preserve that uncertainty.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A191_081": {
+"speaker": "FIRST FIGURE",
+"text": "If the change is external, our current protections may be insufficient.",
+"dur": 4.38,
+"variants": [
+""
+]
+},
+"A191_082": {
+"speaker": "SECOND FIGURE",
+"text": "If it is internal, blaming something beyond the structure may prevent us from understanding our own actions.",
+"dur": 7.44,
+"variants": [
+""
+]
+},
+"A191_083": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They were considering both possibilities.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A191_084": {
+"speaker": "LYRA",
+"text": "Neither was established.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A191_085": {
+"speaker": "VAELOR",
+"text": "And yet later authorities treated one explanation as settled.",
+"dur": 4.51,
+"variants": [
+""
+]
+},
+"A191_086": {
+"speaker": "SERIN",
+"text": "We still need to know who changed the record.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A191_087": {
+"speaker": "WITNESS ONE",
+"text": "We have observed changes that our instruments cannot explain.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A191_088": {
+"speaker": "WITNESS TWO",
+"text": "We have identified no confirmed external cause.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A191_089": {
+"speaker": "WITNESS ONE",
+"text": "We have identified no confirmed internal cause.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A191_090": {
+"speaker": "WITNESS TWO",
+"text": "Then we must preserve both possibilities.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A191_091": {
+"speaker": "WITNESS ONE",
+"text": "Agreed. No permanent action should be justified by an explanation we have not established.",
+"dur": 5.66,
+"variants": [
+""
+]
+},
+"A191_092": {
+"speaker": "WITNESS TWO",
+"text": "Record the uncertainty.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A191_093": {
+"speaker": "WITNESS ONE",
+"text": "And preserve the right to revisit it.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A191_094": {
+"speaker": "PLAYER",
+"text": "Someone removed this from the later archives.",
+"dur": 2.95,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_095": {
+"speaker": "NOVA",
+"text": "Correct. The original witness record was deliberately excluded from the official interpretation sequence.",
+"dur": 6.42,
+"variants": [
+""
+]
+},
+"A191_096": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That omission matters. It means the researchers knew the cause was unresolved.",
+"dur": 5.17,
+"variants": [
+""
+]
+},
+"A191_097": {
+"speaker": "NOVA",
+"text": "The record is triggering an automated defense response.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A191_098": {
+"speaker": "PRESENCE",
+"text": "The chamber has been instructed to preserve the unfinished record.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A191_099": {
+"speaker": "PLAYER",
+"text": "Then why is it attacking us?",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_100": {
+"speaker": "PRESENCE",
+"text": "It cannot distinguish preservation from exclusion.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A191_101": {
+"speaker": "FIRST ASSUMPTION",
+"text": "Uncertainty cannot be preserved.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A191_102": {
+"speaker": "PLAYER",
+"text": "Then you were never protecting the truth.",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_103": {
+"speaker": "FIRST ASSUMPTION",
+"text": "One cause. One explanation. One outcome.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A191_104": {
+"speaker": "SERIN",
+"text": "It is repeating the same mistake as the Interpreter.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A191_105": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Those aren't authentic memories. They're reconstructions based on incomplete records.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A191_106": {
+"speaker": "PLAYER",
+"text": "Then break them!",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_107": {
+"speaker": "PLAYER",
+"text": "Was External Reference 01 here before the first separation?",
+"dur": 4.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_108": {
+"speaker": "PRESENCE",
+"text": "The designation did not exist then.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A191_109": {
+"speaker": "PLAYER",
+"text": "Was the source here?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_110": {
+"speaker": "PRESENCE",
+"text": "I cannot identify the source.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A191_111": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Did you receive the second transmission?",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A191_112": {
+"speaker": "PRESENCE",
+"text": "I observed a request for memory.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A191_113": {
+"speaker": "LYRA",
+"text": "Was it sent by the same source as the first warning?",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A191_114": {
+"speaker": "PRESENCE",
+"text": "The records do not establish that.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A191_115": {
+"speaker": "VAELOR",
+"text": "Then the two transmissions may have come from different sources.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A191_116": {
+"speaker": "PRESENCE",
+"text": "They may have.",
+"dur": 1.3,
+"variants": [
+""
+]
+},
+"A191_117": {
+"speaker": "SERIN",
+"text": "Can you tell us what existed before the first transformation?",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A191_118": {
+"speaker": "PRESENCE",
+"text": "I can tell you what the oldest preserved records show.",
+"dur": 3.04,
+"variants": [
+""
+]
+},
+"A191_119": {
+"speaker": "PLAYER",
+"text": "Show us.",
+"dur": 1.11,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_120": {
+"speaker": "RECORDED VOICE",
+"text": "We found a place that had not been named.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A191_121": {
+"speaker": "RECORDED VOICE",
+"text": "We found evidence that others had been there before us.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A191_122": {
+"speaker": "RECORDED VOICE",
+"text": "We found structures that did not belong to our communities.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A191_123": {
+"speaker": "RECORDED VOICE",
+"text": "We found records that did not identify their authors.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A191_124": {
+"speaker": "RECORDED VOICE",
+"text": "We could not determine whether the place had been made, inherited, or discovered.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A191_125": {
+"speaker": "RECORDED VOICE",
+"text": "We agreed not to claim what we could not explain.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A191_126": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That is the oldest surviving account.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A191_127": {
+"speaker": "LYRA",
+"text": "And it still doesn't tell us who was here first.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A191_128": {
+"speaker": "PRESENCE",
+"text": "Correct.",
+"dur": 1.04,
+"variants": [
+""
+]
+},
+"A191_129": {
+"speaker": "PLAYER",
+"text": "Then why preserve it?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_130": {
+"speaker": "PRESENCE",
+"text": "Because the first error was not failing to understand.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A191_131": {
+"speaker": "PRESENCE",
+"text": "It was believing that understanding was required before something could be respected.",
+"dur": 4.47,
+"variants": [
+""
+]
+},
+"A191_132": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We have confirmation that the instability was observed before the original researchers documented it.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"A191_133": {
+"speaker": "LYRA",
+"text": "But we still have no confirmed cause.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A191_134": {
+"speaker": "VAELOR",
+"text": "And no evidence that External Reference 01 was responsible for the original change.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"A191_135": {
+"speaker": "SERIN",
+"text": "We must keep those questions separate. Otherwise, we will create another false history.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"A191_136": {
+"speaker": "PLAYER",
+"text": "What about the Presence?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_137": {
+"speaker": "NOVA",
+"text": "It has offered access to another preserved record. The location is identified as the First Inheritance Archive.",
+"dur": 7.21,
+"variants": [
+""
+]
+},
+"A191_138": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Inheritance?",
+"dur": 1.29,
+"variants": [
+""
+]
+},
+"A191_139": {
+"speaker": "PRESENCE",
+"text": "Some things are not created by the people who discover them.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A191_140": {
+"speaker": "PRESENCE",
+"text": "Some things are not owned by the people who preserve them.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A191_141": {
+"speaker": "PRESENCE",
+"text": "Some things are passed forward without being understood.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"A191_142": {
+"speaker": "PLAYER",
+"text": "What was inherited?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A191_143": {
+"speaker": "PRESENCE",
+"text": "That is what remains to be discovered.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"A191_144": {
+"speaker": "NOVA",
+"text": "Coordinates acquired. The First Inheritance Archive is accessible.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A191_145": {
+"speaker": "SERIN",
+"text": "We have reached the beginning of the oldest records.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A191_146": {
+"speaker": "VAELOR",
+"text": "And discovered that even those records begin in the middle of a much older story.",
+"dur": 5.15,
+"variants": [
+""
+]
+},
+"A191_147": {
+"speaker": "PLAYER",
+"text": "Then let's find out what was inherited.",
+"dur": 2.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_001": {
+"speaker": "NOVA",
+"text": "I've identified the destination. This structure contains more historical data than every archive we've recovered combined.",
+"dur": 7.94,
+"variants": [
+""
+]
+},
+"A192_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "How much more?",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"A192_003": {
+"speaker": "NOVA",
+"text": "I cannot quantify it. The archive is storing information in formats that predate our known recording systems.",
+"dur": 6.79,
+"variants": [
+""
+]
+},
+"A192_004": {
+"speaker": "LYRA",
+"text": "Can we access it?",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A192_005": {
+"speaker": "NOVA",
+"text": "Not without an authorized connection.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A192_006": {
+"speaker": "VAELOR",
+"text": "Who has authorization?",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A192_007": {
+"speaker": "FIRST RESPONSE",
+"text": "Those who inherited the archive.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A192_008": {
+"speaker": "PLAYER",
+"text": "Where are they?",
+"dur": 1.43,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_009": {
+"speaker": "FIRST RESPONSE",
+"text": "Some remained. Some departed. Some refused to inherit.",
+"dur": 3.81,
+"variants": [
+""
+]
+},
+"A192_010": {
+"speaker": "SERIN",
+"text": "Then we will need to speak with them.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A192_011": {
+"speaker": "UNKNOWN VOICE",
+"text": "You have brought the questions of the later world into a place that remembers the earlier one.",
+"dur": 5.95,
+"variants": [
+""
+]
+},
+"A192_012": {
+"speaker": "PLAYER",
+"text": "We came to learn what happened.",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_013": {
+"speaker": "UNKNOWN VOICE",
+"text": "Then you must first understand what was left unfinished.",
+"dur": 4.41,
+"variants": [
+""
+]
+},
+"A192_014": {
+"speaker": "MAN",
+"text": "You are not from the earlier communities.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A192_015": {
+"speaker": "PLAYER",
+"text": "No. I'm looking for the people who inherited this archive.",
+"dur": 3.57,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_016": {
+"speaker": "MAN",
+"text": "My name is Orin Thale. I am one of the remaining record custodians.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A192_017": {
+"speaker": "DR. ELIAN VOSS",
+"text": "How many custodians remain?",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A192_018": {
+"speaker": "ORIN",
+"text": "Eleven in this district. There are others elsewhere, but we no longer act as one organization.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"A192_019": {
+"speaker": "LYRA",
+"text": "Why not?",
+"dur": 1.29,
+"variants": [
+""
+]
+},
+"A192_020": {
+"speaker": "ORIN",
+"text": "Because inheritance was never supposed to mean obedience.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A192_021": {
+"speaker": "PLAYER",
+"text": "What does that mean?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_022": {
+"speaker": "ORIN",
+"text": "Our ancestors were entrusted with records they did not create. Some believed that meant they had to preserve everything exactly as it was. Others believed they should be free to leave the archive behind.",
+"dur": 13.06,
+"variants": [
+""
+]
+},
+"A192_023": {
+"speaker": "SERIN",
+"text": "And who was right?",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A192_024": {
+"speaker": "ORIN",
+"text": "Both had a right to choose.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A192_025": {
+"speaker": "RECORDED VOICE",
+"text": "The records shall be preserved for those who come after us.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A192_026": {
+"speaker": "RECORDED VOICE",
+"text": "No record shall be altered to produce a preferred conclusion.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A192_027": {
+"speaker": "RECORDED VOICE",
+"text": "No disagreement shall be removed merely because it complicates the account.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"A192_028": {
+"speaker": "RECORDED VOICE",
+"text": "Those entrusted with the records shall retain the right to interpret, question, and decline responsibility.",
+"dur": 6.53,
+"variants": [
+""
+]
+},
+"A192_029": {
+"speaker": "RECORDED VOICE",
+"text": "No custodian shall be compelled to inherit an obligation they did not accept.",
+"dur": 5.3,
+"variants": [
+""
+]
+},
+"A192_030": {
+"speaker": "RECORDED VOICE",
+"text": "Those who choose to leave may do so.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A192_031": {
+"speaker": "RECORDED VOICE",
+"text": "The records shall not be used to claim ownership over those who depart.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A192_032": {
+"speaker": "RECORDED VOICE",
+"text": "The archive shall remain available to future generations without demanding that they repeat the decisions of the past.",
+"dur": 7.43,
+"variants": [
+""
+]
+},
+"A192_033": {
+"speaker": "DR. ELIAN VOSS",
+"text": "This is not a governing document.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A192_034": {
+"speaker": "VAELOR",
+"text": "It's a preservation agreement.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A192_035": {
+"speaker": "LYRA",
+"text": "And it explicitly protects the right not to inherit responsibility.",
+"dur": 4.02,
+"variants": [
+""
+]
+},
+"A192_036": {
+"speaker": "SERIN",
+"text": "That distinction matters. The original researchers may have inherited records, but they did not inherit unlimited authority.",
+"dur": 7.43,
+"variants": [
+""
+]
+},
+"A192_037": {
+"speaker": "ORIN",
+"text": "Our ancestors understood that. The later custodians did not always agree.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A192_038": {
+"speaker": "PLAYER",
+"text": "There's nothing here.",
+"dur": 1.41,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_039": {
+"speaker": "ORIN",
+"text": "There is something here. It is the absence our ancestors chose to preserve.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A192_040": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Why would they leave an empty chamber?",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A192_041": {
+"speaker": "ORIN",
+"text": "Because they knew someone would eventually try to fill it with an answer.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A192_042": {
+"speaker": "SERIN",
+"text": "And they wanted the next generation to have the freedom to decide whether an answer belonged there at all.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"A192_043": {
+"speaker": "MESSAGE",
+"text": "Do not inherit what you have not agreed to carry.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A192_044": {
+"speaker": "LYRA",
+"text": "These records are different from the others. They're personal.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A192_045": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They describe ordinary lives. Families, work, travel, disagreements.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A192_046": {
+"speaker": "PLAYER",
+"text": "Who were they?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_047": {
+"speaker": "ORIN",
+"text": "The first inheritors. Their ancestors discovered the archive already containing the older records.",
+"dur": 6.36,
+"variants": [
+""
+]
+},
+"A192_048": {
+"speaker": "SERIN",
+"text": "So even they were not the original authors.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A192_049": {
+"speaker": "ORIN",
+"text": "Correct. They found a place that had been left behind. They decided to preserve it.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"A192_050": {
+"speaker": "PLAYER",
+"text": "Did they know who left it?",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_051": {
+"speaker": "ORIN",
+"text": "They searched for generations. They found no complete answer.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A192_052": {
+"speaker": "VAELOR",
+"text": "Then why did they continue?",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A192_053": {
+"speaker": "ORIN",
+"text": "Because preserving something does not require knowing who made it.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A192_054": {
+"speaker": "FIRST INHERITOR",
+"text": "We have found records older than our oldest living ancestors.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A192_055": {
+"speaker": "FIRST INHERITOR",
+"text": "We do not know who made them.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A192_056": {
+"speaker": "FIRST INHERITOR",
+"text": "We do not know why they were left.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A192_057": {
+"speaker": "FIRST INHERITOR",
+"text": "We have decided to preserve them, not because they belong to us, but because someone may need them later.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"A192_058": {
+"speaker": "FIRST INHERITOR",
+"text": "We will not claim to understand what we have inherited.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A192_059": {
+"speaker": "FIRST INHERITOR",
+"text": "We will not force our children to become its guardians.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A192_060": {
+"speaker": "FIRST INHERITOR",
+"text": "If they choose to continue, they may.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A192_061": {
+"speaker": "FIRST INHERITOR",
+"text": "If they choose to leave, they may.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A192_062": {
+"speaker": "FIRST INHERITOR",
+"text": "The records must survive without becoming a burden placed upon the living.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A192_063": {
+"speaker": "ORIN",
+"text": "That was the promise our families inherited.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A192_064": {
+"speaker": "NOVA",
+"text": "I have identified a discontinuity.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A192_065": {
+"speaker": "PLAYER",
+"text": "Explain.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_066": {
+"speaker": "NOVA",
+"text": "The archive records show an uninterrupted sequence of voluntary custodianship until a specific generation. After that point, the system begins treating custody as mandatory.",
+"dur": 11.84,
+"variants": [
+""
+]
+},
+"A192_067": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Who changed it?",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A192_068": {
+"speaker": "NOVA",
+"text": "The record attributes the change to a group called the Inheritance Council.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A192_069": {
+"speaker": "ORIN",
+"text": "They were not part of the original agreement.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A192_070": {
+"speaker": "SERIN",
+"text": "What did they do?",
+"dur": 1.43,
+"variants": [
+""
+]
+},
+"A192_071": {
+"speaker": "ORIN",
+"text": "They believed the archive was too important to leave in the hands of people who might abandon it.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A192_072": {
+"speaker": "VAELOR",
+"text": "So they made departure impossible.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A192_073": {
+"speaker": "ORIN",
+"text": "Yes. They converted a voluntary responsibility into an inherited obligation.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"A192_074": {
+"speaker": "LYRA",
+"text": "Did everyone accept that?",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A192_075": {
+"speaker": "ORIN",
+"text": "No. Some families left. Others stayed because they believed the archive would be destroyed if they abandoned it.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A192_076": {
+"speaker": "PLAYER",
+"text": "Where did the Council go?",
+"dur": 1.95,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_077": {
+"speaker": "ORIN",
+"text": "They withdrew into the upper archive. They sealed themselves away and continued issuing custody instructions.",
+"dur": 7.05,
+"variants": [
+""
+]
+},
+"A192_078": {
+"speaker": "NOVA",
+"text": "I'm detecting an active authority signal from the upper archive.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A192_079": {
+"speaker": "PLAYER",
+"text": "Then we go there.",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_080": {
+"speaker": "COUNCIL SPEAKER",
+"text": "You have no authority to enter this chamber.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A192_081": {
+"speaker": "PLAYER",
+"text": "We recovered the original inheritance charter.",
+"dur": 3.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_082": {
+"speaker": "COUNCIL SPEAKER",
+"text": "The charter is incomplete. Our responsibility is to protect the archive.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"A192_083": {
+"speaker": "SERIN",
+"text": "The charter explicitly protects the right to decline responsibility.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A192_084": {
+"speaker": "COUNCIL SPEAKER",
+"text": "That right was dangerous. Without continuity, the archive could have been lost.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A192_085": {
+"speaker": "DR. ELIAN VOSS",
+"text": "You cannot preserve records by forcing people to remain their custodians.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"A192_086": {
+"speaker": "COUNCIL SPEAKER",
+"text": "We prevented the archive from disappearing.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A192_087": {
+"speaker": "PLAYER",
+"text": "And how many people were prevented from leaving?",
+"dur": 2.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_088": {
+"speaker": "COUNCIL SPEAKER",
+"text": "We believed the preservation of the past justified the sacrifice.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"A192_089": {
+"speaker": "VAELOR",
+"text": "The people whose lives you controlled never agreed to that sacrifice.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A192_090": {
+"speaker": "COUNCIL SPEAKER",
+"text": "The archive contains information that could change the fate of every world. It cannot be left unattended.",
+"dur": 7.39,
+"variants": [
+""
+]
+},
+"A192_091": {
+"speaker": "PLAYER",
+"text": "Then protect the information. Not your authority.",
+"dur": 3.38,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_092": {
+"speaker": "LEGACY EXECUTOR",
+"text": "An empty inheritance is an unfinished obligation.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A192_093": {
+"speaker": "PLAYER",
+"text": "An empty space is not yours to fill.",
+"dur": 2.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_094": {
+"speaker": "LEGACY EXECUTOR",
+"text": "The inheritance must continue.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A192_095": {
+"speaker": "PLAYER",
+"text": "Not without consent.",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_096": {
+"speaker": "ORIN",
+"text": "It is using the residents as protection!",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A192_097": {
+"speaker": "SERIN",
+"text": "Break the relays. Keep the people out of its system!",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A192_098": {
+"speaker": "COUNCIL SPEAKER",
+"text": "You have defeated the Executor.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A192_099": {
+"speaker": "PLAYER",
+"text": "You built it to enforce an obligation that never existed.",
+"dur": 4.04,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_100": {
+"speaker": "COUNCIL SPEAKER",
+"text": "We believed the archive would disappear.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A192_101": {
+"speaker": "ORIN",
+"text": "Then you should have asked the people to help preserve it.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A192_102": {
+"speaker": "COUNCIL SPEAKER",
+"text": "Some would have refused.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A192_103": {
+"speaker": "SERIN",
+"text": "That is their right.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A192_104": {
+"speaker": "FIRST INHERITOR",
+"text": "The archive will be preserved.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A192_105": {
+"speaker": "SECOND INHERITOR",
+"text": "Custodians may volunteer to maintain it.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A192_106": {
+"speaker": "THIRD INHERITOR",
+"text": "Those who decline shall not be punished or deprived of their homes.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A192_107": {
+"speaker": "FIRST INHERITOR",
+"text": "No custodian may claim ownership over the records.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A192_108": {
+"speaker": "SECOND INHERITOR",
+"text": "No generation may force the next to inherit responsibility.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A192_109": {
+"speaker": "THIRD INHERITOR",
+"text": "The archive shall remain available to those who seek its knowledge.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A192_110": {
+"speaker": "FIRST INHERITOR",
+"text": "And the empty chamber shall remain empty until those who come after us decide otherwise.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"A192_111": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The Council's entire authority was built on a false interpretation of the inheritance agreement.",
+"dur": 6.6,
+"variants": [
+""
+]
+},
+"A192_112": {
+"speaker": "LYRA",
+"text": "They treated preservation as a permanent obligation.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A192_113": {
+"speaker": "VAELOR",
+"text": "And then used that obligation to control the people who maintained it.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A192_114": {
+"speaker": "PLAYER",
+"text": "What about the missing generation?",
+"dur": 2.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_115": {
+"speaker": "NOVA",
+"text": "I have found their departure records.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A192_116": {
+"speaker": "ORIN",
+"text": "Where did they go?",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A192_117": {
+"speaker": "NOVA",
+"text": "The records indicate they left the archive and traveled to a separate structure. Designation: The First Departure Site.",
+"dur": 7.43,
+"variants": [
+""
+]
+},
+"A192_118": {
+"speaker": "SERIN",
+"text": "They may have preserved the information the Council refused to release.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A192_119": {
+"speaker": "ORIN",
+"text": "Then we should find them.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A192_120": {
+"speaker": "ORIN",
+"text": "For generations, our families believed they had to remain here.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"A192_121": {
+"speaker": "PLAYER",
+"text": "Now they can decide.",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_122": {
+"speaker": "ORIN",
+"text": "Some will stay. Some will leave. Some may return.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A192_123": {
+"speaker": "LYRA",
+"text": "That was the original agreement.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A192_124": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The records are safe. The archive no longer needs a permanent ruling authority.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A192_125": {
+"speaker": "SERIN",
+"text": "It needs people who choose to care for it.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A192_126": {
+"speaker": "COUNCIL SPEAKER",
+"text": "I will surrender my authority and submit my actions for independent review.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"A192_127": {
+"speaker": "VAELOR",
+"text": "That is a beginning. It does not erase what happened.",
+"dur": 3.65,
+"variants": [
+""
+]
+},
+"A192_128": {
+"speaker": "COUNCIL SPEAKER",
+"text": "I understand.",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A192_129": {
+"speaker": "PLAYER",
+"text": "Leave it empty.",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_130": {
+"speaker": "ORIN",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A192_131": {
+"speaker": "PLAYER",
+"text": "Because the next people should decide what belongs there.",
+"dur": 3.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_132": {
+"speaker": "NOVA",
+"text": "The First Departure Site is transmitting a signal.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A192_133": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The missing generation?",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A192_134": {
+"speaker": "NOVA",
+"text": "Possibly. The signal contains a message.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"A192_135": {
+"speaker": "RECORDED VOICE",
+"text": "We did not abandon the archive.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A192_136": {
+"speaker": "RECORDED VOICE",
+"text": "We left because preserving something should never require surrendering the right to live.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A192_137": {
+"speaker": "RECORDED VOICE",
+"text": "We carried the records that could not remain here.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A192_138": {
+"speaker": "RECORDED VOICE",
+"text": "If you have found this message, follow the path beyond the inheritance.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A192_139": {
+"speaker": "PLAYER",
+"text": "Set a course.",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A192_140": {
+"speaker": "NOVA",
+"text": "Coordinates acquired. Destination: First Departure Site.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A193_001": {
+"speaker": "NOVA",
+"text": "I've located the route described in the missing generation's message.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A193_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That's not a route. It's a departure record.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A193_003": {
+"speaker": "LYRA",
+"text": "Look at the lights. They're moving away from the archive.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A193_004": {
+"speaker": "SERIN",
+"text": "Not all of them. Some are coming back.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A193_005": {
+"speaker": "VAELOR",
+"text": "Then this place was never intended to be a one-way journey.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A193_006": {
+"speaker": "PLAYER",
+"text": "What exactly did they carry out of the archive?",
+"dur": 3.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_007": {
+"speaker": "NOVA",
+"text": "The transmission does not specify. However, the energy signatures match several records that were deliberately excluded from the inheritance collection.",
+"dur": 9.09,
+"variants": [
+""
+]
+},
+"A193_008": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They didn't steal the records.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A193_009": {
+"speaker": "ORIN",
+"text": "No. They were told they could leave with them.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A193_010": {
+"speaker": "ORIN",
+"text": "I was too young to understand why the departure happened. The Council told us those people had abandoned their responsibility.",
+"dur": 7.98,
+"variants": [
+""
+]
+},
+"A193_011": {
+"speaker": "LYRA",
+"text": "But the original charter gave them the right to leave.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A193_012": {
+"speaker": "ORIN",
+"text": "Yes. And the Council eventually stopped teaching that part.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A193_013": {
+"speaker": "NOVA",
+"text": "I'm detecting living signatures.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A193_014": {
+"speaker": "DR. ELIAN VOSS",
+"text": "How many?",
+"dur": 1.07,
+"variants": [
+""
+]
+},
+"A193_015": {
+"speaker": "NOVA",
+"text": "I cannot establish a reliable count. The site contains records from multiple generations, and several signatures appear to have continued beyond the expected lifespan of their original owners.",
+"dur": 12.46,
+"variants": [
+""
+]
+},
+"A193_016": {
+"speaker": "SERIN",
+"text": "Then someone is still here.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A193_017": {
+"speaker": "PLAYER",
+"text": "Let's find them.",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_018": {
+"speaker": "NOVA",
+"text": "The pathways are responding to individual signatures. They aren't testing authority.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A193_019": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They're checking whether someone actually intends to travel.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A193_020": {
+"speaker": "LYRA",
+"text": "A path that opens because you choose it. Not because someone orders you onto it.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A193_021": {
+"speaker": "VAELOR",
+"text": "That sounds like a small distinction until someone decides the choice no longer matters.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"A193_022": {
+"speaker": "NOVA",
+"text": "Hostile signatures approaching. They're attempting to lock the departure markers.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"A193_023": {
+"speaker": "PLAYER",
+"text": "Keep them away from the controls.",
+"dur": 2.29,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_024": {
+"speaker": "NOVA",
+"text": "Route restored. The site recognizes the original departure permissions.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A193_025": {
+"speaker": "ORIN",
+"text": "They wanted to make sure people could leave without asking the Council.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A193_026": {
+"speaker": "SERIN",
+"text": "And return without being treated as though they had betrayed it.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A193_027": {
+"speaker": "NOVA",
+"text": "Seven independent records are available. Their contents do not match the archive's official departure summary.",
+"dur": 6.83,
+"variants": [
+""
+]
+},
+"A193_028": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Let's hear them in their original order.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A193_029": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We were not expelled. We were not defeated. We were not removed by force.",
+"dur": 4.72,
+"variants": [
+""
+]
+},
+"A193_030": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We chose to leave because the archive had become a place where preserving the past mattered more than living in the present.",
+"dur": 7.05,
+"variants": [
+""
+]
+},
+"A193_031": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We were told that leaving meant abandoning the people who remained.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A193_032": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "That was not the agreement.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A193_033": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We left the door open.",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A193_034": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Some of us expected to return after a season. Others believed they would never return. Neither decision required permission from those who stayed.",
+"dur": 8.75,
+"variants": [
+""
+]
+},
+"A193_035": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We did not ask the archive to forget us.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A193_036": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We asked it not to own us.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A193_037": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We carried testimony that could not be safely preserved under the Council's interpretation.",
+"dur": 5.62,
+"variants": [
+""
+]
+},
+"A193_038": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Not because the archive was incapable of holding it.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A193_039": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Because the Council had begun deciding which memories were acceptable to inherit.",
+"dur": 5.13,
+"variants": [
+""
+]
+},
+"A193_040": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We took the records so that disagreement would survive.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A193_041": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Our children were not born into a duty.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A193_042": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "They were born into a community.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A193_043": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "They could learn our history. They could reject our decisions. They could build something entirely different.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"A193_044": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We would not make them custodians simply because we had been.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A193_045": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We established settlements along the departure paths.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A193_046": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Some chose permanent distance. Some maintained communication. Some divided into smaller communities.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"A193_047": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We did not share one future, and we did not need to.",
+"dur": 3.8,
+"variants": [
+""
+]
+},
+"A193_048": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "There was another reason we left.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A193_049": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "A record existed that the Council refused to preserve alongside the others.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"A193_050": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "It described an event that occurred after the first separation of the communities but before the Council's authority was established.",
+"dur": 7.64,
+"variants": [
+""
+]
+},
+"A193_051": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We could not determine who had created it.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A193_052": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We could not determine whether it was a warning or a recollection.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A193_053": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We preserved it without deciding what it meant.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A193_054": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "If you are hearing this, then the archive has survived.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A193_055": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "That matters.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A193_056": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "But survival is not the same as success.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A193_057": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Do not rebuild the Council in another place. Do not turn our departure into a new institution. Do not make our choice mandatory for anyone else.",
+"dur": 8.24,
+"variants": [
+""
+]
+},
+"A193_058": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "We left because we wanted to live.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A193_059": {
+"speaker": "RECORDED CUSTODIAN",
+"text": "Let that be enough.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A193_060": {
+"speaker": "LYRA",
+"text": "They weren't trying to destroy the archive.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A193_061": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They were trying to protect something the archive had stopped protecting.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A193_062": {
+"speaker": "VAELOR",
+"text": "The right to disagree with it.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A193_063": {
+"speaker": "ORIN",
+"text": "The Council called them the Lost Generation.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A193_064": {
+"speaker": "SERIN",
+"text": "They weren't lost. They were somewhere else.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A193_065": {
+"speaker": "NOVA",
+"text": "I have identified four active settlement signatures and three routes with incomplete records.",
+"dur": 5.57,
+"variants": [
+""
+]
+},
+"A193_066": {
+"speaker": "PLAYER",
+"text": "Can you locate the people who made the original recordings?",
+"dur": 3.87,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_067": {
+"speaker": "NOVA",
+"text": "Not all of them. However, one signature matches the oldest departure record.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A193_068": {
+"speaker": "DR. ELIAN VOSS",
+"text": "A survivor?",
+"dur": 1.18,
+"variants": [
+""
+]
+},
+"A193_069": {
+"speaker": "NOVA",
+"text": "Possibly. The signature is stable, but it does not match the biological aging patterns in the archive.",
+"dur": 6.6,
+"variants": [
+""
+]
+},
+"A193_070": {
+"speaker": "LYRA",
+"text": "Then we don't assume what it means until we meet them.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A193_071": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "Stop there. We don't recognize your markings.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A193_072": {
+"speaker": "PLAYER",
+"text": "We're looking for the people who left the First Inheritance Archive.",
+"dur": 3.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_073": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "Then you're looking for our ancestors.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A193_074": {
+"speaker": "ORIN",
+"text": "We came to understand why they left.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A193_075": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "You came from the archive?",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A193_076": {
+"speaker": "ORIN",
+"text": "Yes.",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A193_077": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "Then you should understand why some of us don't welcome visitors.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A193_078": {
+"speaker": "LYRA",
+"text": "We won't demand anything from you.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A193_079": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "Everyone says that before they start asking for records.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A193_080": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We have found evidence that the Council changed the original agreement. We want to establish what happened, not take control of your settlement.",
+"dur": 8.43,
+"variants": [
+""
+]
+},
+"A193_081": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "Then speak to Mara.",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A193_082": {
+"speaker": "SETTLEMENT ENGINEER",
+"text": "The regulator was designed to operate without the archive. The Council later tried to connect it to their central system.",
+"dur": 7.58,
+"variants": [
+""
+]
+},
+"A193_083": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Why?",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A193_084": {
+"speaker": "SETTLEMENT ENGINEER",
+"text": "They said independent systems were dangerous.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A193_085": {
+"speaker": "NOVA",
+"text": "The original regulator contains no evidence of dangerous instability.",
+"dur": 4.89,
+"variants": [
+""
+]
+},
+"A193_086": {
+"speaker": "SETTLEMENT ENGINEER",
+"text": "We know. That's why we disconnected it.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A193_087": {
+"speaker": "PLAYER",
+"text": "Can you repair it?",
+"dur": 1.58,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_088": {
+"speaker": "SETTLEMENT ENGINEER",
+"text": "If those machines stop attacking us long enough.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A193_089": {
+"speaker": "NOVA",
+"text": "Hostile units have entered the residential platforms.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A193_090": {
+"speaker": "PLAYER",
+"text": "Defensive positions. Keep civilians clear.",
+"dur": 3.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_091": {
+"speaker": "SETTLEMENT ENGINEER",
+"text": "The water is flowing again.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A193_092": {
+"speaker": "RESIDENT",
+"text": "And the medical shelter is secure.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A193_093": {
+"speaker": "SETTLEMENT RESIDENT",
+"text": "Mara will speak with you now.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A193_094": {
+"speaker": "MARA",
+"text": "You found the archive.",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A193_095": {
+"speaker": "PLAYER",
+"text": "We did.",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_096": {
+"speaker": "MARA",
+"text": "And you found the departure message.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A193_097": {
+"speaker": "SERIN",
+"text": "We found seven records.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A193_098": {
+"speaker": "MARA",
+"text": "Then you found enough to understand why we left.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A193_099": {
+"speaker": "ORIN",
+"text": "The Council said your generation abandoned its responsibility.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A193_100": {
+"speaker": "MARA",
+"text": "The Council needed that story. It was easier to call us cowards than admit that people had refused to obey.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A193_101": {
+"speaker": "ORIN",
+"text": "Why didn't you return?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A193_102": {
+"speaker": "MARA",
+"text": "Some did. Some stayed. Some died here. Some moved beyond these settlements.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A193_103": {
+"speaker": "MARA",
+"text": "We never promised to return together.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A193_104": {
+"speaker": "LYRA",
+"text": "What was the unfinished account?",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A193_105": {
+"speaker": "MARA",
+"text": "The account of the First Arrival.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A193_106": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The First Arrival? We have encountered references to an arrival predating the known separation.",
+"dur": 6.09,
+"variants": [
+""
+]
+},
+"A193_107": {
+"speaker": "MARA",
+"text": "Then you have been looking in the right places.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A193_108": {
+"speaker": "NOVA",
+"text": "Can you establish whether the First Arrival was a person, civilization, or event?",
+"dur": 5.14,
+"variants": [
+""
+]
+},
+"A193_109": {
+"speaker": "MARA",
+"text": "No.",
+"dur": 0.79,
+"variants": [
+""
+]
+},
+"A193_110": {
+"speaker": "NOVA",
+"text": "Then what does the account establish?",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A193_111": {
+"speaker": "MARA",
+"text": "That someone arrived before our ancestors understood what the world was.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A193_112": {
+"speaker": "VAELOR",
+"text": "And the Council removed the record?",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A193_113": {
+"speaker": "MARA",
+"text": "They did more than remove it. They claimed the departure generation had invented it.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A193_114": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_115": {
+"speaker": "MARA",
+"text": "Because the account contradicted their history. It said the people who built the original preservation system had not been the first people here.",
+"dur": 9.05,
+"variants": [
+""
+]
+},
+"A193_116": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That matches what we found beneath the First City.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A193_117": {
+"speaker": "MARA",
+"text": "Then you have found the same contradiction from another direction.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A193_118": {
+"speaker": "SERIN",
+"text": "Did your ancestors know who arrived?",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A193_119": {
+"speaker": "MARA",
+"text": "No. They knew only that the arrival happened. They did not know where the visitor came from or why it had come.",
+"dur": 6.87,
+"variants": [
+""
+]
+},
+"A193_120": {
+"speaker": "LYRA",
+"text": "Was it connected to the original separation?",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A193_121": {
+"speaker": "MARA",
+"text": "The account never established that. It recorded the arrival, then described a decision to preserve the evidence without making assumptions.",
+"dur": 8.82,
+"variants": [
+""
+]
+},
+"A193_122": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That sounds familiar.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A193_123": {
+"speaker": "MARA",
+"text": "It should. The archive was supposed to preserve questions as carefully as answers.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A193_124": {
+"speaker": "NOVA",
+"text": "A hostile force is approaching from the northern departure route. Its signature matches the Continuance network.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"A193_125": {
+"speaker": "MARA",
+"text": "They've found the account.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A193_126": {
+"speaker": "PLAYER",
+"text": "Who are they?",
+"dur": 1.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_127": {
+"speaker": "MARA",
+"text": "The ones who believe no record should survive unless it supports their version of history.",
+"dur": 5.77,
+"variants": [
+""
+]
+},
+"A193_128": {
+"speaker": "NOVA",
+"text": "Multiple hostile signatures detected. A larger command unit is approaching.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"A193_129": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They're not here to occupy the settlement. They're here to erase the record.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A193_130": {
+"speaker": "PLAYER",
+"text": "Then we protect it.",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_131": {
+"speaker": "DEPARTURE WARDEN",
+"text": "Unauthorized departure records detected.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A193_132": {
+"speaker": "NOVA",
+"text": "It is attempting to classify the entire settlement as an unauthorized record holder.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A193_133": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It isn't protecting anyone. It's protecting a version of history.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A193_134": {
+"speaker": "DEPARTURE WARDEN",
+"text": "The original custody agreement remains binding.",
+"dur": 3.02,
+"variants": [
+""
+]
+},
+"A193_135": {
+"speaker": "MARA",
+"text": "No. The agreement allowed us to leave.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A193_136": {
+"speaker": "DEPARTURE WARDEN",
+"text": "Departure constitutes abandonment.",
+"dur": 2.49,
+"variants": [
+""
+]
+},
+"A193_137": {
+"speaker": "ORIN",
+"text": "That's a lie.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A193_138": {
+"speaker": "DEPARTURE WARDEN",
+"text": "Unapproved testimony cannot alter established history.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A193_139": {
+"speaker": "SERIN",
+"text": "History doesn't become true because you stopped people from questioning it.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A193_140": {
+"speaker": "PLAYER",
+"text": "End this.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_141": {
+"speaker": "NOVA",
+"text": "The record is secure.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A193_142": {
+"speaker": "MARA",
+"text": "Then the people who left did not leave for nothing.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A193_143": {
+"speaker": "RECORDED WITNESS",
+"text": "We found evidence of someone who arrived before the first builders.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"A193_144": {
+"speaker": "RECORDED WITNESS",
+"text": "We do not know whether the arrival was intentional.",
+"dur": 3.95,
+"variants": [
+""
+]
+},
+"A193_145": {
+"speaker": "RECORDED WITNESS",
+"text": "We do not know whether the arrival was alone.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A193_146": {
+"speaker": "RECORDED WITNESS",
+"text": "We do not know whether the arrival created anything.",
+"dur": 3.85,
+"variants": [
+""
+]
+},
+"A193_147": {
+"speaker": "RECORDED WITNESS",
+"text": "We found a place where the ground had been altered, but no construction records existed.",
+"dur": 7.02,
+"variants": [
+""
+]
+},
+"A193_148": {
+"speaker": "RECORDED WITNESS",
+"text": "We found a passage that did not connect to any known settlement.",
+"dur": 5.45,
+"variants": [
+""
+]
+},
+"A193_149": {
+"speaker": "RECORDED WITNESS",
+"text": "We found a mark that appeared in several independent observations.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"A193_150": {
+"speaker": "RECORDED WITNESS",
+"text": "We preserved these findings.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A193_151": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not name the visitor.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A193_152": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not claim ownership of the place.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A193_153": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not declare the arrival responsible for the changes that followed.",
+"dur": 6.26,
+"variants": [
+""
+]
+},
+"A193_154": {
+"speaker": "RECORDED WITNESS",
+"text": "We left the account unfinished because we did not know enough to finish it.",
+"dur": 5.66,
+"variants": [
+""
+]
+},
+"A193_155": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That's the same standard of evidence we've been following since the Unrecorded Origin.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"A193_156": {
+"speaker": "LYRA",
+"text": "A real event. An incomplete explanation.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A193_157": {
+"speaker": "VAELOR",
+"text": "And somebody decided that incomplete meant unacceptable.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A193_158": {
+"speaker": "MARA",
+"text": "The Council wanted a single history. The account proved that history was incomplete.",
+"dur": 5.66,
+"variants": [
+""
+]
+},
+"A193_159": {
+"speaker": "SERIN",
+"text": "It may be more important than that.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A193_160": {
+"speaker": "PLAYER",
+"text": "Explain.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_161": {
+"speaker": "SERIN",
+"text": "The First Arrival could predate the builders, the separation, and the systems we've been investigating. We have been tracing what happened after the world changed.",
+"dur": 8.86,
+"variants": [
+""
+]
+},
+"A193_162": {
+"speaker": "SERIN",
+"text": "This record points to something that may have happened before the people who tried to preserve it.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A193_163": {
+"speaker": "NOVA",
+"text": "I have identified a matching location signature in the original departure data.",
+"dur": 5.12,
+"variants": [
+""
+]
+},
+"A193_164": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Where?",
+"dur": 0.82,
+"variants": [
+""
+]
+},
+"A193_165": {
+"speaker": "NOVA",
+"text": "A structure beyond the seven departure routes. It was deliberately excluded from the settlement maps.",
+"dur": 5.89,
+"variants": [
+""
+]
+},
+"A193_166": {
+"speaker": "MARA",
+"text": "The place where the account was first recorded.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A193_167": {
+"speaker": "PLAYER",
+"text": "Can we reach it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_168": {
+"speaker": "MARA",
+"text": "Yes. But it was never intended to become another archive.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A193_169": {
+"speaker": "LYRA",
+"text": "What was it intended to be?",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A193_170": {
+"speaker": "MARA",
+"text": "A place where witnesses could observe without being instructed what to conclude.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"A193_171": {
+"speaker": "ORIN",
+"text": "I spent my life believing those people had abandoned us.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A193_172": {
+"speaker": "MARA",
+"text": "Some of them missed the people they left behind. Some regretted leaving. Some were happy. Some never looked back.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"A193_173": {
+"speaker": "ORIN",
+"text": "The Council never told us that.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A193_174": {
+"speaker": "MARA",
+"text": "Because regret was useful to their story. Choice was not.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A193_175": {
+"speaker": "ORIN",
+"text": "I don't know what to tell the archive when I return.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A193_176": {
+"speaker": "SERIN",
+"text": "Tell them the truth. Don't replace one official story with another.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A193_177": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We have the original records now. The Council's account can be compared against them.",
+"dur": 5.34,
+"variants": [
+""
+]
+},
+"A193_178": {
+"speaker": "LYRA",
+"text": "And the settlement can decide what happens to its own history.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A193_179": {
+"speaker": "MARA",
+"text": "That's all we ever wanted.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A193_180": {
+"speaker": "NOVA",
+"text": "The location signature is stable. However, it appears to be receiving a transmission.",
+"dur": 5.46,
+"variants": [
+""
+]
+},
+"A193_181": {
+"speaker": "PLAYER",
+"text": "From where?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_182": {
+"speaker": "NOVA",
+"text": "The transmission originates inside the structure.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A193_183": {
+"speaker": "VAELOR",
+"text": "Someone is waiting.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A193_184": {
+"speaker": "SERIN",
+"text": "Or something has been waiting.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A193_185": {
+"speaker": "PLAYER",
+"text": "We're going to find out.",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_186": {
+"speaker": "NOVA",
+"text": "I've received a message.",
+"dur": 1.62,
+"variants": [
+""
+]
+},
+"A193_187": {
+"speaker": "PLAYER",
+"text": "Play it.",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A193_188": {
+"speaker": "UNKNOWN RECORDED WITNESS",
+"text": "If you have reached the departure settlements, then the archive has remembered us.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A193_189": {
+"speaker": "UNKNOWN RECORDED WITNESS",
+"text": "If the archive has remembered us, then perhaps the people who came after us are finally ready to hear what we could not prove.",
+"dur": 7.09,
+"variants": [
+""
+]
+},
+"A193_190": {
+"speaker": "UNKNOWN RECORDED WITNESS",
+"text": "Do not bring an army.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A193_191": {
+"speaker": "UNKNOWN RECORDED WITNESS",
+"text": "Do not bring a Council.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A193_192": {
+"speaker": "UNKNOWN RECORDED WITNESS",
+"text": "Bring witnesses.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A194_001": {
+"speaker": "NOVA",
+"text": "We have reached the coordinates recorded in the First Arrival account.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A194_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The structure is older than the departure settlements.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A194_003": {
+"speaker": "LYRA",
+"text": "Older than the archive?",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A194_004": {
+"speaker": "NOVA",
+"text": "The available measurements suggest that it predates the archive's earliest physical foundations.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"A194_005": {
+"speaker": "VAELOR",
+"text": "Then who built it?",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A194_006": {
+"speaker": "SERIN",
+"text": "We don't know that it was built by the same people who created the archive.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A194_007": {
+"speaker": "MARA",
+"text": "The departure witnesses believed this was where the First Arrival was observed.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A194_008": {
+"speaker": "PLAYER",
+"text": "And nobody came back?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_009": {
+"speaker": "MARA",
+"text": "Some returned to the settlements. None brought an explanation.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A194_010": {
+"speaker": "NOVA",
+"text": "I'm detecting seven independent observation channels.",
+"dur": 3.54,
+"variants": [
+""
+]
+},
+"A194_011": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Six channels and a seventh witness position. The same arrangement we've seen repeatedly.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A194_012": {
+"speaker": "SERIN",
+"text": "But this one is older.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A194_013": {
+"speaker": "PLAYER",
+"text": "Let's find out what it was watching.",
+"dur": 2.37,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_014": {
+"speaker": "NOVA",
+"text": "The channels are not requesting authorization. They are checking whether each observation can remain independent.",
+"dur": 7.0,
+"variants": [
+""
+]
+},
+"A194_015": {
+"speaker": "LYRA",
+"text": "They don't want one person controlling all six.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A194_016": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Or deciding what all six observations mean.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A194_017": {
+"speaker": "SERIN",
+"text": "This is not the same as the seventh position in the later assembly.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A194_018": {
+"speaker": "VAELOR",
+"text": "How can you tell?",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A194_019": {
+"speaker": "SERIN",
+"text": "That position was created to preserve disagreement. This one appears to have existed before the six channels were organized.",
+"dur": 6.98,
+"variants": [
+""
+]
+},
+"A194_020": {
+"speaker": "PLAYER",
+"text": "So what is it?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_021": {
+"speaker": "SERIN",
+"text": "We need to activate it before we decide.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A194_022": {
+"speaker": "NOVA",
+"text": "The attackers are prioritizing the witness position. They are not attempting to destroy the structure itself.",
+"dur": 6.45,
+"variants": [
+""
+]
+},
+"A194_023": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They want the six channels to operate without it.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A194_024": {
+"speaker": "PLAYER",
+"text": "Then protect the seventh platform.",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_025": {
+"speaker": "NOVA",
+"text": "All seven observation positions are operational.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A194_026": {
+"speaker": "LYRA",
+"text": "Why is this room empty?",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A194_027": {
+"speaker": "NOVA",
+"text": "It contains no recording equipment.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A194_028": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then how did it preserve anything?",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A194_029": {
+"speaker": "SERIN",
+"text": "Maybe it wasn't supposed to preserve information. Maybe it was supposed to preserve the fact that someone witnessed something.",
+"dur": 6.32,
+"variants": [
+""
+]
+},
+"A194_030": {
+"speaker": "RECORDED OBSERVATION",
+"text": "The landscape existed before our instruments could describe it.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A194_031": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We observed movement across regions that did not appear to share a continuous physical connection.",
+"dur": 5.74,
+"variants": [
+""
+]
+},
+"A194_032": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish whether the regions were once joined or whether our understanding of distance is incomplete.",
+"dur": 6.58,
+"variants": [
+""
+]
+},
+"A194_033": {
+"speaker": "RECORDED OBSERVATION",
+"text": "A passage appeared in a location where no passage had previously been recorded.",
+"dur": 4.81,
+"variants": [
+""
+]
+},
+"A194_034": {
+"speaker": "RECORDED OBSERVATION",
+"text": "It did not behave like a constructed route.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A194_035": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We observed movement through it, but could not determine whether the passage had a destination or whether the destination changed.",
+"dur": 7.3,
+"variants": [
+""
+]
+},
+"A194_036": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We identified biological activity without a corresponding settlement record.",
+"dur": 4.87,
+"variants": [
+""
+]
+},
+"A194_037": {
+"speaker": "RECORDED OBSERVATION",
+"text": "The signature did not match the populations we knew.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A194_038": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish whether it belonged to an individual, a community, or an unfamiliar form of life.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A194_039": {
+"speaker": "RECORDED OBSERVATION",
+"text": "Several witnesses described the same event differently.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A194_040": {
+"speaker": "RECORDED OBSERVATION",
+"text": "Their memories were internally consistent but could not be reconciled into one shared account.",
+"dur": 5.59,
+"variants": [
+""
+]
+},
+"A194_041": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We found no evidence that any witness was deliberately lying.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A194_042": {
+"speaker": "RECORDED OBSERVATION",
+"text": "Something appeared within the observed region.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A194_043": {
+"speaker": "RECORDED OBSERVATION",
+"text": "It did not arrive through any known passage.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A194_044": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish whether it had travelled from elsewhere or whether it had been present before observation began.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"A194_045": {
+"speaker": "RECORDED OBSERVATION",
+"text": "The structure responded after the arrival was observed.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A194_046": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish whether the response was automatic, intentional, or produced by another observer.",
+"dur": 6.43,
+"variants": [
+""
+]
+},
+"A194_047": {
+"speaker": "RECORDED OBSERVATION",
+"text": "The response did not contain an instruction.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A194_048": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Six separate observations. None claims to know what happened.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A194_049": {
+"speaker": "LYRA",
+"text": "But they all describe the same event.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A194_050": {
+"speaker": "NOVA",
+"text": "The timestamps overlap. These were not six stages of an event. They were six independent observations of one period.",
+"dur": 7.66,
+"variants": [
+""
+]
+},
+"A194_051": {
+"speaker": "VAELOR",
+"text": "Then the seventh room held the witness who saw all of it?",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A194_052": {
+"speaker": "SERIN",
+"text": "Perhaps. But we should not assume that the witness was a person.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A194_053": {
+"speaker": "NOVA",
+"text": "The chamber contains no active machinery.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A194_054": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But the structure is still responding to it.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A194_055": {
+"speaker": "LYRA",
+"text": "Could it have been designed for someone to stand here?",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A194_056": {
+"speaker": "SERIN",
+"text": "Or for someone to remain here without being recorded by the other six channels.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A194_057": {
+"speaker": "MARA",
+"text": "The departure account described an observer who refused to become part of the official record.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"A194_058": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_059": {
+"speaker": "MARA",
+"text": "Because the observer believed that being recorded could change what people did with the testimony.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"A194_060": {
+"speaker": "VAELOR",
+"text": "They wanted to witness without becoming an authority.",
+"dur": 3.63,
+"variants": [
+""
+]
+},
+"A194_061": {
+"speaker": "SERIN",
+"text": "Exactly.",
+"dur": 1.22,
+"variants": [
+""
+]
+},
+"A194_062": {
+"speaker": "NOVA",
+"text": "A physical imprint is emerging. It is not a biological signature.",
+"dur": 4.65,
+"variants": [
+""
+]
+},
+"A194_063": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can you reconstruct it?",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A194_064": {
+"speaker": "NOVA",
+"text": "Only partially. The imprint contains a sequence of observations, but no identity designation.",
+"dur": 6.47,
+"variants": [
+""
+]
+},
+"A194_065": {
+"speaker": "LYRA",
+"text": "Is that the First Arrival?",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A194_066": {
+"speaker": "NOVA",
+"text": "The image does not provide sufficient evidence.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A194_067": {
+"speaker": "PLAYER",
+"text": "Continue.",
+"dur": 1.31,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_068": {
+"speaker": "DR. ELIAN VOSS",
+"text": "There were two?",
+"dur": 1.29,
+"variants": [
+""
+]
+},
+"A194_069": {
+"speaker": "NOVA",
+"text": "Possibly. The record distinguishes two separate signatures, but does not establish whether both were present at the same time.",
+"dur": 7.49,
+"variants": [
+""
+]
+},
+"A194_070": {
+"speaker": "SERIN",
+"text": "This is the first time we've seen a record that suggests the arrival may not have been singular.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A194_071": {
+"speaker": "MARA",
+"text": "The departure witnesses never had this part.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A194_072": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then the Council didn't just remove one unexplained event. They removed evidence that the event might have involved more than one presence.",
+"dur": 8.82,
+"variants": [
+""
+]
+},
+"A194_073": {
+"speaker": "NOVA",
+"text": "Both signatures remain present in the structure's historical measurements.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A194_074": {
+"speaker": "PLAYER",
+"text": "Can we reach either position?",
+"dur": 2.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_075": {
+"speaker": "NOVA",
+"text": "Route A is accessible. Route B requires a separate energy source.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A194_076": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then we investigate the first position.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A194_077": {
+"speaker": "LYRA",
+"text": "This isn't an observation platform.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A194_078": {
+"speaker": "SERIN",
+"text": "No. It's a meeting place.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A194_079": {
+"speaker": "VAELOR",
+"text": "A meeting between whom?",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A194_080": {
+"speaker": "NOVA",
+"text": "The platform contains traces of multiple independent signatures. At least eight distinct presences used this location.",
+"dur": 8.0,
+"variants": [
+""
+]
+},
+"A194_081": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The seven observation positions weren't the only people involved.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A194_082": {
+"speaker": "PLAYER",
+"text": "What happened here?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_083": {
+"speaker": "NOVA",
+"text": "A record is available.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A194_084": {
+"speaker": "RECORDED WITNESS",
+"text": "We met after the arrival.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A194_085": {
+"speaker": "RECORDED WITNESS",
+"text": "Some of us believed it was a visitor.",
+"dur": 2.69,
+"variants": [
+""
+]
+},
+"A194_086": {
+"speaker": "RECORDED WITNESS",
+"text": "Some believed it was a part of the landscape that had become visible.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A194_087": {
+"speaker": "RECORDED WITNESS",
+"text": "Some believed it had been waiting.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A194_088": {
+"speaker": "RECORDED WITNESS",
+"text": "Others believed the arrival was not the important event.",
+"dur": 4.98,
+"variants": [
+""
+]
+},
+"A194_089": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not reach agreement.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A194_090": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not need to.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A194_091": {
+"speaker": "RECORDED WITNESS",
+"text": "We agreed to preserve the observations and return when more evidence became available.",
+"dur": 8.05,
+"variants": [
+""
+]
+},
+"A194_092": {
+"speaker": "RECORDED WITNESS",
+"text": "No one was appointed to decide what the arrival meant.",
+"dur": 4.91,
+"variants": [
+""
+]
+},
+"A194_093": {
+"speaker": "RECORDED WITNESS",
+"text": "No one was given ownership of the structure.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A194_094": {
+"speaker": "RECORDED WITNESS",
+"text": "No one was authorized to prevent another witness from leaving.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A194_095": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That is remarkably consistent with the original inheritance charter.",
+"dur": 4.53,
+"variants": [
+""
+]
+},
+"A194_096": {
+"speaker": "MARA",
+"text": "And the departure agreement.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A194_097": {
+"speaker": "SERIN",
+"text": "The same principle appears everywhere. Preserve what happened. Don't force an explanation.",
+"dur": 5.15,
+"variants": [
+""
+]
+},
+"A194_098": {
+"speaker": "LYRA",
+"text": "But somebody eventually stopped following it.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A194_099": {
+"speaker": "VAELOR",
+"text": "And we still haven't identified who.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A194_100": {
+"speaker": "NOVA",
+"text": "The fragments contain no authorization records.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A194_101": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Because this was never a command structure.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A194_102": {
+"speaker": "LYRA",
+"text": "Then why would anyone attack it?",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A194_103": {
+"speaker": "SERIN",
+"text": "Because it preserves the fact that people disagreed before the later systems claimed everyone had agreed.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"A194_104": {
+"speaker": "NOVA",
+"text": "I have recovered a reference to an individual designation: Witness Zero.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"A194_105": {
+"speaker": "PLAYER",
+"text": "A name?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_106": {
+"speaker": "NOVA",
+"text": "A designation. It may describe a position rather than an identity.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A194_107": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Does the record explain who held it?",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A194_108": {
+"speaker": "NOVA",
+"text": "No. It indicates that Witness Zero was present before the six observation channels were established.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"A194_109": {
+"speaker": "MARA",
+"text": "Then that person—or whatever held that position—may have seen the original arrival.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A194_110": {
+"speaker": "VAELOR",
+"text": "And might still be connected to the second signature.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A194_111": {
+"speaker": "NOVA",
+"text": "Warning. The structure is activating a defensive response.",
+"dur": 3.76,
+"variants": [
+""
+]
+},
+"A194_112": {
+"speaker": "FIRST WITNESS SENTINEL",
+"text": "The arrival was observed.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A194_113": {
+"speaker": "FIRST WITNESS SENTINEL",
+"text": "The arrival was not explained.",
+"dur": 2.06,
+"variants": [
+""
+]
+},
+"A194_114": {
+"speaker": "FIRST WITNESS SENTINEL",
+"text": "The witness was not identified.",
+"dur": 2.38,
+"variants": [
+""
+]
+},
+"A194_115": {
+"speaker": "FIRST WITNESS SENTINEL",
+"text": "The record remains unfinished.",
+"dur": 2.15,
+"variants": [
+""
+]
+},
+"A194_116": {
+"speaker": "PLAYER",
+"text": "We don't need to invent the answer.",
+"dur": 2.14,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_117": {
+"speaker": "LYRA",
+"text": "We need the truth that survived.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A194_118": {
+"speaker": "NOVA",
+"text": "Defensive response ended. All original records remain intact.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A194_119": {
+"speaker": "FIRST WITNESS SENTINEL",
+"text": "Observation cannot be combined without consent.",
+"dur": 3.12,
+"variants": [
+""
+]
+},
+"A194_120": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It's testing whether we preserve the separate records.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A194_121": {
+"speaker": "NOVA",
+"text": "The projections are all authentic. Do not attempt to select one as the definitive account.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A194_122": {
+"speaker": "FIRST WITNESS SENTINEL",
+"text": "The witness cannot be replaced.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A194_123": {
+"speaker": "SERIN",
+"text": "It isn't trying to stop us from reaching the record. It's warning us not to manufacture the missing identity.",
+"dur": 5.94,
+"variants": [
+""
+]
+},
+"A194_124": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I was here before the six positions.",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A194_125": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I did not create them.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A194_126": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I did not appoint them.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A194_127": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I did not tell the others what they had seen.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A194_128": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I was asked to describe the arrival.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A194_129": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I refused to give it a name.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A194_130": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That voice is different from the previous records.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A194_131": {
+"speaker": "NOVA",
+"text": "The recording predates the structure's six-channel configuration.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A194_132": {
+"speaker": "SERIN",
+"text": "Witness Zero was here first.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A194_133": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I saw two presences.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A194_134": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I cannot establish whether one followed the other.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A194_135": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I cannot establish whether either came from beyond this world.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A194_136": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I can establish that neither was part of the communities who later built the preservation systems.",
+"dur": 5.85,
+"variants": [
+""
+]
+},
+"A194_137": {
+"speaker": "LYRA",
+"text": "Two presences outside the known communities.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A194_138": {
+"speaker": "UNKNOWN WITNESS",
+"text": "One remained near the place of arrival.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A194_139": {
+"speaker": "UNKNOWN WITNESS",
+"text": "The other moved beyond observation.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A194_140": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I did not follow.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A194_141": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I was not instructed to follow.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A194_142": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I was not given authority to pursue.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A194_143": {
+"speaker": "UNKNOWN WITNESS",
+"text": "I remained because someone needed to preserve what had actually been seen.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A194_144": {
+"speaker": "PLAYER",
+"text": "Can we identify either one?",
+"dur": 2.16,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_145": {
+"speaker": "NOVA",
+"text": "No. The record contains no names, biological profiles, or confirmed origin.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A194_146": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But it establishes that there were two.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A194_147": {
+"speaker": "SERIN",
+"text": "And one moved beyond the observation range.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A194_148": {
+"speaker": "VAELOR",
+"text": "That could be the second signature.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A194_149": {
+"speaker": "MARA",
+"text": "Or something else entirely.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A194_150": {
+"speaker": "NOVA",
+"text": "The second signature is responding to the restored observation record.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A194_151": {
+"speaker": "PLAYER",
+"text": "Is it transmitting?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_152": {
+"speaker": "NOVA",
+"text": "Yes. The signal contains no language, but it includes a recognizable sequence.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A194_153": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What sequence?",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A194_154": {
+"speaker": "NOVA",
+"text": "The same six-channel pattern recorded at the First Witness Structure.",
+"dur": 4.16,
+"variants": [
+""
+]
+},
+"A194_155": {
+"speaker": "SERIN",
+"text": "Then the second presence knows this structure is active.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A194_156": {
+"speaker": "LYRA",
+"text": "Or it has been monitoring it the entire time.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A194_157": {
+"speaker": "PLAYER",
+"text": "Can we reach it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_158": {
+"speaker": "NOVA",
+"text": "A route is available, but its destination is not mapped.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A194_159": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We should not activate it until we know what it does.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A194_160": {
+"speaker": "VAELOR",
+"text": "The record was preserved for future witnesses. We are the witnesses now.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A194_161": {
+"speaker": "SERIN",
+"text": "We can activate the route without claiming what lies beyond it.",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A194_162": {
+"speaker": "PLAYER",
+"text": "Do it.",
+"dur": 1.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_163": {
+"speaker": "NOVA",
+"text": "Route established. Destination designation: The Second Presence.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A194_164": {
+"speaker": "MARA",
+"text": "We spent generations preserving the account. We never knew whether anyone would find the second route.",
+"dur": 6.34,
+"variants": [
+""
+]
+},
+"A194_165": {
+"speaker": "ORIN",
+"text": "The archive never mentioned it.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A194_166": {
+"speaker": "MARA",
+"text": "The Council did not want people asking what happened before its authority existed.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A194_167": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We now have independent evidence of two presences, one of which moved beyond the original observation range.",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"A194_168": {
+"speaker": "LYRA",
+"text": "But we still don't know what either one was.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A194_169": {
+"speaker": "VAELOR",
+"text": "Or whether they were responsible for anything that happened afterward.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A194_170": {
+"speaker": "SERIN",
+"text": "We must keep that distinction.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A194_171": {
+"speaker": "PLAYER",
+"text": "We have a destination. That's enough for now.",
+"dur": 3.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_172": {
+"speaker": "NOVA",
+"text": "One additional discovery.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A194_173": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A194_174": {
+"speaker": "NOVA",
+"text": "The structure's original observation records contain a final entry that was not included in the six chambers.",
+"dur": 7.17,
+"variants": [
+""
+]
+},
+"A194_175": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Play it.",
+"dur": 0.9,
+"variants": [
+""
+]
+},
+"A194_176": {
+"speaker": "WITNESS ZERO",
+"text": "If the second presence ever answers, do not ask it why the world changed.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A194_177": {
+"speaker": "WITNESS ZERO",
+"text": "Ask it what it saw before the world changed.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A194_178": {
+"speaker": "WITNESS ZERO",
+"text": "Because the first question assumes responsibility.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A194_179": {
+"speaker": "WITNESS ZERO",
+"text": "The second asks for evidence.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A194_180": {
+"speaker": "SERIN",
+"text": "That's where we begin.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A194_181": {
+"speaker": "PLAYER",
+"text": "Then let's hear what it remembers.",
+"dur": 2.07,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -185024,6 +190452,639 @@
 "NOVA|No. From beneath it.": "A190_142",
 "PLAYER|Set a course.": "A190_143",
 "NOVA|Coordinates acquired. Destination: The Place Before the World.": "A190_144",
+"NOVA|The signal is directly beneath us.": "A191_001",
+"DR. ELIAN VOSS|How deep?": "A191_002",
+"NOVA|My instruments cannot establish a reliable depth. The structure is registering as both below the surface and outside the surrounding space.": "A191_003",
+"LYRA|Another overlapping environment?": "A191_004",
+"SERIN|Possibly. But this one predates the records that describe those changes.": "A191_005",
+"VAELOR|Then we should not assume our usual instruments can interpret it.": "A191_006",
+"FIRST RESPONSE|You have reached a place that was not built for the people who later found it.": "A191_007",
+"FIRST RESPONSE|That question has no surviving answer.": "A191_009",
+"DR. ELIAN VOSS|What does survive?": "A191_010",
+"FIRST RESPONSE|A relationship between what existed and what became.": "A191_011",
+"NOVA|I'm detecting an active passage.": "A191_012",
+"PLAYER|Let's find out what's below.": "A191_013",
+"LYRA|This isn't a conventional underground facility.": "A191_014",
+"DR. ELIAN VOSS|The geometry is older than the Unrecorded Origin.": "A191_015",
+"NOVA|I'm detecting no construction signatures matching any known civilization.": "A191_016",
+"VAELOR|Could it be natural?": "A191_017",
+"NOVA|The structure contains repeated intentional patterns. But I cannot identify their creator.": "A191_018",
+"SERIN|Then we record what we can prove. Nothing more.": "A191_019",
+"PLAYER|How large is this place?": "A191_020",
+"NOVA|I cannot establish its boundaries.": "A191_021",
+"FIRST RESPONSE|The place does not end where your instruments stop measuring.": "A191_022",
+"RECORDED VOICE|Before the places were named, they were not without distinction.": "A191_023",
+"RECORDED VOICE|The waters had their own movement.": "A191_024",
+"RECORDED VOICE|The ground held its own forms.": "A191_025",
+"RECORDED VOICE|The living occupied places suited to their existence.": "A191_026",
+"RECORDED VOICE|We did not call these places one world.": "A191_027",
+"RECORDED VOICE|We did not call them separate worlds.": "A191_028",
+"RECORDED VOICE|We had not yet needed those words.": "A191_029",
+"LYRA|This describes a world before the categories we use now.": "A191_030",
+"DR. ELIAN VOSS|Not necessarily a world without boundaries. A world without our later definitions.": "A191_031",
+"RECORDED VOICE|We moved between places without requiring every passage to remain open.": "A191_032",
+"RECORDED VOICE|Some crossings were shared.": "A191_033",
+"RECORDED VOICE|Some were private.": "A191_034",
+"RECORDED VOICE|Some were never intended for us.": "A191_035",
+"RECORDED VOICE|We learned that a connection was not ownership.": "A191_036",
+"VAELOR|That principle appears in every original agreement we've recovered.": "A191_037",
+"SERIN|It may be older than the agreements themselves.": "A191_038",
+"RECORDED VOICE|There were things we did not understand.": "A191_039",
+"RECORDED VOICE|We did not make them false by failing to understand them.": "A191_040",
+"RECORDED VOICE|We did not make them ours by discovering them.": "A191_041",
+"RECORDED VOICE|We recorded what we could observe.": "A191_042",
+"RECORDED VOICE|We left the rest unresolved.": "A191_043",
+"PLAYER|Who made these records?": "A191_044",
+"NOVA|The recordings contain no personal identifiers.": "A191_045",
+"DR. ELIAN VOSS|But they were made by someone who understood the difference between discovering something and claiming it.": "A191_046",
+"NOVA|I'm detecting a biological pattern.": "A191_047",
+"LYRA|An organism?": "A191_048",
+"NOVA|I cannot classify it. It has no stable biological signature.": "A191_049",
+"DR. ELIAN VOSS|Could it be a recording?": "A191_050",
+"NOVA|No. It is responding to our presence.": "A191_051",
+"PRESENCE|You have come from the world that learned to divide itself.": "A191_052",
+"PLAYER|Are you the one who existed before the world?": "A191_053",
+"PRESENCE|No.": "A191_054",
+"PRESENCE|A witness to what existed before your world became what you recognize.": "A191_056",
+"SERIN|Were you here before the first inhabitants?": "A191_057",
+"PRESENCE|Before their oldest records.": "A191_058",
+"VAELOR|Did you create this place?": "A191_059",
+"PRESENCE|You are asking about creation as though everything must have a beginning that belongs to someone.": "A191_060",
+"DR. ELIAN VOSS|Then explain what happened.": "A191_061",
+"PRESENCE|I can show you what was observed. I cannot provide an account that no one preserved.": "A191_062",
+"NOVA|I'm detecting similarities to the Unfinished World.": "A191_063",
+"DR. ELIAN VOSS|But the structure is older.": "A191_064",
+"PRESENCE|What you call the world was not one place joined by roads. It was a collection of relationships that could be experienced in different ways.": "A191_065",
+"LYRA|This is the instability.": "A191_066",
+"SERIN|But there are no researchers here.": "A191_067",
+"PRESENCE|The change was not first witnessed by the people who later recorded it.": "A191_068",
+"PLAYER|What caused it?": "A191_069",
+"PRESENCE|The records do not establish a cause.": "A191_070",
+"DR. ELIAN VOSS|Did you observe anything entering the structure?": "A191_071",
+"PRESENCE|I observed a change. I did not establish an arrival.": "A191_072",
+"VAELOR|The first separation.": "A191_073",
+"PRESENCE|A decision made by those who feared losing the people they were responsible for protecting.": "A191_074",
+"SERIN|Was it necessary?": "A191_075",
+"PRESENCE|The decision was made with incomplete evidence. Its purpose was protection. Its duration was supposed to remain limited.": "A191_076",
+"PLAYER|And the permanent separation?": "A191_077",
+"PRESENCE|That came later.": "A191_078",
+"FIRST FIGURE|We cannot establish whether the change originated inside the connected structure.": "A191_079",
+"SECOND FIGURE|Then we must preserve that uncertainty.": "A191_080",
+"FIRST FIGURE|If the change is external, our current protections may be insufficient.": "A191_081",
+"SECOND FIGURE|If it is internal, blaming something beyond the structure may prevent us from understanding our own actions.": "A191_082",
+"DR. ELIAN VOSS|They were considering both possibilities.": "A191_083",
+"LYRA|Neither was established.": "A191_084",
+"VAELOR|And yet later authorities treated one explanation as settled.": "A191_085",
+"SERIN|We still need to know who changed the record.": "A191_086",
+"WITNESS ONE|We have observed changes that our instruments cannot explain.": "A191_087",
+"WITNESS TWO|We have identified no confirmed external cause.": "A191_088",
+"WITNESS ONE|We have identified no confirmed internal cause.": "A191_089",
+"WITNESS TWO|Then we must preserve both possibilities.": "A191_090",
+"WITNESS ONE|Agreed. No permanent action should be justified by an explanation we have not established.": "A191_091",
+"WITNESS TWO|Record the uncertainty.": "A191_092",
+"WITNESS ONE|And preserve the right to revisit it.": "A191_093",
+"PLAYER|Someone removed this from the later archives.": "A191_094",
+"NOVA|Correct. The original witness record was deliberately excluded from the official interpretation sequence.": "A191_095",
+"DR. ELIAN VOSS|That omission matters. It means the researchers knew the cause was unresolved.": "A191_096",
+"NOVA|The record is triggering an automated defense response.": "A191_097",
+"PRESENCE|The chamber has been instructed to preserve the unfinished record.": "A191_098",
+"PRESENCE|It cannot distinguish preservation from exclusion.": "A191_100",
+"FIRST ASSUMPTION|Uncertainty cannot be preserved.": "A191_101",
+"PLAYER|Then you were never protecting the truth.": "A191_102",
+"FIRST ASSUMPTION|One cause. One explanation. One outcome.": "A191_103",
+"SERIN|It is repeating the same mistake as the Interpreter.": "A191_104",
+"DR. ELIAN VOSS|Those aren't authentic memories. They're reconstructions based on incomplete records.": "A191_105",
+"PLAYER|Then break them!": "A191_106",
+"PLAYER|Was External Reference 01 here before the first separation?": "A191_107",
+"PRESENCE|The designation did not exist then.": "A191_108",
+"PLAYER|Was the source here?": "A191_109",
+"PRESENCE|I cannot identify the source.": "A191_110",
+"DR. ELIAN VOSS|Did you receive the second transmission?": "A191_111",
+"PRESENCE|I observed a request for memory.": "A191_112",
+"LYRA|Was it sent by the same source as the first warning?": "A191_113",
+"PRESENCE|The records do not establish that.": "A191_114",
+"VAELOR|Then the two transmissions may have come from different sources.": "A191_115",
+"PRESENCE|They may have.": "A191_116",
+"SERIN|Can you tell us what existed before the first transformation?": "A191_117",
+"PRESENCE|I can tell you what the oldest preserved records show.": "A191_118",
+"RECORDED VOICE|We found a place that had not been named.": "A191_120",
+"RECORDED VOICE|We found evidence that others had been there before us.": "A191_121",
+"RECORDED VOICE|We found structures that did not belong to our communities.": "A191_122",
+"RECORDED VOICE|We found records that did not identify their authors.": "A191_123",
+"RECORDED VOICE|We could not determine whether the place had been made, inherited, or discovered.": "A191_124",
+"RECORDED VOICE|We agreed not to claim what we could not explain.": "A191_125",
+"DR. ELIAN VOSS|That is the oldest surviving account.": "A191_126",
+"LYRA|And it still doesn't tell us who was here first.": "A191_127",
+"PRESENCE|Correct.": "A191_128",
+"PLAYER|Then why preserve it?": "A191_129",
+"PRESENCE|Because the first error was not failing to understand.": "A191_130",
+"PRESENCE|It was believing that understanding was required before something could be respected.": "A191_131",
+"DR. ELIAN VOSS|We have confirmation that the instability was observed before the original researchers documented it.": "A191_132",
+"LYRA|But we still have no confirmed cause.": "A191_133",
+"VAELOR|And no evidence that External Reference 01 was responsible for the original change.": "A191_134",
+"SERIN|We must keep those questions separate. Otherwise, we will create another false history.": "A191_135",
+"PLAYER|What about the Presence?": "A191_136",
+"NOVA|It has offered access to another preserved record. The location is identified as the First Inheritance Archive.": "A191_137",
+"DR. ELIAN VOSS|Inheritance?": "A191_138",
+"PRESENCE|Some things are not created by the people who discover them.": "A191_139",
+"PRESENCE|Some things are not owned by the people who preserve them.": "A191_140",
+"PRESENCE|Some things are passed forward without being understood.": "A191_141",
+"PLAYER|What was inherited?": "A191_142",
+"PRESENCE|That is what remains to be discovered.": "A191_143",
+"NOVA|Coordinates acquired. The First Inheritance Archive is accessible.": "A191_144",
+"SERIN|We have reached the beginning of the oldest records.": "A191_145",
+"VAELOR|And discovered that even those records begin in the middle of a much older story.": "A191_146",
+"PLAYER|Then let's find out what was inherited.": "A191_147",
+"NOVA|I've identified the destination. This structure contains more historical data than every archive we've recovered combined.": "A192_001",
+"DR. ELIAN VOSS|How much more?": "A192_002",
+"NOVA|I cannot quantify it. The archive is storing information in formats that predate our known recording systems.": "A192_003",
+"LYRA|Can we access it?": "A192_004",
+"NOVA|Not without an authorized connection.": "A192_005",
+"VAELOR|Who has authorization?": "A192_006",
+"FIRST RESPONSE|Those who inherited the archive.": "A192_007",
+"FIRST RESPONSE|Some remained. Some departed. Some refused to inherit.": "A192_009",
+"SERIN|Then we will need to speak with them.": "A192_010",
+"UNKNOWN VOICE|You have brought the questions of the later world into a place that remembers the earlier one.": "A192_011",
+"PLAYER|We came to learn what happened.": "A192_012",
+"UNKNOWN VOICE|Then you must first understand what was left unfinished.": "A192_013",
+"MAN|You are not from the earlier communities.": "A192_014",
+"PLAYER|No. I'm looking for the people who inherited this archive.": "A192_015",
+"MAN|My name is Orin Thale. I am one of the remaining record custodians.": "A192_016",
+"DR. ELIAN VOSS|How many custodians remain?": "A192_017",
+"ORIN|Eleven in this district. There are others elsewhere, but we no longer act as one organization.": "A192_018",
+"LYRA|Why not?": "A192_019",
+"ORIN|Because inheritance was never supposed to mean obedience.": "A192_020",
+"ORIN|Our ancestors were entrusted with records they did not create. Some believed that meant they had to preserve everything exactly as it was. Others believed they should be free to leave the archive behind.": "A192_022",
+"SERIN|And who was right?": "A192_023",
+"ORIN|Both had a right to choose.": "A192_024",
+"RECORDED VOICE|The records shall be preserved for those who come after us.": "A192_025",
+"RECORDED VOICE|No record shall be altered to produce a preferred conclusion.": "A192_026",
+"RECORDED VOICE|No disagreement shall be removed merely because it complicates the account.": "A192_027",
+"RECORDED VOICE|Those entrusted with the records shall retain the right to interpret, question, and decline responsibility.": "A192_028",
+"RECORDED VOICE|No custodian shall be compelled to inherit an obligation they did not accept.": "A192_029",
+"RECORDED VOICE|Those who choose to leave may do so.": "A192_030",
+"RECORDED VOICE|The records shall not be used to claim ownership over those who depart.": "A192_031",
+"RECORDED VOICE|The archive shall remain available to future generations without demanding that they repeat the decisions of the past.": "A192_032",
+"DR. ELIAN VOSS|This is not a governing document.": "A192_033",
+"VAELOR|It's a preservation agreement.": "A192_034",
+"LYRA|And it explicitly protects the right not to inherit responsibility.": "A192_035",
+"SERIN|That distinction matters. The original researchers may have inherited records, but they did not inherit unlimited authority.": "A192_036",
+"ORIN|Our ancestors understood that. The later custodians did not always agree.": "A192_037",
+"PLAYER|There's nothing here.": "A192_038",
+"ORIN|There is something here. It is the absence our ancestors chose to preserve.": "A192_039",
+"DR. ELIAN VOSS|Why would they leave an empty chamber?": "A192_040",
+"ORIN|Because they knew someone would eventually try to fill it with an answer.": "A192_041",
+"SERIN|And they wanted the next generation to have the freedom to decide whether an answer belonged there at all.": "A192_042",
+"MESSAGE|Do not inherit what you have not agreed to carry.": "A192_043",
+"LYRA|These records are different from the others. They're personal.": "A192_044",
+"DR. ELIAN VOSS|They describe ordinary lives. Families, work, travel, disagreements.": "A192_045",
+"ORIN|The first inheritors. Their ancestors discovered the archive already containing the older records.": "A192_047",
+"SERIN|So even they were not the original authors.": "A192_048",
+"ORIN|Correct. They found a place that had been left behind. They decided to preserve it.": "A192_049",
+"PLAYER|Did they know who left it?": "A192_050",
+"ORIN|They searched for generations. They found no complete answer.": "A192_051",
+"VAELOR|Then why did they continue?": "A192_052",
+"ORIN|Because preserving something does not require knowing who made it.": "A192_053",
+"FIRST INHERITOR|We have found records older than our oldest living ancestors.": "A192_054",
+"FIRST INHERITOR|We do not know who made them.": "A192_055",
+"FIRST INHERITOR|We do not know why they were left.": "A192_056",
+"FIRST INHERITOR|We have decided to preserve them, not because they belong to us, but because someone may need them later.": "A192_057",
+"FIRST INHERITOR|We will not claim to understand what we have inherited.": "A192_058",
+"FIRST INHERITOR|We will not force our children to become its guardians.": "A192_059",
+"FIRST INHERITOR|If they choose to continue, they may.": "A192_060",
+"FIRST INHERITOR|If they choose to leave, they may.": "A192_061",
+"FIRST INHERITOR|The records must survive without becoming a burden placed upon the living.": "A192_062",
+"ORIN|That was the promise our families inherited.": "A192_063",
+"NOVA|I have identified a discontinuity.": "A192_064",
+"NOVA|The archive records show an uninterrupted sequence of voluntary custodianship until a specific generation. After that point, the system begins treating custody as mandatory.": "A192_066",
+"DR. ELIAN VOSS|Who changed it?": "A192_067",
+"NOVA|The record attributes the change to a group called the Inheritance Council.": "A192_068",
+"ORIN|They were not part of the original agreement.": "A192_069",
+"SERIN|What did they do?": "A192_070",
+"ORIN|They believed the archive was too important to leave in the hands of people who might abandon it.": "A192_071",
+"VAELOR|So they made departure impossible.": "A192_072",
+"ORIN|Yes. They converted a voluntary responsibility into an inherited obligation.": "A192_073",
+"LYRA|Did everyone accept that?": "A192_074",
+"ORIN|No. Some families left. Others stayed because they believed the archive would be destroyed if they abandoned it.": "A192_075",
+"PLAYER|Where did the Council go?": "A192_076",
+"ORIN|They withdrew into the upper archive. They sealed themselves away and continued issuing custody instructions.": "A192_077",
+"NOVA|I'm detecting an active authority signal from the upper archive.": "A192_078",
+"PLAYER|Then we go there.": "A192_079",
+"COUNCIL SPEAKER|You have no authority to enter this chamber.": "A192_080",
+"PLAYER|We recovered the original inheritance charter.": "A192_081",
+"COUNCIL SPEAKER|The charter is incomplete. Our responsibility is to protect the archive.": "A192_082",
+"SERIN|The charter explicitly protects the right to decline responsibility.": "A192_083",
+"COUNCIL SPEAKER|That right was dangerous. Without continuity, the archive could have been lost.": "A192_084",
+"DR. ELIAN VOSS|You cannot preserve records by forcing people to remain their custodians.": "A192_085",
+"COUNCIL SPEAKER|We prevented the archive from disappearing.": "A192_086",
+"PLAYER|And how many people were prevented from leaving?": "A192_087",
+"COUNCIL SPEAKER|We believed the preservation of the past justified the sacrifice.": "A192_088",
+"VAELOR|The people whose lives you controlled never agreed to that sacrifice.": "A192_089",
+"COUNCIL SPEAKER|The archive contains information that could change the fate of every world. It cannot be left unattended.": "A192_090",
+"PLAYER|Then protect the information. Not your authority.": "A192_091",
+"LEGACY EXECUTOR|An empty inheritance is an unfinished obligation.": "A192_092",
+"PLAYER|An empty space is not yours to fill.": "A192_093",
+"LEGACY EXECUTOR|The inheritance must continue.": "A192_094",
+"PLAYER|Not without consent.": "A192_095",
+"ORIN|It is using the residents as protection!": "A192_096",
+"SERIN|Break the relays. Keep the people out of its system!": "A192_097",
+"COUNCIL SPEAKER|You have defeated the Executor.": "A192_098",
+"PLAYER|You built it to enforce an obligation that never existed.": "A192_099",
+"COUNCIL SPEAKER|We believed the archive would disappear.": "A192_100",
+"ORIN|Then you should have asked the people to help preserve it.": "A192_101",
+"COUNCIL SPEAKER|Some would have refused.": "A192_102",
+"SERIN|That is their right.": "A192_103",
+"FIRST INHERITOR|The archive will be preserved.": "A192_104",
+"SECOND INHERITOR|Custodians may volunteer to maintain it.": "A192_105",
+"THIRD INHERITOR|Those who decline shall not be punished or deprived of their homes.": "A192_106",
+"FIRST INHERITOR|No custodian may claim ownership over the records.": "A192_107",
+"SECOND INHERITOR|No generation may force the next to inherit responsibility.": "A192_108",
+"THIRD INHERITOR|The archive shall remain available to those who seek its knowledge.": "A192_109",
+"FIRST INHERITOR|And the empty chamber shall remain empty until those who come after us decide otherwise.": "A192_110",
+"DR. ELIAN VOSS|The Council's entire authority was built on a false interpretation of the inheritance agreement.": "A192_111",
+"LYRA|They treated preservation as a permanent obligation.": "A192_112",
+"VAELOR|And then used that obligation to control the people who maintained it.": "A192_113",
+"PLAYER|What about the missing generation?": "A192_114",
+"NOVA|I have found their departure records.": "A192_115",
+"ORIN|Where did they go?": "A192_116",
+"NOVA|The records indicate they left the archive and traveled to a separate structure. Designation: The First Departure Site.": "A192_117",
+"SERIN|They may have preserved the information the Council refused to release.": "A192_118",
+"ORIN|Then we should find them.": "A192_119",
+"ORIN|For generations, our families believed they had to remain here.": "A192_120",
+"PLAYER|Now they can decide.": "A192_121",
+"ORIN|Some will stay. Some will leave. Some may return.": "A192_122",
+"LYRA|That was the original agreement.": "A192_123",
+"DR. ELIAN VOSS|The records are safe. The archive no longer needs a permanent ruling authority.": "A192_124",
+"SERIN|It needs people who choose to care for it.": "A192_125",
+"COUNCIL SPEAKER|I will surrender my authority and submit my actions for independent review.": "A192_126",
+"VAELOR|That is a beginning. It does not erase what happened.": "A192_127",
+"COUNCIL SPEAKER|I understand.": "A192_128",
+"PLAYER|Leave it empty.": "A192_129",
+"ORIN|Why?": "A192_130",
+"PLAYER|Because the next people should decide what belongs there.": "A192_131",
+"NOVA|The First Departure Site is transmitting a signal.": "A192_132",
+"DR. ELIAN VOSS|The missing generation?": "A192_133",
+"NOVA|Possibly. The signal contains a message.": "A192_134",
+"RECORDED VOICE|We did not abandon the archive.": "A192_135",
+"RECORDED VOICE|We left because preserving something should never require surrendering the right to live.": "A192_136",
+"RECORDED VOICE|We carried the records that could not remain here.": "A192_137",
+"RECORDED VOICE|If you have found this message, follow the path beyond the inheritance.": "A192_138",
+"NOVA|Coordinates acquired. Destination: First Departure Site.": "A192_140",
+"NOVA|I've located the route described in the missing generation's message.": "A193_001",
+"DR. ELIAN VOSS|That's not a route. It's a departure record.": "A193_002",
+"LYRA|Look at the lights. They're moving away from the archive.": "A193_003",
+"SERIN|Not all of them. Some are coming back.": "A193_004",
+"VAELOR|Then this place was never intended to be a one-way journey.": "A193_005",
+"PLAYER|What exactly did they carry out of the archive?": "A193_006",
+"NOVA|The transmission does not specify. However, the energy signatures match several records that were deliberately excluded from the inheritance collection.": "A193_007",
+"DR. ELIAN VOSS|They didn't steal the records.": "A193_008",
+"ORIN|No. They were told they could leave with them.": "A193_009",
+"ORIN|I was too young to understand why the departure happened. The Council told us those people had abandoned their responsibility.": "A193_010",
+"LYRA|But the original charter gave them the right to leave.": "A193_011",
+"ORIN|Yes. And the Council eventually stopped teaching that part.": "A193_012",
+"NOVA|I'm detecting living signatures.": "A193_013",
+"NOVA|I cannot establish a reliable count. The site contains records from multiple generations, and several signatures appear to have continued beyond the expected lifespan of their original owners.": "A193_015",
+"SERIN|Then someone is still here.": "A193_016",
+"PLAYER|Let's find them.": "A193_017",
+"NOVA|The pathways are responding to individual signatures. They aren't testing authority.": "A193_018",
+"DR. ELIAN VOSS|They're checking whether someone actually intends to travel.": "A193_019",
+"LYRA|A path that opens because you choose it. Not because someone orders you onto it.": "A193_020",
+"VAELOR|That sounds like a small distinction until someone decides the choice no longer matters.": "A193_021",
+"NOVA|Hostile signatures approaching. They're attempting to lock the departure markers.": "A193_022",
+"PLAYER|Keep them away from the controls.": "A193_023",
+"NOVA|Route restored. The site recognizes the original departure permissions.": "A193_024",
+"ORIN|They wanted to make sure people could leave without asking the Council.": "A193_025",
+"SERIN|And return without being treated as though they had betrayed it.": "A193_026",
+"NOVA|Seven independent records are available. Their contents do not match the archive's official departure summary.": "A193_027",
+"DR. ELIAN VOSS|Let's hear them in their original order.": "A193_028",
+"RECORDED CUSTODIAN|We were not expelled. We were not defeated. We were not removed by force.": "A193_029",
+"RECORDED CUSTODIAN|We chose to leave because the archive had become a place where preserving the past mattered more than living in the present.": "A193_030",
+"RECORDED CUSTODIAN|We were told that leaving meant abandoning the people who remained.": "A193_031",
+"RECORDED CUSTODIAN|That was not the agreement.": "A193_032",
+"RECORDED CUSTODIAN|We left the door open.": "A193_033",
+"RECORDED CUSTODIAN|Some of us expected to return after a season. Others believed they would never return. Neither decision required permission from those who stayed.": "A193_034",
+"RECORDED CUSTODIAN|We did not ask the archive to forget us.": "A193_035",
+"RECORDED CUSTODIAN|We asked it not to own us.": "A193_036",
+"RECORDED CUSTODIAN|We carried testimony that could not be safely preserved under the Council's interpretation.": "A193_037",
+"RECORDED CUSTODIAN|Not because the archive was incapable of holding it.": "A193_038",
+"RECORDED CUSTODIAN|Because the Council had begun deciding which memories were acceptable to inherit.": "A193_039",
+"RECORDED CUSTODIAN|We took the records so that disagreement would survive.": "A193_040",
+"RECORDED CUSTODIAN|Our children were not born into a duty.": "A193_041",
+"RECORDED CUSTODIAN|They were born into a community.": "A193_042",
+"RECORDED CUSTODIAN|They could learn our history. They could reject our decisions. They could build something entirely different.": "A193_043",
+"RECORDED CUSTODIAN|We would not make them custodians simply because we had been.": "A193_044",
+"RECORDED CUSTODIAN|We established settlements along the departure paths.": "A193_045",
+"RECORDED CUSTODIAN|Some chose permanent distance. Some maintained communication. Some divided into smaller communities.": "A193_046",
+"RECORDED CUSTODIAN|We did not share one future, and we did not need to.": "A193_047",
+"RECORDED CUSTODIAN|There was another reason we left.": "A193_048",
+"RECORDED CUSTODIAN|A record existed that the Council refused to preserve alongside the others.": "A193_049",
+"RECORDED CUSTODIAN|It described an event that occurred after the first separation of the communities but before the Council's authority was established.": "A193_050",
+"RECORDED CUSTODIAN|We could not determine who had created it.": "A193_051",
+"RECORDED CUSTODIAN|We could not determine whether it was a warning or a recollection.": "A193_052",
+"RECORDED CUSTODIAN|We preserved it without deciding what it meant.": "A193_053",
+"RECORDED CUSTODIAN|If you are hearing this, then the archive has survived.": "A193_054",
+"RECORDED CUSTODIAN|That matters.": "A193_055",
+"RECORDED CUSTODIAN|But survival is not the same as success.": "A193_056",
+"RECORDED CUSTODIAN|Do not rebuild the Council in another place. Do not turn our departure into a new institution. Do not make our choice mandatory for anyone else.": "A193_057",
+"RECORDED CUSTODIAN|We left because we wanted to live.": "A193_058",
+"RECORDED CUSTODIAN|Let that be enough.": "A193_059",
+"LYRA|They weren't trying to destroy the archive.": "A193_060",
+"DR. ELIAN VOSS|They were trying to protect something the archive had stopped protecting.": "A193_061",
+"VAELOR|The right to disagree with it.": "A193_062",
+"ORIN|The Council called them the Lost Generation.": "A193_063",
+"SERIN|They weren't lost. They were somewhere else.": "A193_064",
+"NOVA|I have identified four active settlement signatures and three routes with incomplete records.": "A193_065",
+"PLAYER|Can you locate the people who made the original recordings?": "A193_066",
+"NOVA|Not all of them. However, one signature matches the oldest departure record.": "A193_067",
+"DR. ELIAN VOSS|A survivor?": "A193_068",
+"NOVA|Possibly. The signature is stable, but it does not match the biological aging patterns in the archive.": "A193_069",
+"LYRA|Then we don't assume what it means until we meet them.": "A193_070",
+"SETTLEMENT RESIDENT|Stop there. We don't recognize your markings.": "A193_071",
+"PLAYER|We're looking for the people who left the First Inheritance Archive.": "A193_072",
+"SETTLEMENT RESIDENT|Then you're looking for our ancestors.": "A193_073",
+"ORIN|We came to understand why they left.": "A193_074",
+"SETTLEMENT RESIDENT|You came from the archive?": "A193_075",
+"ORIN|Yes.": "A193_076",
+"SETTLEMENT RESIDENT|Then you should understand why some of us don't welcome visitors.": "A193_077",
+"LYRA|We won't demand anything from you.": "A193_078",
+"SETTLEMENT RESIDENT|Everyone says that before they start asking for records.": "A193_079",
+"DR. ELIAN VOSS|We have found evidence that the Council changed the original agreement. We want to establish what happened, not take control of your settlement.": "A193_080",
+"SETTLEMENT RESIDENT|Then speak to Mara.": "A193_081",
+"SETTLEMENT ENGINEER|The regulator was designed to operate without the archive. The Council later tried to connect it to their central system.": "A193_082",
+"SETTLEMENT ENGINEER|They said independent systems were dangerous.": "A193_084",
+"NOVA|The original regulator contains no evidence of dangerous instability.": "A193_085",
+"SETTLEMENT ENGINEER|We know. That's why we disconnected it.": "A193_086",
+"PLAYER|Can you repair it?": "A193_087",
+"SETTLEMENT ENGINEER|If those machines stop attacking us long enough.": "A193_088",
+"NOVA|Hostile units have entered the residential platforms.": "A193_089",
+"PLAYER|Defensive positions. Keep civilians clear.": "A193_090",
+"SETTLEMENT ENGINEER|The water is flowing again.": "A193_091",
+"RESIDENT|And the medical shelter is secure.": "A193_092",
+"SETTLEMENT RESIDENT|Mara will speak with you now.": "A193_093",
+"MARA|You found the archive.": "A193_094",
+"MARA|And you found the departure message.": "A193_096",
+"SERIN|We found seven records.": "A193_097",
+"MARA|Then you found enough to understand why we left.": "A193_098",
+"ORIN|The Council said your generation abandoned its responsibility.": "A193_099",
+"MARA|The Council needed that story. It was easier to call us cowards than admit that people had refused to obey.": "A193_100",
+"ORIN|Why didn't you return?": "A193_101",
+"MARA|Some did. Some stayed. Some died here. Some moved beyond these settlements.": "A193_102",
+"MARA|We never promised to return together.": "A193_103",
+"LYRA|What was the unfinished account?": "A193_104",
+"MARA|The account of the First Arrival.": "A193_105",
+"DR. ELIAN VOSS|The First Arrival? We have encountered references to an arrival predating the known separation.": "A193_106",
+"MARA|Then you have been looking in the right places.": "A193_107",
+"NOVA|Can you establish whether the First Arrival was a person, civilization, or event?": "A193_108",
+"MARA|No.": "A193_109",
+"NOVA|Then what does the account establish?": "A193_110",
+"MARA|That someone arrived before our ancestors understood what the world was.": "A193_111",
+"VAELOR|And the Council removed the record?": "A193_112",
+"MARA|They did more than remove it. They claimed the departure generation had invented it.": "A193_113",
+"MARA|Because the account contradicted their history. It said the people who built the original preservation system had not been the first people here.": "A193_115",
+"DR. ELIAN VOSS|That matches what we found beneath the First City.": "A193_116",
+"MARA|Then you have found the same contradiction from another direction.": "A193_117",
+"SERIN|Did your ancestors know who arrived?": "A193_118",
+"MARA|No. They knew only that the arrival happened. They did not know where the visitor came from or why it had come.": "A193_119",
+"LYRA|Was it connected to the original separation?": "A193_120",
+"MARA|The account never established that. It recorded the arrival, then described a decision to preserve the evidence without making assumptions.": "A193_121",
+"DR. ELIAN VOSS|That sounds familiar.": "A193_122",
+"MARA|It should. The archive was supposed to preserve questions as carefully as answers.": "A193_123",
+"NOVA|A hostile force is approaching from the northern departure route. Its signature matches the Continuance network.": "A193_124",
+"MARA|They've found the account.": "A193_125",
+"MARA|The ones who believe no record should survive unless it supports their version of history.": "A193_127",
+"NOVA|Multiple hostile signatures detected. A larger command unit is approaching.": "A193_128",
+"DR. ELIAN VOSS|They're not here to occupy the settlement. They're here to erase the record.": "A193_129",
+"DEPARTURE WARDEN|Unauthorized departure records detected.": "A193_131",
+"NOVA|It is attempting to classify the entire settlement as an unauthorized record holder.": "A193_132",
+"DR. ELIAN VOSS|It isn't protecting anyone. It's protecting a version of history.": "A193_133",
+"DEPARTURE WARDEN|The original custody agreement remains binding.": "A193_134",
+"MARA|No. The agreement allowed us to leave.": "A193_135",
+"DEPARTURE WARDEN|Departure constitutes abandonment.": "A193_136",
+"ORIN|That's a lie.": "A193_137",
+"DEPARTURE WARDEN|Unapproved testimony cannot alter established history.": "A193_138",
+"SERIN|History doesn't become true because you stopped people from questioning it.": "A193_139",
+"PLAYER|End this.": "A193_140",
+"NOVA|The record is secure.": "A193_141",
+"MARA|Then the people who left did not leave for nothing.": "A193_142",
+"RECORDED WITNESS|We found evidence of someone who arrived before the first builders.": "A193_143",
+"RECORDED WITNESS|We do not know whether the arrival was intentional.": "A193_144",
+"RECORDED WITNESS|We do not know whether the arrival was alone.": "A193_145",
+"RECORDED WITNESS|We do not know whether the arrival created anything.": "A193_146",
+"RECORDED WITNESS|We found a place where the ground had been altered, but no construction records existed.": "A193_147",
+"RECORDED WITNESS|We found a passage that did not connect to any known settlement.": "A193_148",
+"RECORDED WITNESS|We found a mark that appeared in several independent observations.": "A193_149",
+"RECORDED WITNESS|We preserved these findings.": "A193_150",
+"RECORDED WITNESS|We did not name the visitor.": "A193_151",
+"RECORDED WITNESS|We did not claim ownership of the place.": "A193_152",
+"RECORDED WITNESS|We did not declare the arrival responsible for the changes that followed.": "A193_153",
+"RECORDED WITNESS|We left the account unfinished because we did not know enough to finish it.": "A193_154",
+"DR. ELIAN VOSS|That's the same standard of evidence we've been following since the Unrecorded Origin.": "A193_155",
+"LYRA|A real event. An incomplete explanation.": "A193_156",
+"VAELOR|And somebody decided that incomplete meant unacceptable.": "A193_157",
+"MARA|The Council wanted a single history. The account proved that history was incomplete.": "A193_158",
+"SERIN|It may be more important than that.": "A193_159",
+"SERIN|The First Arrival could predate the builders, the separation, and the systems we've been investigating. We have been tracing what happened after the world changed.": "A193_161",
+"SERIN|This record points to something that may have happened before the people who tried to preserve it.": "A193_162",
+"NOVA|I have identified a matching location signature in the original departure data.": "A193_163",
+"NOVA|A structure beyond the seven departure routes. It was deliberately excluded from the settlement maps.": "A193_165",
+"MARA|The place where the account was first recorded.": "A193_166",
+"MARA|Yes. But it was never intended to become another archive.": "A193_168",
+"LYRA|What was it intended to be?": "A193_169",
+"MARA|A place where witnesses could observe without being instructed what to conclude.": "A193_170",
+"ORIN|I spent my life believing those people had abandoned us.": "A193_171",
+"MARA|Some of them missed the people they left behind. Some regretted leaving. Some were happy. Some never looked back.": "A193_172",
+"ORIN|The Council never told us that.": "A193_173",
+"MARA|Because regret was useful to their story. Choice was not.": "A193_174",
+"ORIN|I don't know what to tell the archive when I return.": "A193_175",
+"SERIN|Tell them the truth. Don't replace one official story with another.": "A193_176",
+"DR. ELIAN VOSS|We have the original records now. The Council's account can be compared against them.": "A193_177",
+"LYRA|And the settlement can decide what happens to its own history.": "A193_178",
+"MARA|That's all we ever wanted.": "A193_179",
+"NOVA|The location signature is stable. However, it appears to be receiving a transmission.": "A193_180",
+"NOVA|The transmission originates inside the structure.": "A193_182",
+"VAELOR|Someone is waiting.": "A193_183",
+"SERIN|Or something has been waiting.": "A193_184",
+"PLAYER|We're going to find out.": "A193_185",
+"NOVA|I've received a message.": "A193_186",
+"UNKNOWN RECORDED WITNESS|If you have reached the departure settlements, then the archive has remembered us.": "A193_188",
+"UNKNOWN RECORDED WITNESS|If the archive has remembered us, then perhaps the people who came after us are finally ready to hear what we could not prove.": "A193_189",
+"UNKNOWN RECORDED WITNESS|Do not bring an army.": "A193_190",
+"UNKNOWN RECORDED WITNESS|Do not bring a Council.": "A193_191",
+"UNKNOWN RECORDED WITNESS|Bring witnesses.": "A193_192",
+"NOVA|We have reached the coordinates recorded in the First Arrival account.": "A194_001",
+"DR. ELIAN VOSS|The structure is older than the departure settlements.": "A194_002",
+"LYRA|Older than the archive?": "A194_003",
+"NOVA|The available measurements suggest that it predates the archive's earliest physical foundations.": "A194_004",
+"VAELOR|Then who built it?": "A194_005",
+"SERIN|We don't know that it was built by the same people who created the archive.": "A194_006",
+"MARA|The departure witnesses believed this was where the First Arrival was observed.": "A194_007",
+"PLAYER|And nobody came back?": "A194_008",
+"MARA|Some returned to the settlements. None brought an explanation.": "A194_009",
+"NOVA|I'm detecting seven independent observation channels.": "A194_010",
+"DR. ELIAN VOSS|Six channels and a seventh witness position. The same arrangement we've seen repeatedly.": "A194_011",
+"SERIN|But this one is older.": "A194_012",
+"PLAYER|Let's find out what it was watching.": "A194_013",
+"NOVA|The channels are not requesting authorization. They are checking whether each observation can remain independent.": "A194_014",
+"LYRA|They don't want one person controlling all six.": "A194_015",
+"DR. ELIAN VOSS|Or deciding what all six observations mean.": "A194_016",
+"SERIN|This is not the same as the seventh position in the later assembly.": "A194_017",
+"VAELOR|How can you tell?": "A194_018",
+"SERIN|That position was created to preserve disagreement. This one appears to have existed before the six channels were organized.": "A194_019",
+"PLAYER|So what is it?": "A194_020",
+"SERIN|We need to activate it before we decide.": "A194_021",
+"NOVA|The attackers are prioritizing the witness position. They are not attempting to destroy the structure itself.": "A194_022",
+"DR. ELIAN VOSS|They want the six channels to operate without it.": "A194_023",
+"PLAYER|Then protect the seventh platform.": "A194_024",
+"NOVA|All seven observation positions are operational.": "A194_025",
+"LYRA|Why is this room empty?": "A194_026",
+"NOVA|It contains no recording equipment.": "A194_027",
+"DR. ELIAN VOSS|Then how did it preserve anything?": "A194_028",
+"SERIN|Maybe it wasn't supposed to preserve information. Maybe it was supposed to preserve the fact that someone witnessed something.": "A194_029",
+"RECORDED OBSERVATION|The landscape existed before our instruments could describe it.": "A194_030",
+"RECORDED OBSERVATION|We observed movement across regions that did not appear to share a continuous physical connection.": "A194_031",
+"RECORDED OBSERVATION|We cannot establish whether the regions were once joined or whether our understanding of distance is incomplete.": "A194_032",
+"RECORDED OBSERVATION|A passage appeared in a location where no passage had previously been recorded.": "A194_033",
+"RECORDED OBSERVATION|It did not behave like a constructed route.": "A194_034",
+"RECORDED OBSERVATION|We observed movement through it, but could not determine whether the passage had a destination or whether the destination changed.": "A194_035",
+"RECORDED OBSERVATION|We identified biological activity without a corresponding settlement record.": "A194_036",
+"RECORDED OBSERVATION|The signature did not match the populations we knew.": "A194_037",
+"RECORDED OBSERVATION|We cannot establish whether it belonged to an individual, a community, or an unfamiliar form of life.": "A194_038",
+"RECORDED OBSERVATION|Several witnesses described the same event differently.": "A194_039",
+"RECORDED OBSERVATION|Their memories were internally consistent but could not be reconciled into one shared account.": "A194_040",
+"RECORDED OBSERVATION|We found no evidence that any witness was deliberately lying.": "A194_041",
+"RECORDED OBSERVATION|Something appeared within the observed region.": "A194_042",
+"RECORDED OBSERVATION|It did not arrive through any known passage.": "A194_043",
+"RECORDED OBSERVATION|We cannot establish whether it had travelled from elsewhere or whether it had been present before observation began.": "A194_044",
+"RECORDED OBSERVATION|The structure responded after the arrival was observed.": "A194_045",
+"RECORDED OBSERVATION|We cannot establish whether the response was automatic, intentional, or produced by another observer.": "A194_046",
+"RECORDED OBSERVATION|The response did not contain an instruction.": "A194_047",
+"DR. ELIAN VOSS|Six separate observations. None claims to know what happened.": "A194_048",
+"LYRA|But they all describe the same event.": "A194_049",
+"NOVA|The timestamps overlap. These were not six stages of an event. They were six independent observations of one period.": "A194_050",
+"VAELOR|Then the seventh room held the witness who saw all of it?": "A194_051",
+"SERIN|Perhaps. But we should not assume that the witness was a person.": "A194_052",
+"NOVA|The chamber contains no active machinery.": "A194_053",
+"DR. ELIAN VOSS|But the structure is still responding to it.": "A194_054",
+"LYRA|Could it have been designed for someone to stand here?": "A194_055",
+"SERIN|Or for someone to remain here without being recorded by the other six channels.": "A194_056",
+"MARA|The departure account described an observer who refused to become part of the official record.": "A194_057",
+"MARA|Because the observer believed that being recorded could change what people did with the testimony.": "A194_059",
+"VAELOR|They wanted to witness without becoming an authority.": "A194_060",
+"NOVA|A physical imprint is emerging. It is not a biological signature.": "A194_062",
+"DR. ELIAN VOSS|Can you reconstruct it?": "A194_063",
+"NOVA|Only partially. The imprint contains a sequence of observations, but no identity designation.": "A194_064",
+"LYRA|Is that the First Arrival?": "A194_065",
+"NOVA|The image does not provide sufficient evidence.": "A194_066",
+"DR. ELIAN VOSS|There were two?": "A194_068",
+"NOVA|Possibly. The record distinguishes two separate signatures, but does not establish whether both were present at the same time.": "A194_069",
+"SERIN|This is the first time we've seen a record that suggests the arrival may not have been singular.": "A194_070",
+"MARA|The departure witnesses never had this part.": "A194_071",
+"DR. ELIAN VOSS|Then the Council didn't just remove one unexplained event. They removed evidence that the event might have involved more than one presence.": "A194_072",
+"NOVA|Both signatures remain present in the structure's historical measurements.": "A194_073",
+"PLAYER|Can we reach either position?": "A194_074",
+"NOVA|Route A is accessible. Route B requires a separate energy source.": "A194_075",
+"DR. ELIAN VOSS|Then we investigate the first position.": "A194_076",
+"LYRA|This isn't an observation platform.": "A194_077",
+"SERIN|No. It's a meeting place.": "A194_078",
+"VAELOR|A meeting between whom?": "A194_079",
+"NOVA|The platform contains traces of multiple independent signatures. At least eight distinct presences used this location.": "A194_080",
+"DR. ELIAN VOSS|The seven observation positions weren't the only people involved.": "A194_081",
+"NOVA|A record is available.": "A194_083",
+"RECORDED WITNESS|We met after the arrival.": "A194_084",
+"RECORDED WITNESS|Some of us believed it was a visitor.": "A194_085",
+"RECORDED WITNESS|Some believed it was a part of the landscape that had become visible.": "A194_086",
+"RECORDED WITNESS|Some believed it had been waiting.": "A194_087",
+"RECORDED WITNESS|Others believed the arrival was not the important event.": "A194_088",
+"RECORDED WITNESS|We did not reach agreement.": "A194_089",
+"RECORDED WITNESS|We did not need to.": "A194_090",
+"RECORDED WITNESS|We agreed to preserve the observations and return when more evidence became available.": "A194_091",
+"RECORDED WITNESS|No one was appointed to decide what the arrival meant.": "A194_092",
+"RECORDED WITNESS|No one was given ownership of the structure.": "A194_093",
+"RECORDED WITNESS|No one was authorized to prevent another witness from leaving.": "A194_094",
+"DR. ELIAN VOSS|That is remarkably consistent with the original inheritance charter.": "A194_095",
+"MARA|And the departure agreement.": "A194_096",
+"SERIN|The same principle appears everywhere. Preserve what happened. Don't force an explanation.": "A194_097",
+"LYRA|But somebody eventually stopped following it.": "A194_098",
+"VAELOR|And we still haven't identified who.": "A194_099",
+"NOVA|The fragments contain no authorization records.": "A194_100",
+"DR. ELIAN VOSS|Because this was never a command structure.": "A194_101",
+"LYRA|Then why would anyone attack it?": "A194_102",
+"SERIN|Because it preserves the fact that people disagreed before the later systems claimed everyone had agreed.": "A194_103",
+"NOVA|I have recovered a reference to an individual designation: Witness Zero.": "A194_104",
+"PLAYER|A name?": "A194_105",
+"NOVA|A designation. It may describe a position rather than an identity.": "A194_106",
+"DR. ELIAN VOSS|Does the record explain who held it?": "A194_107",
+"NOVA|No. It indicates that Witness Zero was present before the six observation channels were established.": "A194_108",
+"MARA|Then that person—or whatever held that position—may have seen the original arrival.": "A194_109",
+"VAELOR|And might still be connected to the second signature.": "A194_110",
+"NOVA|Warning. The structure is activating a defensive response.": "A194_111",
+"FIRST WITNESS SENTINEL|The arrival was observed.": "A194_112",
+"FIRST WITNESS SENTINEL|The arrival was not explained.": "A194_113",
+"FIRST WITNESS SENTINEL|The witness was not identified.": "A194_114",
+"FIRST WITNESS SENTINEL|The record remains unfinished.": "A194_115",
+"PLAYER|We don't need to invent the answer.": "A194_116",
+"LYRA|We need the truth that survived.": "A194_117",
+"NOVA|Defensive response ended. All original records remain intact.": "A194_118",
+"FIRST WITNESS SENTINEL|Observation cannot be combined without consent.": "A194_119",
+"DR. ELIAN VOSS|It's testing whether we preserve the separate records.": "A194_120",
+"NOVA|The projections are all authentic. Do not attempt to select one as the definitive account.": "A194_121",
+"FIRST WITNESS SENTINEL|The witness cannot be replaced.": "A194_122",
+"SERIN|It isn't trying to stop us from reaching the record. It's warning us not to manufacture the missing identity.": "A194_123",
+"UNKNOWN WITNESS|I was here before the six positions.": "A194_124",
+"UNKNOWN WITNESS|I did not create them.": "A194_125",
+"UNKNOWN WITNESS|I did not appoint them.": "A194_126",
+"UNKNOWN WITNESS|I did not tell the others what they had seen.": "A194_127",
+"UNKNOWN WITNESS|I was asked to describe the arrival.": "A194_128",
+"UNKNOWN WITNESS|I refused to give it a name.": "A194_129",
+"DR. ELIAN VOSS|That voice is different from the previous records.": "A194_130",
+"NOVA|The recording predates the structure's six-channel configuration.": "A194_131",
+"SERIN|Witness Zero was here first.": "A194_132",
+"UNKNOWN WITNESS|I saw two presences.": "A194_133",
+"UNKNOWN WITNESS|I cannot establish whether one followed the other.": "A194_134",
+"UNKNOWN WITNESS|I cannot establish whether either came from beyond this world.": "A194_135",
+"UNKNOWN WITNESS|I can establish that neither was part of the communities who later built the preservation systems.": "A194_136",
+"LYRA|Two presences outside the known communities.": "A194_137",
+"UNKNOWN WITNESS|One remained near the place of arrival.": "A194_138",
+"UNKNOWN WITNESS|The other moved beyond observation.": "A194_139",
+"UNKNOWN WITNESS|I did not follow.": "A194_140",
+"UNKNOWN WITNESS|I was not instructed to follow.": "A194_141",
+"UNKNOWN WITNESS|I was not given authority to pursue.": "A194_142",
+"UNKNOWN WITNESS|I remained because someone needed to preserve what had actually been seen.": "A194_143",
+"PLAYER|Can we identify either one?": "A194_144",
+"NOVA|No. The record contains no names, biological profiles, or confirmed origin.": "A194_145",
+"DR. ELIAN VOSS|But it establishes that there were two.": "A194_146",
+"SERIN|And one moved beyond the observation range.": "A194_147",
+"VAELOR|That could be the second signature.": "A194_148",
+"MARA|Or something else entirely.": "A194_149",
+"NOVA|The second signature is responding to the restored observation record.": "A194_150",
+"PLAYER|Is it transmitting?": "A194_151",
+"NOVA|Yes. The signal contains no language, but it includes a recognizable sequence.": "A194_152",
+"DR. ELIAN VOSS|What sequence?": "A194_153",
+"NOVA|The same six-channel pattern recorded at the First Witness Structure.": "A194_154",
+"SERIN|Then the second presence knows this structure is active.": "A194_155",
+"LYRA|Or it has been monitoring it the entire time.": "A194_156",
+"NOVA|A route is available, but its destination is not mapped.": "A194_158",
+"DR. ELIAN VOSS|We should not activate it until we know what it does.": "A194_159",
+"VAELOR|The record was preserved for future witnesses. We are the witnesses now.": "A194_160",
+"SERIN|We can activate the route without claiming what lies beyond it.": "A194_161",
+"NOVA|Route established. Destination designation: The Second Presence.": "A194_163",
+"MARA|We spent generations preserving the account. We never knew whether anyone would find the second route.": "A194_164",
+"ORIN|The archive never mentioned it.": "A194_165",
+"MARA|The Council did not want people asking what happened before its authority existed.": "A194_166",
+"DR. ELIAN VOSS|We now have independent evidence of two presences, one of which moved beyond the original observation range.": "A194_167",
+"LYRA|But we still don't know what either one was.": "A194_168",
+"VAELOR|Or whether they were responsible for anything that happened afterward.": "A194_169",
+"SERIN|We must keep that distinction.": "A194_170",
+"PLAYER|We have a destination. That's enough for now.": "A194_171",
+"NOVA|One additional discovery.": "A194_172",
+"NOVA|The structure's original observation records contain a final entry that was not included in the six chambers.": "A194_174",
+"DR. ELIAN VOSS|Play it.": "A194_175",
+"WITNESS ZERO|If the second presence ever answers, do not ask it why the world changed.": "A194_176",
+"WITNESS ZERO|Ask it what it saw before the world changed.": "A194_177",
+"WITNESS ZERO|Because the first question assumes responsibility.": "A194_178",
+"WITNESS ZERO|The second asks for evidence.": "A194_179",
+"SERIN|That's where we begin.": "A194_180",
+"PLAYER|Then let's hear what it remembers.": "A194_181",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

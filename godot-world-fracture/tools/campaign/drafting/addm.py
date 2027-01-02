@@ -9,8 +9,8 @@ g=json.load(open('/home/claude/work/g_out.json'))
 p='tools/campaign/story/ch15.py'; s=open(p).read()
 anchor='\n]))\n'; assert s.count(anchor)==1
 i=s.index(anchor); s=s[:i+1]+g['out']+s[i+1:]
-s=s.replace("STAGES = {","STAGES = {"+", ".join("%r: %r"%kv for kv in g['stages'].items())+", ",1)
-s=s.replace("BOSSES = {","BOSSES = {"+", ".join("%r: %r"%kv for kv in g['bosses'].items())+", ",1)
+if g["stages"]: s=s.replace("STAGES = {","STAGES = {"+", ".join("%r: %r"%kv for kv in g['stages'].items())+", ",1)
+if g["bosses"]: s=s.replace("BOSSES = {","BOSSES = {"+", ".join("%r: %r"%kv for kv in g['bosses'].items())+", ",1)
 open(p,'w').write(s); print(g['bosses'],'hull_next',g['hull_next'])
 print(subprocess.run(['python3','tools/campaign/aftershock.py'],capture_output=True,text=True).stdout.strip().splitlines()[-1])
 a=json.load(open('data/dialogue/aftershock.json')); out={}

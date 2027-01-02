@@ -57,7 +57,7 @@ for mid in sorted(SRC):
             t = mtitle + ": Aftermath"
         inner = re.sub(r"^objective \d+\s*[—–:-]\s*", "", hl)
         is_boss = hl.startswith("boss encounter") or inner.startswith("boss encounter") or \
-            any(re.match(r"(boss\s+)?phase\s*(one|two|three|\d)", s["title"], re.I) for _, s in g[1:])
+            any(re.match(r"(boss\s+)?phase\s*(one|two|three|\d)|boss\s*[—:-]", s["title"], re.I) for _, s in g[1:])
         combat_re = r"combat|enemies|encounter:|wave "
         main = [str(i) for i, s in g if s["lines"] and (i == i0 or not re.search(combat_re, s["title"], re.I))]
         combat = [str(i) for i, s in g[1:] if s["lines"] and re.search(combat_re, s["title"], re.I)]
