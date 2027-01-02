@@ -10,8 +10,34 @@ const Sound := preload("res://scripts/audio/sound.gd")
 
 ## the shot cue per frame (audio/sfx, scripts/build-sfx.py)
 const SHOT_CUES := { "AUTO": "rifle", "SNIPER": "sniper", "FUSION": "fusion", "SMG": "smg", "SHOTGUN": "shotgun", "SIDEARM": "sidearm", "LMG": "lmg", "HEAVY": "heavy",
-	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
+	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "missile_launch", "GL": "launcher", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
 	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg", "GLAIVE": "fusion", "HEAVY_SWORD": "" }
+## the reload's sound by frame (Jan 2, the weapons check: only a reload forced by an empty trigger made a sound): the
+## launchers and the big guns the heavy clunk, the rest the magazine swap; "" for a sword, a bow or a beam that vents
+const RELOAD_CUES := { "ROCKET": "tank_reload", "GL": "tank_reload", "HEAVY": "tank_reload", "RAILGUN": "tank_reload",
+	"MINIGUN": "tank_reload", "HEAVY_SWORD": "", "BOW": "" }
+## a spent case per frame (Jan 2, "shell cases drop to the ground after fired"): [radius, length, colour]; frames not
+## listed (beams, bolts, launchers, blades) throw none
+const CASINGS := {
+	"AUTO": [0.0055, 0.045, Color(0.86, 0.66, 0.28)], "PULSE": [0.0055, 0.045, Color(0.86, 0.66, 0.28)],
+	"MARKSMAN": [0.006, 0.05, Color(0.86, 0.66, 0.28)], "SMG": [0.0048, 0.022, Color(0.86, 0.66, 0.28)],
+	"SIDEARM": [0.0058, 0.03, Color(0.86, 0.66, 0.28)], "PISTOL": [0.0048, 0.02, Color(0.86, 0.66, 0.28)],
+	"SNIPER": [0.0075, 0.07, Color(0.82, 0.6, 0.24)], "HEAVY_SNIPER": [0.009, 0.09, Color(0.82, 0.6, 0.24)],
+	"LMG": [0.0062, 0.05, Color(0.8, 0.6, 0.26)], "MINIGUN": [0.0062, 0.05, Color(0.8, 0.6, 0.26)],
+	"SHOTGUN": [0.0095, 0.062, Color(0.7, 0.12, 0.1)], "COMBAT_SHOTGUN": [0.0095, 0.062, Color(0.7, 0.12, 0.1)],
+	"AUTO_SHOTGUN": [0.0095, 0.062, Color(0.16, 0.3, 0.6)], "HEAVY": [0.011, 0.08, Color(0.8, 0.6, 0.26)],
+}
+## the enemies' and allies' guns by model, for their shot's sound
+const MODEL_CUES := { "rifle.glb": "rifle", "bullpup.glb": "rifle", "pulse-rifle.glb": "rifle", "rifle-smg.glb": "smg",
+	"smg-plasma.glb": "smg", "pistol.glb": "sidearm", "revolver.glb": "sidearm", "shotgun.glb": "shotgun",
+	"shotgun-combat.glb": "shotgun", "shotgun-auto.glb": "shotgun", "rifle-sniper.glb": "sniper", "sniper-am.glb": "sniper",
+	"lmg.glb": "lmg", "minigun.glb": "lmg", "heavy.glb": "heavy", "rifle-fusion.glb": "fusion", "fusion-rifle.glb": "fusion",
+	"trace-rifle.glb": "fusion", "railgun.glb": "heavy" }
+## the frame an enemy's model fires like (its casing)
+const MODEL_FRAMES := { "rifle.glb": "AUTO", "bullpup.glb": "AUTO", "pulse-rifle.glb": "PULSE", "rifle-smg.glb": "SMG",
+	"pistol.glb": "PISTOL", "revolver.glb": "SIDEARM", "shotgun.glb": "SHOTGUN", "shotgun-combat.glb": "COMBAT_SHOTGUN",
+	"shotgun-auto.glb": "AUTO_SHOTGUN", "rifle-sniper.glb": "SNIPER", "sniper-am.glb": "HEAVY_SNIPER", "lmg.glb": "LMG",
+	"minigun.glb": "MINIGUN", "heavy.glb": "HEAVY", "rifle-fusion.glb": "FUSION", "fusion-rifle.glb": "FUSION", "trace-rifle.glb": "TRACE" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const DebrisRules := preload("res://scripts/fx/debris_rules.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
@@ -1068,7 +1094,7 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 		trigger = false
 		reload = false
 	if reload and gun().reload():
-		Sound.sfx("reload", -4.0)
+		_reload_heard()
 	for t in targets:
 		t.since += dt
 		t.stun = maxf(0.0, t.stun - dt)
@@ -1101,8 +1127,9 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 	var n := gun().step(dt, trigger)
 	if trigger and empty_before and not was_reloading and gun().reloading > 0.0:
 		Sound.sfx("dry", -6.0)
-		Sound.sfx("reload", -4.0)
 	if not was_reloading and gun().reloading > 0.0:
+		# every reload is heard (the button, an empty trigger, the auto-reload), the big guns with the heavy clunk
+		_reload_heard()
 		_drop_mag()
 		var cc := _controls()
 		if cc and cc.has_method("drop_ads"):
@@ -1110,6 +1137,11 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 		# the gun's own reload on the body (combat_clips.gd RELOADS), stretched to its reload time
 		if player and player.rig and player.rig.has_method("act_reload") and not (player.rig.action and player.rig.action.busy() and player.rig.action.current() != "reload"):
 			player.rig.act_reload(gun().frame, gun().reload_full)
+	# the magazine seating as the reload finishes
+	if _reload_seat and gun().reloading <= 0.0:
+		_reload_seat = false
+		if RELOAD_CUES.get(gun().frame, "reload") != "":
+			Sound.sfx("gun_mech", -8.0, 0.05)
 	_place_holsters()
 	if ordnance:
 		ordnance.step(dt)
@@ -1124,8 +1156,8 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 				Sound.sfx(cue, -8.0, 0.05)
 			else:
 				Sound.gun(cue, -2.0)      # the shot with the action cycling under it (audio.gd)
-				# the brass: the spent case rings on the ground a beat later (a powder gun's, not a beam's or a bolt's)
-				if gun().element == "BALLISTIC" and not gun().frame in ["FUSION", "HEAVY"] and _brass_wait <= 0.0 and is_inside_tree():
+				# the brass: every spent case rings on the ground a beat later (_eject), one ring at a time
+				if CASINGS.has(gun().frame) and _brass_wait <= 0.0 and is_inside_tree():
 					_brass_wait = 0.11
 					brass += 1
 					get_tree().create_timer(0.38 + _rng.randf() * 0.12).timeout.connect(func(): Sound.sfx("shell_drop", -19.0, 0.12))
@@ -1166,7 +1198,7 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 							if v == Vector3.ZERO:
 								nd.rotation = Vector3(PI * 0.5, nd.rotation.y, 0)
 					tr.vel = v
-				(tr.node as MeshInstance3D).transparency = 1.0 - clampf(tr.t / float(tr.life), 0.0, 1.0) if not tr.has("spin") else (0.0 if tr.t > 0.4 else 1.0 - tr.t / 0.4)
+				(tr.node as MeshInstance3D).transparency = 1.0 - clampf(tr.t / float(tr.life), 0.0, 1.0) if not tr.has("spin") else (0.0 if tr.t > 1.2 else 1.0 - tr.t / 1.2)
 			else:
 				(tr.node as MeshInstance3D).transparency = 1.0 - clampf(tr.t / 0.09, 0.0, 1.0)
 			keep.append(tr)
@@ -1232,7 +1264,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			hit_box = t.box
 	var end := from + dir * dist
 	_hit_normal = box_normal(hit_box, end) if hit_box.size != Vector3.ZERO else -dir
-	tracer(from, end)
+	# no bullet line (owner, Jan 2: "drop the bullet line"): the muzzle flash, the case and the impact tell the shot
 	# destructible cover: the street's (`cover_box`, gunplay.add_cover) and Killbox's props (`prop`, arena_view.gd)
 	var cover := hit_t != null and (hit_t.has_meta("cover_box") or hit_t.has_meta("prop"))
 	if cover:
@@ -1829,6 +1861,7 @@ var _hit_normal := Vector3.UP
 ## ("concrete" in the city; the ground under the shot "dirt" when the scene says so); "" for a shield, which flashes
 var surface := "concrete"
 var brass := 0                 # cases dropped (tests)
+var bullets := 0               # other shooters' rounds shown (tests)
 var _brass_wait := 0.0
 var surface_of: Callable = Callable()
 var last_impact := ""
@@ -1879,32 +1912,73 @@ func spark(at: Vector3, flesh: bool, blood := Color(0.85, 0.1, 0.08)) -> void:
 
 ## a shell casing out of the ejection port (asset catalog §5): a brass sliver thrown to the right and up, falling and
 ## tumbling for a moment; the fusion frame throws none. Capped so a long burst on the phone stays a few draws.
-const CASINGS_MAX := 14
+## Jan 2 ("shell cases drop to the ground after fired"): they lie where they land for CASING_LIFE seconds (the last one
+## fading), up to CASINGS_MAX at once (the oldest goes first)
+const CASINGS_MAX := 48
+const CASING_LIFE := 14.0
 var _casings := 0
+var casings_thrown := 0          # (tests)
+var _reload_seat := false
+var _casing_mats := {}
 func _eject(cam: Camera3D) -> void:
-	if gun().frame == "FUSION" or _casings >= CASINGS_MAX:
+	var right := cam.global_transform.basis.x
+	eject_at(muzzle() - (-cam.global_transform.basis.z) * 0.5 + right * 0.12, right, -cam.global_transform.basis.z, player.position.y, gun().frame)
+
+## a spent case out of a gun at `at` — thrown to its right and up, tumbling, bouncing once or twice and lying on the
+## floor at `floor_y`; any shooter (the player, an enemy, an ally, a remote player)
+func eject_at(at: Vector3, right: Vector3, fwd: Vector3, floor_y: float, frame: String) -> void:
+	if not CASINGS.has(frame) or not is_inside_tree():
 		return
+	if _casings >= CASINGS_MAX:
+		for tr in _tracers:
+			if tr.has("casing") and float(tr.t) > 0.5:
+				tr.t = 0.5          # the oldest lying case fades to make room
+				break
+	var spec: Array = CASINGS[frame]
 	var mi := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
-	cm.top_radius = 0.012
-	cm.bottom_radius = 0.012
-	cm.height = 0.05
+	cm.top_radius = float(spec[0])
+	cm.bottom_radius = float(spec[0])
+	cm.height = float(spec[1])
 	cm.radial_segments = 6
 	cm.rings = 1
 	mi.mesh = cm
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.85, 0.65, 0.25)
-	m.metallic = 0.9
-	m.roughness = 0.35
-	mi.material_override = m
+	var key := String(spec[2].to_html())
+	if not _casing_mats.has(key):
+		var m := StandardMaterial3D.new()
+		m.albedo_color = spec[2]
+		m.metallic = 0.9 if (spec[2] as Color).g > 0.4 else 0.1
+		m.roughness = 0.3 if (spec[2] as Color).g > 0.4 else 0.6
+		_casing_mats[key] = m
+	mi.material_override = _casing_mats[key]
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
-	var right := cam.global_transform.basis.x
-	mi.global_position = muzzle() - (-cam.global_transform.basis.z) * 0.5 + right * 0.12
+	mi.global_position = at
 	mi.rotation = Vector3(randf() * TAU, randf() * TAU, 0)
-	var vel := right * (1.6 + randf() * 0.8) + Vector3.UP * (2.2 + randf()) + (-cam.global_transform.basis.z) * (randf() - 0.5) * 0.6
+	var vel := right * (1.6 + randf() * 0.8) + Vector3.UP * (2.2 + randf()) + fwd * (randf() - 0.5) * 0.6
 	_casings += 1
-	_tracers.append({ "node": mi, "t": 1.6, "vel": vel, "life": 1.6, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 20.0, "floor": player.position.y, "casing": true })
+	casings_thrown += 1
+	_tracers.append({ "node": mi, "t": CASING_LIFE, "vel": vel, "life": CASING_LIFE, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 20.0, "floor": floor_y, "casing": true })
+
+## a reload starting, heard by its frame (the heavy clunk for launchers and big guns); the magazine seats at its end
+func _reload_heard() -> void:
+	var rc: String = RELOAD_CUES.get(gun().frame, "reload")
+	if rc != "":
+		Sound.sfx(rc, -4.0, 0.04)
+	_reload_seat = true
+
+## another shooter's round (an enemy's, an ally's, a remote player's, a turret's): no bullet line (owner, Jan 2) — a
+## muzzle flash at the gun, its case thrown out, and the spark where it lands is the caller's
+func bullet(from: Vector3, to: Vector3, frame := "AUTO", floor_y := NAN, big := 0.7) -> void:
+	var dir := (to - from).normalized()
+	if dir == Vector3.ZERO or not is_inside_tree():
+		return
+	CombatFx.muzzle(self, from, dir, big)
+	var right := dir.cross(Vector3.UP).normalized()
+	if right == Vector3.ZERO:
+		right = Vector3.RIGHT
+	eject_at(from - dir * 0.35 + right * 0.08, right, dir, from.y - 1.3 if is_nan(floor_y) else floor_y, frame)
+	bullets += 1
 
 func _dot(at: Vector3, col: Color, r: float, life: float, vel := Vector3.ZERO, flat := false) -> void:
 	var mi := MeshInstance3D.new()

@@ -1185,7 +1185,7 @@ func _mg_round() -> void:
 		var hx: Vector3 = extra.pos + Vector3(randf_range(-1.5, 1.5), randf_range(0.6, 1.8), randf_range(-1.5, 1.5))
 		gunplay.spark(hx, false)
 		if randf() < 0.5:
-			gunplay.tracer(muzzle + flat * 1.2, hx)
+			gunplay.bullet(muzzle + flat * 1.2, hx, "MINIGUN")      # no bullet line (Jan 2)
 		return
 	var hit: Vector3
 	if best != null:
@@ -1197,7 +1197,7 @@ func _mg_round() -> void:
 		hit.y = 0.05
 	gunplay.spark(hit, best != null)
 	if randf() < 0.5:
-		gunplay.tracer(muzzle + flat * 1.2, hit)
+		gunplay.bullet(muzzle + flat * 1.2, hit, "MINIGUN")      # no bullet line (Jan 2)
 
 ## into a ride (the motor pool's, an OPS start): holster, the vehicle's guns armed. True when it is the armed tank
 func _enter_ride(rc: Node3D) -> bool:

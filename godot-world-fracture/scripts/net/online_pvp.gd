@@ -119,7 +119,7 @@ func _on_message(event: String, d: Dictionary, from: String) -> void:
 			var a: Array = d.get("a", [])
 			var b: Array = d.get("b", [])
 			if a.size() == 3 and b.size() == 3:
-				view.gunplay.tracer(Vector3(a[0], a[1], a[2]), Vector3(b[0], b[1], b[2]), Color(1.0, 0.5, 0.45) if not ally(from) else Color(0.55, 0.8, 1.0))
+				view.gunplay.bullet(Vector3(a[0], a[1], a[2]), Vector3(b[0], b[1], b[2]))      # no bullet line (Jan 2)
 		"hit":
 			if String(d.get("to", "")) == net.id and view.enemies.down <= 0.0 and not ally(from):
 				last_hit_by = from

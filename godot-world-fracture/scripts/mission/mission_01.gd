@@ -11,6 +11,7 @@ signal finished
 ## the player chose to go straight on into the main story (Mission 2 — No Way Back): main.gd opens it
 signal story_next
 
+const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const TouchPad := preload("res://scripts/player/touch_controls.gd")
 const Story := preload("res://scripts/mission/m01_story.gd")
 const TvStation := preload("res://scripts/city/tv_station.gd")
@@ -1790,26 +1791,53 @@ func _to_mission_2() -> void:
 
 # --------------------------------------------------------------------------------------------- effects
 func _on_fired(from: Vector3, to: Vector3, hit: Object) -> void:
-	var tr := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = 0.012
-	cm.bottom_radius = 0.012
-	cm.height = from.distance_to(to)
-	cm.radial_segments = 4
-	tr.mesh = cm
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = Color(1.0, 0.85, 0.5)
-	m.emission_enabled = true
-	m.emission = Color(1.0, 0.8, 0.4)
-	m.emission_energy_multiplier = 6.0
-	tr.material_override = m
-	street_root.add_child(tr) if room == "street" else int_root.add_child(tr)
-	tr.global_position = (from + to) * 0.5
-	tr.look_at(to, Vector3.UP if absf((to - from).normalized().y) < 0.99 else Vector3.RIGHT)
-	tr.rotate_object_local(Vector3.RIGHT, PI / 2)
-	get_tree().create_timer(0.05).timeout.connect(tr.queue_free)
+	# no bullet line (owner, Jan 2): the muzzle flash and the spent case, then the spark where it lands
+	var parent: Node3D = street_root if room == "street" else int_root
+	var dir := (to - from).normalized()
+	if dir != Vector3.ZERO:
+		CombatFx.muzzle(parent, from, dir, 1.0)
+		_casing(parent, from - dir * 0.4, dir)
 	_burst(to, Color(1.0, 0.75, 0.4) if not (hit and hit.has_method("take_damage")) else Color(0.7, 0.4, 1.0), 4)
+
+## a spent case thrown right and up out of the gun, landing on the floor and lying there a while
+var _cases := 0
+func _casing(parent: Node3D, at: Vector3, fwd: Vector3) -> void:
+	if _cases >= 40:
+		return
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.0055
+	cm.bottom_radius = 0.0055
+	cm.height = 0.045
+	cm.radial_segments = 6
+	cm.rings = 1
+	mi.mesh = cm
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.86, 0.66, 0.28)
+	m.metallic = 0.9
+	m.roughness = 0.3
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	mi.global_position = at
+	_cases += 1
+	var right := fwd.cross(Vector3.UP).normalized()
+	var floor_y := op.global_position.y + 0.02 if op else at.y - 1.3
+	var land := at + right * randf_range(0.5, 0.9) + fwd * randf_range(-0.2, 0.2)
+	land.y = floor_y
+	var peak := (at + land) * 0.5 + Vector3(0, 0.35, 0)
+	var tw := mi.create_tween()
+	tw.tween_method(func(t: float) -> void:
+		mi.global_position = at.lerp(peak, t).lerp(peak.lerp(land, t), t)
+		mi.rotation += Vector3(0.6, 0.9, 0.3), 0.0, 1.0, 0.42)
+	tw.tween_callback(func() -> void:
+		mi.rotation = Vector3(PI * 0.5, randf() * TAU, 0)
+		Sound.sfx_at("shell_drop", land, op.global_position if op else land, -18.0))
+	tw.tween_interval(12.0)
+	tw.tween_property(mi, "transparency", 1.0, 1.2)
+	tw.tween_callback(func() -> void:
+		_cases -= 1
+		mi.queue_free())
 
 func _burst(at: Vector3, c: Color, n: int) -> void:
 	var m := StandardMaterial3D.new()

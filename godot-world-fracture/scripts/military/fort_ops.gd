@@ -501,7 +501,7 @@ func _step_convoy(dt: float) -> void:
 		if float(c.gun_t) <= 0.0 and n.position.distance_to(me) < CONVOY_GUN_R and v.enemies.down <= 0.0:
 			c.gun_t = 0.22
 			var hit := me + Vector3(randf_range(-2.5, 2.5), 0.1, randf_range(-2.5, 2.5))
-			v.gunplay.tracer(n.position + Vector3(0, 2.4, 0), hit + Vector3(0, 1.0, 0), Color(1.0, 0.6, 0.3))
+			v.gunplay.bullet(n.position + Vector3(0, 2.4, 0), hit + Vector3(0, 1.0, 0), "LMG", n.position.y + 1.6)      # no bullet line (Jan 2)
 			if hit.distance_to(me) < 1.6:
 				v.enemies._hit_operator(4.0, n.position)
 	if left == 0 and not _convoy.is_empty():

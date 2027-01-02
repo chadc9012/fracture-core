@@ -210,7 +210,7 @@ func _fire(t: Dictionary, me: Vector3, dist: float) -> void:
 		hit.y = 0.05
 		v.gunplay.spark(hit, false)
 	if int(t.burst) % 2 == 0:
-		v.gunplay.tracer(muzzle, hit, Color(1.0, 0.75, 0.4))
+		v.gunplay.bullet(muzzle, hit, "LMG")      # no bullet line (Jan 2)
 	if int(t.burst) % 3 == 0:
 		Sound.sfx_at("lmg_far" if dist > 45.0 else "lmg", muzzle, me, -10.0)
 

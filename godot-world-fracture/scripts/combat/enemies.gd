@@ -1073,10 +1073,13 @@ func _shoot(e: Enemy) -> void:
 			var p: Variant = b.intersects_ray(from, dir)
 			if p != null and from.distance_to(p) < from.distance_to(end):
 				end = p
-	gunplay.tracer(from, end, Color(0.4, 0.9, 1.0) if e.team == 0 else Color(1.0, 0.42, 0.26))
+	# no bullet line (owner, Jan 2): the flash at their gun, the case it throws, the spark where it lands
+	var wm := String(e.def.get("weapon", ""))
+	gunplay.bullet(from, end, String(gunplay.MODEL_FRAMES.get(wm, "AUTO")), e.mover.position.y)
 	gunplay.spark(end, hit)
 	shot.emit(from, end, e.team)
-	Sound.sfx_at("smg" if String(e.def.get("weapon", "")) in ["smg", "pistol"] else "rifle", from, player.position, -8.0)
+	# the shot sounds like the gun they carry (Jan 2: every enemy gun had sounded like a rifle — a captain's shotgun too)
+	Sound.sfx_at(String(gunplay.MODEL_CUES.get(wm, "rifle")), from, player.position, -8.0)
 	if hit:
 		_damage_foe(e, float(e.def.damage))
 

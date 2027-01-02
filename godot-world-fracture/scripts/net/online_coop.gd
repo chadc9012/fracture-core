@@ -364,7 +364,7 @@ func _on_message(event: String, d: Dictionary, from: String) -> void:
 			var a: Array = d.get("a", [])
 			var b: Array = d.get("b", [])
 			if a.size() == 3 and b.size() == 3:
-				view.gunplay.tracer(Vector3(a[0], a[1], a[2]), Vector3(b[0], b[1], b[2]), Color(0.55, 0.85, 1.0))
+				view.gunplay.bullet(Vector3(a[0], a[1], a[2]), Vector3(b[0], b[1], b[2]))      # no bullet line (Jan 2)
 		"st":
 			if not leader and from == leader_id:
 				_apply_state(d)
@@ -419,7 +419,7 @@ func _apply_state(d: Dictionary) -> void:
 	for t in d.get("tr", []):
 		var b: Array = t
 		if b.size() == 7:
-			view.gunplay.tracer(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]), Color(0.4, 0.9, 1.0) if int(b[6]) != 1 else Color(1.0, 0.75, 0.3))
+			view.gunplay.bullet(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]))      # no bullet line (Jan 2)
 
 func _free_puppet(nid: int) -> void:
 	var e: RefCounted = by_nid.get(nid)

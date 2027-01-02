@@ -958,7 +958,7 @@ func _step_boss(dt: float) -> void:
 			if a.target.alive() and a.mover.position.distance_to(_star()) < 70.0:
 				raid.hit_boss(ALLY_DPS * dt / BOSS_HP_EQUIV)
 				if _rng.randf() < dt * 1.5:
-					gunplay.tracer(a.mover.position + Vector3(0, 1.4, 0), _star() + Vector3(_rng.randf_range(-2, 2), _rng.randf_range(-2, 2), 0), Color(0.6, 0.85, 1.0))
+					gunplay.bullet(a.mover.position + Vector3(0, 1.4, 0), _star() + Vector3(_rng.randf_range(-2, 2), _rng.randf_range(-2, 2), 0), "AUTO", a.mover.position.y)
 	# phase changes
 	if raid.phase != _last_phase:
 		_last_phase = raid.phase
