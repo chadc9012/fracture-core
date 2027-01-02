@@ -103,6 +103,7 @@ func _ready() -> void:
 	for i in n:
 		_hold_line(st)
 		_fight_beat(st, i)
+		_ability_beat(i)
 		_step_cam(float(i) / maxf(1.0, n - 1.0), st)
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [out, i])
@@ -228,6 +229,23 @@ func _fight(st: Node) -> void:
 		var at := op + fwd * (14.0 + i * 2.5) + right * (float(i % 3) - 1.0) * 2.5
 		if en.has_method("spawn"):
 			en.spawn("soldier", at, [at, op], 2)
+
+## ACT=abilities: the four elements going off one after another down the road ahead of the camera (vfx/ability_fx.gd
+## `blast`, as a super lands): solar at 0.2 s, void 1.2, arc 2.2, frost 3.2, left, right, left, right of the lane
+const ELEMENT_COLS := [Color(1.0, 0.56, 0.16), Color(0.72, 0.42, 1.0), Color(0.42, 0.88, 1.0), Color(0.45, 0.58, 1.0)]
+func _ability_beat(i: int) -> void:
+	if _env("ACT", "") != "abilities" or _cam == null:
+		return
+	for k in 4:
+		if i == 6 + k * 30:
+			var fwd := -_anchor.basis.z
+			fwd.y = 0.0
+			fwd = fwd.normalized()
+			var right := fwd.cross(Vector3.UP)
+			var at: Vector3 = _anchor.origin + fwd * (9.5 + k * 1.2) + right * (1.8 if k % 2 == 1 else -1.8)
+			at.y = 0.95
+			var parent: Node3D = _cam.get_parent() as Node3D
+			load("res://scripts/vfx/ability_fx.gd").blast(parent, at, 5.5, ELEMENT_COLS[k], Color(1, 1, 1), null, Callable())
 
 func _fight_beat(st: Node, i: int) -> void:
 	if st == null or _env("ACT", "") != "fight" or st.get("controls") == null:

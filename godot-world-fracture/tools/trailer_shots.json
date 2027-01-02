@@ -78,7 +78,7 @@
     },
     {
       "name": "drive_chase",
-      "secs": 3.5,
+      "secs": 2.0,
       "skip": 0.5,
       "env": {
         "SPOT": "street:nexus:day",
@@ -96,6 +96,22 @@
       "secs": 1.8,
       "hit": "audio/cinema/blast.ogg",
       "hit_db": -6
+    },
+    {
+      "name": "abilities",
+      "secs": 4.2,
+      "skip": 0.0,
+      "env": {
+        "SPOT": "street:nexus:night",
+        "ACT": "abilities",
+        "CAM": "dolly",
+        "FROM": "0,2.2,6",
+        "TO": "0,2.6,2",
+        "LOOK": "0,1.5,-20",
+        "HUD": 0,
+        "WAIT": 10
+      },
+      "grade": "eq=contrast=1.08:saturation=1.1"
     },
     {
       "name": "rift_boss",
