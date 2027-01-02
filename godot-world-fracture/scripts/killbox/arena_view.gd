@@ -252,6 +252,12 @@ func _start() -> void:
 	operator.civilian = false   # the armour is for the fights (streetwear in the city)
 	operator.build()
 	operator.attach_camera(cam)
+	# Destiny's Crucible: first person unless the player has picked a view (F5 swaps; the setting keeps it), a Guardian's
+	# ~1 m jump and Destiny's strafe in the air
+	if not load("res://scripts/front/settings_store.gd").load_all().has("first_person"):
+		operator.set_first_person(true)
+	operator.jump_mult = 1.4
+	operator.air_control = 0.6
 	gunplay = Gunplay.new()
 	world.add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
