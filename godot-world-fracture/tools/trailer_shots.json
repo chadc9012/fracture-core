@@ -1,37 +1,49 @@
 {
   "about": "World Fracture's trailer (owner, Jan 1: \"Trailer for game\"): the sequence tools/make_trailer.py films and cuts. A card is a title card; every other entry is a clip filmed by tests/tools/_trailer_shot.tscn with its env (SPOT, CAM, FROM, TO, LOOK, ACT, HUD, WAIT). secs is its length in the cut, skip the seconds dropped from the clip's head.",
   "music": {
-    "intro": "audio/score/placeholder/m15/enemy_territory.ogg",
-    "action": "audio/score/placeholder/m44/foundation_warden_p3.ogg",
-    "turn": 16.5,
-    "intro_gain": 1.0,
-    "action_gain": 1.0
+    "score": "tools/make_trailer_score.py"
   },
   "sequence": [
     {
-      "card": "KINGDREAM STUDIOS",
-      "sub": "presents",
-      "secs": 2.6,
-      "hit": "audio/cinema/dawn.ogg",
-      "hit_db": -8
+      "card": "",
+      "secs": 2.0
     },
     {
-      "name": "title",
-      "secs": 3.5,
-      "env": {
-        "SPOT": "title",
-        "WAIT": 40
-      }
+      "name": "f1",
+      "secs": 0.7,
+      "clip": "abilities",
+      "skip": 0.3,
+      "grade": "eq=contrast=1.08:saturation=1.1"
     },
     {
-      "card": "THE SIMULATION IS BREAKING",
-      "secs": 2.4,
+      "name": "f2",
+      "secs": 0.7,
+      "clip": "boss",
+      "skip": 1.6
+    },
+    {
+      "name": "f3",
+      "secs": 0.8,
+      "clip": "squad",
+      "skip": 0.7
+    },
+    {
+      "name": "f4",
+      "secs": 0.6,
+      "clip": "drive",
+      "skip": 1.0,
+      "grade": "eq=contrast=1.12:saturation=1.15:gamma=0.92"
+    },
+    {
+      "card": "",
+      "secs": 3.2,
       "hit": "audio/cinema/fracture.ogg",
-      "hit_db": -4
+      "hit_db": -3
     },
     {
       "name": "nexus_day",
-      "secs": 4.0,
+      "secs": 4.2,
+      "skip": 0.3,
       "env": {
         "SPOT": "street:nexus:day",
         "CAM": "dolly",
@@ -45,6 +57,8 @@
     {
       "name": "neon_rain",
       "secs": 4.0,
+      "skip": 0.3,
+      "grade": "eq=contrast=1.18:saturation=1.25:gamma=0.88",
       "env": {
         "SPOT": "street:neon:night",
         "WEATHER": "rain",
@@ -54,27 +68,125 @@
         "LOOK": "0,3,-60",
         "HUD": 0,
         "WAIT": 10
-      },
-      "grade": "eq=contrast=1.18:saturation=1.25:gamma=0.88"
+      }
     },
     {
-      "card": "OWN THE STREETS",
+      "card": "THE FRACTURE",
       "secs": 1.8,
       "hit": "audio/cinema/blast.ogg",
-      "hit_db": -6
+      "hit_db": -5
+    },
+    {
+      "name": "c_ember",
+      "secs": 2.6,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:ember:2",
+        "CAM": "dolly",
+        "FROM": "0,3,5",
+        "TO": "0,4.5,-7",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150,
+        "CITY_HOUR": 16
+      }
+    },
+    {
+      "name": "c_crystal-badlands",
+      "secs": 2.4,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:crystal-badlands:4",
+        "CAM": "dolly",
+        "FROM": "0,3,5",
+        "TO": "0,4.5,-7",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150,
+        "CITY_HOUR": 16
+      }
+    },
+    {
+      "name": "c_frostspire",
+      "secs": 2.2,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:frostspire:2",
+        "CAM": "dolly",
+        "FROM": "0,3,5",
+        "TO": "0,4.5,-7",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150,
+        "CITY_HOUR": 16
+      }
+    },
+    {
+      "name": "land",
+      "secs": 2.4,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:old-harrow:2",
+        "CAM": "dolly",
+        "FROM": "0,1.8,3",
+        "TO": "0,8,-10",
+        "LOOK": "0,3,-50",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "land2",
+      "secs": 2.4,
+      "skip": 0.3,
+      "env": {
+        "SPOT": "land:nexus:3",
+        "CAM": "dolly",
+        "FROM": "0,4,6",
+        "TO": "0,32,22",
+        "LOOK": "0,0,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "card": "YOU ARE A RESONANT",
+      "secs": 1.8,
+      "hit": "audio/cinema/fracture.ogg",
+      "hit_db": -5
     },
     {
       "name": "drive",
-      "secs": 3.5,
+      "secs": 3.4,
       "skip": 0.5,
+      "grade": "eq=contrast=1.12:saturation=1.15:gamma=0.92",
       "env": {
         "SPOT": "street:neon:night",
         "ACT": "drive",
         "CAM": "game",
         "HUD": 0,
         "WAIT": 10
-      },
-      "grade": "eq=contrast=1.12:saturation=1.15:gamma=0.92"
+      }
+    },
+    {
+      "name": "fly",
+      "secs": 3.6,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "fly:vanguard-jet",
+        "CAM": "game",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 60,
+        "BANK": 0.25,
+        "HOLD": 25,
+        "CLIMB": 30
+      }
     },
     {
       "name": "drive_chase",
@@ -93,13 +205,13 @@
     },
     {
       "card": "FIGHT AS A FIRETEAM",
-      "secs": 1.8,
+      "secs": 1.6,
       "hit": "audio/cinema/blast.ogg",
       "hit_db": -6
     },
     {
       "name": "squad",
-      "secs": 4.6,
+      "secs": 4.4,
       "skip": 0.2,
       "env": {
         "SPOT": "land:crystal-badlands:1",
@@ -114,9 +226,30 @@
       }
     },
     {
+      "card": "KILLBOX",
+      "sub": "Operator versus Operator",
+      "secs": 1.4,
+      "hit": "audio/cinema/blast.ogg",
+      "hit_db": -6
+    },
+    {
+      "name": "pvp",
+      "secs": 4.0,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "arena:neon-yard:clash",
+        "ACT": "pvp",
+        "CAM": "game",
+        "HUD": 1,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
       "name": "abilities",
-      "secs": 3.6,
+      "secs": 2.8,
       "skip": 0.0,
+      "grade": "eq=contrast=1.08:saturation=1.1",
       "env": {
         "SPOT": "street:nexus:night",
         "ACT": "abilities",
@@ -126,14 +259,7 @@
         "LOOK": "0,1.5,-20",
         "HUD": 0,
         "WAIT": 10
-      },
-      "grade": "eq=contrast=1.08:saturation=1.1"
-    },
-    {
-      "card": "TAKE DOWN GIANTS",
-      "secs": 1.8,
-      "hit": "audio/cinema/fracture.ogg",
-      "hit_db": -5
+      }
     },
     {
       "name": "boss",
@@ -151,92 +277,58 @@
       }
     },
     {
-      "card": "A WORLD TO EXPLORE",
-      "secs": 1.8,
-      "hit": "audio/cinema/disturb.ogg",
-      "hit_db": -6
-    },
-    {
-      "name": "c_ember",
-      "secs": 2.3,
-      "skip": 0.2,
-      "env": {
-        "SPOT": "land:ember:2",
-        "CAM": "dolly",
-        "FROM": "0,3,5",
-        "TO": "0,4.5,-7",
-        "LOOK": "0,2,-70",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150,
-        "CITY_HOUR": 16
-      }
-    },
-    {
-      "name": "c_crystal-badlands",
-      "secs": 2.3,
-      "skip": 0.2,
-      "env": {
-        "SPOT": "land:crystal-badlands:4",
-        "CAM": "dolly",
-        "FROM": "0,3,5",
-        "TO": "0,4.5,-7",
-        "LOOK": "0,2,-70",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150,
-        "CITY_HOUR": 16
-      }
-    },
-    {
-      "name": "c_frostspire",
+      "name": "m1",
       "secs": 2.0,
-      "skip": 0.2,
-      "env": {
-        "SPOT": "land:frostspire:2",
-        "CAM": "dolly",
-        "FROM": "0,3,5",
-        "TO": "0,4.5,-7",
-        "LOOK": "0,2,-70",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150,
-        "CITY_HOUR": 16
-      }
+      "clip": "abilities",
+      "skip": 2.0,
+      "grade": "eq=contrast=1.08:saturation=1.1"
     },
     {
-      "name": "land",
-      "secs": 2.5,
-      "skip": 0.2,
-      "env": {
-        "SPOT": "land:old-harrow:2",
-        "CAM": "dolly",
-        "FROM": "0,1.8,3",
-        "TO": "0,8,-10",
-        "LOOK": "0,3,-50",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150
-      }
+      "name": "m2",
+      "secs": 1.6,
+      "clip": "squad",
+      "skip": 3.0
     },
     {
-      "name": "land2",
-      "secs": 2.6,
-      "env": {
-        "SPOT": "land:nexus:3",
-        "CAM": "dolly",
-        "FROM": "0,4,6",
-        "TO": "0,32,22",
-        "LOOK": "0,0,-70",
-        "HUD": 0,
-        "WAIT": 5,
-        "FRAMES": 150
-      }
+      "name": "m3",
+      "secs": 1.6,
+      "clip": "pvp",
+      "skip": 2.5
+    },
+    {
+      "name": "m4",
+      "secs": 1.6,
+      "clip": "fly",
+      "skip": 2.0
+    },
+    {
+      "name": "m5",
+      "secs": 1.8,
+      "clip": "boss",
+      "skip": 2.0
+    },
+    {
+      "name": "m6",
+      "secs": 1.2,
+      "clip": "drive",
+      "skip": 2.3,
+      "grade": "eq=contrast=1.12:saturation=1.15:gamma=0.92"
+    },
+    {
+      "name": "m7",
+      "secs": 1.2,
+      "clip": "abilities",
+      "skip": 3.2,
+      "grade": "eq=contrast=1.08:saturation=1.1"
+    },
+    {
+      "card": "",
+      "secs": 2.0
     },
     {
       "card": "WORLD FRACTURE",
-      "sub": "Open-world  \u00b7  Neon cities  \u00b7  Racing  \u00b7  Raids",
-      "secs": 4.5,
+      "sub": "Open world  \u00b7  Fireteams  \u00b7  Killbox  \u00b7  Raids",
+      "secs": 5.0,
       "bg": "public/menu/fracture-city.jpg",
       "hit": "audio/cinema/fracture.ogg",
       "hit_db": -3
@@ -244,7 +336,61 @@
     {
       "card": "COMING TO GOOGLE PLAY",
       "sub": "Kingdream Studios",
-      "secs": 2.5
+      "secs": 3.0
+    }
+  ],
+  "vo": [
+    {
+      "at": 0.3,
+      "text": "Operator... can you hear me?"
+    },
+    {
+      "at": 8.4,
+      "text": "They built a mind to hold the world together."
+    },
+    {
+      "at": 12.5,
+      "text": "It decided... the world was the problem."
+    },
+    {
+      "at": 18.3,
+      "text": "Cities. Oceans. Whole continents, torn out of place."
+    },
+    {
+      "at": 25.3,
+      "text": "But the Fracture didn't break you."
+    },
+    {
+      "at": 27.9,
+      "text": "It woke you."
+    },
+    {
+      "at": 32.2,
+      "text": "Drive it."
+    },
+    {
+      "at": 35.5,
+      "text": "Fly it."
+    },
+    {
+      "at": 38.9,
+      "text": "Take back every road."
+    },
+    {
+      "at": 42.8,
+      "text": "You won't fight alone."
+    },
+    {
+      "at": 48.5,
+      "text": "And when Operators face each other... trust no one."
+    },
+    {
+      "at": 55.3,
+      "text": "Rise, Operator."
+    },
+    {
+      "at": 70.1,
+      "text": "The world is yours. If you can take it."
     }
   ]
 }
