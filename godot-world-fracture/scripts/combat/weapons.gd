@@ -58,6 +58,16 @@ const FRAMES := {
 		"range_full": 300.0, "range_end": 400.0, "range_floor": 1.0, "precision": 1.8, "muzzle_dz": 0.2, "stability": 45, "handling": 25, "pattern": 99, "zoom": 0.45, "category": "Railgun", "perks": ["firefly", "backup_plan", "rampage"], "label": "Charge · a slug through four bodies" },
 	"MINIGUN": { "name": "Minigun", "model": "minigun.glb", "damage": 0.55, "spin": 0.6, "fire_rate": 0.035, "burst": 1, "burst_gap": 0.0, "spread": 0.05, "ads_spread": 0.6, "recoil": 0.004, "mag": 240, "reserve": 240, "reload": 4.2,
 		"range_full": 30.0, "range_end": 60.0, "range_floor": 0.6, "precision": 1.2, "muzzle_dz": 0.1, "stability": 75, "handling": 10, "pattern": 60, "zoom": 0.85, "category": "Minigun", "perks": ["rampage", "subsistence", "dragonfly"], "label": "Spins up · a wall of lead" },
+	# Jan 1 19:13 (owner "Next": the Destiny gaps' later list). GLAIVE: a blade on a pole that fires — slow energy bolts
+	# with a small burst on special ammo; with it in hand the melee strikes are the glaive's, harder and longer
+	# (close_combat.gd hold_mult / hold_reach). HEAVY_SWORD: a heavy-slot sword whose ammo is swings — the trigger swings
+	# it (a heavy strike at three times the damage, close_combat.gd next_mult), no bullets (gunplay.gd _sword_step).
+	"GLAIVE": { "name": "Glaive", "model": "spear.glb", "damage": 3.4, "fire_rate": 0.42, "burst": 1, "burst_gap": 0.0, "spread": 0.006, "ads_spread": 0.5, "recoil": 0.03, "mag": 6, "reserve": 18, "reload": 1.8,
+		"range_full": 40.0, "range_end": 70.0, "range_floor": 0.8, "precision": 1.3, "muzzle_dz": 0.5, "stability": 70, "handling": 55, "pattern": 95, "zoom": 0.85, "category": "Glaive", "perks": ["rampage", "subsistence", "kill_clip"],
+		"projectile": { "kind": "gl", "speed": 46.0, "gravity": 0.6, "radius": 2.2 }, "melee_mult": 1.6, "melee_reach": 0.9, "label": "Energy bolts · the blade up close" },
+	"HEAVY_SWORD": { "name": "Sword", "model": "sword.glb", "damage": 0.0, "fire_rate": 0.9, "burst": 1, "burst_gap": 0.0, "spread": 0.0, "ads_spread": 1.0, "recoil": 0.0, "mag": 8, "reserve": 8, "reload": 0.0,
+		"range_full": 3.0, "range_end": 4.0, "range_floor": 1.0, "precision": 1.0, "muzzle_dz": 0.0, "stability": 100, "handling": 70, "pattern": 100, "zoom": 1.0, "category": "Sword", "perks": ["whirlwind_blade", "relentless_strikes"],
+		"swing_mult": 3.0, "swing_reach": 1.2, "label": "Eight heavy swings · no bullets" },
 }
 ## FAMILIES (owner, Dec 5 21:35: "create more weapons use destiny's weapons list as a reference"). Destiny's guns come in
 ## frame families inside each type — a hand cannon is Aggressive, Precision, Adaptive or Lightweight, each with its own
@@ -116,6 +126,11 @@ const ARCHETYPES := {
 	"SNIPER": {
 		"rapid":       { "family": "Rapid-Fire", "fire_rate": 0.8, "*damage": 0.8, "mag": 7, "*reload": 0.85, "label": "Fast bolt · deep mag" },
 		"aggressive":  { "family": "Aggressive", "fire_rate": 1.3, "*damage": 1.22, "mag": 3, "*recoil": 1.3, "label": "Slow bolt · body shots hurt" },
+	},
+	# Jan 1 19:13: trace rifles get families like the rest
+	"TRACE": {
+		"focused":     { "family": "Focused", "*damage": 1.25, "fire_rate": 0.06, "range_full": 40.0, "range_end": 70.0, "label": "A tight, longer beam" },
+		"rapid":       { "family": "Rapid", "*damage": 0.82, "fire_rate": 0.035, "mag": 110, "label": "Fast, wide-open beam" },
 	},
 	"FUSION": {
 		"rapid":       { "family": "Rapid-Fire", "charge": 0.32, "*damage": 0.86, "label": "Quick charge · close" },
@@ -201,7 +216,7 @@ static func ammo_for(frame: String, arch := "") -> String:
 const ORDER := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY"]
 ## every frame a gear item can fire as (ORDER is the bare kit a view starts with)
 const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "HEAVY", "PISTOL", "MARKSMAN", "ROCKET", "GL", "BOW",
-	"COMBAT_SHOTGUN", "AUTO_SHOTGUN", "PULSE", "TRACE", "HEAVY_SNIPER", "RAILGUN", "MINIGUN"]
+	"COMBAT_SHOTGUN", "AUTO_SHOTGUN", "PULSE", "TRACE", "HEAVY_SNIPER", "RAILGUN", "MINIGUN", "GLAIVE", "HEAVY_SWORD"]
 
 ## Destiny's three ammo types (owner, Dec 3: "gun load out should be like destiny"), by frame: PRIMARY (white) never
 ## runs dry, SPECIAL (green) and HEAVY (purple) come from the bricks foes drop (gunplay.gd). The gear's slots follow the
@@ -209,7 +224,7 @@ const ALL := ["AUTO", "SNIPER", "FUSION", "SMG", "SHOTGUN", "SIDEARM", "LMG", "H
 const AMMO_OF := { "AUTO": "primary", "SMG": "primary", "SIDEARM": "primary", "PISTOL": "primary", "MARKSMAN": "primary",
 	"BOW": "primary", "SHOTGUN": "special", "SNIPER": "special", "FUSION": "special", "GL": "special", "LMG": "heavy",
 	"HEAVY": "heavy", "ROCKET": "heavy", "PULSE": "primary", "COMBAT_SHOTGUN": "special", "AUTO_SHOTGUN": "special",
-	"TRACE": "special", "HEAVY_SNIPER": "heavy", "RAILGUN": "heavy", "MINIGUN": "heavy" }
+	"TRACE": "special", "HEAVY_SNIPER": "heavy", "RAILGUN": "heavy", "MINIGUN": "heavy", "GLAIVE": "special", "HEAVY_SWORD": "heavy" }
 const AMMO_COLOR := { "primary": Color(0.93, 0.93, 0.9), "special": Color(0.35, 0.95, 0.45), "heavy": Color(0.72, 0.42, 1.0) }
 
 static func ammo_of(frame: String) -> String:

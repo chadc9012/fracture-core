@@ -11,7 +11,7 @@ const Sound := preload("res://scripts/audio/sound.gd")
 ## the shot cue per frame (audio/sfx, scripts/build-sfx.py)
 const SHOT_CUES := { "AUTO": "rifle", "SNIPER": "sniper", "FUSION": "fusion", "SMG": "smg", "SHOTGUN": "shotgun", "SIDEARM": "sidearm", "LMG": "lmg", "HEAVY": "heavy",
 	"PISTOL": "sidearm", "MARKSMAN": "sniper", "ROCKET": "", "GL": "", "BOW": "swing", "COMBAT_SHOTGUN": "shotgun",
-	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg" }
+	"AUTO_SHOTGUN": "shotgun", "PULSE": "rifle", "TRACE": "fusion", "HEAVY_SNIPER": "sniper", "RAILGUN": "heavy", "MINIGUN": "lmg", "GLAIVE": "fusion", "HEAVY_SWORD": "" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const DebrisRules := preload("res://scripts/fx/debris_rules.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
@@ -1061,6 +1061,14 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 					_down_target(t, t.box.get_center(), false)
 		if t.shield_max > 0.0 and t.alive() and t.since > SHIELD_DELAY and t.shield < t.shield_max:
 			t.shield = minf(t.shield_max, t.shield + SHIELD_RATE * dt)
+	# a glaive in hand makes the melee its blade's; a heavy sword's trigger swings it (Jan 1 19:13)
+	if close:
+		var gs := Weapons.spec(gun().frame, gun().arch)
+		close.hold_mult = float(gs.get("melee_mult", 1.0))
+		close.hold_reach = float(gs.get("melee_reach", 0.0))
+	if gun().frame == "HEAVY_SWORD":
+		_sword_step(trigger)
+		trigger = false
 	var was_reloading := gun().reloading > 0.0
 	var empty_before := gun().mag <= 0
 	if close and close.busy():
@@ -1651,6 +1659,21 @@ func _feat_kill(t: Target, kind: String, head: bool) -> void:
 		if close and bool(feats.get("dodge_refund", false)) and Feats.now_s() - float(Feats.live.dodge_at) <= 2.0:
 			close.refund_dodge()
 		_set_perk_kill(kind, head)
+
+## a heavy sword: each pull of the trigger is one swing (one round of its heavy ammo), a heavy strike through
+## close_combat at the sword's multiple; an empty blade takes its next eight from the reserve
+var _sword_held := false
+func _sword_step(trigger: bool) -> void:
+	var g := gun()
+	if g.mag <= 0 and g.reserve > 0:
+		var take := mini(g.mag_max(), g.reserve)
+		g.mag = take
+		g.reserve -= take
+	if trigger and not _sword_held and g.mag > 0 and close:
+		var gs := Weapons.spec(g.frame, g.arch)
+		if close.sword_swing(float(gs.get("swing_mult", 3.0)), float(gs.get("swing_reach", 1.0))):
+			g.mag -= 1
+	_sword_held = trigger
 
 # --- the armour sets' 4-piece perks (gear_store.gd set_perks; owner Jan 1 15:26: Armor 3.0's triggered set perks) -------
 var _momentum_t := 0.0
