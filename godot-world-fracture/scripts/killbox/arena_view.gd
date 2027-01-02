@@ -321,6 +321,64 @@ func _start() -> void:
 	back.pressed.connect(func(): closed.emit())
 	add_child(back)
 	controls.toast("%s · %s — %s" % [String(arena.def.name), String(match_state.mode.name), String(match_state.mode.brief)])
+	# Destiny's Crucible screen (owner, Jan 1: "remove HUD display and make it look and run like destiny")
+	if controls.hud:
+		controls.hud.crucible = true
+		controls.call("_lay_toast")
+		board.position = Vector2(-230, 190)   # under the gun stack
+	_leave_button = back
+	_hud_off = OS.get_environment("WF_KB_NOHUD") == "1"
+
+var _leave_button: Button
+## H hides the whole HUD (crosshair too), H again brings it back; WF_KB_NOHUD=1 starts with it hidden for clean captures
+var _hud_off := false
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode == KEY_H and match_state:
+		_hud_off = not _hud_off
+		get_viewport().set_input_as_handled()
+
+## the Crucible screen each frame: the board draws the score, radar, guns and tiles; the old read-outs and the buttons
+## step aside (the buttons come back whenever the cursor is free, so LEAVE, GEAR and pause are a click away)
+func _crucible_hud() -> void:
+	var bh: Control = controls.hud
+	if bh == null:
+		return
+	var wide: bool = not bh.narrow() and not controls.touch_ui
+	var on: bool = wide and not _hud_off
+	bh.hud_hidden = _hud_off
+	controls.modulate.a = 0.0 if _hud_off else 1.0
+	var free: bool = not bool(controls.get("_captured"))
+	for n in [hud, board]:
+		n.visible = not wide and not _hud_off
+	if wide:
+		board.visible = free and not _hud_off
+	for n in [controls.hull_back, controls.hull_fill, controls.get("_shield_fill"), controls.grenade_label]:
+		if n is CanvasItem:
+			(n as CanvasItem).self_modulate.a = 0.0 if on else 1.0
+	for b in [controls.pause_button, controls.get("character_button"), _leave_button]:
+		if b is Control:
+			(b as Control).visible = not _hud_off and (not wide or free)
+	if not on:
+		return
+	var m := match_state
+	var zs: Array = []
+	for z in m.zones:
+		zs.append({ "id": String(z.get("id", "")), "owner": int(z.get("owner", -1)) })
+	bh.score = { "us": m.us, "them": m.them, "clock": m.clock_text(), "mode": String(m.mode.name), "target": m.target(),
+		"zones": zs if m.kind == "zones" else [] }
+	var pts: Array = []
+	if cam and cam.is_inside_tree():
+		var basis := cam.global_transform.basis
+		var fwd := Vector3(-basis.z.x, 0, -basis.z.z).normalized()
+		var right := Vector3(basis.x.x, 0, basis.x.z).normalized()
+		var me := cam.global_position
+		for e in enemies.enemies:
+			if e.state == Enemies.State.DOWN or e.mover == null:
+				continue
+			var d: Vector3 = e.mover.global_position - me
+			pts.append({ "p": Vector2(d.dot(right), d.dot(fwd)), "foe": int(e.team) != int(enemies.operator_team) })
+	bh.radar = pts
 
 # --------------------------------------------------------------------------------------------- the look
 func _mat(c: Color, rough := 0.8, metal := 0.0, emit := 0.0) -> StandardMaterial3D:
@@ -962,6 +1020,7 @@ func _process(dt: float) -> void:
 	controls.ammo.text = ("RELOADING" if g.reloading > 0.0 else g.ammo_text())
 	hud.text = _hud_line()
 	board.text = _board_text()
+	_crucible_hud()
 	if match_state.over and not _paid:
 		_finish()
 
