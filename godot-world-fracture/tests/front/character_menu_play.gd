@@ -78,6 +78,34 @@ func _ready() -> void:
 	m.picking = true
 	m._refresh()
 	check("a slot's bag pops up", m._picker.visible and m._picker.get_child_count() > 0)
+	# Destiny's appearance (owner, Jan 2: "Make the armor editable and character like destiny"): an armour slot's bag has
+	# the APPEARANCE picker (the looks any set with the piece has), the helmet's also SHOW HELMET
+	check("a weapon slot has no appearance row", m._picker.find_child("AppearancePick", true, false) == null)
+	m.slot = "gauntlets"
+	m._refresh()
+	var ap := m._picker.find_child("AppearancePick", true, false) as OptionButton
+	check("an armour slot has the APPEARANCE picker with the looks (%d)" % (ap.item_count if ap else 0), ap != null and ap.item_count >= 16)
+	if ap:
+		ap.select(3)
+		ap.item_selected.emit(3)
+		check("picking a look saves it on the slot", String(m.gear.get("transmog", {}).get("gauntlets", "")) != "")
+		m._refresh()
+		ap = m._picker.find_child("AppearancePick", true, false) as OptionButton
+		ap.select(0)
+		ap.item_selected.emit(0)
+		check("and the worn piece's own look puts it back", not m.gear.get("transmog", {}).has("gauntlets"))
+	m.slot = "helmet"
+	m._refresh()
+	var sh := m._picker.find_child("ShowHelmet", true, false) as CheckButton
+	check("the helmet has SHOW HELMET", sh != null)
+	if sh:
+		sh.button_pressed = false
+		check("turning it off is saved", bool(m.gear.get("helmet_off", false)))
+		m._refresh()
+		(m._picker.find_child("ShowHelmet", true, false) as CheckButton).button_pressed = true
+		check("and on again", not m.gear.has("helmet_off"))
+	m.slot = "primary"
+	m._refresh()
 	# the hover card (owner's spec, Dec 25): name, rarity, power and perks by the cursor, inside the screen, never in the way
 	var tip_on := String(Gear.in_slot(m.gear, "primary")[0].id)
 	m.show_tip(tip_on)

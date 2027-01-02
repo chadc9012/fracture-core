@@ -180,8 +180,11 @@ static func clean(d: Dictionary) -> Dictionary:
 				if not best.is_empty():
 					out.equipped[slot] = best[0].id
 	for slot in d.get("transmog", {}):
-		if slot in ARMOR_SLOTS and not armor_set(str(d.transmog[slot])).is_empty():
+		if slot in ARMOR_SLOTS and look_set_ok(str(d.transmog[slot])):
 			out.transmog[slot] = str(d.transmog[slot])
+	# the helmet hidden on the body (character menu APPEARANCE: SHOW HELMET off), Destiny's helmet toggle
+	if bool(d.get("helmet_off", false)):
+		out.helmet_off = true
 	var lo: Variant = d.get("loadouts", [])
 	out.loadouts = []
 	if lo is Array:
@@ -422,8 +425,12 @@ static func unequip(d: Dictionary, slot: String) -> void:
 	d.equipped.erase(slot)
 
 ## the look an armour slot wears: a set id, or "" for the piece's own
+## a look the transmog can hold: a set in gear.json, or a Meshy armour body's set (character/armour_parts.gd BODY_SETS)
+static func look_set_ok(set_id: String) -> bool:
+	return set_id != "" and (not armor_set(set_id).is_empty() or ResourceLoader.exists("res://models/operators/bodies/real-armour-%s-male.glb" % set_id))
+
 static func set_transmog(d: Dictionary, slot: String, set_id: String) -> void:
-	if set_id == "" or armor_set(set_id).is_empty():
+	if not look_set_ok(set_id):
 		d.transmog.erase(slot)
 	else:
 		d.transmog[slot] = set_id

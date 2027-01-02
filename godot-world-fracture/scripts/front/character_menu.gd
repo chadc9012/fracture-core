@@ -1622,6 +1622,8 @@ func _picker_refresh() -> void:
 			return String(a.id) == worn_id
 		return float(a.power) > float(b.power))
 	t.text = "%s · %d / %d IN THE BAG" % [String(Gear.SLOT_NAME[slot]).to_upper(), Gear.bag_count(gear, slot), Gear.BAG_CAP]
+	if slot in ["helmet", "chest", "gauntlets", "legs"]:
+		_appearance_row(body)
 	if bag.is_empty():
 		_heading("Nothing for this slot yet: enemies, bosses, chests and the shops drop gear.", body)
 		return
@@ -1634,6 +1636,46 @@ func _picker_refresh() -> void:
 			waiting += 1
 	if waiting > 0:
 		_heading("The DEAD DROP holds %d more for this slot (INVENTORY)." % waiting, body)
+
+## Destiny's appearance for an armour slot (owner, Jan 2: "Make the armor editable and character like destiny"): the look
+## this slot shows on the body, any set that has the piece (armour_parts.gd), whatever piece gives the stats; on the
+## helmet, SHOW HELMET puts the face back
+const ArmourParts := preload("res://scripts/character/armour_parts.gd")
+func _appearance_row(body: VBoxContainer) -> void:
+	_heading("APPEARANCE · what this piece looks like on you (the stats stay the worn piece's)", body)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	body.add_child(row)
+	var pick := OptionButton.new()
+	pick.name = "AppearancePick"
+	pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pick.custom_minimum_size = Vector2(0, 44)
+	pick.focus_mode = Control.FOCUS_NONE
+	pick.add_item("The worn piece's own look", 0)
+	var sets := ArmourParts.sets_for(slot, String(look.get("body", "male")))
+	var cur := String(gear.get("transmog", {}).get(slot, ""))
+	for i in sets.size():
+		pick.add_item(String(sets[i].name), i + 1)
+		if String(sets[i].id) == cur:
+			pick.select(i + 1)
+	var s := slot
+	pick.item_selected.connect(func(index: int) -> void:
+		Gear.set_transmog(gear, s, "" if index == 0 else String(sets[index - 1].id))
+		_gear_saved())
+	row.add_child(pick)
+	if slot == "helmet":
+		var show := CheckButton.new()
+		show.name = "ShowHelmet"
+		show.text = "SHOW HELMET"
+		show.focus_mode = Control.FOCUS_NONE
+		show.button_pressed = not bool(gear.get("helmet_off", false))
+		show.toggled.connect(func(on: bool) -> void:
+			if on:
+				gear.erase("helmet_off")
+			else:
+				gear.helmet_off = true
+			_gear_saved())
+		row.add_child(show)
 
 func _grid(into: Control) -> GridContainer:
 	var grid := GridContainer.new()

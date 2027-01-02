@@ -90,7 +90,7 @@ func refresh() -> void:
 	if _transmog.visible:
 		_transmog.clear()
 		_transmog.add_item("Look: the piece's own", 0)
-		var sets: Array = Gear.data().get("armorSets", [])
+		var sets: Array = _look_sets()
 		var cur: String = str(gear.transmog.get(slot, ""))
 		for i in sets.size():
 			_transmog.add_item("Look: %s" % sets[i].name, i + 1)
@@ -136,7 +136,11 @@ func refresh() -> void:
 		l.modulate = Color(0.78, 0.6, 1.0)
 		_bag.add_child(l)
 
+## the sets that have a piece for this slot on the body (armour_parts.gd): the look the body can actually show
+func _look_sets() -> Array:
+	return preload("res://scripts/character/armour_parts.gd").sets_for(slot, String(preload("res://scripts/character/character_store.gd").load_look().get("body", "male")))
+
 func _pick_transmog(index: int) -> void:
-	var sets: Array = Gear.data().get("armorSets", [])
+	var sets: Array = _look_sets()
 	Gear.set_transmog(gear, slot, "" if index == 0 else String(sets[index - 1].id))
 	changed.emit()
