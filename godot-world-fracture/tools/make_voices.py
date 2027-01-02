@@ -163,6 +163,12 @@ CAST = {
     "SECOND PRESENCE": ("en-gb-alan-low", None, "crown"),
     "INTERPRETATION ENGINE": ("en-gb-alan-low", None, "fracture"),
     "ARRIVAL WARDEN": ("en-gb-alan-low", None, "fracture"),
+    # Missions 197-198
+    "RECORDED SYSTEM": ("en-gb-alan-low", None, "pa"),
+    "STATION SYSTEM": ("en-us-amy-low", None, "pa"),
+    "ARCHIVE RECORD": ("en-gb-alan-low", None, "pa"),
+    "INDEPENDENT OBSERVATION RECORD": ("en-us-amy-low", None, "pa"),
+    "AUTHORITY ARCHITECT": ("en-gb-alan-low", None, "fracture"),
     # Missions 173-175 (Jan 1, conv-13/conv-14)
     "ANCIENT REPRESENTATIVE": (LT, 133, "tv"),
     "ASSEMBLY DEFENDER": ("en-gb-alan-low", None, "fracture"),

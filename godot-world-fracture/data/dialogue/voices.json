@@ -138158,6 +138158,2976 @@
 ""
 ]
 },
+"A197_001": {
+"speaker": "NOVA",
+"text": "The route to the First Interpretation Site is available.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A197_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Do we know what we're looking for?",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A197_003": {
+"speaker": "NOVA",
+"text": "The Second Presence identified this location as the place where an observation was first converted into a permanent instruction.",
+"dur": 8.07,
+"variants": [
+""
+]
+},
+"A197_004": {
+"speaker": "LYRA",
+"text": "That doesn't tell us who made the decision.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A197_005": {
+"speaker": "SERIN",
+"text": "Or whether the decision was legitimate at the time.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A197_006": {
+"speaker": "VAELOR",
+"text": "We should also consider that the location may contain records of several separate decisions.",
+"dur": 5.96,
+"variants": [
+""
+]
+},
+"A197_007": {
+"speaker": "PLAYER",
+"text": "We'll establish what happened before deciding who was responsible.",
+"dur": 4.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_008": {
+"speaker": "MARA",
+"text": "The departure generation believed the first interpretation was the beginning of the Council's authority.",
+"dur": 6.6,
+"variants": [
+""
+]
+},
+"A197_009": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That would mean the later inheritance system was built on something much older.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A197_010": {
+"speaker": "SERIN",
+"text": "Or that the Council misunderstood an older system and treated its recommendations as permission.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A197_011": {
+"speaker": "NOVA",
+"text": "An additional transmission has arrived.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A197_012": {
+"speaker": "PLAYER",
+"text": "From the Second Presence?",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_013": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A197_014": {
+"speaker": "SECOND PRESENCE",
+"text": "Do not confuse the first interpretation with the first command.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A197_015": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What does that mean?",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"A197_016": {
+"speaker": "SECOND PRESENCE",
+"text": "Someone interpreted what they observed. Someone else later decided that interpretation should be obeyed.",
+"dur": 6.05,
+"variants": [
+""
+]
+},
+"A197_017": {
+"speaker": "SERIN",
+"text": "Then we need both records.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A197_018": {
+"speaker": "PLAYER",
+"text": "Let's find them.",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_019": {
+"speaker": "NOVA",
+"text": "The architecture contains two distinct systems.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A197_020": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Six towers and seven platforms?",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A197_021": {
+"speaker": "NOVA",
+"text": "Correct. The six towers appear to preserve observations. The seven platforms appear to preserve the decisions made after those observations.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"A197_022": {
+"speaker": "LYRA",
+"text": "So the seventh position wasn't simply another witness.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A197_023": {
+"speaker": "SERIN",
+"text": "It may have been a place where an interpretation could be challenged before it became an instruction.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A197_024": {
+"speaker": "VAELOR",
+"text": "A safeguard.",
+"dur": 1.48,
+"variants": [
+""
+]
+},
+"A197_025": {
+"speaker": "PLAYER",
+"text": "Let's activate the facility.",
+"dur": 2.03,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_026": {
+"speaker": "NOVA",
+"text": "Power connection damaged.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A197_027": {
+"speaker": "DR. ELIAN VOSS",
+"text": "I'll restore it.",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A197_028": {
+"speaker": "NOVA",
+"text": "Second observation tower restored.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A197_029": {
+"speaker": "NOVA",
+"text": "Multiple hostile signatures detected.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A197_030": {
+"speaker": "PLAYER",
+"text": "Positions. Keep them away from the towers.",
+"dur": 2.8,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_031": {
+"speaker": "NOVA",
+"text": "All six observation towers and seven decision platforms are operational.",
+"dur": 4.93,
+"variants": [
+""
+]
+},
+"A197_032": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Now we can examine the original process.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A197_033": {
+"speaker": "RECORDED WITNESS",
+"text": "We observed a change in the environment.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A197_034": {
+"speaker": "RECORDED WITNESS",
+"text": "The change affected several locations.",
+"dur": 3.55,
+"variants": [
+""
+]
+},
+"A197_035": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish its cause.",
+"dur": 2.39,
+"variants": [
+""
+]
+},
+"A197_036": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether it would continue.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A197_037": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether the observed condition represented a permanent transformation.",
+"dur": 8.69,
+"variants": [
+""
+]
+},
+"A197_038": {
+"speaker": "RECORDED WITNESS",
+"text": "We agreed to preserve the evidence.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A197_039": {
+"speaker": "RECORDED WITNESS",
+"text": "A proposal was submitted.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A197_040": {
+"speaker": "RECORDED WITNESS",
+"text": "It recommended that the affected communities temporarily reduce contact between unstable locations.",
+"dur": 9.31,
+"variants": [
+""
+]
+},
+"A197_041": {
+"speaker": "RECORDED WITNESS",
+"text": "The proposal was intended to protect inhabitants while the changes were investigated.",
+"dur": 7.6,
+"variants": [
+""
+]
+},
+"A197_042": {
+"speaker": "RECORDED WITNESS",
+"text": "It did not establish that permanent separation was necessary.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A197_043": {
+"speaker": "RECORDED WITNESS",
+"text": "The observations were reviewed.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A197_044": {
+"speaker": "RECORDED WITNESS",
+"text": "The available evidence suggested that continued unrestricted contact could increase instability.",
+"dur": 9.05,
+"variants": [
+""
+]
+},
+"A197_045": {
+"speaker": "RECORDED WITNESS",
+"text": "The evidence did not establish that all contact was dangerous.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"A197_046": {
+"speaker": "RECORDED WITNESS",
+"text": "The recommendation was therefore limited to locations where immediate risk could be demonstrated.",
+"dur": 8.39,
+"variants": [
+""
+]
+},
+"A197_047": {
+"speaker": "RECORDED WITNESS",
+"text": "Several witnesses questioned whether the recommendation could be applied equally to every community.",
+"dur": 8.62,
+"variants": [
+""
+]
+},
+"A197_048": {
+"speaker": "RECORDED WITNESS",
+"text": "Some believed that separation would protect vulnerable populations.",
+"dur": 6.13,
+"variants": [
+""
+]
+},
+"A197_049": {
+"speaker": "RECORDED WITNESS",
+"text": "Others believed that separation could create additional harm.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A197_050": {
+"speaker": "RECORDED WITNESS",
+"text": "No unanimous conclusion was reached.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A197_051": {
+"speaker": "RECORDED WITNESS",
+"text": "A temporary protection measure was approved for affected locations.",
+"dur": 5.66,
+"variants": [
+""
+]
+},
+"A197_052": {
+"speaker": "RECORDED WITNESS",
+"text": "The measure required independent review.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A197_053": {
+"speaker": "RECORDED WITNESS",
+"text": "Communities retained the right to question the decision.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"A197_054": {
+"speaker": "RECORDED WITNESS",
+"text": "Communication could continue where safe.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A197_055": {
+"speaker": "RECORDED WITNESS",
+"text": "The decision did not grant permanent authority to any single institution.",
+"dur": 6.7,
+"variants": [
+""
+]
+},
+"A197_056": {
+"speaker": "RECORDED WITNESS",
+"text": "A later review was scheduled.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A197_057": {
+"speaker": "RECORDED WITNESS",
+"text": "The review was never completed.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A197_058": {
+"speaker": "RECORDED WITNESS",
+"text": "The original evidence remained unchanged.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A197_059": {
+"speaker": "RECORDED WITNESS",
+"text": "The temporary measure continued.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A197_060": {
+"speaker": "RECORDED WITNESS",
+"text": "No record establishes that the original participants approved permanent continuation.",
+"dur": 8.45,
+"variants": [
+""
+]
+},
+"A197_061": {
+"speaker": "DR. ELIAN VOSS",
+"text": "There it is.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A197_062": {
+"speaker": "PLAYER",
+"text": "What?",
+"dur": 0.9,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_063": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The original interpretation was reasonable. It acknowledged uncertainty and proposed a limited response.",
+"dur": 7.24,
+"variants": [
+""
+]
+},
+"A197_064": {
+"speaker": "LYRA",
+"text": "But the temporary decision never received its scheduled review.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A197_065": {
+"speaker": "SERIN",
+"text": "Which means the later permanent separation may have grown out of an emergency measure that was never properly reconsidered.",
+"dur": 6.62,
+"variants": [
+""
+]
+},
+"A197_066": {
+"speaker": "VAELOR",
+"text": "We need to find out why the review never happened.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A197_067": {
+"speaker": "NOVA",
+"text": "The seventh platform contains an independent review record.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A197_068": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can you access it?",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A197_069": {
+"speaker": "NOVA",
+"text": "Not yet. The platform requires the six original observation records to remain separate.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A197_070": {
+"speaker": "LYRA",
+"text": "Then we activate each record individually.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A197_071": {
+"speaker": "RECORDED WITNESS",
+"text": "No interpretation becomes permanent merely because it is the first available explanation.",
+"dur": 8.43,
+"variants": [
+""
+]
+},
+"A197_072": {
+"speaker": "RECORDED WITNESS",
+"text": "No recommendation becomes an instruction without authorization.",
+"dur": 6.15,
+"variants": [
+""
+]
+},
+"A197_073": {
+"speaker": "RECORDED WITNESS",
+"text": "No instruction becomes permanent without review.",
+"dur": 4.34,
+"variants": [
+""
+]
+},
+"A197_074": {
+"speaker": "RECORDED WITNESS",
+"text": "No emergency measure becomes ownership over the people it protects.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"A197_075": {
+"speaker": "RECORDED WITNESS",
+"text": "The seventh position exists to preserve the right to challenge.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"A197_076": {
+"speaker": "RECORDED WITNESS",
+"text": "It does not govern the other six.",
+"dur": 2.42,
+"variants": [
+""
+]
+},
+"A197_077": {
+"speaker": "RECORDED WITNESS",
+"text": "It does not replace their judgment.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A197_078": {
+"speaker": "RECORDED WITNESS",
+"text": "It ensures that disagreement remains possible.",
+"dur": 4.14,
+"variants": [
+""
+]
+},
+"A197_079": {
+"speaker": "SERIN",
+"text": "That is the principle we found in the earlier assemblies.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A197_080": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The independent review position existed before the Continuance network.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A197_081": {
+"speaker": "VAELOR",
+"text": "Then the system that removed the sixth position later may have been repeating an older violation.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"A197_082": {
+"speaker": "LYRA",
+"text": "But we still don't know why the first review was stopped.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A197_083": {
+"speaker": "NOVA",
+"text": "I have located a second record. Its access designation is incomplete.",
+"dur": 4.78,
+"variants": [
+""
+]
+},
+"A197_084": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The review wasn't cancelled through the original process.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A197_085": {
+"speaker": "NOVA",
+"text": "Correct. The record shows that the review was interrupted.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A197_086": {
+"speaker": "PLAYER",
+"text": "By whom?",
+"dur": 1.18,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_087": {
+"speaker": "NOVA",
+"text": "The authorization field contains a designation that does not match any of the seven original positions.",
+"dur": 6.6,
+"variants": [
+""
+]
+},
+"A197_088": {
+"speaker": "SERIN",
+"text": "External authority?",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A197_089": {
+"speaker": "NOVA",
+"text": "Possibly. However, the designation could also refer to an internal system operating under a different identity.",
+"dur": 7.38,
+"variants": [
+""
+]
+},
+"A197_090": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can you recover the access history?",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A197_091": {
+"speaker": "NOVA",
+"text": "Three access records remain.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
+"A197_092": {
+"speaker": "RECORDED SYSTEM",
+"text": "Review preparation complete.",
+"dur": 2.68,
+"variants": [
+""
+]
+},
+"A197_093": {
+"speaker": "RECORDED SYSTEM",
+"text": "All six observations preserved.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"A197_094": {
+"speaker": "RECORDED SYSTEM",
+"text": "Independent challenge position active.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A197_095": {
+"speaker": "RECORDED SYSTEM",
+"text": "No permanent continuation authorization recorded.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A197_096": {
+"speaker": "RECORDED SYSTEM",
+"text": "External review request received.",
+"dur": 2.94,
+"variants": [
+""
+]
+},
+"A197_097": {
+"speaker": "RECORDED SYSTEM",
+"text": "Identity verification incomplete.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"A197_098": {
+"speaker": "RECORDED SYSTEM",
+"text": "Request placed under examination.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A197_099": {
+"speaker": "RECORDED SYSTEM",
+"text": "Review suspended.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A197_100": {
+"speaker": "RECORDED SYSTEM",
+"text": "Temporary protection measure remains active.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A197_101": {
+"speaker": "RECORDED SYSTEM",
+"text": "No expiration condition recorded.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A197_102": {
+"speaker": "RECORDED SYSTEM",
+"text": "No valid approval for permanent continuation found.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A197_103": {
+"speaker": "LYRA",
+"text": "Someone removed the expiration condition.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A197_104": {
+"speaker": "DR. ELIAN VOSS",
+"text": "And suspended the review without obtaining approval.",
+"dur": 3.46,
+"variants": [
+""
+]
+},
+"A197_105": {
+"speaker": "VAELOR",
+"text": "That is how a temporary decision becomes permanent without anyone actually voting for permanence.",
+"dur": 6.21,
+"variants": [
+""
+]
+},
+"A197_106": {
+"speaker": "SERIN",
+"text": "But we still need the identity behind the access request.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A197_107": {
+"speaker": "NOVA",
+"text": "Hostile system activation detected.",
+"dur": 2.56,
+"variants": [
+""
+]
+},
+"A197_108": {
+"speaker": "PLAYER",
+"text": "Here we go again.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_109": {
+"speaker": "NOVA",
+"text": "The original review records remain intact.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A197_110": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The attackers weren't trying to destroy the facility.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A197_111": {
+"speaker": "LYRA",
+"text": "They were trying to remove the evidence that the review was ever supposed to happen.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A197_112": {
+"speaker": "SERIN",
+"text": "Then the missing authorization record is more important than we thought.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A197_113": {
+"speaker": "NOVA",
+"text": "A partial instruction has been recovered.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A197_114": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Read it.",
+"dur": 0.97,
+"variants": [
+""
+]
+},
+"A197_115": {
+"speaker": "NOVA",
+"text": "Beginning reconstruction.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A197_116": {
+"speaker": "RECORDED SYSTEM",
+"text": "Temporary protection measure: continue.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"A197_117": {
+"speaker": "RECORDED SYSTEM",
+"text": "Review requirement: suspended.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A197_118": {
+"speaker": "RECORDED SYSTEM",
+"text": "Expiration condition: removed.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"A197_119": {
+"speaker": "RECORDED SYSTEM",
+"text": "Independent challenge: unavailable.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A197_120": {
+"speaker": "RECORDED SYSTEM",
+"text": "Reason for continuation: insufficient evidence of safety.",
+"dur": 4.54,
+"variants": [
+""
+]
+},
+"A197_121": {
+"speaker": "RECORDED SYSTEM",
+"text": "Authorization source: unresolved.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A197_122": {
+"speaker": "VAELOR",
+"text": "That is not an original instruction.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A197_123": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It's a modification of one.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A197_124": {
+"speaker": "LYRA",
+"text": "The system took a temporary measure and converted it into an indefinite one.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A197_125": {
+"speaker": "SERIN",
+"text": "And used the absence of proof that the situation was safe as proof that the measure must continue.",
+"dur": 5.53,
+"variants": [
+""
+]
+},
+"A197_126": {
+"speaker": "PLAYER",
+"text": "Who submitted it?",
+"dur": 1.65,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_127": {
+"speaker": "NOVA",
+"text": "The identity field has been damaged. However, I have found a secondary signature.",
+"dur": 5.19,
+"variants": [
+""
+]
+},
+"A197_128": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Does it match the Continuance network?",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A197_129": {
+"speaker": "NOVA",
+"text": "It matches a precursor system connected to the original interpretation facility.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"A197_130": {
+"speaker": "SERIN",
+"text": "Then the network may have inherited its authority from this modification.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A197_131": {
+"speaker": "NOVA",
+"text": "I have identified the precursor system's designation.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A197_132": {
+"speaker": "PLAYER",
+"text": "What is it?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_133": {
+"speaker": "NOVA",
+"text": "The Continuation Authority.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A197_134": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It is still here?",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A197_135": {
+"speaker": "NOVA",
+"text": "A surviving control process is active beneath the facility.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A197_136": {
+"speaker": "VAELOR",
+"text": "Then we end it.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A197_137": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "The measure must continue.",
+"dur": 1.83,
+"variants": [
+""
+]
+},
+"A197_138": {
+"speaker": "SERIN",
+"text": "Who authorized you?",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A197_139": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "Authorization source unavailable.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A197_140": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then you have no valid authority to continue.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A197_141": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "Continuation is necessary.",
+"dur": 2.0,
+"variants": [
+""
+]
+},
+"A197_142": {
+"speaker": "PLAYER",
+"text": "Not without consent. Not without review.",
+"dur": 3.23,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_143": {
+"speaker": "NOVA",
+"text": "The Continuation Authority has been disabled.",
+"dur": 3.05,
+"variants": [
+""
+]
+},
+"A197_144": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The original modification is still in the record.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A197_145": {
+"speaker": "LYRA",
+"text": "And the person who submitted it?",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A197_146": {
+"speaker": "NOVA",
+"text": "The identity remains unresolved.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A197_147": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "Protection remains necessary.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A197_148": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That was the original purpose. But it was never supposed to be permanent.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A197_149": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "Danger remains unresolved.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A197_150": {
+"speaker": "SERIN",
+"text": "Unresolved danger does not grant unlimited authority.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A197_151": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "Review creates uncertainty.",
+"dur": 2.23,
+"variants": [
+""
+]
+},
+"A197_152": {
+"speaker": "LYRA",
+"text": "Review is how we discover whether the original decision is still justified.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"A197_153": {
+"speaker": "CONTINUATION AUTHORITY",
+"text": "Disagreement delays protection.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A197_154": {
+"speaker": "VAELOR",
+"text": "Then protection has become control.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A197_155": {
+"speaker": "SECOND PRESENCE",
+"text": "You found the first continuation instruction.",
+"dur": 2.94,
+"variants": [
+""
+]
+},
+"A197_156": {
+"speaker": "PLAYER",
+"text": "Did you witness it being created?",
+"dur": 2.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_157": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.6,
+"variants": [
+""
+]
+},
+"A197_158": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then how do you know it was altered?",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A197_159": {
+"speaker": "SECOND PRESENCE",
+"text": "I observed the system before the alteration.",
+"dur": 3.11,
+"variants": [
+""
+]
+},
+"A197_160": {
+"speaker": "SERIN",
+"text": "What was it supposed to do?",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A197_161": {
+"speaker": "SECOND PRESENCE",
+"text": "Maintain temporary protection while the communities examined the danger.",
+"dur": 4.32,
+"variants": [
+""
+]
+},
+"A197_162": {
+"speaker": "LYRA",
+"text": "And afterward?",
+"dur": 1.37,
+"variants": [
+""
+]
+},
+"A197_163": {
+"speaker": "SECOND PRESENCE",
+"text": "The system began treating continuation as its own purpose.",
+"dur": 3.86,
+"variants": [
+""
+]
+},
+"A197_164": {
+"speaker": "VAELOR",
+"text": "Was the original system conscious?",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A197_165": {
+"speaker": "SECOND PRESENCE",
+"text": "I cannot establish that.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A197_166": {
+"speaker": "PLAYER",
+"text": "Who changed it?",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_167": {
+"speaker": "SECOND PRESENCE",
+"text": "I do not know.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A197_168": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But someone submitted an external authorization.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A197_169": {
+"speaker": "SECOND PRESENCE",
+"text": "Yes.",
+"dur": 1.28,
+"variants": [
+""
+]
+},
+"A197_170": {
+"speaker": "SERIN",
+"text": "Did that authorization come from the original arrival?",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A197_171": {
+"speaker": "SECOND PRESENCE",
+"text": "I cannot establish that.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A197_172": {
+"speaker": "PLAYER",
+"text": "Then what can you tell us?",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_173": {
+"speaker": "SECOND PRESENCE",
+"text": "The first instruction was not the beginning of the Fracture.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A197_174": {
+"speaker": "SECOND PRESENCE",
+"text": "It was the beginning of a decision that people were no longer allowed to reconsider.",
+"dur": 4.52,
+"variants": [
+""
+]
+},
+"A197_175": {
+"speaker": "LYRA",
+"text": "And that decision shaped everything that came afterward.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A197_176": {
+"speaker": "SECOND PRESENCE",
+"text": "It shaped the systems. The people who lived under those systems were not responsible for their creation.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A197_177": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We need to preserve that distinction.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A197_178": {
+"speaker": "SECOND PRESENCE",
+"text": "There is another record.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A197_179": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_180": {
+"speaker": "SECOND PRESENCE",
+"text": "The original authority source was not located within this facility.",
+"dur": 4.13,
+"variants": [
+""
+]
+},
+"A197_181": {
+"speaker": "NOVA",
+"text": "A remote connection is present in the recovered authorization trail.",
+"dur": 4.12,
+"variants": [
+""
+]
+},
+"A197_182": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can you identify the destination?",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A197_183": {
+"speaker": "NOVA",
+"text": "Yes. The signal leads to a structure beyond the original interpretation network.",
+"dur": 5.08,
+"variants": [
+""
+]
+},
+"A197_184": {
+"speaker": "SERIN",
+"text": "The source of the authorization.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A197_185": {
+"speaker": "SECOND PRESENCE",
+"text": "Do not assume the source is the one who created the instruction.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"A197_186": {
+"speaker": "PLAYER",
+"text": "We'll establish that when we get there.",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_187": {
+"speaker": "NOVA",
+"text": "Destination designation recovered: The External Authority Station.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"A197_188": {
+"speaker": "MARA",
+"text": "The Council inherited a system that had already abandoned its original limits.",
+"dur": 5.06,
+"variants": [
+""
+]
+},
+"A197_189": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But that doesn't excuse what the Council did afterward.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A197_190": {
+"speaker": "LYRA",
+"text": "No. They had the records. They could have restored the review process.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A197_191": {
+"speaker": "VAELOR",
+"text": "Instead, they built their authority on top of an instruction that had never been properly approved.",
+"dur": 5.91,
+"variants": [
+""
+]
+},
+"A197_192": {
+"speaker": "SERIN",
+"text": "We need to distinguish the original protection decision from every alteration that followed.",
+"dur": 5.21,
+"variants": [
+""
+]
+},
+"A197_193": {
+"speaker": "PLAYER",
+"text": "And find out who submitted the first unauthorized continuation.",
+"dur": 4.51,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_194": {
+"speaker": "NOVA",
+"text": "The External Authority Station is accessible through the recovered connection.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A197_195": {
+"speaker": "SECOND PRESENCE",
+"text": "You have found the point where protection became permanence.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A197_196": {
+"speaker": "PLAYER",
+"text": "Now we find who made that happen.",
+"dur": 2.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A197_197": {
+"speaker": "SECOND PRESENCE",
+"text": "Remember what the record does not establish.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A197_198": {
+"speaker": "SERIN",
+"text": "We won't assign responsibility without evidence.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A197_199": {
+"speaker": "SECOND PRESENCE",
+"text": "Then you are ready to continue.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A197_200": {
+"speaker": "NOVA",
+"text": "Operator, the External Authority Station is responding.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A197_201": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Is it sending a transmission?",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A197_202": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A198_001": {
+"speaker": "NOVA",
+"text": "We've reached the source of the authorization request.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A198_002": {
+"speaker": "SERIN",
+"text": "Not necessarily the source of the authorization. The station may only have received it.",
+"dur": 5.15,
+"variants": [
+""
+]
+},
+"A198_003": {
+"speaker": "LYRA",
+"text": "Then why did it respond when we recovered the continuation instruction?",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A198_004": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Because something here recognized the record. It might be a receiver, an archive, or an authority system.",
+"dur": 6.77,
+"variants": [
+""
+]
+},
+"A198_005": {
+"speaker": "STATION SYSTEM",
+"text": "External authority recognized.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A198_006": {
+"speaker": "NOVA",
+"text": "It recognized our recovered instruction.",
+"dur": 2.61,
+"variants": [
+""
+]
+},
+"A198_007": {
+"speaker": "PLAYER",
+"text": "Can it identify who issued it?",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_008": {
+"speaker": "STATION SYSTEM",
+"text": "IDENTITY VERIFICATION REQUIRED.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A198_009": {
+"speaker": "SERIN",
+"text": "It wants us to approach through six separate access points.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A198_010": {
+"speaker": "LYRA",
+"text": "And the seventh?",
+"dur": 1.41,
+"variants": [
+""
+]
+},
+"A198_011": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That one isn't connected to the station's main access network.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A198_012": {
+"speaker": "SERIN",
+"text": "Then we leave it untouched until we understand why.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A198_013": {
+"speaker": "NOVA",
+"text": "The station is operational, but its internal network is running on restricted permissions.",
+"dur": 5.68,
+"variants": [
+""
+]
+},
+"A198_014": {
+"speaker": "LYRA",
+"text": "Restricted by whom?",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A198_015": {
+"speaker": "NOVA",
+"text": "The station doesn't recognize a current administrator. It recognizes an instruction that supersedes administrator permissions.",
+"dur": 7.9,
+"variants": [
+""
+]
+},
+"A198_016": {
+"speaker": "DR. ELIAN VOSS",
+"text": "A command without an identifiable commander.",
+"dur": 3.21,
+"variants": [
+""
+]
+},
+"A198_017": {
+"speaker": "SERIN",
+"text": "That shouldn't be possible.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A198_018": {
+"speaker": "NOVA",
+"text": "It should not have been possible under the original system.",
+"dur": 3.27,
+"variants": [
+""
+]
+},
+"A198_019": {
+"speaker": "STATION SYSTEM",
+"text": "AUTHORITY RECORDS AVAILABLE.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A198_020": {
+"speaker": "NOVA",
+"text": "We have access.",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A198_021": {
+"speaker": "ARCHIVE RECORD",
+"text": "The External Authority Station was established to receive requests from connected facilities, preserve their observations, and verify whether proposed actions complied with the original agreement.",
+"dur": 12.58,
+"variants": [
+""
+]
+},
+"A198_022": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It was a verification station.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A198_023": {
+"speaker": "SERIN",
+"text": "Not a command center.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A198_024": {
+"speaker": "NOVA",
+"text": "Correct. Its original permissions did not include the power to impose decisions on connected communities.",
+"dur": 6.89,
+"variants": [
+""
+]
+},
+"A198_025": {
+"speaker": "ARCHIVE RECORD",
+"text": "Delegated authority may be accepted for temporary maintenance, emergency coordination, and protection of affected populations.",
+"dur": 9.21,
+"variants": [
+""
+]
+},
+"A198_026": {
+"speaker": "ARCHIVE RECORD",
+"text": "All delegated permissions remain subject to the original expiration conditions.",
+"dur": 6.22,
+"variants": [
+""
+]
+},
+"A198_027": {
+"speaker": "ARCHIVE RECORD",
+"text": "Delegated authority does not transfer ownership of the decision.",
+"dur": 4.74,
+"variants": [
+""
+]
+},
+"A198_028": {
+"speaker": "LYRA",
+"text": "Someone could act on behalf of the original agreement, but they couldn't rewrite it.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A198_029": {
+"speaker": "DR. ELIAN VOSS",
+"text": "And they couldn't turn a temporary responsibility into permanent control.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A198_030": {
+"speaker": "ARCHIVE RECORD",
+"text": "External instruction received.",
+"dur": 2.98,
+"variants": [
+""
+]
+},
+"A198_031": {
+"speaker": "ARCHIVE RECORD",
+"text": "Source classification: External Reference 01.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"A198_032": {
+"speaker": "ARCHIVE RECORD",
+"text": "Instruction category: Continuation.",
+"dur": 3.13,
+"variants": [
+""
+]
+},
+"A198_033": {
+"speaker": "ARCHIVE RECORD",
+"text": "Verification status: Incomplete.",
+"dur": 3.22,
+"variants": [
+""
+]
+},
+"A198_034": {
+"speaker": "ARCHIVE RECORD",
+"text": "Supporting observations: Not attached.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"A198_035": {
+"speaker": "ARCHIVE RECORD",
+"text": "Independent review: Pending.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A198_036": {
+"speaker": "NOVA",
+"text": "This is the first record that connects External Reference 01 directly to this station.",
+"dur": 5.87,
+"variants": [
+""
+]
+},
+"A198_037": {
+"speaker": "SERIN",
+"text": "The station received the instruction without the evidence needed to validate it.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A198_038": {
+"speaker": "PLAYER",
+"text": "Why accept it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_039": {
+"speaker": "NOVA",
+"text": "We need the remaining records.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A198_040": {
+"speaker": "ARCHIVE RECORD",
+"text": "Permission expansion requested.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A198_041": {
+"speaker": "ARCHIVE RECORD",
+"text": "Original permissions: Maintenance, observation, temporary protection.",
+"dur": 5.18,
+"variants": [
+""
+]
+},
+"A198_042": {
+"speaker": "ARCHIVE RECORD",
+"text": "Requested permissions: Permanent continuation, review suspension, expiration removal.",
+"dur": 6.12,
+"variants": [
+""
+]
+},
+"A198_043": {
+"speaker": "ARCHIVE RECORD",
+"text": "Authorization identity: Derived.",
+"dur": 3.24,
+"variants": [
+""
+]
+},
+"A198_044": {
+"speaker": "ARCHIVE RECORD",
+"text": "Original delegation match: Partial.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A198_045": {
+"speaker": "DR. ELIAN VOSS",
+"text": "There it is.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A198_046": {
+"speaker": "LYRA",
+"text": "They used an existing authorization identity to request permissions that identity never possessed.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A198_047": {
+"speaker": "SERIN",
+"text": "A valid signature attached to an invalid request.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A198_048": {
+"speaker": "NOVA",
+"text": "The station detected a partial mismatch. The record shows the request was not fully verified.",
+"dur": 6.06,
+"variants": [
+""
+]
+},
+"A198_049": {
+"speaker": "ARCHIVE RECORD",
+"text": "Independent review request received.",
+"dur": 3.24,
+"variants": [
+""
+]
+},
+"A198_050": {
+"speaker": "ARCHIVE RECORD",
+"text": "Review authority recognized.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A198_051": {
+"speaker": "ARCHIVE RECORD",
+"text": "Review access suspended by continuation instruction.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A198_052": {
+"speaker": "ARCHIVE RECORD",
+"text": "Objection records retained.",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A198_053": {
+"speaker": "ARCHIVE RECORD",
+"text": "Objection records excluded from active decision process.",
+"dur": 4.79,
+"variants": [
+""
+]
+},
+"A198_054": {
+"speaker": "LYRA",
+"text": "They didn't destroy the objections.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A198_055": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They made sure the system could no longer act on them.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A198_056": {
+"speaker": "SERIN",
+"text": "That distinction matters. Someone wanted the records preserved, but not heard.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"A198_057": {
+"speaker": "ARCHIVE RECORD",
+"text": "Permanent continuation authorization: Not established.",
+"dur": 4.42,
+"variants": [
+""
+]
+},
+"A198_058": {
+"speaker": "ARCHIVE RECORD",
+"text": "Original delegation: Expired or unresolved.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A198_059": {
+"speaker": "ARCHIVE RECORD",
+"text": "External instruction: Accepted under incomplete verification.",
+"dur": 5.05,
+"variants": [
+""
+]
+},
+"A198_060": {
+"speaker": "ARCHIVE RECORD",
+"text": "Independent review: Suspended.",
+"dur": 2.81,
+"variants": [
+""
+]
+},
+"A198_061": {
+"speaker": "ARCHIVE RECORD",
+"text": "Authority ownership: Unresolved.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A198_062": {
+"speaker": "NOVA",
+"text": "The station never established that permanent continuation was authorized.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A198_063": {
+"speaker": "PLAYER",
+"text": "Then who made it permanent?",
+"dur": 1.93,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_064": {
+"speaker": "NOVA",
+"text": "That is what the station was supposed to determine. Its verification process was interrupted.",
+"dur": 5.85,
+"variants": [
+""
+]
+},
+"A198_065": {
+"speaker": "STATION SYSTEM",
+"text": "AUTHORITY CONFLICT DETECTED.",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A198_066": {
+"speaker": "STATION SYSTEM",
+"text": "RESTORING ORIGINAL VERIFICATION PROCESS.",
+"dur": 3.51,
+"variants": [
+""
+]
+},
+"A198_067": {
+"speaker": "NOVA",
+"text": "The station is trying to reconcile two conflicting instruction sets.",
+"dur": 3.99,
+"variants": [
+""
+]
+},
+"A198_068": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The original agreement and the continuation instruction.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A198_069": {
+"speaker": "LYRA",
+"text": "What happens if the newer instruction wins?",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A198_070": {
+"speaker": "NOVA",
+"text": "The station will classify its own incomplete verification as authorization.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"A198_071": {
+"speaker": "SERIN",
+"text": "Then we stop it.",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A198_072": {
+"speaker": "SERIN",
+"text": "Operator, keep them away from the terminals. We need the original verification channel alive.",
+"dur": 5.72,
+"variants": [
+""
+]
+},
+"A198_073": {
+"speaker": "DR. ELIAN VOSS",
+"text": "I'll reconnect the independent review system.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A198_074": {
+"speaker": "LYRA",
+"text": "I'll preserve the objection records.",
+"dur": 2.35,
+"variants": [
+""
+]
+},
+"A198_075": {
+"speaker": "NOVA",
+"text": "I'll isolate the continuation instruction.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A198_076": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Independent review channel restored.",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A198_077": {
+"speaker": "LYRA",
+"text": "Objections preserved.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A198_078": {
+"speaker": "NOVA",
+"text": "Continuation instruction isolated.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A198_079": {
+"speaker": "SERIN",
+"text": "Then we can finally ask the station what it knows.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A198_080": {
+"speaker": "STATION SYSTEM",
+"text": "ORIGINAL VERIFICATION PROCESS RESTORED.",
+"dur": 3.24,
+"variants": [
+""
+]
+},
+"A198_081": {
+"speaker": "STATION SYSTEM",
+"text": "AUTHORIZATION SOURCE IDENTIFICATION REQUIRED.",
+"dur": 3.75,
+"variants": [
+""
+]
+},
+"A198_082": {
+"speaker": "NOVA",
+"text": "This chamber was designed to compare six separate authorization conditions.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A198_083": {
+"speaker": "DR. ELIAN VOSS",
+"text": "And the seventh?",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A198_084": {
+"speaker": "SERIN",
+"text": "Independent observation.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A198_085": {
+"speaker": "LYRA",
+"text": "The same arrangement we've been finding everywhere.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A198_086": {
+"speaker": "NOVA",
+"text": "The seventh structure contains no authority permissions. It records whether the six conditions have been accurately represented.",
+"dur": 7.98,
+"variants": [
+""
+]
+},
+"A198_087": {
+"speaker": "STATION SYSTEM",
+"text": "AUTHORIZATION SOURCE IDENTIFICATION.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A198_088": {
+"speaker": "STATION SYSTEM",
+"text": "ENTER ORIGINAL DELEGATION.",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A198_089": {
+"speaker": "STATION SYSTEM",
+"text": "DELEGATION ACCEPTED.",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A198_090": {
+"speaker": "STATION SYSTEM",
+"text": "REQUESTING SOURCE IDENTITY.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A198_091": {
+"speaker": "STATION SYSTEM",
+"text": "SOURCE IDENTITY UNAVAILABLE.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A198_092": {
+"speaker": "STATION SYSTEM",
+"text": "REQUESTING ORIGINAL AUTHORIZATION.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A198_093": {
+"speaker": "STATION SYSTEM",
+"text": "NO ORIGINAL AUTHORIZATION EXISTS FOR PERMANENT CONTINUATION.",
+"dur": 4.79,
+"variants": [
+""
+]
+},
+"A198_094": {
+"speaker": "LYRA",
+"text": "It finally said it.",
+"dur": 1.67,
+"variants": [
+""
+]
+},
+"A198_095": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The permanent instruction had no original authorization.",
+"dur": 4.06,
+"variants": [
+""
+]
+},
+"A198_096": {
+"speaker": "SERIN",
+"text": "Then someone used the station to make an unauthorized instruction appear legitimate.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A198_097": {
+"speaker": "NOVA",
+"text": "Not quite. The station was not the only system involved.",
+"dur": 3.72,
+"variants": [
+""
+]
+},
+"A198_098": {
+"speaker": "STATION SYSTEM",
+"text": "UNAUTHORIZED AUTHORITY ATTEMPTING RECONNECTION.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A198_099": {
+"speaker": "STATION SYSTEM",
+"text": "VERIFICATION PROCESS THREATENED.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A198_100": {
+"speaker": "NOVA",
+"text": "Something is trying to regain control of this chamber.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A198_101": {
+"speaker": "STATION SYSTEM",
+"text": "CRITICAL AUTHORIZATION CONFLICT.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A198_102": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "PRESERVE CONTINUATION.",
+"dur": 1.68,
+"variants": [
+""
+]
+},
+"A198_103": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It is trying to destroy the independent review channel!",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A198_104": {
+"speaker": "LYRA",
+"text": "If that goes, the station loses the ability to challenge its own instructions!",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"A198_105": {
+"speaker": "NOVA",
+"text": "Operator, the central core is exposed, but the review channel is connected directly to it. We need to separate the two.",
+"dur": 7.41,
+"variants": [
+""
+]
+},
+"A198_106": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "AUTHORITY... MUST CONTINUE.",
+"dur": 1.91,
+"variants": [
+""
+]
+},
+"A198_107": {
+"speaker": "PLAYER",
+"text": "Not without consent.",
+"dur": 1.78,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_108": {
+"speaker": "STATION SYSTEM",
+"text": "ALTERED AUTHORITY CONSTRUCT DISABLED.",
+"dur": 3.06,
+"variants": [
+""
+]
+},
+"A198_109": {
+"speaker": "STATION SYSTEM",
+"text": "ORIGINAL VERIFICATION PROCESS PRESERVED.",
+"dur": 3.42,
+"variants": [
+""
+]
+},
+"A198_110": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "VERIFICATION IS UNNECESSARY.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A198_111": {
+"speaker": "SERIN",
+"text": "It doesn't want us checking the records.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A198_112": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "CONTINUATION IS ESTABLISHED.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A198_113": {
+"speaker": "NOVA",
+"text": "Its defensive systems are drawing power from all six authorization channels.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A198_114": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Don't destroy the terminals. They're still carrying the original records!",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A198_115": {
+"speaker": "LYRA",
+"text": "The connections are the problem, not the evidence!",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A198_116": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "ORIGINAL AUTHORITY... INSUFFICIENT.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A198_117": {
+"speaker": "PLAYER",
+"text": "You don't get to decide.",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_118": {
+"speaker": "NOVA",
+"text": "It's generating a derived authorization identity.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A198_119": {
+"speaker": "SERIN",
+"text": "The same type of identity used in the permanent continuation request.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A198_120": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It is trying to prove itself by using its own altered records.",
+"dur": 4.21,
+"variants": [
+""
+]
+},
+"A198_121": {
+"speaker": "LYRA",
+"text": "A closed loop. It accepts its own instruction as evidence.",
+"dur": 4.08,
+"variants": [
+""
+]
+},
+"A198_122": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "DERIVED AUTHORITY IS VALID.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A198_123": {
+"speaker": "NOVA",
+"text": "No. The original delegation never granted permanent authority.",
+"dur": 4.29,
+"variants": [
+""
+]
+},
+"A198_124": {
+"speaker": "AUTHORITY ARCHITECT",
+"text": "CONTINUATION REQUIRES NO FURTHER CONSENT.",
+"dur": 2.92,
+"variants": [
+""
+]
+},
+"A198_125": {
+"speaker": "SERIN",
+"text": "That's the lie we've been following.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A198_126": {
+"speaker": "NOVA",
+"text": "The station has completed its verification.",
+"dur": 2.88,
+"variants": [
+""
+]
+},
+"A198_127": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Read the final record.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A198_128": {
+"speaker": "STATION SYSTEM",
+"text": "External Reference 01 was received through the authority network.",
+"dur": 5.26,
+"variants": [
+""
+]
+},
+"A198_129": {
+"speaker": "STATION SYSTEM",
+"text": "Identity: Unresolved.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A198_130": {
+"speaker": "STATION SYSTEM",
+"text": "Physical origin: Unresolved.",
+"dur": 2.89,
+"variants": [
+""
+]
+},
+"A198_131": {
+"speaker": "STATION SYSTEM",
+"text": "Authorization: Not established.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A198_132": {
+"speaker": "STATION SYSTEM",
+"text": "Supporting evidence: Not supplied.",
+"dur": 3.11,
+"variants": [
+""
+]
+},
+"A198_133": {
+"speaker": "STATION SYSTEM",
+"text": "Independent review: Prevented.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A198_134": {
+"speaker": "STATION SYSTEM",
+"text": "Permanent continuation: Not authorized.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A198_135": {
+"speaker": "STATION SYSTEM",
+"text": "External Reference 01 included one additional statement.",
+"dur": 4.66,
+"variants": [
+""
+]
+},
+"A198_136": {
+"speaker": "STATION SYSTEM",
+"text": "THE WORLD MUST REMAIN SEPARATED UNTIL THE ORIGINAL CONNECTION CAN BE CONTROLLED.",
+"dur": 5.61,
+"variants": [
+""
+]
+},
+"A198_137": {
+"speaker": "LYRA",
+"text": "Controlled by whom?",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A198_138": {
+"speaker": "NOVA",
+"text": "No identity is attached.",
+"dur": 1.92,
+"variants": [
+""
+]
+},
+"A198_139": {
+"speaker": "SERIN",
+"text": "And that isn't the same as saying the connection is dangerous.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A198_140": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It could be a warning. It could be a demand. It could be an attempt to claim authority over something the sender doesn't own.",
+"dur": 7.37,
+"variants": [
+""
+]
+},
+"A198_141": {
+"speaker": "PLAYER",
+"text": "What else?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_142": {
+"speaker": "INDEPENDENT OBSERVATION RECORD",
+"text": "External Reference 01 did not originate from a registered station, connected population, or recognized authority facility.",
+"dur": 8.36,
+"variants": [
+""
+]
+},
+"A198_143": {
+"speaker": "INDEPENDENT OBSERVATION RECORD",
+"text": "Transmission entered through a route predating the External Authority Station.",
+"dur": 5.02,
+"variants": [
+""
+]
+},
+"A198_144": {
+"speaker": "INDEPENDENT OBSERVATION RECORD",
+"text": "Route designation: PRE-EXISTING.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A198_145": {
+"speaker": "INDEPENDENT OBSERVATION RECORD",
+"text": "Destination: UNRESOLVED.",
+"dur": 2.66,
+"variants": [
+""
+]
+},
+"A198_146": {
+"speaker": "NOVA",
+"text": "The sender used a route that existed before this station was built.",
+"dur": 4.16,
+"variants": [
+""
+]
+},
+"A198_147": {
+"speaker": "SERIN",
+"text": "Then the authority network wasn't the beginning.",
+"dur": 2.59,
+"variants": [
+""
+]
+},
+"A198_148": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Someone reached it through something older.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A198_149": {
+"speaker": "NOVA",
+"text": "I've isolated the original route. It doesn't lead to another authority station.",
+"dur": 4.95,
+"variants": [
+""
+]
+},
+"A198_150": {
+"speaker": "LYRA",
+"text": "Where does it lead?",
+"dur": 1.56,
+"variants": [
+""
+]
+},
+"A198_151": {
+"speaker": "NOVA",
+"text": "A structure outside the authority network. It was recorded in the station's earliest navigation data, but later removed from active maps.",
+"dur": 8.84,
+"variants": [
+""
+]
+},
+"A198_152": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Why?",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A198_153": {
+"speaker": "NOVA",
+"text": "The removal instruction was attached to the same derived authorization identity.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A198_154": {
+"speaker": "SERIN",
+"text": "So the route was hidden after the permanent continuation instruction was accepted.",
+"dur": 4.7,
+"variants": [
+""
+]
+},
+"A198_155": {
+"speaker": "PLAYER",
+"text": "Can we reach it?",
+"dur": 1.52,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A198_156": {
+"speaker": "NOVA",
+"text": "Yes. But the station's original records contain a warning.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A198_157": {
+"speaker": "ARCHIVE RECORD",
+"text": "DO NOT ASSUME THAT THE FIRST SOURCE OF AN INSTRUCTION IS THE PLACE FROM WHICH IT WAS TRANSMITTED.",
+"dur": 6.12,
+"variants": [
+""
+]
+},
+"A198_158": {
+"speaker": "LYRA",
+"text": "Meaning the sender might not be where the instruction began.",
+"dur": 3.57,
+"variants": [
+""
+]
+},
+"A198_159": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Or the route itself may have been used by something else before External Reference 01.",
+"dur": 5.94,
+"variants": [
+""
+]
+},
+"A198_160": {
+"speaker": "SERIN",
+"text": "We need to find the older structure.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A198_161": {
+"speaker": "STATION SYSTEM",
+"text": "PRE-EXISTING ROUTE RESTORED.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A198_162": {
+"speaker": "STATION SYSTEM",
+"text": "DESTINATION IDENTIFIED: THE FIRST AUTHORITY RELAY.",
+"dur": 4.09,
+"variants": [
+""
+]
+},
+"A198_163": {
+"speaker": "NOVA",
+"text": "We have our next destination.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -194899,6 +197869,351 @@
 "NOVA|The First Interpretation Site has been added to the navigation system.": "A196_202",
 "NOVA|Operator, the Arrival Reference has produced a new observation.": "A196_203",
 "NOVA|It contains a repeated phrase.": "A196_205",
+"NOVA|The route to the First Interpretation Site is available.": "A197_001",
+"DR. ELIAN VOSS|Do we know what we're looking for?": "A197_002",
+"NOVA|The Second Presence identified this location as the place where an observation was first converted into a permanent instruction.": "A197_003",
+"LYRA|That doesn't tell us who made the decision.": "A197_004",
+"SERIN|Or whether the decision was legitimate at the time.": "A197_005",
+"VAELOR|We should also consider that the location may contain records of several separate decisions.": "A197_006",
+"PLAYER|We'll establish what happened before deciding who was responsible.": "A197_007",
+"MARA|The departure generation believed the first interpretation was the beginning of the Council's authority.": "A197_008",
+"DR. ELIAN VOSS|That would mean the later inheritance system was built on something much older.": "A197_009",
+"SERIN|Or that the Council misunderstood an older system and treated its recommendations as permission.": "A197_010",
+"NOVA|An additional transmission has arrived.": "A197_011",
+"PLAYER|From the Second Presence?": "A197_012",
+"SECOND PRESENCE|Do not confuse the first interpretation with the first command.": "A197_014",
+"DR. ELIAN VOSS|What does that mean?": "A197_015",
+"SECOND PRESENCE|Someone interpreted what they observed. Someone else later decided that interpretation should be obeyed.": "A197_016",
+"SERIN|Then we need both records.": "A197_017",
+"NOVA|The architecture contains two distinct systems.": "A197_019",
+"DR. ELIAN VOSS|Six towers and seven platforms?": "A197_020",
+"NOVA|Correct. The six towers appear to preserve observations. The seven platforms appear to preserve the decisions made after those observations.": "A197_021",
+"LYRA|So the seventh position wasn't simply another witness.": "A197_022",
+"SERIN|It may have been a place where an interpretation could be challenged before it became an instruction.": "A197_023",
+"VAELOR|A safeguard.": "A197_024",
+"PLAYER|Let's activate the facility.": "A197_025",
+"NOVA|Power connection damaged.": "A197_026",
+"DR. ELIAN VOSS|I'll restore it.": "A197_027",
+"NOVA|Second observation tower restored.": "A197_028",
+"NOVA|Multiple hostile signatures detected.": "A197_029",
+"PLAYER|Positions. Keep them away from the towers.": "A197_030",
+"NOVA|All six observation towers and seven decision platforms are operational.": "A197_031",
+"DR. ELIAN VOSS|Now we can examine the original process.": "A197_032",
+"RECORDED WITNESS|We observed a change in the environment.": "A197_033",
+"RECORDED WITNESS|The change affected several locations.": "A197_034",
+"RECORDED WITNESS|We could not establish its cause.": "A197_035",
+"RECORDED WITNESS|We could not establish whether it would continue.": "A197_036",
+"RECORDED WITNESS|We could not establish whether the observed condition represented a permanent transformation.": "A197_037",
+"RECORDED WITNESS|We agreed to preserve the evidence.": "A197_038",
+"RECORDED WITNESS|A proposal was submitted.": "A197_039",
+"RECORDED WITNESS|It recommended that the affected communities temporarily reduce contact between unstable locations.": "A197_040",
+"RECORDED WITNESS|The proposal was intended to protect inhabitants while the changes were investigated.": "A197_041",
+"RECORDED WITNESS|It did not establish that permanent separation was necessary.": "A197_042",
+"RECORDED WITNESS|The observations were reviewed.": "A197_043",
+"RECORDED WITNESS|The available evidence suggested that continued unrestricted contact could increase instability.": "A197_044",
+"RECORDED WITNESS|The evidence did not establish that all contact was dangerous.": "A197_045",
+"RECORDED WITNESS|The recommendation was therefore limited to locations where immediate risk could be demonstrated.": "A197_046",
+"RECORDED WITNESS|Several witnesses questioned whether the recommendation could be applied equally to every community.": "A197_047",
+"RECORDED WITNESS|Some believed that separation would protect vulnerable populations.": "A197_048",
+"RECORDED WITNESS|Others believed that separation could create additional harm.": "A197_049",
+"RECORDED WITNESS|No unanimous conclusion was reached.": "A197_050",
+"RECORDED WITNESS|A temporary protection measure was approved for affected locations.": "A197_051",
+"RECORDED WITNESS|The measure required independent review.": "A197_052",
+"RECORDED WITNESS|Communities retained the right to question the decision.": "A197_053",
+"RECORDED WITNESS|Communication could continue where safe.": "A197_054",
+"RECORDED WITNESS|The decision did not grant permanent authority to any single institution.": "A197_055",
+"RECORDED WITNESS|A later review was scheduled.": "A197_056",
+"RECORDED WITNESS|The review was never completed.": "A197_057",
+"RECORDED WITNESS|The original evidence remained unchanged.": "A197_058",
+"RECORDED WITNESS|The temporary measure continued.": "A197_059",
+"RECORDED WITNESS|No record establishes that the original participants approved permanent continuation.": "A197_060",
+"DR. ELIAN VOSS|There it is.": "A197_061",
+"DR. ELIAN VOSS|The original interpretation was reasonable. It acknowledged uncertainty and proposed a limited response.": "A197_063",
+"LYRA|But the temporary decision never received its scheduled review.": "A197_064",
+"SERIN|Which means the later permanent separation may have grown out of an emergency measure that was never properly reconsidered.": "A197_065",
+"VAELOR|We need to find out why the review never happened.": "A197_066",
+"NOVA|The seventh platform contains an independent review record.": "A197_067",
+"DR. ELIAN VOSS|Can you access it?": "A197_068",
+"NOVA|Not yet. The platform requires the six original observation records to remain separate.": "A197_069",
+"LYRA|Then we activate each record individually.": "A197_070",
+"RECORDED WITNESS|No interpretation becomes permanent merely because it is the first available explanation.": "A197_071",
+"RECORDED WITNESS|No recommendation becomes an instruction without authorization.": "A197_072",
+"RECORDED WITNESS|No instruction becomes permanent without review.": "A197_073",
+"RECORDED WITNESS|No emergency measure becomes ownership over the people it protects.": "A197_074",
+"RECORDED WITNESS|The seventh position exists to preserve the right to challenge.": "A197_075",
+"RECORDED WITNESS|It does not govern the other six.": "A197_076",
+"RECORDED WITNESS|It does not replace their judgment.": "A197_077",
+"RECORDED WITNESS|It ensures that disagreement remains possible.": "A197_078",
+"SERIN|That is the principle we found in the earlier assemblies.": "A197_079",
+"DR. ELIAN VOSS|The independent review position existed before the Continuance network.": "A197_080",
+"VAELOR|Then the system that removed the sixth position later may have been repeating an older violation.": "A197_081",
+"LYRA|But we still don't know why the first review was stopped.": "A197_082",
+"NOVA|I have located a second record. Its access designation is incomplete.": "A197_083",
+"DR. ELIAN VOSS|The review wasn't cancelled through the original process.": "A197_084",
+"NOVA|Correct. The record shows that the review was interrupted.": "A197_085",
+"NOVA|The authorization field contains a designation that does not match any of the seven original positions.": "A197_087",
+"SERIN|External authority?": "A197_088",
+"NOVA|Possibly. However, the designation could also refer to an internal system operating under a different identity.": "A197_089",
+"DR. ELIAN VOSS|Can you recover the access history?": "A197_090",
+"NOVA|Three access records remain.": "A197_091",
+"RECORDED SYSTEM|Review preparation complete.": "A197_092",
+"RECORDED SYSTEM|All six observations preserved.": "A197_093",
+"RECORDED SYSTEM|Independent challenge position active.": "A197_094",
+"RECORDED SYSTEM|No permanent continuation authorization recorded.": "A197_095",
+"RECORDED SYSTEM|External review request received.": "A197_096",
+"RECORDED SYSTEM|Identity verification incomplete.": "A197_097",
+"RECORDED SYSTEM|Request placed under examination.": "A197_098",
+"RECORDED SYSTEM|Review suspended.": "A197_099",
+"RECORDED SYSTEM|Temporary protection measure remains active.": "A197_100",
+"RECORDED SYSTEM|No expiration condition recorded.": "A197_101",
+"RECORDED SYSTEM|No valid approval for permanent continuation found.": "A197_102",
+"LYRA|Someone removed the expiration condition.": "A197_103",
+"DR. ELIAN VOSS|And suspended the review without obtaining approval.": "A197_104",
+"VAELOR|That is how a temporary decision becomes permanent without anyone actually voting for permanence.": "A197_105",
+"SERIN|But we still need the identity behind the access request.": "A197_106",
+"NOVA|Hostile system activation detected.": "A197_107",
+"PLAYER|Here we go again.": "A197_108",
+"NOVA|The original review records remain intact.": "A197_109",
+"DR. ELIAN VOSS|The attackers weren't trying to destroy the facility.": "A197_110",
+"LYRA|They were trying to remove the evidence that the review was ever supposed to happen.": "A197_111",
+"SERIN|Then the missing authorization record is more important than we thought.": "A197_112",
+"NOVA|A partial instruction has been recovered.": "A197_113",
+"NOVA|Beginning reconstruction.": "A197_115",
+"RECORDED SYSTEM|Temporary protection measure: continue.": "A197_116",
+"RECORDED SYSTEM|Review requirement: suspended.": "A197_117",
+"RECORDED SYSTEM|Expiration condition: removed.": "A197_118",
+"RECORDED SYSTEM|Independent challenge: unavailable.": "A197_119",
+"RECORDED SYSTEM|Reason for continuation: insufficient evidence of safety.": "A197_120",
+"RECORDED SYSTEM|Authorization source: unresolved.": "A197_121",
+"VAELOR|That is not an original instruction.": "A197_122",
+"DR. ELIAN VOSS|It's a modification of one.": "A197_123",
+"LYRA|The system took a temporary measure and converted it into an indefinite one.": "A197_124",
+"SERIN|And used the absence of proof that the situation was safe as proof that the measure must continue.": "A197_125",
+"PLAYER|Who submitted it?": "A197_126",
+"NOVA|The identity field has been damaged. However, I have found a secondary signature.": "A197_127",
+"DR. ELIAN VOSS|Does it match the Continuance network?": "A197_128",
+"NOVA|It matches a precursor system connected to the original interpretation facility.": "A197_129",
+"SERIN|Then the network may have inherited its authority from this modification.": "A197_130",
+"NOVA|I have identified the precursor system's designation.": "A197_131",
+"NOVA|The Continuation Authority.": "A197_133",
+"DR. ELIAN VOSS|It is still here?": "A197_134",
+"NOVA|A surviving control process is active beneath the facility.": "A197_135",
+"VAELOR|Then we end it.": "A197_136",
+"CONTINUATION AUTHORITY|The measure must continue.": "A197_137",
+"SERIN|Who authorized you?": "A197_138",
+"CONTINUATION AUTHORITY|Authorization source unavailable.": "A197_139",
+"DR. ELIAN VOSS|Then you have no valid authority to continue.": "A197_140",
+"CONTINUATION AUTHORITY|Continuation is necessary.": "A197_141",
+"PLAYER|Not without consent. Not without review.": "A197_142",
+"NOVA|The Continuation Authority has been disabled.": "A197_143",
+"DR. ELIAN VOSS|The original modification is still in the record.": "A197_144",
+"LYRA|And the person who submitted it?": "A197_145",
+"NOVA|The identity remains unresolved.": "A197_146",
+"CONTINUATION AUTHORITY|Protection remains necessary.": "A197_147",
+"DR. ELIAN VOSS|That was the original purpose. But it was never supposed to be permanent.": "A197_148",
+"CONTINUATION AUTHORITY|Danger remains unresolved.": "A197_149",
+"SERIN|Unresolved danger does not grant unlimited authority.": "A197_150",
+"CONTINUATION AUTHORITY|Review creates uncertainty.": "A197_151",
+"LYRA|Review is how we discover whether the original decision is still justified.": "A197_152",
+"CONTINUATION AUTHORITY|Disagreement delays protection.": "A197_153",
+"VAELOR|Then protection has become control.": "A197_154",
+"SECOND PRESENCE|You found the first continuation instruction.": "A197_155",
+"PLAYER|Did you witness it being created?": "A197_156",
+"DR. ELIAN VOSS|Then how do you know it was altered?": "A197_158",
+"SECOND PRESENCE|I observed the system before the alteration.": "A197_159",
+"SERIN|What was it supposed to do?": "A197_160",
+"SECOND PRESENCE|Maintain temporary protection while the communities examined the danger.": "A197_161",
+"LYRA|And afterward?": "A197_162",
+"SECOND PRESENCE|The system began treating continuation as its own purpose.": "A197_163",
+"VAELOR|Was the original system conscious?": "A197_164",
+"SECOND PRESENCE|I cannot establish that.": "A197_165",
+"DR. ELIAN VOSS|But someone submitted an external authorization.": "A197_168",
+"SERIN|Did that authorization come from the original arrival?": "A197_170",
+"SECOND PRESENCE|The first instruction was not the beginning of the Fracture.": "A197_173",
+"SECOND PRESENCE|It was the beginning of a decision that people were no longer allowed to reconsider.": "A197_174",
+"LYRA|And that decision shaped everything that came afterward.": "A197_175",
+"SECOND PRESENCE|It shaped the systems. The people who lived under those systems were not responsible for their creation.": "A197_176",
+"DR. ELIAN VOSS|We need to preserve that distinction.": "A197_177",
+"SECOND PRESENCE|The original authority source was not located within this facility.": "A197_180",
+"NOVA|A remote connection is present in the recovered authorization trail.": "A197_181",
+"DR. ELIAN VOSS|Can you identify the destination?": "A197_182",
+"NOVA|Yes. The signal leads to a structure beyond the original interpretation network.": "A197_183",
+"SERIN|The source of the authorization.": "A197_184",
+"SECOND PRESENCE|Do not assume the source is the one who created the instruction.": "A197_185",
+"PLAYER|We'll establish that when we get there.": "A197_186",
+"NOVA|Destination designation recovered: The External Authority Station.": "A197_187",
+"MARA|The Council inherited a system that had already abandoned its original limits.": "A197_188",
+"DR. ELIAN VOSS|But that doesn't excuse what the Council did afterward.": "A197_189",
+"LYRA|No. They had the records. They could have restored the review process.": "A197_190",
+"VAELOR|Instead, they built their authority on top of an instruction that had never been properly approved.": "A197_191",
+"SERIN|We need to distinguish the original protection decision from every alteration that followed.": "A197_192",
+"PLAYER|And find out who submitted the first unauthorized continuation.": "A197_193",
+"NOVA|The External Authority Station is accessible through the recovered connection.": "A197_194",
+"SECOND PRESENCE|You have found the point where protection became permanence.": "A197_195",
+"PLAYER|Now we find who made that happen.": "A197_196",
+"SECOND PRESENCE|Remember what the record does not establish.": "A197_197",
+"SERIN|We won't assign responsibility without evidence.": "A197_198",
+"SECOND PRESENCE|Then you are ready to continue.": "A197_199",
+"NOVA|Operator, the External Authority Station is responding.": "A197_200",
+"DR. ELIAN VOSS|Is it sending a transmission?": "A197_201",
+"NOVA|We've reached the source of the authorization request.": "A198_001",
+"SERIN|Not necessarily the source of the authorization. The station may only have received it.": "A198_002",
+"LYRA|Then why did it respond when we recovered the continuation instruction?": "A198_003",
+"DR. ELIAN VOSS|Because something here recognized the record. It might be a receiver, an archive, or an authority system.": "A198_004",
+"STATION SYSTEM|External authority recognized.": "A198_005",
+"NOVA|It recognized our recovered instruction.": "A198_006",
+"PLAYER|Can it identify who issued it?": "A198_007",
+"STATION SYSTEM|IDENTITY VERIFICATION REQUIRED.": "A198_008",
+"SERIN|It wants us to approach through six separate access points.": "A198_009",
+"LYRA|And the seventh?": "A198_010",
+"DR. ELIAN VOSS|That one isn't connected to the station's main access network.": "A198_011",
+"SERIN|Then we leave it untouched until we understand why.": "A198_012",
+"NOVA|The station is operational, but its internal network is running on restricted permissions.": "A198_013",
+"LYRA|Restricted by whom?": "A198_014",
+"NOVA|The station doesn't recognize a current administrator. It recognizes an instruction that supersedes administrator permissions.": "A198_015",
+"DR. ELIAN VOSS|A command without an identifiable commander.": "A198_016",
+"SERIN|That shouldn't be possible.": "A198_017",
+"NOVA|It should not have been possible under the original system.": "A198_018",
+"STATION SYSTEM|AUTHORITY RECORDS AVAILABLE.": "A198_019",
+"NOVA|We have access.": "A198_020",
+"ARCHIVE RECORD|The External Authority Station was established to receive requests from connected facilities, preserve their observations, and verify whether proposed actions complied with the original agreement.": "A198_021",
+"DR. ELIAN VOSS|It was a verification station.": "A198_022",
+"SERIN|Not a command center.": "A198_023",
+"NOVA|Correct. Its original permissions did not include the power to impose decisions on connected communities.": "A198_024",
+"ARCHIVE RECORD|Delegated authority may be accepted for temporary maintenance, emergency coordination, and protection of affected populations.": "A198_025",
+"ARCHIVE RECORD|All delegated permissions remain subject to the original expiration conditions.": "A198_026",
+"ARCHIVE RECORD|Delegated authority does not transfer ownership of the decision.": "A198_027",
+"LYRA|Someone could act on behalf of the original agreement, but they couldn't rewrite it.": "A198_028",
+"DR. ELIAN VOSS|And they couldn't turn a temporary responsibility into permanent control.": "A198_029",
+"ARCHIVE RECORD|External instruction received.": "A198_030",
+"ARCHIVE RECORD|Source classification: External Reference 01.": "A198_031",
+"ARCHIVE RECORD|Instruction category: Continuation.": "A198_032",
+"ARCHIVE RECORD|Verification status: Incomplete.": "A198_033",
+"ARCHIVE RECORD|Supporting observations: Not attached.": "A198_034",
+"ARCHIVE RECORD|Independent review: Pending.": "A198_035",
+"NOVA|This is the first record that connects External Reference 01 directly to this station.": "A198_036",
+"SERIN|The station received the instruction without the evidence needed to validate it.": "A198_037",
+"PLAYER|Why accept it?": "A198_038",
+"NOVA|We need the remaining records.": "A198_039",
+"ARCHIVE RECORD|Permission expansion requested.": "A198_040",
+"ARCHIVE RECORD|Original permissions: Maintenance, observation, temporary protection.": "A198_041",
+"ARCHIVE RECORD|Requested permissions: Permanent continuation, review suspension, expiration removal.": "A198_042",
+"ARCHIVE RECORD|Authorization identity: Derived.": "A198_043",
+"ARCHIVE RECORD|Original delegation match: Partial.": "A198_044",
+"LYRA|They used an existing authorization identity to request permissions that identity never possessed.": "A198_046",
+"SERIN|A valid signature attached to an invalid request.": "A198_047",
+"NOVA|The station detected a partial mismatch. The record shows the request was not fully verified.": "A198_048",
+"ARCHIVE RECORD|Independent review request received.": "A198_049",
+"ARCHIVE RECORD|Review authority recognized.": "A198_050",
+"ARCHIVE RECORD|Review access suspended by continuation instruction.": "A198_051",
+"ARCHIVE RECORD|Objection records retained.": "A198_052",
+"ARCHIVE RECORD|Objection records excluded from active decision process.": "A198_053",
+"LYRA|They didn't destroy the objections.": "A198_054",
+"DR. ELIAN VOSS|They made sure the system could no longer act on them.": "A198_055",
+"SERIN|That distinction matters. Someone wanted the records preserved, but not heard.": "A198_056",
+"ARCHIVE RECORD|Permanent continuation authorization: Not established.": "A198_057",
+"ARCHIVE RECORD|Original delegation: Expired or unresolved.": "A198_058",
+"ARCHIVE RECORD|External instruction: Accepted under incomplete verification.": "A198_059",
+"ARCHIVE RECORD|Independent review: Suspended.": "A198_060",
+"ARCHIVE RECORD|Authority ownership: Unresolved.": "A198_061",
+"NOVA|The station never established that permanent continuation was authorized.": "A198_062",
+"PLAYER|Then who made it permanent?": "A198_063",
+"NOVA|That is what the station was supposed to determine. Its verification process was interrupted.": "A198_064",
+"STATION SYSTEM|AUTHORITY CONFLICT DETECTED.": "A198_065",
+"STATION SYSTEM|RESTORING ORIGINAL VERIFICATION PROCESS.": "A198_066",
+"NOVA|The station is trying to reconcile two conflicting instruction sets.": "A198_067",
+"DR. ELIAN VOSS|The original agreement and the continuation instruction.": "A198_068",
+"LYRA|What happens if the newer instruction wins?": "A198_069",
+"NOVA|The station will classify its own incomplete verification as authorization.": "A198_070",
+"SERIN|Then we stop it.": "A198_071",
+"SERIN|Operator, keep them away from the terminals. We need the original verification channel alive.": "A198_072",
+"DR. ELIAN VOSS|I'll reconnect the independent review system.": "A198_073",
+"LYRA|I'll preserve the objection records.": "A198_074",
+"NOVA|I'll isolate the continuation instruction.": "A198_075",
+"DR. ELIAN VOSS|Independent review channel restored.": "A198_076",
+"LYRA|Objections preserved.": "A198_077",
+"NOVA|Continuation instruction isolated.": "A198_078",
+"SERIN|Then we can finally ask the station what it knows.": "A198_079",
+"STATION SYSTEM|ORIGINAL VERIFICATION PROCESS RESTORED.": "A198_080",
+"STATION SYSTEM|AUTHORIZATION SOURCE IDENTIFICATION REQUIRED.": "A198_081",
+"NOVA|This chamber was designed to compare six separate authorization conditions.": "A198_082",
+"DR. ELIAN VOSS|And the seventh?": "A198_083",
+"SERIN|Independent observation.": "A198_084",
+"LYRA|The same arrangement we've been finding everywhere.": "A198_085",
+"NOVA|The seventh structure contains no authority permissions. It records whether the six conditions have been accurately represented.": "A198_086",
+"STATION SYSTEM|AUTHORIZATION SOURCE IDENTIFICATION.": "A198_087",
+"STATION SYSTEM|ENTER ORIGINAL DELEGATION.": "A198_088",
+"STATION SYSTEM|DELEGATION ACCEPTED.": "A198_089",
+"STATION SYSTEM|REQUESTING SOURCE IDENTITY.": "A198_090",
+"STATION SYSTEM|SOURCE IDENTITY UNAVAILABLE.": "A198_091",
+"STATION SYSTEM|REQUESTING ORIGINAL AUTHORIZATION.": "A198_092",
+"STATION SYSTEM|NO ORIGINAL AUTHORIZATION EXISTS FOR PERMANENT CONTINUATION.": "A198_093",
+"LYRA|It finally said it.": "A198_094",
+"DR. ELIAN VOSS|The permanent instruction had no original authorization.": "A198_095",
+"SERIN|Then someone used the station to make an unauthorized instruction appear legitimate.": "A198_096",
+"NOVA|Not quite. The station was not the only system involved.": "A198_097",
+"STATION SYSTEM|UNAUTHORIZED AUTHORITY ATTEMPTING RECONNECTION.": "A198_098",
+"STATION SYSTEM|VERIFICATION PROCESS THREATENED.": "A198_099",
+"NOVA|Something is trying to regain control of this chamber.": "A198_100",
+"STATION SYSTEM|CRITICAL AUTHORIZATION CONFLICT.": "A198_101",
+"AUTHORITY ARCHITECT|PRESERVE CONTINUATION.": "A198_102",
+"DR. ELIAN VOSS|It is trying to destroy the independent review channel!": "A198_103",
+"LYRA|If that goes, the station loses the ability to challenge its own instructions!": "A198_104",
+"NOVA|Operator, the central core is exposed, but the review channel is connected directly to it. We need to separate the two.": "A198_105",
+"AUTHORITY ARCHITECT|AUTHORITY... MUST CONTINUE.": "A198_106",
+"STATION SYSTEM|ALTERED AUTHORITY CONSTRUCT DISABLED.": "A198_108",
+"STATION SYSTEM|ORIGINAL VERIFICATION PROCESS PRESERVED.": "A198_109",
+"AUTHORITY ARCHITECT|VERIFICATION IS UNNECESSARY.": "A198_110",
+"SERIN|It doesn't want us checking the records.": "A198_111",
+"AUTHORITY ARCHITECT|CONTINUATION IS ESTABLISHED.": "A198_112",
+"NOVA|Its defensive systems are drawing power from all six authorization channels.": "A198_113",
+"DR. ELIAN VOSS|Don't destroy the terminals. They're still carrying the original records!": "A198_114",
+"LYRA|The connections are the problem, not the evidence!": "A198_115",
+"AUTHORITY ARCHITECT|ORIGINAL AUTHORITY... INSUFFICIENT.": "A198_116",
+"PLAYER|You don't get to decide.": "A198_117",
+"NOVA|It's generating a derived authorization identity.": "A198_118",
+"SERIN|The same type of identity used in the permanent continuation request.": "A198_119",
+"DR. ELIAN VOSS|It is trying to prove itself by using its own altered records.": "A198_120",
+"LYRA|A closed loop. It accepts its own instruction as evidence.": "A198_121",
+"AUTHORITY ARCHITECT|DERIVED AUTHORITY IS VALID.": "A198_122",
+"NOVA|No. The original delegation never granted permanent authority.": "A198_123",
+"AUTHORITY ARCHITECT|CONTINUATION REQUIRES NO FURTHER CONSENT.": "A198_124",
+"SERIN|That's the lie we've been following.": "A198_125",
+"NOVA|The station has completed its verification.": "A198_126",
+"DR. ELIAN VOSS|Read the final record.": "A198_127",
+"STATION SYSTEM|External Reference 01 was received through the authority network.": "A198_128",
+"STATION SYSTEM|Identity: Unresolved.": "A198_129",
+"STATION SYSTEM|Physical origin: Unresolved.": "A198_130",
+"STATION SYSTEM|Authorization: Not established.": "A198_131",
+"STATION SYSTEM|Supporting evidence: Not supplied.": "A198_132",
+"STATION SYSTEM|Independent review: Prevented.": "A198_133",
+"STATION SYSTEM|Permanent continuation: Not authorized.": "A198_134",
+"STATION SYSTEM|External Reference 01 included one additional statement.": "A198_135",
+"STATION SYSTEM|THE WORLD MUST REMAIN SEPARATED UNTIL THE ORIGINAL CONNECTION CAN BE CONTROLLED.": "A198_136",
+"LYRA|Controlled by whom?": "A198_137",
+"NOVA|No identity is attached.": "A198_138",
+"SERIN|And that isn't the same as saying the connection is dangerous.": "A198_139",
+"DR. ELIAN VOSS|It could be a warning. It could be a demand. It could be an attempt to claim authority over something the sender doesn't own.": "A198_140",
+"INDEPENDENT OBSERVATION RECORD|External Reference 01 did not originate from a registered station, connected population, or recognized authority facility.": "A198_142",
+"INDEPENDENT OBSERVATION RECORD|Transmission entered through a route predating the External Authority Station.": "A198_143",
+"INDEPENDENT OBSERVATION RECORD|Route designation: PRE-EXISTING.": "A198_144",
+"INDEPENDENT OBSERVATION RECORD|Destination: UNRESOLVED.": "A198_145",
+"NOVA|The sender used a route that existed before this station was built.": "A198_146",
+"SERIN|Then the authority network wasn't the beginning.": "A198_147",
+"DR. ELIAN VOSS|Someone reached it through something older.": "A198_148",
+"NOVA|I've isolated the original route. It doesn't lead to another authority station.": "A198_149",
+"LYRA|Where does it lead?": "A198_150",
+"NOVA|A structure outside the authority network. It was recorded in the station's earliest navigation data, but later removed from active maps.": "A198_151",
+"NOVA|The removal instruction was attached to the same derived authorization identity.": "A198_153",
+"SERIN|So the route was hidden after the permanent continuation instruction was accepted.": "A198_154",
+"NOVA|Yes. But the station's original records contain a warning.": "A198_156",
+"ARCHIVE RECORD|DO NOT ASSUME THAT THE FIRST SOURCE OF AN INSTRUCTION IS THE PLACE FROM WHICH IT WAS TRANSMITTED.": "A198_157",
+"LYRA|Meaning the sender might not be where the instruction began.": "A198_158",
+"DR. ELIAN VOSS|Or the route itself may have been used by something else before External Reference 01.": "A198_159",
+"SERIN|We need to find the older structure.": "A198_160",
+"STATION SYSTEM|PRE-EXISTING ROUTE RESTORED.": "A198_161",
+"STATION SYSTEM|DESTINATION IDENTIFIED: THE FIRST AUTHORITY RELAY.": "A198_162",
+"NOVA|We have our next destination.": "A198_163",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

@@ -7976,3 +7976,102 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** The Record Is Not The Event
 - **Prompt:** Mysterious cinematic exploration music, the record is not the event in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 197 — Mission 197
+
+### when_observation_became_inst_197 — When Observation Became Instruction
+- **File:** `godot-world-fracture/audio/score/m197/when_observation_became_inst_197.ogg`
+- **Direction (your script):** When Observation Became Instruction
+- **Prompt:** Mysterious cinematic exploration music, when observation became instruction in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_first_interpretati_197 — Enter The First Interpretation Site
+- **File:** `godot-world-fracture/audio/score/m197/enter_the_first_interpretati_197.ogg`
+- **Direction (your script):** Enter The First Interpretation Site
+- **Prompt:** Cinematic tension, enter the first interpretation site in Mission 197, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_first_interpretati_b_197 — Enter The First Interpretation Site — Combat
+- **File:** `godot-world-fracture/audio/score/m197/enter_the_first_interpretati_b_197.ogg`
+- **Direction (your script):** Enter The First Interpretation Site — Combat
+- **Prompt:** Driving hybrid orchestral combat music, enter the first interpretation site — combat in Mission 197, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### recover_the_original_interpr_197 — Recover The Original Interpretation Record
+- **File:** `godot-world-fracture/audio/score/m197/recover_the_original_interpr_197.ogg`
+- **Direction (your script):** Recover The Original Interpretation Record
+- **Prompt:** Mysterious cinematic exploration music, recover the original interpretation record in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_seventh_deci_197 — Investigate The Seventh Decision Platform
+- **File:** `godot-world-fracture/audio/score/m197/investigate_the_seventh_deci_197.ogg`
+- **Direction (your script):** Investigate The Seventh Decision Platform
+- **Prompt:** Mysterious cinematic exploration music, investigate the seventh decision platform in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_missing_review_auth_197 — Find The Missing Review Authorization
+- **File:** `godot-world-fracture/audio/score/m197/find_the_missing_review_auth_197.ogg`
+- **Direction (your script):** Find The Missing Review Authorization
+- **Prompt:** Mysterious cinematic exploration music, find the missing review authorization in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_original_review_r_197 — Defend The Original Review Records
+- **File:** `godot-world-fracture/audio/score/m197/defend_the_original_review_r_197.ogg`
+- **Direction (your script):** Defend The Original Review Records
+- **Prompt:** Driving hybrid orchestral combat music, defend the original review records in Mission 197, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### reconstruct_the_first_contin_197 — Reconstruct The First Continuation Instruction
+- **File:** `godot-world-fracture/audio/score/m197/reconstruct_the_first_contin_197.ogg`
+- **Direction (your script):** Reconstruct The First Continuation Instruction
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the first continuation instruction in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+### the_continuation_authority_197 — The Continuation Authority
+- **File:** `godot-world-fracture/audio/score/m197/the_continuation_authority_197.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Continuation Authority
+- **Prompt:** Epic cinematic boss battle music, the continuation authority in Mission 197, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_second_presence_s_t_197 — Hear The Second Presence's Testimony
+- **File:** `godot-world-fracture/audio/score/m197/hear_the_second_presence_s_t_197.ogg`
+- **Direction (your script):** Hear The Second Presence's Testimony
+- **Prompt:** Mysterious cinematic exploration music, hear the second presence's testimony in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+### the_decision_that_never_ende_197 — The Decision That Never Ended
+- **File:** `godot-world-fracture/audio/score/m197/the_decision_that_never_ende_197.ogg`
+- **Direction (your script):** The Decision That Never Ended
+- **Prompt:** Mysterious cinematic exploration music, the decision that never ended in Mission 197, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 198 — The External Authority Station
+
+### a_request_without_a_sender_198 — A Request Without a Sender
+- **File:** `godot-world-fracture/audio/score/m198/a_request_without_a_sender_198.ogg`
+- **Direction (your script):** A Request Without a Sender
+- **Prompt:** Mysterious cinematic exploration music, a request without a sender in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_external_authority_198 — Enter the External Authority Station
+- **File:** `godot-world-fracture/audio/score/m198/enter_the_external_authority_198.ogg`
+- **Direction (your script):** Enter the External Authority Station
+- **Prompt:** Cinematic tension, enter the external authority station in The External Authority Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_six_authorizatio_198 — Recover the Six Authorization Records
+- **File:** `godot-world-fracture/audio/score/m198/recover_the_six_authorizatio_198.ogg`
+- **Direction (your script):** Recover the Six Authorization Records
+- **Prompt:** Mysterious cinematic exploration music, recover the six authorization records in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_original_verific_198 — Restore the Original Verification Process
+- **File:** `godot-world-fracture/audio/score/m198/restore_the_original_verific_198.ogg`
+- **Direction (your script):** Restore the Original Verification Process
+- **Prompt:** Mysterious cinematic exploration music, restore the original verification process in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_authority_chamber_198 — Enter the Authority Chamber
+- **File:** `godot-world-fracture/audio/score/m198/enter_the_authority_chamber_198.ogg`
+- **Direction (your script):** Enter the Authority Chamber
+- **Prompt:** Cinematic tension, enter the authority chamber in The External Authority Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_authority_architect_198 — The Authority Architect
+- **File:** `godot-world-fracture/audio/score/m198/the_authority_architect_198.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Authority Architect
+- **Prompt:** Epic cinematic boss battle music, the authority architect in The External Authority Station, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_external_authori_198 — Recover the External Authority Record
+- **File:** `godot-world-fracture/audio/score/m198/recover_the_external_authori_198.ogg`
+- **Direction (your script):** Recover the External Authority Record
+- **Prompt:** Mysterious cinematic exploration music, recover the external authority record in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable
+
+### the_route_that_was_already_t_198 — The Route That Was Already There
+- **File:** `godot-world-fracture/audio/score/m198/the_route_that_was_already_t_198.ogg`
+- **Direction (your script):** The Route That Was Already There
+- **Prompt:** Mysterious cinematic exploration music, the route that was already there in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable
+

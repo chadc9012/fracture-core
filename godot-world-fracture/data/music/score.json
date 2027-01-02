@@ -10086,6 +10086,130 @@
      "prompt": "Mysterious cinematic exploration music, the record is not the event in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable"
     }
    }
+  },
+  "197": {
+   "title": "Mission 197",
+   "cues": {
+    "when_observation_became_inst_197": {
+     "scene": "When Observation Became Instruction",
+     "type": "mystery",
+     "direction": "When Observation Became Instruction",
+     "prompt": "Mysterious cinematic exploration music, when observation became instruction in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_first_interpretati_197": {
+     "scene": "Enter The First Interpretation Site",
+     "type": "tension",
+     "direction": "Enter The First Interpretation Site",
+     "prompt": "Cinematic tension, enter the first interpretation site in Mission 197, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "enter_the_first_interpretati_b_197": {
+     "scene": "Enter The First Interpretation Site — Combat",
+     "type": "action",
+     "direction": "Enter The First Interpretation Site — Combat",
+     "prompt": "Driving hybrid orchestral combat music, enter the first interpretation site — combat in Mission 197, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "recover_the_original_interpr_197": {
+     "scene": "Recover The Original Interpretation Record",
+     "type": "mystery",
+     "direction": "Recover The Original Interpretation Record",
+     "prompt": "Mysterious cinematic exploration music, recover the original interpretation record in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "investigate_the_seventh_deci_197": {
+     "scene": "Investigate The Seventh Decision Platform",
+     "type": "mystery",
+     "direction": "Investigate The Seventh Decision Platform",
+     "prompt": "Mysterious cinematic exploration music, investigate the seventh decision platform in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "find_the_missing_review_auth_197": {
+     "scene": "Find The Missing Review Authorization",
+     "type": "mystery",
+     "direction": "Find The Missing Review Authorization",
+     "prompt": "Mysterious cinematic exploration music, find the missing review authorization in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "defend_the_original_review_r_197": {
+     "scene": "Defend The Original Review Records",
+     "type": "action",
+     "direction": "Defend The Original Review Records",
+     "prompt": "Driving hybrid orchestral combat music, defend the original review records in Mission 197, taiko and snare, urgent strings, brass hits, 132 bpm, loopable"
+    },
+    "reconstruct_the_first_contin_197": {
+     "scene": "Reconstruct The First Continuation Instruction",
+     "type": "mystery",
+     "direction": "Reconstruct The First Continuation Instruction",
+     "prompt": "Mysterious cinematic exploration music, reconstruct the first continuation instruction in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_continuation_authority_197": {
+     "scene": "The Continuation Authority",
+     "type": "boss",
+     "direction": "The Continuation Authority",
+     "prompt": "Epic cinematic boss battle music, the continuation authority in Mission 197, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "hear_the_second_presence_s_t_197": {
+     "scene": "Hear The Second Presence's Testimony",
+     "type": "mystery",
+     "direction": "Hear The Second Presence's Testimony",
+     "prompt": "Mysterious cinematic exploration music, hear the second presence's testimony in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_decision_that_never_ende_197": {
+     "scene": "The Decision That Never Ended",
+     "type": "mystery",
+     "direction": "The Decision That Never Ended",
+     "prompt": "Mysterious cinematic exploration music, the decision that never ended in Mission 197, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
+  },
+  "198": {
+   "title": "The External Authority Station",
+   "cues": {
+    "a_request_without_a_sender_198": {
+     "scene": "A Request Without a Sender",
+     "type": "mystery",
+     "direction": "A Request Without a Sender",
+     "prompt": "Mysterious cinematic exploration music, a request without a sender in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_external_authority_198": {
+     "scene": "Enter the External Authority Station",
+     "type": "tension",
+     "direction": "Enter the External Authority Station",
+     "prompt": "Cinematic tension, enter the external authority station in The External Authority Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "recover_the_six_authorizatio_198": {
+     "scene": "Recover the Six Authorization Records",
+     "type": "mystery",
+     "direction": "Recover the Six Authorization Records",
+     "prompt": "Mysterious cinematic exploration music, recover the six authorization records in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "restore_the_original_verific_198": {
+     "scene": "Restore the Original Verification Process",
+     "type": "mystery",
+     "direction": "Restore the Original Verification Process",
+     "prompt": "Mysterious cinematic exploration music, restore the original verification process in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "enter_the_authority_chamber_198": {
+     "scene": "Enter the Authority Chamber",
+     "type": "tension",
+     "direction": "Enter the Authority Chamber",
+     "prompt": "Cinematic tension, enter the authority chamber in The External Authority Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable"
+    },
+    "the_authority_architect_198": {
+     "scene": "The Authority Architect",
+     "type": "boss",
+     "direction": "The Authority Architect",
+     "prompt": "Epic cinematic boss battle music, the authority architect in The External Authority Station, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable"
+    },
+    "recover_the_external_authori_198": {
+     "scene": "Recover the External Authority Record",
+     "type": "mystery",
+     "direction": "Recover the External Authority Record",
+     "prompt": "Mysterious cinematic exploration music, recover the external authority record in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable"
+    },
+    "the_route_that_was_already_t_198": {
+     "scene": "The Route That Was Already There",
+     "type": "mystery",
+     "direction": "The Route That Was Already There",
+     "prompt": "Mysterious cinematic exploration music, the route that was already there in The External Authority Station, glassy synth textures, low strings, slow, curious, loopable"
+    }
+   }
   }
  }
 }

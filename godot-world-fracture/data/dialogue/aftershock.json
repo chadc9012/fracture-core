@@ -161,6 +161,8 @@
   "165-the-habitat-sovereign": "fracture-commander",
   "166-the-silent-witness": "subject-zero",
   "167-the-first-recognizer": "fracture-executioner",
+  "198-the-authority-architect": "ascendant-construct",
+  "197-the-continuation-authority": "fracture-guardian",
   "196-the-arrival-warden": "archive-warden",
   "195-the-interpretation-engine": "relay-guardian",
   "194-first-witness-sentinel": "outer-seal-guardian",
@@ -38290,6 +38292,642 @@
      ],
      "close": [],
      "stage": "vault"
+    }
+   ]
+  },
+  {
+   "id": "197",
+   "title": "Mission 197",
+   "region": "Mission 197",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A197A",
+     "title": "When Observation Became Instruction",
+     "location": "MISSION 197",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "when_observation_became_inst_197",
+     "open": [
+      "A197_001",
+      "A197_002",
+      "A197_003",
+      "A197_004",
+      "A197_005",
+      "A197_006",
+      "A197_007",
+      "A197_008",
+      "A197_009",
+      "A197_010",
+      "A197_011",
+      "A197_012",
+      "A197_013",
+      "A197_014",
+      "A197_015",
+      "A197_016",
+      "A197_017",
+      "A197_018"
+     ],
+     "close": [],
+     "stage": "observatory"
+    },
+    {
+     "id": "A197B",
+     "title": "Enter The First Interpretation Site",
+     "location": "MISSION 197",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter The First Interpretation Site",
+     "music": "enter_the_first_interpretati_197",
+     "open": [],
+     "close": [
+      "A197_019",
+      "A197_020",
+      "A197_021",
+      "A197_022",
+      "A197_023",
+      "A197_024",
+      "A197_025",
+      "A197_026",
+      "A197_027",
+      "A197_028",
+      "A197_029",
+      "A197_030"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A197C",
+     "title": "Enter The First Interpretation Site — Combat",
+     "location": "MISSION 197",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "enter_the_first_interpretati_b_197",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A197_031",
+      "A197_032"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A197D",
+     "title": "Recover The Original Interpretation Record",
+     "location": "MISSION 197",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover The Original Interpretation Record",
+     "music": "recover_the_original_interpr_197",
+     "open": [],
+     "close": [
+      "A197_033",
+      "A197_034",
+      "A197_035",
+      "A197_036",
+      "A197_037",
+      "A197_038",
+      "A197_039",
+      "A197_040",
+      "A197_041",
+      "A197_042",
+      "A197_043",
+      "A197_044",
+      "A197_045",
+      "A197_046",
+      "A197_047",
+      "A197_048",
+      "A197_049",
+      "A197_050",
+      "A197_051",
+      "A197_052",
+      "A197_053",
+      "A197_054",
+      "A197_055",
+      "A197_056",
+      "A197_057",
+      "A197_058",
+      "A197_059",
+      "A197_060",
+      "A197_061",
+      "A197_062",
+      "A197_063",
+      "A197_064",
+      "A197_065",
+      "A197_066"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A197E",
+     "title": "Investigate The Seventh Decision Platform",
+     "location": "MISSION 197",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Investigate The Seventh Decision Platform",
+     "music": "investigate_the_seventh_deci_197",
+     "open": [],
+     "close": [
+      "A197_067",
+      "A197_068",
+      "A197_069",
+      "A197_070",
+      "A197_071",
+      "A197_072",
+      "A197_073",
+      "A197_074",
+      "A197_075",
+      "A197_076",
+      "A197_077",
+      "A197_078",
+      "A197_079",
+      "A197_080",
+      "A197_081",
+      "A197_082",
+      "A197_083"
+     ],
+     "stage": "void"
+    },
+    {
+     "id": "A197F",
+     "title": "Find The Missing Review Authorization",
+     "location": "MISSION 197",
+     "kind": "cutscene",
+     "music": "find_the_missing_review_auth_197",
+     "open": [
+      "A197_084",
+      "A197_085",
+      "A197_086",
+      "A197_087",
+      "A197_088",
+      "A197_089",
+      "A197_090",
+      "A197_091",
+      "A197_092",
+      "A197_093",
+      "A197_094",
+      "A197_095",
+      "A197_096",
+      "A197_097",
+      "A197_098",
+      "A197_099",
+      "A197_100",
+      "A197_101",
+      "A197_102",
+      "A197_103",
+      "A197_104",
+      "A197_105",
+      "A197_106",
+      "A197_107",
+      "A197_108"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A197G",
+     "title": "Defend The Original Review Records",
+     "location": "MISSION 197",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Defend The Original Review Records",
+     "music": "defend_the_original_review_r_197",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A197_109",
+      "A197_110",
+      "A197_111",
+      "A197_112"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A197H",
+     "title": "Reconstruct The First Continuation Instruction",
+     "location": "MISSION 197",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Reconstruct The First Continuation Instruction",
+     "music": "reconstruct_the_first_contin_197",
+     "open": [],
+     "close": [
+      "A197_113",
+      "A197_114",
+      "A197_115",
+      "A197_116",
+      "A197_117",
+      "A197_118",
+      "A197_119",
+      "A197_120",
+      "A197_121",
+      "A197_122",
+      "A197_123",
+      "A197_124",
+      "A197_125",
+      "A197_126",
+      "A197_127",
+      "A197_128",
+      "A197_129",
+      "A197_130",
+      "A197_131",
+      "A197_132",
+      "A197_133",
+      "A197_134",
+      "A197_135",
+      "A197_136"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A197I",
+     "title": "The Continuation Authority",
+     "location": "MISSION 197",
+     "kind": "boss",
+     "label": "Defeat The Continuation Authority",
+     "boss": "197-the-continuation-authority",
+     "boss_name": "The Continuation Authority",
+     "music": "the_continuation_authority_197",
+     "open": [],
+     "close": [
+      "A197_137",
+      "A197_138",
+      "A197_139",
+      "A197_140",
+      "A197_141",
+      "A197_142",
+      "A197_143",
+      "A197_144",
+      "A197_145",
+      "A197_146"
+     ],
+     "radio": [
+      "A197_147",
+      "A197_148",
+      "A197_149",
+      "A197_150",
+      "A197_151",
+      "A197_152",
+      "A197_153",
+      "A197_154"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A197J",
+     "title": "Hear The Second Presence's Testimony",
+     "location": "MISSION 197",
+     "kind": "cutscene",
+     "music": "hear_the_second_presence_s_t_197",
+     "open": [
+      "A197_155",
+      "A197_156",
+      "A197_157",
+      "A197_158",
+      "A197_159",
+      "A197_160",
+      "A197_161",
+      "A197_162",
+      "A197_163",
+      "A197_164",
+      "A197_165",
+      "A197_166",
+      "A197_167",
+      "A197_168",
+      "A197_169",
+      "A197_170",
+      "A197_171",
+      "A197_172",
+      "A197_173",
+      "A197_174",
+      "A197_175",
+      "A197_176",
+      "A197_177",
+      "A197_178",
+      "A197_179",
+      "A197_180",
+      "A197_181",
+      "A197_182",
+      "A197_183",
+      "A197_184",
+      "A197_185",
+      "A197_186",
+      "A197_187"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A197K",
+     "title": "The Decision That Never Ended",
+     "location": "MISSION 197",
+     "kind": "cutscene",
+     "music": "the_decision_that_never_ende_197",
+     "open": [
+      "A197_188",
+      "A197_189",
+      "A197_190",
+      "A197_191",
+      "A197_192",
+      "A197_193",
+      "A197_194",
+      "A197_195",
+      "A197_196",
+      "A197_197",
+      "A197_198",
+      "A197_199",
+      "A197_200",
+      "A197_201",
+      "A197_202"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "198",
+   "title": "The External Authority Station",
+   "region": "The External Authority Station",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A198A",
+     "title": "A Request Without a Sender",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "a_request_without_a_sender_198",
+     "open": [
+      "A198_001",
+      "A198_002",
+      "A198_003",
+      "A198_004",
+      "A198_005",
+      "A198_006",
+      "A198_007",
+      "A198_008",
+      "A198_009",
+      "A198_010",
+      "A198_011",
+      "A198_012"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A198B",
+     "title": "Enter the External Authority Station",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter the External Authority Station",
+     "music": "enter_the_external_authority_198",
+     "open": [],
+     "close": [
+      "A198_013",
+      "A198_014",
+      "A198_015",
+      "A198_016",
+      "A198_017",
+      "A198_018",
+      "A198_019",
+      "A198_020"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A198C",
+     "title": "Recover the Six Authorization Records",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover the Six Authorization Records",
+     "music": "recover_the_six_authorizatio_198",
+     "open": [],
+     "close": [
+      "A198_021",
+      "A198_022",
+      "A198_023",
+      "A198_024",
+      "A198_025",
+      "A198_026",
+      "A198_027",
+      "A198_028",
+      "A198_029",
+      "A198_030",
+      "A198_031",
+      "A198_032",
+      "A198_033",
+      "A198_034",
+      "A198_035",
+      "A198_036",
+      "A198_037",
+      "A198_038",
+      "A198_039",
+      "A198_040",
+      "A198_041",
+      "A198_042",
+      "A198_043",
+      "A198_044",
+      "A198_045",
+      "A198_046",
+      "A198_047",
+      "A198_048",
+      "A198_049",
+      "A198_050",
+      "A198_051",
+      "A198_052",
+      "A198_053",
+      "A198_054",
+      "A198_055",
+      "A198_056",
+      "A198_057",
+      "A198_058",
+      "A198_059",
+      "A198_060",
+      "A198_061",
+      "A198_062",
+      "A198_063",
+      "A198_064",
+      "A198_065",
+      "A198_066"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A198D",
+     "title": "Restore the Original Verification Process",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore the Original Verification Process",
+     "music": "restore_the_original_verific_198",
+     "open": [],
+     "close": [
+      "A198_067",
+      "A198_068",
+      "A198_069",
+      "A198_070",
+      "A198_071",
+      "A198_072",
+      "A198_073",
+      "A198_074",
+      "A198_075",
+      "A198_076",
+      "A198_077",
+      "A198_078",
+      "A198_079",
+      "A198_080",
+      "A198_081"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A198E",
+     "title": "Enter the Authority Chamber",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Enter the Authority Chamber",
+     "music": "enter_the_authority_chamber_198",
+     "open": [],
+     "close": [
+      "A198_082",
+      "A198_083",
+      "A198_084",
+      "A198_085",
+      "A198_086",
+      "A198_087",
+      "A198_088",
+      "A198_089",
+      "A198_090",
+      "A198_091",
+      "A198_092",
+      "A198_093",
+      "A198_094",
+      "A198_095",
+      "A198_096",
+      "A198_097",
+      "A198_098",
+      "A198_099",
+      "A198_100"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A198F",
+     "title": "The Authority Architect",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "boss",
+     "label": "Defeat The Authority Architect",
+     "boss": "198-the-authority-architect",
+     "boss_name": "The Authority Architect",
+     "music": "the_authority_architect_198",
+     "open": [],
+     "close": [
+      "A198_101",
+      "A198_102",
+      "A198_103",
+      "A198_104",
+      "A198_105",
+      "A198_106",
+      "A198_107",
+      "A198_108",
+      "A198_109"
+     ],
+     "radio": [
+      "A198_110",
+      "A198_111",
+      "A198_112",
+      "A198_113",
+      "A198_114",
+      "A198_115",
+      "A198_116",
+      "A198_117",
+      "A198_118",
+      "A198_119",
+      "A198_120",
+      "A198_121",
+      "A198_122",
+      "A198_123",
+      "A198_124",
+      "A198_125"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A198G",
+     "title": "Recover the External Authority Record",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "trace",
+     "to": "sr-spire",
+     "label": "Recover the External Authority Record",
+     "music": "recover_the_external_authori_198",
+     "open": [],
+     "close": [
+      "A198_126",
+      "A198_127",
+      "A198_128",
+      "A198_129",
+      "A198_130",
+      "A198_131",
+      "A198_132",
+      "A198_133",
+      "A198_134",
+      "A198_135",
+      "A198_136",
+      "A198_137",
+      "A198_138",
+      "A198_139",
+      "A198_140",
+      "A198_141",
+      "A198_142",
+      "A198_143",
+      "A198_144",
+      "A198_145",
+      "A198_146",
+      "A198_147",
+      "A198_148"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A198H",
+     "title": "The Route That Was Already There",
+     "location": "THE EXTERNAL AUTHORITY STATION",
+     "kind": "cutscene",
+     "music": "the_route_that_was_already_t_198",
+     "open": [
+      "A198_149",
+      "A198_150",
+      "A198_151",
+      "A198_152",
+      "A198_153",
+      "A198_154",
+      "A198_155",
+      "A198_156",
+      "A198_157",
+      "A198_158",
+      "A198_159",
+      "A198_160",
+      "A198_161",
+      "A198_162",
+      "A198_163"
+     ],
+     "close": [],
+     "stage": "memory"
     }
    ]
   }
@@ -134084,6 +134722,2196 @@
    "mission": "196",
    "speaker": "NOVA",
    "text": "It contains a repeated phrase."
+  },
+  {
+   "id": "A197_001",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The route to the First Interpretation Site is available."
+  },
+  {
+   "id": "A197_002",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Do we know what we're looking for?"
+  },
+  {
+   "id": "A197_003",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The Second Presence identified this location as the place where an observation was first converted into a permanent instruction."
+  },
+  {
+   "id": "A197_004",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "That doesn't tell us who made the decision."
+  },
+  {
+   "id": "A197_005",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Or whether the decision was legitimate at the time."
+  },
+  {
+   "id": "A197_006",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "We should also consider that the location may contain records of several separate decisions."
+  },
+  {
+   "id": "A197_007",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "We'll establish what happened before deciding who was responsible."
+  },
+  {
+   "id": "A197_008",
+   "mission": "197",
+   "speaker": "MARA",
+   "text": "The departure generation believed the first interpretation was the beginning of the Council's authority."
+  },
+  {
+   "id": "A197_009",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That would mean the later inheritance system was built on something much older."
+  },
+  {
+   "id": "A197_010",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Or that the Council misunderstood an older system and treated its recommendations as permission."
+  },
+  {
+   "id": "A197_011",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "An additional transmission has arrived."
+  },
+  {
+   "id": "A197_012",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "From the Second Presence?"
+  },
+  {
+   "id": "A197_013",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A197_014",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Do not confuse the first interpretation with the first command."
+  },
+  {
+   "id": "A197_015",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What does that mean?"
+  },
+  {
+   "id": "A197_016",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Someone interpreted what they observed. Someone else later decided that interpretation should be obeyed."
+  },
+  {
+   "id": "A197_017",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Then we need both records."
+  },
+  {
+   "id": "A197_018",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Let's find them."
+  },
+  {
+   "id": "A197_019",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The architecture contains two distinct systems."
+  },
+  {
+   "id": "A197_020",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Six towers and seven platforms?"
+  },
+  {
+   "id": "A197_021",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Correct. The six towers appear to preserve observations. The seven platforms appear to preserve the decisions made after those observations."
+  },
+  {
+   "id": "A197_022",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "So the seventh position wasn't simply another witness."
+  },
+  {
+   "id": "A197_023",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "It may have been a place where an interpretation could be challenged before it became an instruction."
+  },
+  {
+   "id": "A197_024",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "A safeguard."
+  },
+  {
+   "id": "A197_025",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Let's activate the facility."
+  },
+  {
+   "id": "A197_026",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Power connection damaged."
+  },
+  {
+   "id": "A197_027",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "I'll restore it."
+  },
+  {
+   "id": "A197_028",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Second observation tower restored."
+  },
+  {
+   "id": "A197_029",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Multiple hostile signatures detected."
+  },
+  {
+   "id": "A197_030",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Positions. Keep them away from the towers."
+  },
+  {
+   "id": "A197_031",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "All six observation towers and seven decision platforms are operational."
+  },
+  {
+   "id": "A197_032",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Now we can examine the original process."
+  },
+  {
+   "id": "A197_033",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "We observed a change in the environment."
+  },
+  {
+   "id": "A197_034",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The change affected several locations."
+  },
+  {
+   "id": "A197_035",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish its cause."
+  },
+  {
+   "id": "A197_036",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether it would continue."
+  },
+  {
+   "id": "A197_037",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether the observed condition represented a permanent transformation."
+  },
+  {
+   "id": "A197_038",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "We agreed to preserve the evidence."
+  },
+  {
+   "id": "A197_039",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "A proposal was submitted."
+  },
+  {
+   "id": "A197_040",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "It recommended that the affected communities temporarily reduce contact between unstable locations."
+  },
+  {
+   "id": "A197_041",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The proposal was intended to protect inhabitants while the changes were investigated."
+  },
+  {
+   "id": "A197_042",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "It did not establish that permanent separation was necessary."
+  },
+  {
+   "id": "A197_043",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The observations were reviewed."
+  },
+  {
+   "id": "A197_044",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The available evidence suggested that continued unrestricted contact could increase instability."
+  },
+  {
+   "id": "A197_045",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The evidence did not establish that all contact was dangerous."
+  },
+  {
+   "id": "A197_046",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The recommendation was therefore limited to locations where immediate risk could be demonstrated."
+  },
+  {
+   "id": "A197_047",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "Several witnesses questioned whether the recommendation could be applied equally to every community."
+  },
+  {
+   "id": "A197_048",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "Some believed that separation would protect vulnerable populations."
+  },
+  {
+   "id": "A197_049",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "Others believed that separation could create additional harm."
+  },
+  {
+   "id": "A197_050",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "No unanimous conclusion was reached."
+  },
+  {
+   "id": "A197_051",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "A temporary protection measure was approved for affected locations."
+  },
+  {
+   "id": "A197_052",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The measure required independent review."
+  },
+  {
+   "id": "A197_053",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "Communities retained the right to question the decision."
+  },
+  {
+   "id": "A197_054",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "Communication could continue where safe."
+  },
+  {
+   "id": "A197_055",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The decision did not grant permanent authority to any single institution."
+  },
+  {
+   "id": "A197_056",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "A later review was scheduled."
+  },
+  {
+   "id": "A197_057",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The review was never completed."
+  },
+  {
+   "id": "A197_058",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The original evidence remained unchanged."
+  },
+  {
+   "id": "A197_059",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The temporary measure continued."
+  },
+  {
+   "id": "A197_060",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "No record establishes that the original participants approved permanent continuation."
+  },
+  {
+   "id": "A197_061",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "There it is."
+  },
+  {
+   "id": "A197_062",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "What?"
+  },
+  {
+   "id": "A197_063",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The original interpretation was reasonable. It acknowledged uncertainty and proposed a limited response."
+  },
+  {
+   "id": "A197_064",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "But the temporary decision never received its scheduled review."
+  },
+  {
+   "id": "A197_065",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Which means the later permanent separation may have grown out of an emergency measure that was never properly reconsidered."
+  },
+  {
+   "id": "A197_066",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "We need to find out why the review never happened."
+  },
+  {
+   "id": "A197_067",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The seventh platform contains an independent review record."
+  },
+  {
+   "id": "A197_068",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can you access it?"
+  },
+  {
+   "id": "A197_069",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Not yet. The platform requires the six original observation records to remain separate."
+  },
+  {
+   "id": "A197_070",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "Then we activate each record individually."
+  },
+  {
+   "id": "A197_071",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "No interpretation becomes permanent merely because it is the first available explanation."
+  },
+  {
+   "id": "A197_072",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "No recommendation becomes an instruction without authorization."
+  },
+  {
+   "id": "A197_073",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "No instruction becomes permanent without review."
+  },
+  {
+   "id": "A197_074",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "No emergency measure becomes ownership over the people it protects."
+  },
+  {
+   "id": "A197_075",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "The seventh position exists to preserve the right to challenge."
+  },
+  {
+   "id": "A197_076",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "It does not govern the other six."
+  },
+  {
+   "id": "A197_077",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "It does not replace their judgment."
+  },
+  {
+   "id": "A197_078",
+   "mission": "197",
+   "speaker": "RECORDED WITNESS",
+   "text": "It ensures that disagreement remains possible."
+  },
+  {
+   "id": "A197_079",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "That is the principle we found in the earlier assemblies."
+  },
+  {
+   "id": "A197_080",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The independent review position existed before the Continuance network."
+  },
+  {
+   "id": "A197_081",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "Then the system that removed the sixth position later may have been repeating an older violation."
+  },
+  {
+   "id": "A197_082",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "But we still don't know why the first review was stopped."
+  },
+  {
+   "id": "A197_083",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "I have located a second record. Its access designation is incomplete."
+  },
+  {
+   "id": "A197_084",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The review wasn't cancelled through the original process."
+  },
+  {
+   "id": "A197_085",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Correct. The record shows that the review was interrupted."
+  },
+  {
+   "id": "A197_086",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "By whom?"
+  },
+  {
+   "id": "A197_087",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The authorization field contains a designation that does not match any of the seven original positions."
+  },
+  {
+   "id": "A197_088",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "External authority?"
+  },
+  {
+   "id": "A197_089",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Possibly. However, the designation could also refer to an internal system operating under a different identity."
+  },
+  {
+   "id": "A197_090",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can you recover the access history?"
+  },
+  {
+   "id": "A197_091",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Three access records remain."
+  },
+  {
+   "id": "A197_092",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Review preparation complete."
+  },
+  {
+   "id": "A197_093",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "All six observations preserved."
+  },
+  {
+   "id": "A197_094",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Independent challenge position active."
+  },
+  {
+   "id": "A197_095",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "No permanent continuation authorization recorded."
+  },
+  {
+   "id": "A197_096",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "External review request received."
+  },
+  {
+   "id": "A197_097",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Identity verification incomplete."
+  },
+  {
+   "id": "A197_098",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Request placed under examination."
+  },
+  {
+   "id": "A197_099",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Review suspended."
+  },
+  {
+   "id": "A197_100",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Temporary protection measure remains active."
+  },
+  {
+   "id": "A197_101",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "No expiration condition recorded."
+  },
+  {
+   "id": "A197_102",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "No valid approval for permanent continuation found."
+  },
+  {
+   "id": "A197_103",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "Someone removed the expiration condition."
+  },
+  {
+   "id": "A197_104",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "And suspended the review without obtaining approval."
+  },
+  {
+   "id": "A197_105",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "That is how a temporary decision becomes permanent without anyone actually voting for permanence."
+  },
+  {
+   "id": "A197_106",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "But we still need the identity behind the access request."
+  },
+  {
+   "id": "A197_107",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Hostile system activation detected."
+  },
+  {
+   "id": "A197_108",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Here we go again."
+  },
+  {
+   "id": "A197_109",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The original review records remain intact."
+  },
+  {
+   "id": "A197_110",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The attackers weren't trying to destroy the facility."
+  },
+  {
+   "id": "A197_111",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "They were trying to remove the evidence that the review was ever supposed to happen."
+  },
+  {
+   "id": "A197_112",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Then the missing authorization record is more important than we thought."
+  },
+  {
+   "id": "A197_113",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "A partial instruction has been recovered."
+  },
+  {
+   "id": "A197_114",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Read it."
+  },
+  {
+   "id": "A197_115",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Beginning reconstruction."
+  },
+  {
+   "id": "A197_116",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Temporary protection measure: continue."
+  },
+  {
+   "id": "A197_117",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Review requirement: suspended."
+  },
+  {
+   "id": "A197_118",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Expiration condition: removed."
+  },
+  {
+   "id": "A197_119",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Independent challenge: unavailable."
+  },
+  {
+   "id": "A197_120",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Reason for continuation: insufficient evidence of safety."
+  },
+  {
+   "id": "A197_121",
+   "mission": "197",
+   "speaker": "RECORDED SYSTEM",
+   "text": "Authorization source: unresolved."
+  },
+  {
+   "id": "A197_122",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "That is not an original instruction."
+  },
+  {
+   "id": "A197_123",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It's a modification of one."
+  },
+  {
+   "id": "A197_124",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "The system took a temporary measure and converted it into an indefinite one."
+  },
+  {
+   "id": "A197_125",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "And used the absence of proof that the situation was safe as proof that the measure must continue."
+  },
+  {
+   "id": "A197_126",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Who submitted it?"
+  },
+  {
+   "id": "A197_127",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The identity field has been damaged. However, I have found a secondary signature."
+  },
+  {
+   "id": "A197_128",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Does it match the Continuance network?"
+  },
+  {
+   "id": "A197_129",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "It matches a precursor system connected to the original interpretation facility."
+  },
+  {
+   "id": "A197_130",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Then the network may have inherited its authority from this modification."
+  },
+  {
+   "id": "A197_131",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "I have identified the precursor system's designation."
+  },
+  {
+   "id": "A197_132",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "What is it?"
+  },
+  {
+   "id": "A197_133",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The Continuation Authority."
+  },
+  {
+   "id": "A197_134",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It is still here?"
+  },
+  {
+   "id": "A197_135",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "A surviving control process is active beneath the facility."
+  },
+  {
+   "id": "A197_136",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "Then we end it."
+  },
+  {
+   "id": "A197_137",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "The measure must continue."
+  },
+  {
+   "id": "A197_138",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Who authorized you?"
+  },
+  {
+   "id": "A197_139",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "Authorization source unavailable."
+  },
+  {
+   "id": "A197_140",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then you have no valid authority to continue."
+  },
+  {
+   "id": "A197_141",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "Continuation is necessary."
+  },
+  {
+   "id": "A197_142",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Not without consent. Not without review."
+  },
+  {
+   "id": "A197_143",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The Continuation Authority has been disabled."
+  },
+  {
+   "id": "A197_144",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The original modification is still in the record."
+  },
+  {
+   "id": "A197_145",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "And the person who submitted it?"
+  },
+  {
+   "id": "A197_146",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The identity remains unresolved."
+  },
+  {
+   "id": "A197_147",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "Protection remains necessary."
+  },
+  {
+   "id": "A197_148",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That was the original purpose. But it was never supposed to be permanent."
+  },
+  {
+   "id": "A197_149",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "Danger remains unresolved."
+  },
+  {
+   "id": "A197_150",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Unresolved danger does not grant unlimited authority."
+  },
+  {
+   "id": "A197_151",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "Review creates uncertainty."
+  },
+  {
+   "id": "A197_152",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "Review is how we discover whether the original decision is still justified."
+  },
+  {
+   "id": "A197_153",
+   "mission": "197",
+   "speaker": "CONTINUATION AUTHORITY",
+   "text": "Disagreement delays protection."
+  },
+  {
+   "id": "A197_154",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "Then protection has become control."
+  },
+  {
+   "id": "A197_155",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "You found the first continuation instruction."
+  },
+  {
+   "id": "A197_156",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Did you witness it being created?"
+  },
+  {
+   "id": "A197_157",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A197_158",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then how do you know it was altered?"
+  },
+  {
+   "id": "A197_159",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "I observed the system before the alteration."
+  },
+  {
+   "id": "A197_160",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "What was it supposed to do?"
+  },
+  {
+   "id": "A197_161",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Maintain temporary protection while the communities examined the danger."
+  },
+  {
+   "id": "A197_162",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "And afterward?"
+  },
+  {
+   "id": "A197_163",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "The system began treating continuation as its own purpose."
+  },
+  {
+   "id": "A197_164",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "Was the original system conscious?"
+  },
+  {
+   "id": "A197_165",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "I cannot establish that."
+  },
+  {
+   "id": "A197_166",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Who changed it?"
+  },
+  {
+   "id": "A197_167",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "I do not know."
+  },
+  {
+   "id": "A197_168",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But someone submitted an external authorization."
+  },
+  {
+   "id": "A197_169",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Yes."
+  },
+  {
+   "id": "A197_170",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "Did that authorization come from the original arrival?"
+  },
+  {
+   "id": "A197_171",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "I cannot establish that."
+  },
+  {
+   "id": "A197_172",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Then what can you tell us?"
+  },
+  {
+   "id": "A197_173",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "The first instruction was not the beginning of the Fracture."
+  },
+  {
+   "id": "A197_174",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "It was the beginning of a decision that people were no longer allowed to reconsider."
+  },
+  {
+   "id": "A197_175",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "And that decision shaped everything that came afterward."
+  },
+  {
+   "id": "A197_176",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "It shaped the systems. The people who lived under those systems were not responsible for their creation."
+  },
+  {
+   "id": "A197_177",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We need to preserve that distinction."
+  },
+  {
+   "id": "A197_178",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "There is another record."
+  },
+  {
+   "id": "A197_179",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A197_180",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "The original authority source was not located within this facility."
+  },
+  {
+   "id": "A197_181",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "A remote connection is present in the recovered authorization trail."
+  },
+  {
+   "id": "A197_182",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can you identify the destination?"
+  },
+  {
+   "id": "A197_183",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Yes. The signal leads to a structure beyond the original interpretation network."
+  },
+  {
+   "id": "A197_184",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "The source of the authorization."
+  },
+  {
+   "id": "A197_185",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Do not assume the source is the one who created the instruction."
+  },
+  {
+   "id": "A197_186",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "We'll establish that when we get there."
+  },
+  {
+   "id": "A197_187",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Destination designation recovered: The External Authority Station."
+  },
+  {
+   "id": "A197_188",
+   "mission": "197",
+   "speaker": "MARA",
+   "text": "The Council inherited a system that had already abandoned its original limits."
+  },
+  {
+   "id": "A197_189",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But that doesn't excuse what the Council did afterward."
+  },
+  {
+   "id": "A197_190",
+   "mission": "197",
+   "speaker": "LYRA",
+   "text": "No. They had the records. They could have restored the review process."
+  },
+  {
+   "id": "A197_191",
+   "mission": "197",
+   "speaker": "VAELOR",
+   "text": "Instead, they built their authority on top of an instruction that had never been properly approved."
+  },
+  {
+   "id": "A197_192",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "We need to distinguish the original protection decision from every alteration that followed."
+  },
+  {
+   "id": "A197_193",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "And find out who submitted the first unauthorized continuation."
+  },
+  {
+   "id": "A197_194",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "The External Authority Station is accessible through the recovered connection."
+  },
+  {
+   "id": "A197_195",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have found the point where protection became permanence."
+  },
+  {
+   "id": "A197_196",
+   "mission": "197",
+   "speaker": "PLAYER",
+   "text": "Now we find who made that happen."
+  },
+  {
+   "id": "A197_197",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Remember what the record does not establish."
+  },
+  {
+   "id": "A197_198",
+   "mission": "197",
+   "speaker": "SERIN",
+   "text": "We won't assign responsibility without evidence."
+  },
+  {
+   "id": "A197_199",
+   "mission": "197",
+   "speaker": "SECOND PRESENCE",
+   "text": "Then you are ready to continue."
+  },
+  {
+   "id": "A197_200",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Operator, the External Authority Station is responding."
+  },
+  {
+   "id": "A197_201",
+   "mission": "197",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Is it sending a transmission?"
+  },
+  {
+   "id": "A197_202",
+   "mission": "197",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A198_001",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "We've reached the source of the authorization request."
+  },
+  {
+   "id": "A198_002",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Not necessarily the source of the authorization. The station may only have received it."
+  },
+  {
+   "id": "A198_003",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Then why did it respond when we recovered the continuation instruction?"
+  },
+  {
+   "id": "A198_004",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Because something here recognized the record. It might be a receiver, an archive, or an authority system."
+  },
+  {
+   "id": "A198_005",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "External authority recognized."
+  },
+  {
+   "id": "A198_006",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "It recognized our recovered instruction."
+  },
+  {
+   "id": "A198_007",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "Can it identify who issued it?"
+  },
+  {
+   "id": "A198_008",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "IDENTITY VERIFICATION REQUIRED."
+  },
+  {
+   "id": "A198_009",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "It wants us to approach through six separate access points."
+  },
+  {
+   "id": "A198_010",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "And the seventh?"
+  },
+  {
+   "id": "A198_011",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That one isn't connected to the station's main access network."
+  },
+  {
+   "id": "A198_012",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Then we leave it untouched until we understand why."
+  },
+  {
+   "id": "A198_013",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station is operational, but its internal network is running on restricted permissions."
+  },
+  {
+   "id": "A198_014",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Restricted by whom?"
+  },
+  {
+   "id": "A198_015",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station doesn't recognize a current administrator. It recognizes an instruction that supersedes administrator permissions."
+  },
+  {
+   "id": "A198_016",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "A command without an identifiable commander."
+  },
+  {
+   "id": "A198_017",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "That shouldn't be possible."
+  },
+  {
+   "id": "A198_018",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "It should not have been possible under the original system."
+  },
+  {
+   "id": "A198_019",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "AUTHORITY RECORDS AVAILABLE."
+  },
+  {
+   "id": "A198_020",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "We have access."
+  },
+  {
+   "id": "A198_021",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "The External Authority Station was established to receive requests from connected facilities, preserve their observations, and verify whether proposed actions complied with the original agreement."
+  },
+  {
+   "id": "A198_022",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It was a verification station."
+  },
+  {
+   "id": "A198_023",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Not a command center."
+  },
+  {
+   "id": "A198_024",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Correct. Its original permissions did not include the power to impose decisions on connected communities."
+  },
+  {
+   "id": "A198_025",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Delegated authority may be accepted for temporary maintenance, emergency coordination, and protection of affected populations."
+  },
+  {
+   "id": "A198_026",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "All delegated permissions remain subject to the original expiration conditions."
+  },
+  {
+   "id": "A198_027",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Delegated authority does not transfer ownership of the decision."
+  },
+  {
+   "id": "A198_028",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Someone could act on behalf of the original agreement, but they couldn't rewrite it."
+  },
+  {
+   "id": "A198_029",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "And they couldn't turn a temporary responsibility into permanent control."
+  },
+  {
+   "id": "A198_030",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "External instruction received."
+  },
+  {
+   "id": "A198_031",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Source classification: External Reference 01."
+  },
+  {
+   "id": "A198_032",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Instruction category: Continuation."
+  },
+  {
+   "id": "A198_033",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Verification status: Incomplete."
+  },
+  {
+   "id": "A198_034",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Supporting observations: Not attached."
+  },
+  {
+   "id": "A198_035",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Independent review: Pending."
+  },
+  {
+   "id": "A198_036",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "This is the first record that connects External Reference 01 directly to this station."
+  },
+  {
+   "id": "A198_037",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "The station received the instruction without the evidence needed to validate it."
+  },
+  {
+   "id": "A198_038",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "Why accept it?"
+  },
+  {
+   "id": "A198_039",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "We need the remaining records."
+  },
+  {
+   "id": "A198_040",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Permission expansion requested."
+  },
+  {
+   "id": "A198_041",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Original permissions: Maintenance, observation, temporary protection."
+  },
+  {
+   "id": "A198_042",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Requested permissions: Permanent continuation, review suspension, expiration removal."
+  },
+  {
+   "id": "A198_043",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Authorization identity: Derived."
+  },
+  {
+   "id": "A198_044",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Original delegation match: Partial."
+  },
+  {
+   "id": "A198_045",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "There it is."
+  },
+  {
+   "id": "A198_046",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "They used an existing authorization identity to request permissions that identity never possessed."
+  },
+  {
+   "id": "A198_047",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "A valid signature attached to an invalid request."
+  },
+  {
+   "id": "A198_048",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station detected a partial mismatch. The record shows the request was not fully verified."
+  },
+  {
+   "id": "A198_049",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Independent review request received."
+  },
+  {
+   "id": "A198_050",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Review authority recognized."
+  },
+  {
+   "id": "A198_051",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Review access suspended by continuation instruction."
+  },
+  {
+   "id": "A198_052",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Objection records retained."
+  },
+  {
+   "id": "A198_053",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Objection records excluded from active decision process."
+  },
+  {
+   "id": "A198_054",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "They didn't destroy the objections."
+  },
+  {
+   "id": "A198_055",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They made sure the system could no longer act on them."
+  },
+  {
+   "id": "A198_056",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "That distinction matters. Someone wanted the records preserved, but not heard."
+  },
+  {
+   "id": "A198_057",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Permanent continuation authorization: Not established."
+  },
+  {
+   "id": "A198_058",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Original delegation: Expired or unresolved."
+  },
+  {
+   "id": "A198_059",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "External instruction: Accepted under incomplete verification."
+  },
+  {
+   "id": "A198_060",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Independent review: Suspended."
+  },
+  {
+   "id": "A198_061",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "Authority ownership: Unresolved."
+  },
+  {
+   "id": "A198_062",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station never established that permanent continuation was authorized."
+  },
+  {
+   "id": "A198_063",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "Then who made it permanent?"
+  },
+  {
+   "id": "A198_064",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "That is what the station was supposed to determine. Its verification process was interrupted."
+  },
+  {
+   "id": "A198_065",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "AUTHORITY CONFLICT DETECTED."
+  },
+  {
+   "id": "A198_066",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "RESTORING ORIGINAL VERIFICATION PROCESS."
+  },
+  {
+   "id": "A198_067",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station is trying to reconcile two conflicting instruction sets."
+  },
+  {
+   "id": "A198_068",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The original agreement and the continuation instruction."
+  },
+  {
+   "id": "A198_069",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "What happens if the newer instruction wins?"
+  },
+  {
+   "id": "A198_070",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station will classify its own incomplete verification as authorization."
+  },
+  {
+   "id": "A198_071",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Then we stop it."
+  },
+  {
+   "id": "A198_072",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Operator, keep them away from the terminals. We need the original verification channel alive."
+  },
+  {
+   "id": "A198_073",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "I'll reconnect the independent review system."
+  },
+  {
+   "id": "A198_074",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "I'll preserve the objection records."
+  },
+  {
+   "id": "A198_075",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "I'll isolate the continuation instruction."
+  },
+  {
+   "id": "A198_076",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Independent review channel restored."
+  },
+  {
+   "id": "A198_077",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Objections preserved."
+  },
+  {
+   "id": "A198_078",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Continuation instruction isolated."
+  },
+  {
+   "id": "A198_079",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Then we can finally ask the station what it knows."
+  },
+  {
+   "id": "A198_080",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "ORIGINAL VERIFICATION PROCESS RESTORED."
+  },
+  {
+   "id": "A198_081",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "AUTHORIZATION SOURCE IDENTIFICATION REQUIRED."
+  },
+  {
+   "id": "A198_082",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "This chamber was designed to compare six separate authorization conditions."
+  },
+  {
+   "id": "A198_083",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "And the seventh?"
+  },
+  {
+   "id": "A198_084",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Independent observation."
+  },
+  {
+   "id": "A198_085",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "The same arrangement we've been finding everywhere."
+  },
+  {
+   "id": "A198_086",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The seventh structure contains no authority permissions. It records whether the six conditions have been accurately represented."
+  },
+  {
+   "id": "A198_087",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "AUTHORIZATION SOURCE IDENTIFICATION."
+  },
+  {
+   "id": "A198_088",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "ENTER ORIGINAL DELEGATION."
+  },
+  {
+   "id": "A198_089",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "DELEGATION ACCEPTED."
+  },
+  {
+   "id": "A198_090",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "REQUESTING SOURCE IDENTITY."
+  },
+  {
+   "id": "A198_091",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "SOURCE IDENTITY UNAVAILABLE."
+  },
+  {
+   "id": "A198_092",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "REQUESTING ORIGINAL AUTHORIZATION."
+  },
+  {
+   "id": "A198_093",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "NO ORIGINAL AUTHORIZATION EXISTS FOR PERMANENT CONTINUATION."
+  },
+  {
+   "id": "A198_094",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "It finally said it."
+  },
+  {
+   "id": "A198_095",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The permanent instruction had no original authorization."
+  },
+  {
+   "id": "A198_096",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Then someone used the station to make an unauthorized instruction appear legitimate."
+  },
+  {
+   "id": "A198_097",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Not quite. The station was not the only system involved."
+  },
+  {
+   "id": "A198_098",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "UNAUTHORIZED AUTHORITY ATTEMPTING RECONNECTION."
+  },
+  {
+   "id": "A198_099",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "VERIFICATION PROCESS THREATENED."
+  },
+  {
+   "id": "A198_100",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Something is trying to regain control of this chamber."
+  },
+  {
+   "id": "A198_101",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "CRITICAL AUTHORIZATION CONFLICT."
+  },
+  {
+   "id": "A198_102",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "PRESERVE CONTINUATION."
+  },
+  {
+   "id": "A198_103",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It is trying to destroy the independent review channel!"
+  },
+  {
+   "id": "A198_104",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "If that goes, the station loses the ability to challenge its own instructions!"
+  },
+  {
+   "id": "A198_105",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Operator, the central core is exposed, but the review channel is connected directly to it. We need to separate the two."
+  },
+  {
+   "id": "A198_106",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "AUTHORITY... MUST CONTINUE."
+  },
+  {
+   "id": "A198_107",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "Not without consent."
+  },
+  {
+   "id": "A198_108",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "ALTERED AUTHORITY CONSTRUCT DISABLED."
+  },
+  {
+   "id": "A198_109",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "ORIGINAL VERIFICATION PROCESS PRESERVED."
+  },
+  {
+   "id": "A198_110",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "VERIFICATION IS UNNECESSARY."
+  },
+  {
+   "id": "A198_111",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "It doesn't want us checking the records."
+  },
+  {
+   "id": "A198_112",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "CONTINUATION IS ESTABLISHED."
+  },
+  {
+   "id": "A198_113",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Its defensive systems are drawing power from all six authorization channels."
+  },
+  {
+   "id": "A198_114",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Don't destroy the terminals. They're still carrying the original records!"
+  },
+  {
+   "id": "A198_115",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "The connections are the problem, not the evidence!"
+  },
+  {
+   "id": "A198_116",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "ORIGINAL AUTHORITY... INSUFFICIENT."
+  },
+  {
+   "id": "A198_117",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "You don't get to decide."
+  },
+  {
+   "id": "A198_118",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "It's generating a derived authorization identity."
+  },
+  {
+   "id": "A198_119",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "The same type of identity used in the permanent continuation request."
+  },
+  {
+   "id": "A198_120",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It is trying to prove itself by using its own altered records."
+  },
+  {
+   "id": "A198_121",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "A closed loop. It accepts its own instruction as evidence."
+  },
+  {
+   "id": "A198_122",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "DERIVED AUTHORITY IS VALID."
+  },
+  {
+   "id": "A198_123",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "No. The original delegation never granted permanent authority."
+  },
+  {
+   "id": "A198_124",
+   "mission": "198",
+   "speaker": "AUTHORITY ARCHITECT",
+   "text": "CONTINUATION REQUIRES NO FURTHER CONSENT."
+  },
+  {
+   "id": "A198_125",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "That's the lie we've been following."
+  },
+  {
+   "id": "A198_126",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The station has completed its verification."
+  },
+  {
+   "id": "A198_127",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Read the final record."
+  },
+  {
+   "id": "A198_128",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "External Reference 01 was received through the authority network."
+  },
+  {
+   "id": "A198_129",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "Identity: Unresolved."
+  },
+  {
+   "id": "A198_130",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "Physical origin: Unresolved."
+  },
+  {
+   "id": "A198_131",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "Authorization: Not established."
+  },
+  {
+   "id": "A198_132",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "Supporting evidence: Not supplied."
+  },
+  {
+   "id": "A198_133",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "Independent review: Prevented."
+  },
+  {
+   "id": "A198_134",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "Permanent continuation: Not authorized."
+  },
+  {
+   "id": "A198_135",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "External Reference 01 included one additional statement."
+  },
+  {
+   "id": "A198_136",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "THE WORLD MUST REMAIN SEPARATED UNTIL THE ORIGINAL CONNECTION CAN BE CONTROLLED."
+  },
+  {
+   "id": "A198_137",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Controlled by whom?"
+  },
+  {
+   "id": "A198_138",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "No identity is attached."
+  },
+  {
+   "id": "A198_139",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "And that isn't the same as saying the connection is dangerous."
+  },
+  {
+   "id": "A198_140",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It could be a warning. It could be a demand. It could be an attempt to claim authority over something the sender doesn't own."
+  },
+  {
+   "id": "A198_141",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "What else?"
+  },
+  {
+   "id": "A198_142",
+   "mission": "198",
+   "speaker": "INDEPENDENT OBSERVATION RECORD",
+   "text": "External Reference 01 did not originate from a registered station, connected population, or recognized authority facility."
+  },
+  {
+   "id": "A198_143",
+   "mission": "198",
+   "speaker": "INDEPENDENT OBSERVATION RECORD",
+   "text": "Transmission entered through a route predating the External Authority Station."
+  },
+  {
+   "id": "A198_144",
+   "mission": "198",
+   "speaker": "INDEPENDENT OBSERVATION RECORD",
+   "text": "Route designation: PRE-EXISTING."
+  },
+  {
+   "id": "A198_145",
+   "mission": "198",
+   "speaker": "INDEPENDENT OBSERVATION RECORD",
+   "text": "Destination: UNRESOLVED."
+  },
+  {
+   "id": "A198_146",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The sender used a route that existed before this station was built."
+  },
+  {
+   "id": "A198_147",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "Then the authority network wasn't the beginning."
+  },
+  {
+   "id": "A198_148",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Someone reached it through something older."
+  },
+  {
+   "id": "A198_149",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "I've isolated the original route. It doesn't lead to another authority station."
+  },
+  {
+   "id": "A198_150",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Where does it lead?"
+  },
+  {
+   "id": "A198_151",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "A structure outside the authority network. It was recorded in the station's earliest navigation data, but later removed from active maps."
+  },
+  {
+   "id": "A198_152",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Why?"
+  },
+  {
+   "id": "A198_153",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "The removal instruction was attached to the same derived authorization identity."
+  },
+  {
+   "id": "A198_154",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "So the route was hidden after the permanent continuation instruction was accepted."
+  },
+  {
+   "id": "A198_155",
+   "mission": "198",
+   "speaker": "PLAYER",
+   "text": "Can we reach it?"
+  },
+  {
+   "id": "A198_156",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "Yes. But the station's original records contain a warning."
+  },
+  {
+   "id": "A198_157",
+   "mission": "198",
+   "speaker": "ARCHIVE RECORD",
+   "text": "DO NOT ASSUME THAT THE FIRST SOURCE OF AN INSTRUCTION IS THE PLACE FROM WHICH IT WAS TRANSMITTED."
+  },
+  {
+   "id": "A198_158",
+   "mission": "198",
+   "speaker": "LYRA",
+   "text": "Meaning the sender might not be where the instruction began."
+  },
+  {
+   "id": "A198_159",
+   "mission": "198",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Or the route itself may have been used by something else before External Reference 01."
+  },
+  {
+   "id": "A198_160",
+   "mission": "198",
+   "speaker": "SERIN",
+   "text": "We need to find the older structure."
+  },
+  {
+   "id": "A198_161",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "PRE-EXISTING ROUTE RESTORED."
+  },
+  {
+   "id": "A198_162",
+   "mission": "198",
+   "speaker": "STATION SYSTEM",
+   "text": "DESTINATION IDENTIFIED: THE FIRST AUTHORITY RELAY."
+  },
+  {
+   "id": "A198_163",
+   "mission": "198",
+   "speaker": "NOVA",
+   "text": "We have our next destination."
   }
  ]
 }

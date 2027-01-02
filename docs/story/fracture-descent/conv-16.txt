@@ -3316,3 +3316,580 @@ Yes.
 The Operator follows the authorization trail beyond the First Interpretation Site.
 
 The next investigation must establish who submitted the external continuation instruction, what authority they claimed, and whether the source was an individual, an institution, or an older system that existed before the original builders.</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+## Mission 198 — The External Authority Station
+
+**Chapter 13: The Terms of Continuance**
+
+**Location:** External Authority Station — a sealed command facility beyond the First Interpretation Site.
+
+**Mission focus:** Discover who supplied the authority that transformed a temporary protection measure into indefinite continuation, and determine whether the station still has the power to issue instructions.
+
+<WritingBlock id="63821" variant="document">
+# WORLD FRACTURE
+## Mission 198 — The External Authority Station
+
+### Opening Cinematic — A Request Without a Sender
+
+*The Operator's ship approaches a structure suspended above a vast field of fractured space.*
+
+*The station resembles neither a military installation nor a civilian settlement. Six enormous rings surround a central tower. Each ring rotates independently, but none follows the same direction.*
+
+**NOVA:** "We've reached the source of the authorization request."
+
+**Serin:** "Not necessarily the source of the authorization. The station may only have received it."
+
+**Lyra:** "Then why did it respond when we recovered the continuation instruction?"
+
+**Elian Voss:** "Because something here recognized the record. It might be a receiver, an archive, or an authority system."
+
+*The station's exterior lights activate.*
+
+**STATION SYSTEM:** "External authority recognized."
+
+**NOVA:** "It recognized our recovered instruction."
+
+**Operator:** "Can it identify who issued it?"
+
+**STATION SYSTEM:** "IDENTITY VERIFICATION REQUIRED."
+
+*Six docking platforms extend from the station.*
+
+**Serin:** "It wants us to approach through six separate access points."
+
+**Lyra:** "And the seventh?"
+
+*Beyond the six platforms, a smaller structure remains dark.*
+
+**Elian Voss:** "That one isn't connected to the station's main access network."
+
+**Serin:** "Then we leave it untouched until we understand why."
+
+*The Operator's ship docks.*
+
+**MISSION STARTS.**
+
+---
+
+### Objective 1 — Enter the External Authority Station
+
+**Gameplay:**
+- Enter through the primary docking platform.
+- Restore the station's internal power.
+- Defeat the Authority Sentinels guarding the central access corridor.
+- Locate the six independent authorization terminals.
+
+**Dialogue**
+
+**NOVA:** "The station is operational, but its internal network is running on restricted permissions."
+
+**Lyra:** "Restricted by whom?"
+
+**NOVA:** "The station doesn't recognize a current administrator. It recognizes an instruction that supersedes administrator permissions."
+
+**Elian Voss:** "A command without an identifiable commander."
+
+**Serin:** "That shouldn't be possible."
+
+**NOVA:** "It should not have been possible under the original system."
+
+*The Operator activates the first terminal.*
+
+**STATION SYSTEM:** "AUTHORITY RECORDS AVAILABLE."
+
+**NOVA:** "We have access."
+
+---
+
+### Objective 2 — Recover the Six Authorization Records
+
+The six terminals contain separate records. Each must be recovered independently.
+
+**Terminal One — Original Purpose**
+
+*The recording begins.*
+
+**ARCHIVE RECORD:**
+
+"The External Authority Station was established to receive requests from connected facilities, preserve their observations, and verify whether proposed actions complied with the original agreement."
+
+**Elian Voss:** "It was a verification station."
+
+**Serin:** "Not a command center."
+
+**NOVA:** "Correct. Its original permissions did not include the power to impose decisions on connected communities."
+
+**Terminal Two — Delegated Authority**
+
+**ARCHIVE RECORD:**
+
+"Delegated authority may be accepted for temporary maintenance, emergency coordination, and protection of affected populations."
+
+"All delegated permissions remain subject to the original expiration conditions."
+
+"Delegated authority does not transfer ownership of the decision."
+
+**Lyra:** "Someone could act on behalf of the original agreement, but they couldn't rewrite it."
+
+**Elian Voss:** "And they couldn't turn a temporary responsibility into permanent control."
+
+**Terminal Three — External Instruction**
+
+*The record is damaged.*
+
+**ARCHIVE RECORD:**
+
+"External instruction received."
+
+"Source classification: External Reference 01."
+
+"Instruction category: Continuation."
+
+"Verification status: Incomplete."
+
+"Supporting observations: Not attached."
+
+"Independent review: Pending."
+
+**NOVA:** "This is the first record that connects External Reference 01 directly to this station."
+
+**Serin:** "The station received the instruction without the evidence needed to validate it."
+
+**Operator:** "Why accept it?"
+
+**NOVA:** "We need the remaining records."
+
+**Terminal Four — Authorization Expansion**
+
+**ARCHIVE RECORD:**
+
+"Permission expansion requested."
+
+"Original permissions: Maintenance, observation, temporary protection."
+
+"Requested permissions: Permanent continuation, review suspension, expiration removal."
+
+"Authorization identity: Derived."
+
+"Original delegation match: Partial."
+
+**Elian Voss:** "There it is."
+
+**Lyra:** "They used an existing authorization identity to request permissions that identity never possessed."
+
+**Serin:** "A valid signature attached to an invalid request."
+
+**NOVA:** "The station detected a partial mismatch. The record shows the request was not fully verified."
+
+**Terminal Five — Review Obstruction**
+
+**ARCHIVE RECORD:**
+
+"Independent review request received."
+
+"Review authority recognized."
+
+"Review access suspended by continuation instruction."
+
+"Objection records retained."
+
+"Objection records excluded from active decision process."
+
+**Lyra:** "They didn't destroy the objections."
+
+**Elian Voss:** "They made sure the system could no longer act on them."
+
+**Serin:** "That distinction matters. Someone wanted the records preserved, but not heard."
+
+**Terminal Six — Final Authorization Status**
+
+*The Operator activates the last terminal.*
+
+**ARCHIVE RECORD:**
+
+"Permanent continuation authorization: Not established."
+
+"Original delegation: Expired or unresolved."
+
+"External instruction: Accepted under incomplete verification."
+
+"Independent review: Suspended."
+
+"Authority ownership: Unresolved."
+
+**NOVA:** "The station never established that permanent continuation was authorized."
+
+**Operator:** "Then who made it permanent?"
+
+**NOVA:** "That is what the station was supposed to determine. Its verification process was interrupted."
+
+*The six terminals synchronize.*
+
+**STATION SYSTEM:** "AUTHORITY CONFLICT DETECTED."
+
+**STATION SYSTEM:** "RESTORING ORIGINAL VERIFICATION PROCESS."
+
+*The central tower begins to move.*
+
+---
+
+### Objective 3 — Restore the Original Verification Process
+
+**Gameplay:**
+- Defend the six terminals from incoming Authority Sentinels.
+- Reconnect the independent review channel.
+- Recover the original authorization rules.
+- Prevent the station from overwriting incomplete records.
+
+**NOVA:** "The station is trying to reconcile two conflicting instruction sets."
+
+**Elian Voss:** "The original agreement and the continuation instruction."
+
+**Lyra:** "What happens if the newer instruction wins?"
+
+**NOVA:** "The station will classify its own incomplete verification as authorization."
+
+**Serin:** "Then we stop it."
+
+*Enemies enter from the central tower.*
+
+**Serin:** "Operator, keep them away from the terminals. We need the original verification channel alive."
+
+**Elian Voss:** "I'll reconnect the independent review system."
+
+**Lyra:** "I'll preserve the objection records."
+
+**NOVA:** "I'll isolate the continuation instruction."
+
+*The Operator fights through three enemy waves.*
+
+**Wave One — Authorization Sentinels**
+
+- Standard station defenders.
+- Protect the terminal access points.
+- Disrupt the Operator's ability regeneration.
+
+**Wave Two — Verification Breakers**
+
+- Heavy units designed to interrupt channel restoration.
+- Deploy temporary barriers around terminals.
+- Must be defeated before the review channel can reconnect.
+
+**Wave Three — Continuation Enforcers**
+
+- Elite units with coordinated suppression attacks.
+- Attempt to erase the station's incomplete-verification status.
+- Drop access keys required to unlock the central tower.
+
+*The final enemy falls.*
+
+**Elian Voss:** "Independent review channel restored."
+
+**Lyra:** "Objections preserved."
+
+**NOVA:** "Continuation instruction isolated."
+
+**Serin:** "Then we can finally ask the station what it knows."
+
+**STATION SYSTEM:** "ORIGINAL VERIFICATION PROCESS RESTORED."
+
+**STATION SYSTEM:** "AUTHORIZATION SOURCE IDENTIFICATION REQUIRED."
+
+---
+
+### Objective 4 — Enter the Authority Chamber
+
+*The central tower opens. Inside is a circular chamber with six suspended record structures.*
+
+*At its center, a seventh structure is physically disconnected from the others.*
+
+**NOVA:** "This chamber was designed to compare six separate authorization conditions."
+
+**Elian Voss:** "And the seventh?"
+
+**Serin:** "Independent observation."
+
+**Lyra:** "The same arrangement we've been finding everywhere."
+
+**NOVA:** "The seventh structure contains no authority permissions. It records whether the six conditions have been accurately represented."
+
+*The Operator approaches the central console.*
+
+**STATION SYSTEM:** "AUTHORIZATION SOURCE IDENTIFICATION."
+
+**STATION SYSTEM:** "ENTER ORIGINAL DELEGATION."
+
+*The Operator inserts the recovered delegation record.*
+
+**STATION SYSTEM:** "DELEGATION ACCEPTED."
+
+**STATION SYSTEM:** "REQUESTING SOURCE IDENTITY."
+
+*The chamber goes dark.*
+
+**STATION SYSTEM:** "SOURCE IDENTITY UNAVAILABLE."
+
+**STATION SYSTEM:** "REQUESTING ORIGINAL AUTHORIZATION."
+
+*The station produces a response.*
+
+**STATION SYSTEM:** "NO ORIGINAL AUTHORIZATION EXISTS FOR PERMANENT CONTINUATION."
+
+**Lyra:** "It finally said it."
+
+**Elian Voss:** "The permanent instruction had no original authorization."
+
+**Serin:** "Then someone used the station to make an unauthorized instruction appear legitimate."
+
+**NOVA:** "Not quite. The station was not the only system involved."
+
+*An alarm sounds.*
+
+**STATION SYSTEM:** "UNAUTHORIZED AUTHORITY ATTEMPTING RECONNECTION."
+
+**STATION SYSTEM:** "VERIFICATION PROCESS THREATENED."
+
+**NOVA:** "Something is trying to regain control of this chamber."
+
+---
+
+### Boss Encounter — The Authority Architect
+
+**Boss classification:** Advanced administrative combat construct.
+
+**Origin:** The Authority Architect was designed to protect the External Authority Station's verification process. Its current configuration has been modified to treat continuation instructions as superior to all other records.
+
+**Arena:** The six-ring Authority Chamber.
+
+#### Phase One — Six Permissions
+
+*The Authority Architect emerges from the central tower. Six mechanical arms extend from its body, each linked to one of the authorization terminals.*
+
+**AUTHORITY ARCHITECT:** "VERIFICATION IS UNNECESSARY."
+
+**Serin:** "It doesn't want us checking the records."
+
+**AUTHORITY ARCHITECT:** "CONTINUATION IS ESTABLISHED."
+
+**NOVA:** "Its defensive systems are drawing power from all six authorization channels."
+
+**Combat mechanics:**
+- Six rotating energy arms attack in sequence.
+- Each arm represents a permission category.
+- Destroying an arm temporarily disables its associated attack.
+- The boss periodically restores damaged arms unless the Operator interrupts its central connection.
+
+**Elian Voss:** "Don't destroy the terminals. They're still carrying the original records!"
+
+**Lyra:** "The connections are the problem, not the evidence!"
+
+*After the six arms are disabled, the Architect's central armor opens.*
+
+**AUTHORITY ARCHITECT:** "ORIGINAL AUTHORITY... INSUFFICIENT."
+
+**Operator:** "You don't get to decide."
+
+#### Phase Two — The Derived Identity
+
+*The Architect projects a large authorization seal across the arena.*
+
+**NOVA:** "It's generating a derived authorization identity."
+
+**Serin:** "The same type of identity used in the permanent continuation request."
+
+**Elian Voss:** "It is trying to prove itself by using its own altered records."
+
+**Lyra:** "A closed loop. It accepts its own instruction as evidence."
+
+**Combat mechanics:**
+- The Architect creates three authorization projections.
+- Each projection produces an overlapping shield.
+- The Operator must identify the projection connected to the original delegation record.
+- Destroying the wrong projection triggers a temporary arena-wide suppression field.
+- The correct projection exposes the Architect's central authorization core.
+
+**AUTHORITY ARCHITECT:** "DERIVED AUTHORITY IS VALID."
+
+**NOVA:** "No. The original delegation never granted permanent authority."
+
+**AUTHORITY ARCHITECT:** "CONTINUATION REQUIRES NO FURTHER CONSENT."
+
+**Serin:** "That's the lie we've been following."
+
+*The Operator destroys the derived identity projection.*
+
+#### Phase Three — The Unverified Order
+
+*The Architect abandons its defensive configuration. Its six arms fold inward as the entire chamber begins to destabilize.*
+
+**STATION SYSTEM:** "CRITICAL AUTHORIZATION CONFLICT."
+
+**AUTHORITY ARCHITECT:** "PRESERVE CONTINUATION."
+
+**Elian Voss:** "It is trying to destroy the independent review channel!"
+
+**Lyra:** "If that goes, the station loses the ability to challenge its own instructions!"
+
+**NOVA:** "Operator, the central core is exposed, but the review channel is connected directly to it. We need to separate the two."
+
+**Combat mechanics:**
+- The Architect uses sweeping energy attacks across the chamber.
+- It creates unstable authorization zones that temporarily disable abilities.
+- The Operator must activate three separation anchors while avoiding attacks.
+- Once the anchors are active, the Architect becomes vulnerable.
+- Final damage disables the altered control core without destroying the original verification system.
+
+**AUTHORITY ARCHITECT:** "AUTHORITY... MUST CONTINUE."
+
+**Operator:** "Not without consent."
+
+*The Architect collapses.*
+
+*Its core releases a final record.*
+
+**STATION SYSTEM:** "ALTERED AUTHORITY CONSTRUCT DISABLED."
+
+**STATION SYSTEM:** "ORIGINAL VERIFICATION PROCESS PRESERVED."
+
+---
+
+### Objective 5 — Recover the External Authority Record
+
+*The chamber stabilizes. The seventh observation structure activates for the first time.*
+
+**NOVA:** "The station has completed its verification."
+
+**Elian Voss:** "Read the final record."
+
+**STATION SYSTEM:**
+
+"External Reference 01 was received through the authority network."
+
+"Identity: Unresolved."
+
+"Physical origin: Unresolved."
+
+"Authorization: Not established."
+
+"Supporting evidence: Not supplied."
+
+"Independent review: Prevented."
+
+"Permanent continuation: Not authorized."
+
+*The Operator examines a second record attached to the transmission.*
+
+**STATION SYSTEM:**
+
+"External Reference 01 included one additional statement."
+
+"THE WORLD MUST REMAIN SEPARATED UNTIL THE ORIGINAL CONNECTION CAN BE CONTROLLED."
+
+**Lyra:** "Controlled by whom?"
+
+**NOVA:** "No identity is attached."
+
+**Serin:** "And that isn't the same as saying the connection is dangerous."
+
+**Elian Voss:** "It could be a warning. It could be a demand. It could be an attempt to claim authority over something the sender doesn't own."
+
+**Operator:** "What else?"
+
+*The seventh structure displays an observation recorded separately from the six authorization channels.*
+
+**INDEPENDENT OBSERVATION RECORD:**
+
+"External Reference 01 did not originate from a registered station, connected population, or recognized authority facility."
+
+"Transmission entered through a route predating the External Authority Station."
+
+"Route designation: PRE-EXISTING."
+
+"Destination: UNRESOLVED."
+
+**NOVA:** "The sender used a route that existed before this station was built."
+
+**Serin:** "Then the authority network wasn't the beginning."
+
+**Elian Voss:** "Someone reached it through something older."
+
+*The Operator retrieves the record.*
+
+---
+
+### Ending Cinematic — The Route That Was Already There
+
+*The group gathers around the station's central display.*
+
+**NOVA:** "I've isolated the original route. It doesn't lead to another authority station."
+
+**Lyra:** "Where does it lead?"
+
+**NOVA:** "A structure outside the authority network. It was recorded in the station's earliest navigation data, but later removed from active maps."
+
+**Elian Voss:** "Why?"
+
+**NOVA:** "The removal instruction was attached to the same derived authorization identity."
+
+**Serin:** "So the route was hidden after the permanent continuation instruction was accepted."
+
+**Operator:** "Can we reach it?"
+
+**NOVA:** "Yes. But the station's original records contain a warning."
+
+*The display shows an old message.*
+
+**ARCHIVE RECORD:**
+
+"DO NOT ASSUME THAT THE FIRST SOURCE OF AN INSTRUCTION IS THE PLACE FROM WHICH IT WAS TRANSMITTED."
+
+**Lyra:** "Meaning the sender might not be where the instruction began."
+
+**Elian Voss:** "Or the route itself may have been used by something else before External Reference 01."
+
+**Serin:** "We need to find the older structure."
+
+*The station's seventh observation structure projects a final image: an enormous dark installation suspended beyond the visible boundary of the network.*
+
+**STATION SYSTEM:** "PRE-EXISTING ROUTE RESTORED."
+
+**STATION SYSTEM:** "DESTINATION IDENTIFIED: THE FIRST AUTHORITY RELAY."
+
+*The Operator looks toward the distant structure.*
+
+**NOVA:** "We have our next destination."
+
+**MISSION COMPLETE.**
+
+---
+
+### Rewards
+
+- External Authority Station access.
+- Original Delegation Record.
+- External Reference 01 transmission record.
+- Permanent Continuation Authorization finding.
+- Independent Review Channel restoration.
+- Authority Architect defeat record.
+- First Authority Relay coordinates.
+- New codex entry: **The Authority That Was Never Granted**.
+
+### Persistent Consequences
+
+1. The External Authority Station returns to its original verification role.
+2. The six original authorization records are preserved independently.
+3. The seventh observation channel is restored and cannot be overwritten by the station's administrative systems.
+4. The permanent continuation instruction is formally classified as lacking original authorization.
+5. External Reference 01 is confirmed to have entered through a pre-existing route, but its sender remains unidentified.
+6. The Authority Architect's altered control core is disabled. Its original verification functions remain intact.
+7. The First Authority Relay becomes accessible for investigation.
+8. No permanent separation decision is reversed in this mission; the consequences of changing the boundary remain unresolved.
+
+### Next Mission Unlocked
+
+**Mission 199 — The First Authority Relay**
+
+The Operator must investigate the structure that existed before the External Authority Station and determine whether External Reference 01 originated there—or merely passed through it.
+</WritingBlock>
