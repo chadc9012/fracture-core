@@ -1,5 +1,6 @@
 extends Node3D
-const CombatFx := preload("res://scripts/vfx/combat_fx.gd")   # the shots' flame, light, smoke, sparks (Dec 1)
+const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
+const Collections := preload("res://scripts/progress/collections.gd")   # ammo synthesis (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -1137,6 +1138,15 @@ func step(dt: float, cam: Camera3D, trigger: bool, reload: bool, moving_speed: f
 		# the gun's own reload on the body (combat_clips.gd RELOADS), stretched to its reload time
 		if player and player.rig and player.rig.has_method("act_reload") and not (player.rig.action and player.rig.action.busy() and player.rig.action.current() != "reload"):
 			player.rig.act_reload(gun().frame, gun().reload_full)
+	# ammo synthesis used from the character screen (collections.gd): a brick's rounds into the carried guns of its kind
+	if not Collections.pending.is_empty():
+		var left: Array = []
+		for kind in Collections.pending:
+			if take_brick(String(kind)):
+				synthesized += 1
+			else:
+				left.append(kind)          # the guns are full: it waits until they have room
+		Collections.pending = left
 	# the magazine seating as the reload finishes
 	if _reload_seat and gun().reloading <= 0.0:
 		_reload_seat = false
@@ -1862,6 +1872,7 @@ var _hit_normal := Vector3.UP
 var surface := "concrete"
 var brass := 0                 # cases dropped (tests)
 var bullets := 0               # other shooters' rounds shown (tests)
+var synthesized := 0           # ammo synths taken (tests)
 var _brass_wait := 0.0
 var surface_of: Callable = Callable()
 var last_impact := ""

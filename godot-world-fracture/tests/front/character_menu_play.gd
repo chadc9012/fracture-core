@@ -369,6 +369,34 @@ func _ready() -> void:
 		for i in 4:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_artifact.png" % OS.get_environment("OUT"))
+	# emblems, transmats, consumables (Jan 2, collections.gd) on the same sheet
+	m.profile.nex = int(m.profile.get("nex", 0)) + 5000
+	m._refresh()
+	await get_tree().process_frame
+	check("the sheet carries EMBLEM, TRANSMAT and CONSUMABLES rows", m._picker.find_child("ColNext_emblem", true, false) != null and m._picker.find_child("ColNext_transmat", true, false) != null and m._picker.find_child("ConsBuy_field-ration", true, false) != null)
+	(m._picker.find_child("ColNext_emblem", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	var buy_e := m._picker.find_child("ColBuy_emblem", true, false) as Button
+	check("a shop emblem shows BUY", buy_e != null)
+	if buy_e:
+		buy_e.pressed.emit()
+		await get_tree().process_frame
+	check("bought and worn: %s" % m._col_said, String(Gear.profile_load().get("emblem", "")) != "" and String(Gear.profile_load().get("emblem", "")) != "fracture-line")
+	(m._picker.find_child("ConsBuy_field-ration", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	(m._picker.find_child("ConsUse_field-ration", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("a Field Ration bought and used: %s" % m._col_said, int((Gear.profile_load().get("boosts", {}) as Dictionary).get("xp", 0)) > int(Time.get_unix_time_from_system()))
+	if OS.has_environment("OUT"):
+		var sc := m._picker.find_child("ColNext_emblem", true, false) as Control
+		var scroll := sc.get_parent()
+		while scroll and not (scroll is ScrollContainer):
+			scroll = scroll.get_parent()
+		if scroll:
+			(scroll as ScrollContainer).ensure_control_visible(sc)
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_collections.png" % OS.get_environment("OUT"))
 	m.seasoning = false
 	# NEX STORE: five packs with prices; off Android they point to Google Play and pay nothing
 	m._refresh()

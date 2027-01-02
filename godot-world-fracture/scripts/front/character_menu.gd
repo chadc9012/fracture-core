@@ -36,6 +36,8 @@ const Abilities := preload("res://scripts/combat/abilities.gd")
 const Triumphs := preload("res://scripts/progress/triumphs.gd")
 const Season := preload("res://scripts/progress/season.gd")
 const Artifact := preload("res://scripts/progress/artifact.gd")
+const Collections := preload("res://scripts/progress/collections.gd")   # emblems, transmats, consumables (Jan 2)
+const BoardHud := preload("res://scripts/player/board_hud.gd")
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -763,6 +765,7 @@ func _season_sheet(body: VBoxContainer) -> void:
 	body.add_child(top)
 	body.add_child(_bar(rp.x, rp.y, Color(0.55, 0.85, 1.0)))
 	_artifact_panel(body)
+	_collections_panel(body)
 	var acts := HBoxContainer.new()
 	acts.add_theme_constant_override("separation", 6)
 	body.add_child(acts)
@@ -1006,6 +1009,122 @@ func _ornament_row(body: VBoxContainer, it: Dictionary) -> void:
 		body.add_child(nl)
 
 var _art_said := ""
+## emblems and transmats (◀ ▶ through them: an owned one is worn at once, one not owned says how to get it, BUY for the
+## Nex ones) and the consumables (BUY / USE, a running boost's minutes) — collections.gd
+var _col_view := {}          # "emblem" / "transmat" → the id being looked at
+var _col_said := ""
+func _collections_panel(body: VBoxContainer) -> void:
+	for kind in ["emblem", "transmat"]:
+		var table: Dictionary = Collections.EMBLEMS if kind == "emblem" else Collections.TRANSMATS
+		var ids: Array = table.keys()
+		var cur := String(_col_view.get(kind, Collections.worn_id(profile, kind)))
+		var owned := ids.filter(func(i) -> bool: return Collections.owns(profile, kind, String(i))).size()
+		_heading("%s  ·  %d / %d" % ["EMBLEM" if kind == "emblem" else "TRANSMAT EFFECT", owned, ids.size()], body)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var prev := _small(row, "◀", func() -> void: collection_step(kind, -1))
+		prev.name = "ColPrev_" + kind
+		prev.size_flags_horizontal = Control.SIZE_FILL
+		prev.custom_minimum_size.x = 46
+		if kind == "emblem":
+			var sw := Control.new()
+			sw.name = "EmblemSwatch"
+			sw.custom_minimum_size = Vector2(40, 46)
+			var em: Dictionary = table[cur]
+			sw.draw.connect(func() -> void: BoardHud.draw_emblem(sw, em, Rect2(Vector2.ZERO, sw.size)))
+			row.add_child(sw)
+		var l := Label.new()
+		l.name = "ColName_" + kind
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.add_theme_font_size_override("font_size", 13)
+		var d: Dictionary = table[cur]
+		var worn := Collections.worn_id(profile, kind) == cur
+		var how := Collections.how_to_get(profile, kind, cur)
+		l.text = "%s%s" % [d.name, "  ·  WORN" if worn else ("" if how == "" else "  ·  " + how)]
+		if kind == "transmat":
+			l.text += "  (%s)" % String(d.style)
+		l.modulate = (d.fg if kind == "emblem" else d.color as Color).lightened(0.3)
+		row.add_child(l)
+		var nxt := _small(row, "▶", func() -> void: collection_step(kind, 1))
+		nxt.name = "ColNext_" + kind
+		nxt.size_flags_horizontal = Control.SIZE_FILL
+		nxt.custom_minimum_size.x = 46
+		if how != "" and String(d.how) == "nex":
+			var buy := _small(row, "BUY", func() -> void: collection_buy(kind))
+			buy.name = "ColBuy_" + kind
+			buy.size_flags_horizontal = Control.SIZE_FILL
+			buy.custom_minimum_size.x = 64
+	_heading("CONSUMABLES", body)
+	for id in Collections.CONSUMABLES:
+		var c: Dictionary = Collections.CONSUMABLES[id]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "Cons_" + String(id)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 12)
+		var left := ""
+		if String(c.kind) == "boost":
+			var secs := Collections.boost_left(profile, String(c.boost))
+			if secs > 0:
+				left = "  ·  ACTIVE %d min" % ceili(secs / 60.0)
+		l.text = "%s ×%d%s\n%s" % [c.name, Collections.count(profile, id), left, c.text]
+		row.add_child(l)
+		var b := _small(row, "BUY %d" % int(c.cost), func() -> void: consumable_buy(id))
+		b.name = "ConsBuy_" + String(id)
+		b.size_flags_horizontal = Control.SIZE_FILL
+		b.custom_minimum_size.x = 86
+		var u := _small(row, "USE", func() -> void: consumable_use(id))
+		u.name = "ConsUse_" + String(id)
+		u.size_flags_horizontal = Control.SIZE_FILL
+		u.custom_minimum_size.x = 60
+		u.disabled = Collections.count(profile, id) <= 0
+	if _col_said != "":
+		var note := Label.new()
+		note.name = "ColNote"
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		note.add_theme_font_size_override("font_size", 11)
+		note.text = _col_said
+		body.add_child(note)
+
+func collection_step(kind: String, dir: int) -> void:
+	var ids: Array = (Collections.EMBLEMS if kind == "emblem" else Collections.TRANSMATS).keys()
+	var cur := String(_col_view.get(kind, Collections.worn_id(profile, kind)))
+	var nid: String = ids[(ids.find(cur) + dir + ids.size()) % ids.size()]
+	_col_view[kind] = nid
+	_col_said = ""
+	if Collections.owns(profile, kind, nid):
+		Collections.wear(profile, kind, nid)
+		Gear.profile_save(profile)
+	_refresh()
+
+func collection_buy(kind: String) -> void:
+	var cur := String(_col_view.get(kind, Collections.worn_id(profile, kind)))
+	var why := Collections.buy(profile, kind, cur)
+	if why == "":
+		Collections.wear(profile, kind, cur)
+		var table: Dictionary = Collections.EMBLEMS if kind == "emblem" else Collections.TRANSMATS
+		_col_said = "%s is yours — worn." % table[cur].name
+	else:
+		_col_said = why
+	Gear.profile_save(profile)
+	_refresh()
+
+func consumable_buy(id: String) -> void:
+	var why := Collections.buy_consumable(profile, id)
+	_col_said = why if why != "" else "Bought a %s." % Collections.CONSUMABLES[id].name
+	Gear.profile_save(profile)
+	_refresh()
+
+func consumable_use(id: String) -> void:
+	var said := Collections.use(profile, id)
+	_col_said = said.trim_prefix("!")
+	Gear.profile_save(profile)
+	_refresh()
+
 func artifact_tap(id: String) -> void:
 	if id in Artifact.picks(profile):
 		Artifact.unpick(profile, id)

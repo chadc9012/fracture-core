@@ -1,4 +1,5 @@
 extends Node
+const TransmatFx := preload("res://scripts/vfx/transmat_fx.gd")
 ## Your ride in the lands (owner, Jan 1 "Start your suggested order": the personal ride — "summon your chosen garage
 ## vehicle anywhere"). The city already had Destiny's summon and GTA's delivery (city/vehicle_requests.gd); out in the
 ## twenty-one lands there was no way to ride at all. Here RIDE (or V) calls your personal vehicle — the one you set, else
@@ -224,29 +225,9 @@ func _foot() -> void:
 		get_in()
 
 ## the light it comes in (and goes) by
-func _transmat(at: Vector3, col: Color) -> void:
-	var beam := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.9
-	cyl.bottom_radius = 1.3
-	cyl.height = 4.0
-	cyl.radial_segments = 16
-	beam.mesh = cyl
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.albedo_color = Color(col.r, col.g, col.b, 0.75)
-	beam.material_override = m
-	beam.position = at + Vector3(0, 2.0, 0)
-	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	beam.name = "Transmat"
-	host.region.world().add_child(beam)
-	var tw := beam.create_tween().set_parallel(true)
-	tw.tween_property(beam, "scale", Vector3(0.2, 1.6, 0.2), 0.55)
-	tw.tween_property(m, "albedo_color:a", 0.0, 0.55)
-	tw.chain().tween_callback(beam.queue_free)
+func _transmat(at: Vector3, _col: Color) -> void:
+	# the worn transmat effect, its colour and shape (vfx/transmat_fx.gd, collections.gd)
+	TransmatFx.play(host.region.world(), at)
 
 func _enter_tree() -> void:
 	add_to_group(VehicleDamage.LISTENERS)

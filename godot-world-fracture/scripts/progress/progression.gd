@@ -13,6 +13,7 @@ const Bounties := preload("res://scripts/progress/bounties.gd")
 const Triumphs := preload("res://scripts/progress/triumphs.gd")
 const Season := preload("res://scripts/progress/season.gd")
 const Vendors := preload("res://scripts/progress/vendors.gd")
+const Collections := preload("res://scripts/progress/collections.gd")     # the Field Ration / Salvage Kit boosts
 
 const XP_PER_LEVEL := 400
 const HULL_PER_LEVEL := 4.0
@@ -117,6 +118,9 @@ static func _claim(p: Dictionary, now_unix: int) -> Array:
 ## a payment from a mode. `source` is the counter it bumps (killbox / killbox_win / boss / quest / race / mission / ring /
 ## shop / skyways). Returns what to show: {nex, xp, level, leveled, lines: [toast lines], goals: [completed goals]}
 static func grant(p: Dictionary, source: String, nex: int, xp: int, note := "", now_unix: int = -1) -> Dictionary:
+	# a running boost (collections.gd consumables) raises what the payment is worth
+	xp = roundi(xp * Collections.mult(p, "xp", now_unix))
+	nex = roundi(nex * Collections.mult(p, "nex", now_unix))
 	var before := level_for(int(p.get("xp", 0)))
 	p.nex = int(p.get("nex", 0)) + nex
 	p.xp = int(p.get("xp", 0)) + xp

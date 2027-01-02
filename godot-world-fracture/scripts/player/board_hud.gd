@@ -39,6 +39,7 @@ var compass_on := true
 
 var _level := 1
 var _nex := 0
+var _emblem: Dictionary = {}        # the worn emblem (collections.gd), drawn on the operator plate
 var _shards := 0
 var _profile_t := 0.0
 var _font: Font
@@ -186,6 +187,7 @@ func _read_profile() -> void:
 	_level = Progression.level_for(int(p.get("xp", 0)))
 	_nex = int(p.get("nex", 0))
 	_shards = int(p.get("shards", 0))
+	_emblem = load("res://scripts/progress/collections.gd").emblem(p)
 	if not _view_quest:
 		var lines: Array = []
 		for g in Progression.daily(p):
@@ -508,11 +510,8 @@ func _operator(right: float) -> void:
 	var y := 2.0     # ends at 68, over the GPS dial's top at 70 (it sat on the dial's N)
 	draw_rect(Rect2(x, y, 300, 66), PLATE)
 	draw_line(Vector2(x, y), Vector2(x + 300, y), EDGE, 1.5)
-	# the chevron emblem
-	var e := Vector2(x + 26, y + 32)
-	for k in 2:
-		var o := k * 9.0
-		draw_polyline(PackedVector2Array([e + Vector2(-16, -14 + o), e + Vector2(0, 2 + o), e + Vector2(16, -14 + o)]), Color(0.92, 0.92, 1.0), 3.0, true)
+	# the worn emblem (collections.gd: owner Jan 2, Destiny's emblems), the chevron by default
+	draw_emblem(self, _emblem, Rect2(x + 4, y + 6, 44, 54))
 	_text("Operator Lv. %d" % _level, Vector2(x + 54, y + 18), 15, Color.WHITE)
 	# hull and shield with their numbers
 	var bw := 236.0
@@ -625,3 +624,70 @@ static func tile(ci: CanvasItem, r: Rect2, a: Dictionary, idx: int, key: String,
 	if font and int(a.get("count", -1)) >= 0:
 		ci.draw_string(font, r.position + Vector2(r.size.x - 14, 15), str(int(a.count)), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 1, 1, 0.95))
 
+## an emblem (collections.gd EMBLEMS) in `r` on any CanvasItem: its ground, an edge in its colour and its glyph
+static func draw_emblem(ci: CanvasItem, em: Dictionary, r: Rect2) -> void:
+	var bg: Color = em.get("bg", Color(0.12, 0.14, 0.2))
+	var fg: Color = em.get("fg", Color(0.92, 0.92, 1.0))
+	ci.draw_rect(r, bg)
+	ci.draw_rect(r, Color(fg.r, fg.g, fg.b, 0.55), false, 1.5)
+	var c := r.get_center()
+	var s := minf(r.size.x, r.size.y) * 0.34
+	var w := maxf(2.0, s * 0.18)
+	match String(em.get("glyph", "chevron")):
+		"crown":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-s, s * 0.6), c + Vector2(-s, -s * 0.4), c + Vector2(-s * 0.5, s * 0.05),
+				c + Vector2(0, -s * 0.8), c + Vector2(s * 0.5, s * 0.05), c + Vector2(s, -s * 0.4), c + Vector2(s, s * 0.6)]), fg)
+		"wave":
+			for k in 2:
+				var pts := PackedVector2Array()
+				for i in 9:
+					var t := i / 8.0
+					pts.append(c + Vector2(-s + t * 2.0 * s, sin(t * TAU) * s * 0.3 + (k - 0.5) * s * 0.8))
+				ci.draw_polyline(pts, fg, w, true)
+		"eye":
+			var pts := PackedVector2Array()
+			for i in 17:
+				var a := PI * i / 16.0
+				pts.append(c + Vector2(-cos(a) * s, -sin(a) * s * 0.55))
+			for i in 17:
+				var a := PI * i / 16.0
+				pts.append(c + Vector2(cos(a) * s, sin(a) * s * 0.55))
+			ci.draw_polyline(pts, fg, w, true)
+			ci.draw_circle(c, s * 0.28, fg)
+		"shield":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-s * 0.8, -s * 0.8), c + Vector2(s * 0.8, -s * 0.8), c + Vector2(s * 0.8, 0),
+				c + Vector2(0, s), c + Vector2(-s * 0.8, 0)]), fg)
+			ci.draw_line(c + Vector2(0, -s * 0.6), c + Vector2(0, s * 0.6), bg, w)
+		"sun":
+			ci.draw_circle(c, s * 0.42, fg)
+			for i in 8:
+				var a := TAU * i / 8.0
+				ci.draw_line(c + Vector2(cos(a), sin(a)) * s * 0.6, c + Vector2(cos(a), sin(a)) * s, fg, w)
+		"bolt":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(s * 0.2, -s), c + Vector2(-s * 0.55, s * 0.1), c + Vector2(-s * 0.05, s * 0.1),
+				c + Vector2(-s * 0.25, s), c + Vector2(s * 0.55, -s * 0.15), c + Vector2(s * 0.05, -s * 0.15)]), fg)
+		"leaf":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.6, -s * 0.2), c + Vector2(s * 0.3, s * 0.6),
+				c + Vector2(0, s), c + Vector2(-s * 0.3, s * 0.6), c + Vector2(-s * 0.6, -s * 0.2)]), fg)
+			ci.draw_line(c + Vector2(0, -s * 0.7), c + Vector2(0, s), bg, w * 0.7)
+		"bar":
+			for k in 3:
+				ci.draw_rect(Rect2(c + Vector2(-s, -s * 0.7 + k * s * 0.55), Vector2(2.0 * s, s * 0.3)), fg)
+		"star", "compass":
+			var pts := PackedVector2Array()
+			var n := 5 if String(em.glyph) == "star" else 4
+			for i in n * 2:
+				var a := -PI / 2.0 + PI * i / n
+				pts.append(c + Vector2(cos(a), sin(a)) * (s if i % 2 == 0 else s * 0.42))
+			ci.draw_colored_polygon(pts, fg)
+		"spear":
+			ci.draw_line(c + Vector2(0, s), c + Vector2(0, -s * 0.3), fg, w)
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.35, -s * 0.25), c + Vector2(-s * 0.35, -s * 0.25)]), fg)
+		"gem":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.7, -s * 0.2), c + Vector2(0, s),
+				c + Vector2(-s * 0.7, -s * 0.2)]), fg)
+			ci.draw_line(c + Vector2(-s * 0.7, -s * 0.2), c + Vector2(s * 0.7, -s * 0.2), bg, w * 0.6)
+		_:
+			for k in 2:
+				var o := k * s * 0.55
+				ci.draw_polyline(PackedVector2Array([c + Vector2(-s, -s * 0.75 + o), c + Vector2(0, s * 0.1 + o), c + Vector2(s, -s * 0.75 + o)]), fg, w, true)

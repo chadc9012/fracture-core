@@ -149,6 +149,17 @@ func _stack() -> void:
 		if not gp._reload_seat:
 			break
 	ok(not gp._reload_seat and g.reloading <= 0.0, "the magazine seats at its end")
+	# an ammo synth used from the character screen goes into the guns of its kind (collections.gd)
+	var sg = null
+	for gg in gp.guns:
+		if gg.ammo == "special":
+			sg = gg
+	if sg:
+		sg.reserve = 0
+		var s0: int = gp.synthesized
+		load("res://scripts/progress/collections.gd").pending.append("special")
+		gp.step(0.05, st.cam, false, false, 0.0)
+		ok(gp.synthesized == s0 + 1 and sg.reserve > 0, "a Special synth fills the special gun (%d rounds)" % sg.reserve)
 	# an enemy's round: a flash and a case, no line
 	var e0 = null
 	for e in en.enemies:

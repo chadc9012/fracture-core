@@ -1,4 +1,5 @@
 extends Control
+const TransmatFx := preload("res://scripts/vfx/transmat_fx.gd")
 ## The street's vehicle requests (owner, Dec 25: "a vehicle request system similar to GTA and destiny combine both"): the
 ## VEHICLES button on the bar (or V) opens a picker of what you own (rules: garage/vehicle_request.gd).
 ##   SUMMON (a bike / hover bike, Destiny's sparrow): a column of light at your feet, the bike grows out of it and you are
@@ -200,40 +201,9 @@ func _summon(id: String) -> void:
 			street.enter_car(car))
 
 ## the transmat: a column of light with a ring on the ground, rising and fading (half a second)
-func _transmat(at: Vector3, col: Color) -> void:
-	var beam := MeshInstance3D.new()
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = 0.9
-	cyl.bottom_radius = 1.3
-	cyl.height = 4.0
-	cyl.radial_segments = 16
-	beam.mesh = cyl
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.albedo_color = Color(col.r, col.g, col.b, 0.75)
-	m.emission_enabled = true
-	m.emission = col
-	m.emission_energy_multiplier = 3.0
-	beam.material_override = m
-	beam.position = at + Vector3(0, 2.0, 0)
-	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	street.world.add_child(beam)
-	var light := OmniLight3D.new()
-	light.light_color = col
-	light.light_energy = 4.0
-	light.omni_range = 8.0
-	light.position = at + Vector3(0, 1.0, 0)
-	street.world.add_child(light)
-	var tw := beam.create_tween().set_parallel(true)
-	tw.tween_property(beam, "scale", Vector3(0.2, 1.6, 0.2), 0.55)
-	tw.tween_property(m, "albedo_color:a", 0.0, 0.55)
-	tw.tween_property(light, "light_energy", 0.0, 0.55)
-	tw.chain().tween_callback(func():
-		beam.queue_free()
-		light.queue_free())
+func _transmat(at: Vector3, _col: Color) -> void:
+	# the worn transmat effect, its colour and shape (vfx/transmat_fx.gd, collections.gd)
+	TransmatFx.play(street.world, at)
 
 # ------------------------------------------------------------------ DELIVER: GTA's personal vehicle
 
