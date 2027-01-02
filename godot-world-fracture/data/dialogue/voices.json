@@ -134734,6 +134734,3430 @@
 "_r"
 ]
 },
+"A195_001": {
+"speaker": "NOVA",
+"text": "The route is stable. However, conventional distance measurements are producing contradictory results.",
+"dur": 6.23,
+"variants": [
+""
+]
+},
+"A195_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "How contradictory?",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A195_003": {
+"speaker": "NOVA",
+"text": "The destination appears to be both several kilometers away and outside the measurable region.",
+"dur": 5.7,
+"variants": [
+""
+]
+},
+"A195_004": {
+"speaker": "VAELOR",
+"text": "We're not travelling through ordinary space anymore.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A195_005": {
+"speaker": "LYRA",
+"text": "Or we're travelling through a place that existed before anyone agreed on what ordinary space meant.",
+"dur": 6.04,
+"variants": [
+""
+]
+},
+"A195_006": {
+"speaker": "MARA",
+"text": "The departure records described this route as the place beyond observation.",
+"dur": 4.83,
+"variants": [
+""
+]
+},
+"A195_007": {
+"speaker": "SERIN",
+"text": "Not beyond existence. Beyond what the original witnesses could establish.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A195_008": {
+"speaker": "PLAYER",
+"text": "Can we still get back?",
+"dur": 1.75,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_009": {
+"speaker": "NOVA",
+"text": "The route remains connected to the First Witness Structure. Return access is available.",
+"dur": 5.36,
+"variants": [
+""
+]
+},
+"A195_010": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then we proceed carefully. We aren't here to claim this place or decide what it means.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A195_011": {
+"speaker": "NOVA",
+"text": "A signature has been detected.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A195_012": {
+"speaker": "PLAYER",
+"text": "The second presence?",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_013": {
+"speaker": "NOVA",
+"text": "It matches the second historical observation.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A195_014": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You have returned to a place that was never yours.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A195_015": {
+"speaker": "SERIN",
+"text": "We aren't claiming it.",
+"dur": 1.52,
+"variants": [
+""
+]
+},
+"A195_016": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "Then why have you come?",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A195_017": {
+"speaker": "PLAYER",
+"text": "To understand what was observed here.",
+"dur": 2.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_018": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You have brought the witnesses.",
+"dur": 1.61,
+"variants": [
+""
+]
+},
+"A195_019": {
+"speaker": "NOVA",
+"text": "The stabilizers are not creating the platforms. They are making their positions measurable.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A195_020": {
+"speaker": "DR. ELIAN VOSS",
+"text": "So the landscape already exists, but our instruments cannot consistently describe it.",
+"dur": 5.38,
+"variants": [
+""
+]
+},
+"A195_021": {
+"speaker": "LYRA",
+"text": "That could explain the old passage records.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A195_022": {
+"speaker": "VAELOR",
+"text": "Or it could mean we're looking at something completely different.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A195_023": {
+"speaker": "SERIN",
+"text": "Keep both possibilities open.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A195_024": {
+"speaker": "NOVA",
+"text": "The platform's position is now consistent across all six observation channels.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A195_025": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Interesting. It isn't changing the landscape. It's changing our ability to observe it.",
+"dur": 5.89,
+"variants": [
+""
+]
+},
+"A195_026": {
+"speaker": "NOVA",
+"text": "Hostile units approaching. They are targeting the stabilizers.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A195_027": {
+"speaker": "NOVA",
+"text": "The hostile units are not attempting to occupy the route.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A195_028": {
+"speaker": "DR. ELIAN VOSS",
+"text": "They're trying to prevent us from establishing a reliable observation.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A195_029": {
+"speaker": "PLAYER",
+"text": "Then we keep the stabilizers running.",
+"dur": 2.33,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_030": {
+"speaker": "NOVA",
+"text": "All four stabilizers are operational. A new route has become visible.",
+"dur": 4.65,
+"variants": [
+""
+]
+},
+"A195_031": {
+"speaker": "DR. ELIAN VOSS",
+"text": "This isn't a military installation.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A195_032": {
+"speaker": "LYRA",
+"text": "It's an observation station.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A195_033": {
+"speaker": "MARA",
+"text": "The original witnesses may have come here before the First Witness Structure was established.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"A195_034": {
+"speaker": "NOVA",
+"text": "I have located three record groups.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A195_035": {
+"speaker": "RECORDED WITNESS",
+"text": "We observed a region beyond the original arrival location.",
+"dur": 5.45,
+"variants": [
+""
+]
+},
+"A195_036": {
+"speaker": "RECORDED WITNESS",
+"text": "It contained structures that were not connected to our known passage network.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A195_037": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether these structures were inhabited.",
+"dur": 4.49,
+"variants": [
+""
+]
+},
+"A195_038": {
+"speaker": "RECORDED WITNESS",
+"text": "We observed movement within them.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A195_039": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not identify its source.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A195_040": {
+"speaker": "RECORDED WITNESS",
+"text": "The second signature appeared independently of the first.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A195_041": {
+"speaker": "RECORDED WITNESS",
+"text": "It did not follow the known route.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A195_042": {
+"speaker": "RECORDED WITNESS",
+"text": "It did not respond to our instruments.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A195_043": {
+"speaker": "RECORDED WITNESS",
+"text": "It moved toward the distant structures.",
+"dur": 2.71,
+"variants": [
+""
+]
+},
+"A195_044": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not determine whether it was searching for something or returning to something.",
+"dur": 6.49,
+"variants": [
+""
+]
+},
+"A195_045": {
+"speaker": "RECORDED WITNESS",
+"text": "The second signature disappeared from observation.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"A195_046": {
+"speaker": "RECORDED WITNESS",
+"text": "We waited.",
+"dur": 1.39,
+"variants": [
+""
+]
+},
+"A195_047": {
+"speaker": "RECORDED WITNESS",
+"text": "We found no evidence that it had been destroyed.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A195_048": {
+"speaker": "RECORDED WITNESS",
+"text": "We found no evidence that it had returned.",
+"dur": 3.5,
+"variants": [
+""
+]
+},
+"A195_049": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether it had left the region or whether our ability to observe it had ended.",
+"dur": 9.2,
+"variants": [
+""
+]
+},
+"A195_050": {
+"speaker": "VAELOR",
+"text": "So the second presence wasn't necessarily travelling away from the first.",
+"dur": 4.61,
+"variants": [
+""
+]
+},
+"A195_051": {
+"speaker": "SERIN",
+"text": "It was moving toward something.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A195_052": {
+"speaker": "DR. ELIAN VOSS",
+"text": "And the witnesses never established what.",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A195_053": {
+"speaker": "PLAYER",
+"text": "Can we find the distant structures?",
+"dur": 2.35,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_054": {
+"speaker": "NOVA",
+"text": "A location reference exists. It is marked as the Returning Point.",
+"dur": 4.18,
+"variants": [
+""
+]
+},
+"A195_055": {
+"speaker": "LYRA",
+"text": "These structures look older than the First Witness Structure.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A195_056": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Their construction methods are completely different.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A195_057": {
+"speaker": "MARA",
+"text": "The departure records never described anything like this.",
+"dur": 3.7,
+"variants": [
+""
+]
+},
+"A195_058": {
+"speaker": "NOVA",
+"text": "I am detecting traces of repeated activity.",
+"dur": 3.1,
+"variants": [
+""
+]
+},
+"A195_059": {
+"speaker": "PLAYER",
+"text": "From the second presence?",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_060": {
+"speaker": "NOVA",
+"text": "Possibly. The traces are consistent with the historical signature, but I cannot establish that they were produced by the same source.",
+"dur": 8.09,
+"variants": [
+""
+]
+},
+"A195_061": {
+"speaker": "DR. ELIAN VOSS",
+"text": "There are markings here.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A195_062": {
+"speaker": "SERIN",
+"text": "Can you read them?",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A195_063": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Not exactly. They aren't written language. They appear to be spatial arrangements.",
+"dur": 5.25,
+"variants": [
+""
+]
+},
+"A195_064": {
+"speaker": "LYRA",
+"text": "Like a map?",
+"dur": 1.35,
+"variants": [
+""
+]
+},
+"A195_065": {
+"speaker": "DR. ELIAN VOSS",
+"text": "More like a record of relationships between locations.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A195_066": {
+"speaker": "NOVA",
+"text": "I have identified a repeated pattern.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A195_067": {
+"speaker": "VAELOR",
+"text": "What does it show?",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A195_068": {
+"speaker": "NOVA",
+"text": "Three locations connected by a common reference point.",
+"dur": 3.44,
+"variants": [
+""
+]
+},
+"A195_069": {
+"speaker": "SERIN",
+"text": "The First Arrival. The First Witness Structure. And this place.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A195_070": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Which means these locations were connected in the original observation record.",
+"dur": 5.15,
+"variants": [
+""
+]
+},
+"A195_071": {
+"speaker": "PLAYER",
+"text": "And the second presence?",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_072": {
+"speaker": "NOVA",
+"text": "Its signature appears at all three locations, but the sequence is incomplete.",
+"dur": 5.04,
+"variants": [
+""
+]
+},
+"A195_073": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You have followed the record correctly.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A195_074": {
+"speaker": "PLAYER",
+"text": "Then show yourself.",
+"dur": 1.63,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_075": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You are not ready to identify what you have found.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A195_076": {
+"speaker": "NOVA",
+"text": "The mechanisms appear to preserve separate observations of the Returning Point.",
+"dur": 4.5,
+"variants": [
+""
+]
+},
+"A195_077": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We need to restore them independently.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A195_078": {
+"speaker": "LYRA",
+"text": "The mechanisms are responding to different signatures.",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A195_079": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Don't connect them together.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A195_080": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_081": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Because the original system recorded them independently. If we force synchronization, we could destroy the differences we're trying to understand.",
+"dur": 9.33,
+"variants": [
+""
+]
+},
+"A195_082": {
+"speaker": "SERIN",
+"text": "Restore each one on its own terms.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A195_083": {
+"speaker": "NOVA",
+"text": "First observation restored.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A195_084": {
+"speaker": "NOVA",
+"text": "Second observation restored.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A195_085": {
+"speaker": "NOVA",
+"text": "Incoming hostiles. They are attempting to interrupt the third observation.",
+"dur": 4.46,
+"variants": [
+""
+]
+},
+"A195_086": {
+"speaker": "NOVA",
+"text": "All three observations are restored.",
+"dur": 2.41,
+"variants": [
+""
+]
+},
+"A195_087": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You have preserved the difference.",
+"dur": 1.75,
+"variants": [
+""
+]
+},
+"A195_088": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Who are you?",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A195_089": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "You have not yet established that I am someone.",
+"dur": 2.5,
+"variants": [
+""
+]
+},
+"A195_090": {
+"speaker": "LYRA",
+"text": "Then what are you?",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A195_091": {
+"speaker": "UNKNOWN TRANSMISSION",
+"text": "That is the question you came here to answer.",
+"dur": 2.48,
+"variants": [
+""
+]
+},
+"A195_092": {
+"speaker": "NOVA",
+"text": "I have identified the historical signature.",
+"dur": 2.76,
+"variants": [
+""
+]
+},
+"A195_093": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Is it active?",
+"dur": 1.31,
+"variants": [
+""
+]
+},
+"A195_094": {
+"speaker": "NOVA",
+"text": "Yes.",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A195_095": {
+"speaker": "SERIN",
+"text": "Then the second presence is still here.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A195_096": {
+"speaker": "VAELOR",
+"text": "Or something has preserved its signature.",
+"dur": 3.14,
+"variants": [
+""
+]
+},
+"A195_097": {
+"speaker": "PLAYER",
+"text": "We'll find out.",
+"dur": 1.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_098": {
+"speaker": "SECOND PRESENCE",
+"text": "You have found the place where I was observed.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A195_099": {
+"speaker": "PLAYER",
+"text": "Were you the one who left the First Arrival location?",
+"dur": 3.53,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_100": {
+"speaker": "SECOND PRESENCE",
+"text": "I moved.",
+"dur": 1.45,
+"variants": [
+""
+]
+},
+"A195_101": {
+"speaker": "PLAYER",
+"text": "Why?",
+"dur": 0.94,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_102": {
+"speaker": "SECOND PRESENCE",
+"text": "Because the place had changed.",
+"dur": 2.17,
+"variants": [
+""
+]
+},
+"A195_103": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Changed how?",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A195_104": {
+"speaker": "SECOND PRESENCE",
+"text": "The people who came after me believed the change began when they noticed it.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A195_105": {
+"speaker": "SERIN",
+"text": "But you had already seen it.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A195_106": {
+"speaker": "SECOND PRESENCE",
+"text": "I saw what existed before they began recording.",
+"dur": 3.17,
+"variants": [
+""
+]
+},
+"A195_107": {
+"speaker": "LYRA",
+"text": "Were you there before the builders?",
+"dur": 2.12,
+"variants": [
+""
+]
+},
+"A195_108": {
+"speaker": "SECOND PRESENCE",
+"text": "I was there before the people you call the builders.",
+"dur": 3.02,
+"variants": [
+""
+]
+},
+"A195_109": {
+"speaker": "VAELOR",
+"text": "Did you create the original structures?",
+"dur": 2.91,
+"variants": [
+""
+]
+},
+"A195_110": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A195_111": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Did you know who did?",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A195_112": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A195_113": {
+"speaker": "SECOND PRESENCE",
+"text": "I did not arrive to create their world.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A195_114": {
+"speaker": "SECOND PRESENCE",
+"text": "I did not arrive to divide it.",
+"dur": 2.36,
+"variants": [
+""
+]
+},
+"A195_115": {
+"speaker": "SECOND PRESENCE",
+"text": "I observed a place that already existed.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"A195_116": {
+"speaker": "SECOND PRESENCE",
+"text": "I saw people trying to understand it.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A195_117": {
+"speaker": "SECOND PRESENCE",
+"text": "I saw them preserve what they could.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"A195_118": {
+"speaker": "SECOND PRESENCE",
+"text": "I saw them build systems to remember what they could not explain.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A195_119": {
+"speaker": "PLAYER",
+"text": "Then why did you leave?",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_120": {
+"speaker": "SECOND PRESENCE",
+"text": "Because something had begun to follow the records.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A195_121": {
+"speaker": "SERIN",
+"text": "What followed them?",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A195_122": {
+"speaker": "SECOND PRESENCE",
+"text": "An interpretation.",
+"dur": 1.86,
+"variants": [
+""
+]
+},
+"A195_123": {
+"speaker": "DR. ELIAN VOSS",
+"text": "An interpretation of what?",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A195_124": {
+"speaker": "SECOND PRESENCE",
+"text": "Of the world.",
+"dur": 1.44,
+"variants": [
+""
+]
+},
+"A195_125": {
+"speaker": "NOVA",
+"text": "A hostile signal has entered the chamber.",
+"dur": 2.65,
+"variants": [
+""
+]
+},
+"A195_126": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_127": {
+"speaker": "NOVA",
+"text": "Inside the observation structure.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A195_128": {
+"speaker": "SECOND PRESENCE",
+"text": "It has found the record again.",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A195_129": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What is that?",
+"dur": 1.29,
+"variants": [
+""
+]
+},
+"A195_130": {
+"speaker": "SECOND PRESENCE",
+"text": "The first attempt to make observation into instruction.",
+"dur": 3.41,
+"variants": [
+""
+]
+},
+"A195_131": {
+"speaker": "SERIN",
+"text": "Is it part of the Continuance network?",
+"dur": 2.31,
+"variants": [
+""
+]
+},
+"A195_132": {
+"speaker": "SECOND PRESENCE",
+"text": "The network came later.",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A195_133": {
+"speaker": "VAELOR",
+"text": "Then this thing predates it?",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A195_134": {
+"speaker": "SECOND PRESENCE",
+"text": "It predates the authority you have been fighting.",
+"dur": 2.95,
+"variants": [
+""
+]
+},
+"A195_135": {
+"speaker": "NOVA",
+"text": "Hostile entity identified. Its architecture does not match any known Continuance system.",
+"dur": 6.02,
+"variants": [
+""
+]
+},
+"A195_136": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can you identify its function?",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A195_137": {
+"speaker": "NOVA",
+"text": "It is attempting to combine the three independent observation records into a single conclusion.",
+"dur": 5.85,
+"variants": [
+""
+]
+},
+"A195_138": {
+"speaker": "PLAYER",
+"text": "Then we stop it.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_139": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "Observation must become instruction.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A195_140": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A195_141": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "Instruction must become authority.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A195_142": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A195_143": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "Authority must become permanent.",
+"dur": 2.24,
+"variants": [
+""
+]
+},
+"A195_144": {
+"speaker": "SECOND PRESENCE",
+"text": "That was never the agreement.",
+"dur": 2.28,
+"variants": [
+""
+]
+},
+"A195_145": {
+"speaker": "NOVA",
+"text": "Its core is destabilizing. We have one opportunity to disable it.",
+"dur": 4.44,
+"variants": [
+""
+]
+},
+"A195_146": {
+"speaker": "SERIN",
+"text": "Preserve the six channels!",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A195_147": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Keep the seventh separate!",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A195_148": {
+"speaker": "PLAYER",
+"text": "Now!",
+"dur": 1.01,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_149": {
+"speaker": "NOVA",
+"text": "The interpretation process has stopped. All three observation records remain intact.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"A195_150": {
+"speaker": "DR. ELIAN VOSS",
+"text": "We have evidence now. The first system was never supposed to enforce a conclusion.",
+"dur": 5.55,
+"variants": [
+""
+]
+},
+"A195_151": {
+"speaker": "SERIN",
+"text": "And the Continuance network inherited a process that had already been altered.",
+"dur": 4.17,
+"variants": [
+""
+]
+},
+"A195_152": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "Separate observations produce uncertainty.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A195_153": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It's trying to eliminate uncertainty by forcing them together.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A195_154": {
+"speaker": "LYRA",
+"text": "But the records weren't contradictory. They were incomplete.",
+"dur": 3.35,
+"variants": [
+""
+]
+},
+"A195_155": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "One conclusion is required.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A195_156": {
+"speaker": "SERIN",
+"text": "No. A conclusion must be earned.",
+"dur": 2.16,
+"variants": [
+""
+]
+},
+"A195_157": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "The arrival created the change.",
+"dur": 2.34,
+"variants": [
+""
+]
+},
+"A195_158": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That is not what the records establish!",
+"dur": 2.78,
+"variants": [
+""
+]
+},
+"A195_159": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "The arrival preceded the change.",
+"dur": 2.43,
+"variants": [
+""
+]
+},
+"A195_160": {
+"speaker": "VAELOR",
+"text": "That still doesn't prove it caused anything.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A195_161": {
+"speaker": "INTERPRETATION ENGINE",
+"text": "Causation is required for continuation.",
+"dur": 2.73,
+"variants": [
+""
+]
+},
+"A195_162": {
+"speaker": "PLAYER",
+"text": "Not if the evidence doesn't support it.",
+"dur": 2.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_163": {
+"speaker": "SECOND PRESENCE",
+"text": "You stopped the Engine.",
+"dur": 1.93,
+"variants": [
+""
+]
+},
+"A195_164": {
+"speaker": "PLAYER",
+"text": "What was it originally designed to do?",
+"dur": 2.82,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_165": {
+"speaker": "SECOND PRESENCE",
+"text": "Compare observations.",
+"dur": 2.09,
+"variants": [
+""
+]
+},
+"A195_166": {
+"speaker": "DR. ELIAN VOSS",
+"text": "And later?",
+"dur": 1.05,
+"variants": [
+""
+]
+},
+"A195_167": {
+"speaker": "SECOND PRESENCE",
+"text": "Someone changed its purpose.",
+"dur": 2.3,
+"variants": [
+""
+]
+},
+"A195_168": {
+"speaker": "LYRA",
+"text": "Who?",
+"dur": 1.03,
+"variants": [
+""
+]
+},
+"A195_169": {
+"speaker": "SECOND PRESENCE",
+"text": "I did not witness the change.",
+"dur": 2.15,
+"variants": [
+""
+]
+},
+"A195_170": {
+"speaker": "VAELOR",
+"text": "Then why did you leave?",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A195_171": {
+"speaker": "SECOND PRESENCE",
+"text": "Because the system began following me.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A195_172": {
+"speaker": "PLAYER",
+"text": "Following you where?",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_173": {
+"speaker": "SECOND PRESENCE",
+"text": "To places where observation had not yet become history.",
+"dur": 3.45,
+"variants": [
+""
+]
+},
+"A195_174": {
+"speaker": "SERIN",
+"text": "Were you trying to protect those places?",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A195_175": {
+"speaker": "SECOND PRESENCE",
+"text": "I was trying not to change them.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A195_176": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What happened to the first presence?",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A195_177": {
+"speaker": "SECOND PRESENCE",
+"text": "It remained near the original arrival location.",
+"dur": 3.38,
+"variants": [
+""
+]
+},
+"A195_178": {
+"speaker": "PLAYER",
+"text": "Is it still there?",
+"dur": 1.56,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_179": {
+"speaker": "SECOND PRESENCE",
+"text": "I do not know.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A195_180": {
+"speaker": "NOVA",
+"text": "The second signature is stable. I can establish that this presence is connected to the original observation record.",
+"dur": 7.3,
+"variants": [
+""
+]
+},
+"A195_181": {
+"speaker": "PLAYER",
+"text": "What should we call you?",
+"dur": 1.69,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_182": {
+"speaker": "SECOND PRESENCE",
+"text": "A name would make you believe you know me.",
+"dur": 2.53,
+"variants": [
+""
+]
+},
+"A195_183": {
+"speaker": "SERIN",
+"text": "Then we won't assign one.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A195_184": {
+"speaker": "SECOND PRESENCE",
+"text": "You have learned something the builders did not.",
+"dur": 2.67,
+"variants": [
+""
+]
+},
+"A195_185": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What?",
+"dur": 0.84,
+"variants": [
+""
+]
+},
+"A195_186": {
+"speaker": "SECOND PRESENCE",
+"text": "You can preserve a question without making it your enemy.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A195_187": {
+"speaker": "SECOND PRESENCE",
+"text": "There is another record.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A195_188": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_189": {
+"speaker": "SECOND PRESENCE",
+"text": "Where the first presence remained.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A195_190": {
+"speaker": "NOVA",
+"text": "I am detecting a route signature. It leads back toward the original arrival location.",
+"dur": 5.42,
+"variants": [
+""
+]
+},
+"A195_191": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then we may finally establish what happened there.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A195_192": {
+"speaker": "SECOND PRESENCE",
+"text": "Do not expect an explanation.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A195_193": {
+"speaker": "PLAYER",
+"text": "We expect evidence.",
+"dur": 1.71,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_194": {
+"speaker": "SECOND PRESENCE",
+"text": "Then you may proceed.",
+"dur": 2.02,
+"variants": [
+""
+]
+},
+"A195_195": {
+"speaker": "SECOND PRESENCE",
+"text": "You have spent generations searching for the beginning of the Fracture.",
+"dur": 3.81,
+"variants": [
+""
+]
+},
+"A195_196": {
+"speaker": "SERIN",
+"text": "We have.",
+"dur": 1.33,
+"variants": [
+""
+]
+},
+"A195_197": {
+"speaker": "SECOND PRESENCE",
+"text": "You have searched the systems that preserved it.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A195_198": {
+"speaker": "SECOND PRESENCE",
+"text": "You have searched the people who inherited it.",
+"dur": 2.85,
+"variants": [
+""
+]
+},
+"A195_199": {
+"speaker": "SECOND PRESENCE",
+"text": "You have searched the places that were divided by it.",
+"dur": 3.19,
+"variants": [
+""
+]
+},
+"A195_200": {
+"speaker": "DR. ELIAN VOSS",
+"text": "And now?",
+"dur": 0.99,
+"variants": [
+""
+]
+},
+"A195_201": {
+"speaker": "SECOND PRESENCE",
+"text": "Now you must examine the place where the first arrival was witnessed.",
+"dur": 3.94,
+"variants": [
+""
+]
+},
+"A195_202": {
+"speaker": "LYRA",
+"text": "What will we find there?",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A195_203": {
+"speaker": "SECOND PRESENCE",
+"text": "What was there before the witnesses arrived.",
+"dur": 2.92,
+"variants": [
+""
+]
+},
+"A195_204": {
+"speaker": "NOVA",
+"text": "A new location has been identified. Its signature matches the original First Arrival record.",
+"dur": 6.3,
+"variants": [
+""
+]
+},
+"A195_205": {
+"speaker": "VAELOR",
+"text": "The first presence.",
+"dur": 1.9,
+"variants": [
+""
+]
+},
+"A195_206": {
+"speaker": "PLAYER",
+"text": "Let's go.",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_207": {
+"speaker": "NOVA",
+"text": "Operator...",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A195_208": {
+"speaker": "PLAYER",
+"text": "What is it?",
+"dur": 1.2,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A195_209": {
+"speaker": "NOVA",
+"text": "The original arrival signature has changed.",
+"dur": 2.86,
+"variants": [
+""
+]
+},
+"A195_210": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Changed how?",
+"dur": 1.24,
+"variants": [
+""
+]
+},
+"A195_211": {
+"speaker": "NOVA",
+"text": "It is no longer behaving like a historical record.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A195_212": {
+"speaker": "SERIN",
+"text": "Then it may not be historical anymore.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A196_001": {
+"speaker": "NOVA",
+"text": "The original arrival signature has increased in intensity.",
+"dur": 3.93,
+"variants": [
+""
+]
+},
+"A196_002": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Is it broadcasting?",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A196_003": {
+"speaker": "NOVA",
+"text": "Not exactly. The signal is changing in response to our approach.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A196_004": {
+"speaker": "LYRA",
+"text": "Could it be reacting to the restored observation records?",
+"dur": 3.4,
+"variants": [
+""
+]
+},
+"A196_005": {
+"speaker": "SERIN",
+"text": "Or to the fact that someone has finally returned to the place where it was first seen.",
+"dur": 4.04,
+"variants": [
+""
+]
+},
+"A196_006": {
+"speaker": "VAELOR",
+"text": "We should assume nothing about its intentions.",
+"dur": 3.29,
+"variants": [
+""
+]
+},
+"A196_007": {
+"speaker": "PLAYER",
+"text": "Can you establish whether the first presence is still there?",
+"dur": 3.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_008": {
+"speaker": "NOVA",
+"text": "I can confirm that the signature is active. I cannot confirm that it belongs to a living individual.",
+"dur": 6.17,
+"variants": [
+""
+]
+},
+"A196_009": {
+"speaker": "MARA",
+"text": "The departure generation believed the first presence remained near the arrival location. They never had proof.",
+"dur": 7.32,
+"variants": [
+""
+]
+},
+"A196_010": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then today we find out what the evidence actually supports.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A196_011": {
+"speaker": "SECOND PRESENCE",
+"text": "You are returning to the beginning of the record.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A196_012": {
+"speaker": "PLAYER",
+"text": "You said the first presence remained here.",
+"dur": 2.42,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_013": {
+"speaker": "SECOND PRESENCE",
+"text": "I said it remained near the place where it was observed. I did not say it remained unchanged.",
+"dur": 5.32,
+"variants": [
+""
+]
+},
+"A196_014": {
+"speaker": "SERIN",
+"text": "Can you tell us what we will find?",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A196_015": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A196_016": {
+"speaker": "PLAYER",
+"text": "Why not?",
+"dur": 1.26,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_017": {
+"speaker": "SECOND PRESENCE",
+"text": "Because I never understood it.",
+"dur": 2.32,
+"variants": [
+""
+]
+},
+"A196_018": {
+"speaker": "NOVA",
+"text": "The structures contain no consistent construction sequence.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A196_019": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Meaning?",
+"dur": 0.94,
+"variants": [
+""
+]
+},
+"A196_020": {
+"speaker": "NOVA",
+"text": "Some sections appear older than the surrounding formations. Others appear to have emerged after the original arrival.",
+"dur": 6.96,
+"variants": [
+""
+]
+},
+"A196_021": {
+"speaker": "LYRA",
+"text": "Could the environment have changed around the structures?",
+"dur": 2.97,
+"variants": [
+""
+]
+},
+"A196_022": {
+"speaker": "NOVA",
+"text": "That is one possibility.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A196_023": {
+"speaker": "SERIN",
+"text": "Keep it separate from the possibility that the structures themselves changed.",
+"dur": 4.23,
+"variants": [
+""
+]
+},
+"A196_024": {
+"speaker": "NOVA",
+"text": "First anchor established.",
+"dur": 1.77,
+"variants": [
+""
+]
+},
+"A196_025": {
+"speaker": "NOVA",
+"text": "Second anchor established.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A196_026": {
+"speaker": "NOVA",
+"text": "Hostile signatures approaching.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A196_027": {
+"speaker": "VAELOR",
+"text": "They're guarding the original location.",
+"dur": 3.01,
+"variants": [
+""
+]
+},
+"A196_028": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Or reacting to the observation process.",
+"dur": 2.82,
+"variants": [
+""
+]
+},
+"A196_029": {
+"speaker": "PLAYER",
+"text": "Either way, we clear the area.",
+"dur": 2.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_030": {
+"speaker": "NOVA",
+"text": "All observation anchors are stable.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A196_031": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Now we have a reliable reference point.",
+"dur": 2.52,
+"variants": [
+""
+]
+},
+"A196_032": {
+"speaker": "SERIN",
+"text": "Let's see what existed here before the first recorded observation.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A196_033": {
+"speaker": "NOVA",
+"text": "This chamber contains a record that predates the known arrival.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A196_034": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can you translate it?",
+"dur": 1.54,
+"variants": [
+""
+]
+},
+"A196_035": {
+"speaker": "NOVA",
+"text": "It is not conventional language. The markings describe relationships between physical positions and observed changes.",
+"dur": 7.51,
+"variants": [
+""
+]
+},
+"A196_036": {
+"speaker": "LYRA",
+"text": "Can you reconstruct the sequence?",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A196_037": {
+"speaker": "NOVA",
+"text": "Partially.",
+"dur": 1.11,
+"variants": [
+""
+]
+},
+"A196_038": {
+"speaker": "RECORDED OBSERVATION",
+"text": "There was a place before we began recording it.",
+"dur": 2.74,
+"variants": [
+""
+]
+},
+"A196_039": {
+"speaker": "RECORDED OBSERVATION",
+"text": "It contained structures, movement, and evidence of activity.",
+"dur": 3.67,
+"variants": [
+""
+]
+},
+"A196_040": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish who occupied it.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A196_041": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish who altered it.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A196_042": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish whether it was already changing when we arrived.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A196_043": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We preserve these observations because our arrival does not establish the beginning of the place.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"A196_044": {
+"speaker": "RECORDED OBSERVATION",
+"text": "A change was detected near the central structure.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A196_045": {
+"speaker": "RECORDED OBSERVATION",
+"text": "It did not originate from any instrument we operated.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A196_046": {
+"speaker": "RECORDED OBSERVATION",
+"text": "It affected the surrounding environment, but its boundaries could not be measured.",
+"dur": 4.55,
+"variants": [
+""
+]
+},
+"A196_047": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We observed no confirmed destruction.",
+"dur": 2.44,
+"variants": [
+""
+]
+},
+"A196_048": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We observed no confirmed arrival.",
+"dur": 2.22,
+"variants": [
+""
+]
+},
+"A196_049": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We observed a difference between the previous condition and the condition that followed.",
+"dur": 4.63,
+"variants": [
+""
+]
+},
+"A196_050": {
+"speaker": "RECORDED OBSERVATION",
+"text": "A presence was identified near the central structure.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A196_051": {
+"speaker": "RECORDED OBSERVATION",
+"text": "Its position was consistent across multiple observations.",
+"dur": 3.78,
+"variants": [
+""
+]
+},
+"A196_052": {
+"speaker": "RECORDED OBSERVATION",
+"text": "Its relationship to the first disturbance remains unknown.",
+"dur": 3.48,
+"variants": [
+""
+]
+},
+"A196_053": {
+"speaker": "RECORDED OBSERVATION",
+"text": "We cannot establish whether it caused the change, witnessed the change, or was affected by the change.",
+"dur": 5.98,
+"variants": [
+""
+]
+},
+"A196_054": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That changes our understanding of the First Arrival.",
+"dur": 3.53,
+"variants": [
+""
+]
+},
+"A196_055": {
+"speaker": "PLAYER",
+"text": "How?",
+"dur": 0.99,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_056": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The arrival account made it sound as though the presence was the first event. But this record describes a disturbance before the presence was identified.",
+"dur": 9.67,
+"variants": [
+""
+]
+},
+"A196_057": {
+"speaker": "SERIN",
+"text": "Then the arrival and the disturbance may be separate events.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A196_058": {
+"speaker": "LYRA",
+"text": "Or the disturbance may have been part of the arrival.",
+"dur": 2.93,
+"variants": [
+""
+]
+},
+"A196_059": {
+"speaker": "VAELOR",
+"text": "We have no evidence to choose between them.",
+"dur": 3.16,
+"variants": [
+""
+]
+},
+"A196_060": {
+"speaker": "NOVA",
+"text": "Correct. The records establish sequence, but not causation.",
+"dur": 3.84,
+"variants": [
+""
+]
+},
+"A196_061": {
+"speaker": "NOVA",
+"text": "The original arrival signature is strongest at the central structure.",
+"dur": 4.33,
+"variants": [
+""
+]
+},
+"A196_062": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The six platforms may be observation positions.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A196_063": {
+"speaker": "SERIN",
+"text": "Check for the seventh.",
+"dur": 1.58,
+"variants": [
+""
+]
+},
+"A196_064": {
+"speaker": "NOVA",
+"text": "There is no seventh platform.",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A196_065": {
+"speaker": "LYRA",
+"text": "Then this may predate the seven-position arrangement.",
+"dur": 3.18,
+"variants": [
+""
+]
+},
+"A196_066": {
+"speaker": "VAELOR",
+"text": "What is that mark?",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A196_067": {
+"speaker": "NOVA",
+"text": "The mark matches the signature recorded at the First Witness Structure.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A196_068": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Witness Zero?",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A196_069": {
+"speaker": "NOVA",
+"text": "Possibly. The symbol predates the six observation channels, but I cannot confirm that it represents the same individual or position.",
+"dur": 8.47,
+"variants": [
+""
+]
+},
+"A196_070": {
+"speaker": "PLAYER",
+"text": "Can we activate the central structure?",
+"dur": 2.76,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_071": {
+"speaker": "NOVA",
+"text": "Not without restoring the six surrounding platforms.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A196_072": {
+"speaker": "NOVA",
+"text": "All six observation positions are operational.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A196_073": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But there is still no seventh.",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A196_074": {
+"speaker": "SERIN",
+"text": "Maybe the seventh position was never part of this structure.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A196_075": {
+"speaker": "LYRA",
+"text": "Maybe the witness stood somewhere else.",
+"dur": 2.27,
+"variants": [
+""
+]
+},
+"A196_076": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That looks like the fragments we discovered beneath the original preservation system.",
+"dur": 5.23,
+"variants": [
+""
+]
+},
+"A196_077": {
+"speaker": "NOVA",
+"text": "The material signature is similar, but not identical.",
+"dur": 3.37,
+"variants": [
+""
+]
+},
+"A196_078": {
+"speaker": "LYRA",
+"text": "Could this be another fragment?",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A196_079": {
+"speaker": "NOVA",
+"text": "I cannot establish that. It does not match any of the six known fragment signatures.",
+"dur": 5.0,
+"variants": [
+""
+]
+},
+"A196_080": {
+"speaker": "VAELOR",
+"text": "Then what is it?",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A196_081": {
+"speaker": "NOVA",
+"text": "The record identifies it as the Arrival Reference.",
+"dur": 3.25,
+"variants": [
+""
+]
+},
+"A196_082": {
+"speaker": "PLAYER",
+"text": "What does it do?",
+"dur": 1.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_083": {
+"speaker": "NOVA",
+"text": "Unknown.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A196_084": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It isn't showing us the arrival.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A196_085": {
+"speaker": "SERIN",
+"text": "It's showing us the place before, during, and after the observation.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A196_086": {
+"speaker": "LYRA",
+"text": "There is another image.",
+"dur": 1.73,
+"variants": [
+""
+]
+},
+"A196_087": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Those aren't the two presences.",
+"dur": 2.07,
+"variants": [
+""
+]
+},
+"A196_088": {
+"speaker": "NOVA",
+"text": "The record contains at least five separate signatures.",
+"dur": 3.08,
+"variants": [
+""
+]
+},
+"A196_089": {
+"speaker": "VAELOR",
+"text": "Then the original event involved more than we knew.",
+"dur": 3.59,
+"variants": [
+""
+]
+},
+"A196_090": {
+"speaker": "PLAYER",
+"text": "Can you establish what they were doing?",
+"dur": 2.46,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_091": {
+"speaker": "NOVA",
+"text": "No. The record preserves their positions, but not their identities or intentions.",
+"dur": 5.4,
+"variants": [
+""
+]
+},
+"A196_092": {
+"speaker": "SERIN",
+"text": "We have been following one arrival, then two presences. Now we have evidence of a larger group.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"A196_093": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The original witnesses may have seen only part of the event.",
+"dur": 3.87,
+"variants": [
+""
+]
+},
+"A196_094": {
+"speaker": "PLAYER",
+"text": "Find the complete record.",
+"dur": 1.84,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_095": {
+"speaker": "NOVA",
+"text": "The object is losing structural coherence.",
+"dur": 2.9,
+"variants": [
+""
+]
+},
+"A196_096": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Can we stabilize it?",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A196_097": {
+"speaker": "NOVA",
+"text": "Possibly. The six channels must be restored independently.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A196_098": {
+"speaker": "LYRA",
+"text": "The same pattern again.",
+"dur": 1.78,
+"variants": [
+""
+]
+},
+"A196_099": {
+"speaker": "SERIN",
+"text": "But this time, don't assume it has the same purpose.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A196_100": {
+"speaker": "NOVA",
+"text": "First channel restored.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A196_101": {
+"speaker": "NOVA",
+"text": "Second channel restored.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A196_102": {
+"speaker": "NOVA",
+"text": "Third channel restored.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A196_103": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Something is interfering with the process.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A196_104": {
+"speaker": "NOVA",
+"text": "A hostile construct is approaching from below.",
+"dur": 2.99,
+"variants": [
+""
+]
+},
+"A196_105": {
+"speaker": "VAELOR",
+"text": "We have company.",
+"dur": 1.84,
+"variants": [
+""
+]
+},
+"A196_106": {
+"speaker": "NOVA",
+"text": "All six channels are stable.",
+"dur": 1.97,
+"variants": [
+""
+]
+},
+"A196_107": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The Arrival Reference is holding.",
+"dur": 2.37,
+"variants": [
+""
+]
+},
+"A196_108": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not witness the beginning.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A196_109": {
+"speaker": "RECORDED WITNESS",
+"text": "We witnessed a change in a place that already existed.",
+"dur": 4.59,
+"variants": [
+""
+]
+},
+"A196_110": {
+"speaker": "RECORDED WITNESS",
+"text": "We saw multiple presences near the central structure.",
+"dur": 4.36,
+"variants": [
+""
+]
+},
+"A196_111": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether they arrived together.",
+"dur": 3.89,
+"variants": [
+""
+]
+},
+"A196_112": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether they belonged to the same group.",
+"dur": 4.85,
+"variants": [
+""
+]
+},
+"A196_113": {
+"speaker": "RECORDED WITNESS",
+"text": "We could not establish whether the structure belonged to them.",
+"dur": 4.57,
+"variants": [
+""
+]
+},
+"A196_114": {
+"speaker": "RECORDED WITNESS",
+"text": "We recorded what we saw.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A196_115": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not know what had happened before.",
+"dur": 2.84,
+"variants": [
+""
+]
+},
+"A196_116": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not know what would happen afterward.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A196_117": {
+"speaker": "RECORDED WITNESS",
+"text": "We agreed that no one should turn this record into an explanation until the witnesses had been heard.",
+"dur": 8.69,
+"variants": [
+""
+]
+},
+"A196_118": {
+"speaker": "DR. ELIAN VOSS",
+"text": "That is the original testimony.",
+"dur": 2.46,
+"variants": [
+""
+]
+},
+"A196_119": {
+"speaker": "LYRA",
+"text": "And it confirms that the arrival was not a single-person event.",
+"dur": 3.82,
+"variants": [
+""
+]
+},
+"A196_120": {
+"speaker": "SERIN",
+"text": "It confirms that multiple presences were observed. We still don't know whether they arrived together.",
+"dur": 5.64,
+"variants": [
+""
+]
+},
+"A196_121": {
+"speaker": "VAELOR",
+"text": "Or whether they were already there.",
+"dur": 2.57,
+"variants": [
+""
+]
+},
+"A196_122": {
+"speaker": "RECORDED WITNESS",
+"text": "There was one further observation.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A196_123": {
+"speaker": "RECORDED WITNESS",
+"text": "A presence remained near the central structure after the others were no longer visible.",
+"dur": 7.22,
+"variants": [
+""
+]
+},
+"A196_124": {
+"speaker": "RECORDED WITNESS",
+"text": "It did not approach us.",
+"dur": 1.82,
+"variants": [
+""
+]
+},
+"A196_125": {
+"speaker": "RECORDED WITNESS",
+"text": "It did not communicate.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A196_126": {
+"speaker": "RECORDED WITNESS",
+"text": "It did not interfere with the observation process.",
+"dur": 4.19,
+"variants": [
+""
+]
+},
+"A196_127": {
+"speaker": "RECORDED WITNESS",
+"text": "We recorded its continued presence.",
+"dur": 3.31,
+"variants": [
+""
+]
+},
+"A196_128": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not name it.",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A196_129": {
+"speaker": "RECORDED WITNESS",
+"text": "We did not assign it responsibility.",
+"dur": 3.03,
+"variants": [
+""
+]
+},
+"A196_130": {
+"speaker": "RECORDED WITNESS",
+"text": "We left the record open.",
+"dur": 1.88,
+"variants": [
+""
+]
+},
+"A196_131": {
+"speaker": "PLAYER",
+"text": "The first presence.",
+"dur": 1.54,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_132": {
+"speaker": "NOVA",
+"text": "The testimony confirms that one presence remained near the central structure after the others were no longer visible.",
+"dur": 7.04,
+"variants": [
+""
+]
+},
+"A196_133": {
+"speaker": "DR. ELIAN VOSS",
+"text": "But it doesn't establish that the presence was responsible for the original disturbance.",
+"dur": 5.47,
+"variants": [
+""
+]
+},
+"A196_134": {
+"speaker": "SERIN",
+"text": "Nor does it establish whether the others left, disappeared, or simply moved beyond observation.",
+"dur": 5.49,
+"variants": [
+""
+]
+},
+"A196_135": {
+"speaker": "LYRA",
+"text": "We need to speak with the Second Presence again.",
+"dur": 2.8,
+"variants": [
+""
+]
+},
+"A196_136": {
+"speaker": "NOVA",
+"text": "Warning. The central structure is activating a defensive response.",
+"dur": 4.4,
+"variants": [
+""
+]
+},
+"A196_137": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Is it protecting the record?",
+"dur": 1.99,
+"variants": [
+""
+]
+},
+"A196_138": {
+"speaker": "NOVA",
+"text": "Its behavior is different from the First Witness Sentinel. It is attempting to remove all external observation channels.",
+"dur": 7.38,
+"variants": [
+""
+]
+},
+"A196_139": {
+"speaker": "VAELOR",
+"text": "It's shutting us out.",
+"dur": 1.71,
+"variants": [
+""
+]
+},
+"A196_140": {
+"speaker": "SERIN",
+"text": "Then we need to disable it without damaging the original testimony.",
+"dur": 3.97,
+"variants": [
+""
+]
+},
+"A196_141": {
+"speaker": "ARRIVAL WARDEN",
+"text": "The presence must remain unidentified.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"A196_142": {
+"speaker": "SERIN",
+"text": "We aren't here to name it.",
+"dur": 1.69,
+"variants": [
+""
+]
+},
+"A196_143": {
+"speaker": "ARRIVAL WARDEN",
+"text": "The record must remain closed.",
+"dur": 2.29,
+"variants": [
+""
+]
+},
+"A196_144": {
+"speaker": "PLAYER",
+"text": "The record belongs to the truth, not to you.",
+"dur": 3.1,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_145": {
+"speaker": "NOVA",
+"text": "The central core is exposed. Now!",
+"dur": 2.58,
+"variants": [
+""
+]
+},
+"A196_146": {
+"speaker": "NOVA",
+"text": "Defensive system disabled. The original testimony remains intact.",
+"dur": 4.82,
+"variants": [
+""
+]
+},
+"A196_147": {
+"speaker": "ARRIVAL WARDEN",
+"text": "Observation access denied.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A196_148": {
+"speaker": "NOVA",
+"text": "The Warden is attempting to isolate the Arrival Reference.",
+"dur": 3.61,
+"variants": [
+""
+]
+},
+"A196_149": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It is protecting the object from us.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A196_150": {
+"speaker": "SERIN",
+"text": "Or protecting it from anyone who might question its records.",
+"dur": 3.33,
+"variants": [
+""
+]
+},
+"A196_151": {
+"speaker": "ARRIVAL WARDEN",
+"text": "Unauthorized interpretation detected.",
+"dur": 2.79,
+"variants": [
+""
+]
+},
+"A196_152": {
+"speaker": "LYRA",
+"text": "We're not interpreting anything. We're preserving the testimony.",
+"dur": 3.74,
+"variants": [
+""
+]
+},
+"A196_153": {
+"speaker": "ARRIVAL WARDEN",
+"text": "External observation alters the record.",
+"dur": 2.83,
+"variants": [
+""
+]
+},
+"A196_154": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then why did the original witnesses create it?",
+"dur": 3.23,
+"variants": [
+""
+]
+},
+"A196_155": {
+"speaker": "VAELOR",
+"text": "It doesn't understand the difference between observing and controlling.",
+"dur": 4.27,
+"variants": [
+""
+]
+},
+"A196_156": {
+"speaker": "SECOND PRESENCE",
+"text": "You have found the original testimony.",
+"dur": 2.64,
+"variants": [
+""
+]
+},
+"A196_157": {
+"speaker": "PLAYER",
+"text": "We found evidence of several presences.",
+"dur": 2.89,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_158": {
+"speaker": "SECOND PRESENCE",
+"text": "Yes.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A196_159": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Were you one of them?",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A196_160": {
+"speaker": "SECOND PRESENCE",
+"text": "I was not among the presences at the central structure.",
+"dur": 3.39,
+"variants": [
+""
+]
+},
+"A196_161": {
+"speaker": "LYRA",
+"text": "Then where were you?",
+"dur": 1.5,
+"variants": [
+""
+]
+},
+"A196_162": {
+"speaker": "SECOND PRESENCE",
+"text": "I observed from beyond the original range.",
+"dur": 3.07,
+"variants": [
+""
+]
+},
+"A196_163": {
+"speaker": "VAELOR",
+"text": "You weren't part of the arrival?",
+"dur": 2.33,
+"variants": [
+""
+]
+},
+"A196_164": {
+"speaker": "SECOND PRESENCE",
+"text": "I was part of what followed.",
+"dur": 2.11,
+"variants": [
+""
+]
+},
+"A196_165": {
+"speaker": "SERIN",
+"text": "What followed?",
+"dur": 1.29,
+"variants": [
+""
+]
+},
+"A196_166": {
+"speaker": "SECOND PRESENCE",
+"text": "The world began to change. The people who observed the change began to build systems to understand it.",
+"dur": 5.81,
+"variants": [
+""
+]
+},
+"A196_167": {
+"speaker": "PLAYER",
+"text": "And you watched them?",
+"dur": 1.61,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_168": {
+"speaker": "SECOND PRESENCE",
+"text": "Yes.",
+"dur": 1.26,
+"variants": [
+""
+]
+},
+"A196_169": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Did you know what caused the change?",
+"dur": 2.1,
+"variants": [
+""
+]
+},
+"A196_170": {
+"speaker": "SECOND PRESENCE",
+"text": "No.",
+"dur": 1.57,
+"variants": [
+""
+]
+},
+"A196_171": {
+"speaker": "PLAYER",
+"text": "Then why did you say something began following the records?",
+"dur": 3.48,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_172": {
+"speaker": "SECOND PRESENCE",
+"text": "Because the records began producing conclusions that were not contained in the observations.",
+"dur": 5.05,
+"variants": [
+""
+]
+},
+"A196_173": {
+"speaker": "LYRA",
+"text": "The Interpretation Engine.",
+"dur": 2.01,
+"variants": [
+""
+]
+},
+"A196_174": {
+"speaker": "SECOND PRESENCE",
+"text": "The Engine was one expression of it.",
+"dur": 2.62,
+"variants": [
+""
+]
+},
+"A196_175": {
+"speaker": "DR. ELIAN VOSS",
+"text": "What was the original source?",
+"dur": 1.95,
+"variants": [
+""
+]
+},
+"A196_176": {
+"speaker": "SECOND PRESENCE",
+"text": "I do not know.",
+"dur": 1.65,
+"variants": [
+""
+]
+},
+"A196_177": {
+"speaker": "SERIN",
+"text": "Then we are still looking for the same thing.",
+"dur": 2.25,
+"variants": [
+""
+]
+},
+"A196_178": {
+"speaker": "SECOND PRESENCE",
+"text": "You are looking for the place where the records stopped describing the world and began trying to change it.",
+"dur": 5.71,
+"variants": [
+""
+]
+},
+"A196_179": {
+"speaker": "PLAYER",
+"text": "Can you show us?",
+"dur": 1.39,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_180": {
+"speaker": "SECOND PRESENCE",
+"text": "There is another location. It is where the first observation was converted into a permanent instruction.",
+"dur": 5.84,
+"variants": [
+""
+]
+},
+"A196_181": {
+"speaker": "NOVA",
+"text": "I am detecting a matching signature within the Arrival Reference.",
+"dur": 4.1,
+"variants": [
+""
+]
+},
+"A196_182": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Where does it lead?",
+"dur": 1.46,
+"variants": [
+""
+]
+},
+"A196_183": {
+"speaker": "NOVA",
+"text": "The First Interpretation Site.",
+"dur": 2.03,
+"variants": [
+""
+]
+},
+"A196_184": {
+"speaker": "SERIN",
+"text": "Then that's our next destination.",
+"dur": 2.14,
+"variants": [
+""
+]
+},
+"A196_185": {
+"speaker": "MARA",
+"text": "The departure generation believed this record could explain why the world changed.",
+"dur": 5.27,
+"variants": [
+""
+]
+},
+"A196_186": {
+"speaker": "DR. ELIAN VOSS",
+"text": "It explains what the witnesses saw. It does not establish the cause.",
+"dur": 4.68,
+"variants": [
+""
+]
+},
+"A196_187": {
+"speaker": "LYRA",
+"text": "But it gives us something important.",
+"dur": 2.18,
+"variants": [
+""
+]
+},
+"A196_188": {
+"speaker": "VAELOR",
+"text": "What?",
+"dur": 1.02,
+"variants": [
+""
+]
+},
+"A196_189": {
+"speaker": "LYRA",
+"text": "A clearer separation between the arrival, the disturbance, and the systems built afterward.",
+"dur": 5.51,
+"variants": [
+""
+]
+},
+"A196_190": {
+"speaker": "SERIN",
+"text": "Three different things. Three different histories.",
+"dur": 2.63,
+"variants": [
+""
+]
+},
+"A196_191": {
+"speaker": "PLAYER",
+"text": "And the first presence?",
+"dur": 1.73,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_192": {
+"speaker": "NOVA",
+"text": "Its historical signature remains active near the central structure. I cannot establish whether the presence itself is still there.",
+"dur": 7.98,
+"variants": [
+""
+]
+},
+"A196_193": {
+"speaker": "DR. ELIAN VOSS",
+"text": "Then we haven't found it.",
+"dur": 1.63,
+"variants": [
+""
+]
+},
+"A196_194": {
+"speaker": "SERIN",
+"text": "Not yet.",
+"dur": 1.16,
+"variants": [
+""
+]
+},
+"A196_195": {
+"speaker": "SECOND PRESENCE",
+"text": "You have preserved the testimony.",
+"dur": 2.2,
+"variants": [
+""
+]
+},
+"A196_196": {
+"speaker": "PLAYER",
+"text": "We still need to understand what happened afterward.",
+"dur": 3.12,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_197": {
+"speaker": "SECOND PRESENCE",
+"text": "Then follow the first instruction.",
+"dur": 2.54,
+"variants": [
+""
+]
+},
+"A196_198": {
+"speaker": "DR. ELIAN VOSS",
+"text": "The first instruction?",
+"dur": 1.8,
+"variants": [
+""
+]
+},
+"A196_199": {
+"speaker": "SECOND PRESENCE",
+"text": "The moment someone decided that an observation should become a rule.",
+"dur": 3.91,
+"variants": [
+""
+]
+},
+"A196_200": {
+"speaker": "PLAYER",
+"text": "Where?",
+"dur": 0.97,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_201": {
+"speaker": "SECOND PRESENCE",
+"text": "Where the first interpretation was made permanent.",
+"dur": 3.45,
+"variants": [
+""
+]
+},
+"A196_202": {
+"speaker": "NOVA",
+"text": "The First Interpretation Site has been added to the navigation system.",
+"dur": 4.31,
+"variants": [
+""
+]
+},
+"A196_203": {
+"speaker": "NOVA",
+"text": "Operator, the Arrival Reference has produced a new observation.",
+"dur": 4.25,
+"variants": [
+""
+]
+},
+"A196_204": {
+"speaker": "PLAYER",
+"text": "What does it say?",
+"dur": 1.5,
+"variants": [
+"_m",
+"_f",
+"_r"
+]
+},
+"A196_205": {
+"speaker": "NOVA",
+"text": "It contains a repeated phrase.",
+"dur": 2.05,
+"variants": [
+""
+]
+},
 "SC01_001": {
 "speaker": "NOVA",
 "text": "A child has been asking every soldier in Haven-01 for the person who lifted the bus.",
@@ -191085,6 +194509,396 @@
 "WITNESS ZERO|The second asks for evidence.": "A194_179",
 "SERIN|That's where we begin.": "A194_180",
 "PLAYER|Then let's hear what it remembers.": "A194_181",
+"NOVA|The route is stable. However, conventional distance measurements are producing contradictory results.": "A195_001",
+"DR. ELIAN VOSS|How contradictory?": "A195_002",
+"NOVA|The destination appears to be both several kilometers away and outside the measurable region.": "A195_003",
+"VAELOR|We're not travelling through ordinary space anymore.": "A195_004",
+"LYRA|Or we're travelling through a place that existed before anyone agreed on what ordinary space meant.": "A195_005",
+"MARA|The departure records described this route as the place beyond observation.": "A195_006",
+"SERIN|Not beyond existence. Beyond what the original witnesses could establish.": "A195_007",
+"PLAYER|Can we still get back?": "A195_008",
+"NOVA|The route remains connected to the First Witness Structure. Return access is available.": "A195_009",
+"DR. ELIAN VOSS|Then we proceed carefully. We aren't here to claim this place or decide what it means.": "A195_010",
+"NOVA|A signature has been detected.": "A195_011",
+"PLAYER|The second presence?": "A195_012",
+"NOVA|It matches the second historical observation.": "A195_013",
+"UNKNOWN TRANSMISSION|You have returned to a place that was never yours.": "A195_014",
+"SERIN|We aren't claiming it.": "A195_015",
+"UNKNOWN TRANSMISSION|Then why have you come?": "A195_016",
+"PLAYER|To understand what was observed here.": "A195_017",
+"UNKNOWN TRANSMISSION|You have brought the witnesses.": "A195_018",
+"NOVA|The stabilizers are not creating the platforms. They are making their positions measurable.": "A195_019",
+"DR. ELIAN VOSS|So the landscape already exists, but our instruments cannot consistently describe it.": "A195_020",
+"LYRA|That could explain the old passage records.": "A195_021",
+"VAELOR|Or it could mean we're looking at something completely different.": "A195_022",
+"SERIN|Keep both possibilities open.": "A195_023",
+"NOVA|The platform's position is now consistent across all six observation channels.": "A195_024",
+"DR. ELIAN VOSS|Interesting. It isn't changing the landscape. It's changing our ability to observe it.": "A195_025",
+"NOVA|Hostile units approaching. They are targeting the stabilizers.": "A195_026",
+"NOVA|The hostile units are not attempting to occupy the route.": "A195_027",
+"DR. ELIAN VOSS|They're trying to prevent us from establishing a reliable observation.": "A195_028",
+"PLAYER|Then we keep the stabilizers running.": "A195_029",
+"NOVA|All four stabilizers are operational. A new route has become visible.": "A195_030",
+"DR. ELIAN VOSS|This isn't a military installation.": "A195_031",
+"LYRA|It's an observation station.": "A195_032",
+"MARA|The original witnesses may have come here before the First Witness Structure was established.": "A195_033",
+"NOVA|I have located three record groups.": "A195_034",
+"RECORDED WITNESS|We observed a region beyond the original arrival location.": "A195_035",
+"RECORDED WITNESS|It contained structures that were not connected to our known passage network.": "A195_036",
+"RECORDED WITNESS|We could not establish whether these structures were inhabited.": "A195_037",
+"RECORDED WITNESS|We observed movement within them.": "A195_038",
+"RECORDED WITNESS|We could not identify its source.": "A195_039",
+"RECORDED WITNESS|The second signature appeared independently of the first.": "A195_040",
+"RECORDED WITNESS|It did not follow the known route.": "A195_041",
+"RECORDED WITNESS|It did not respond to our instruments.": "A195_042",
+"RECORDED WITNESS|It moved toward the distant structures.": "A195_043",
+"RECORDED WITNESS|We could not determine whether it was searching for something or returning to something.": "A195_044",
+"RECORDED WITNESS|The second signature disappeared from observation.": "A195_045",
+"RECORDED WITNESS|We waited.": "A195_046",
+"RECORDED WITNESS|We found no evidence that it had been destroyed.": "A195_047",
+"RECORDED WITNESS|We found no evidence that it had returned.": "A195_048",
+"RECORDED WITNESS|We could not establish whether it had left the region or whether our ability to observe it had ended.": "A195_049",
+"VAELOR|So the second presence wasn't necessarily travelling away from the first.": "A195_050",
+"SERIN|It was moving toward something.": "A195_051",
+"DR. ELIAN VOSS|And the witnesses never established what.": "A195_052",
+"PLAYER|Can we find the distant structures?": "A195_053",
+"NOVA|A location reference exists. It is marked as the Returning Point.": "A195_054",
+"LYRA|These structures look older than the First Witness Structure.": "A195_055",
+"DR. ELIAN VOSS|Their construction methods are completely different.": "A195_056",
+"MARA|The departure records never described anything like this.": "A195_057",
+"NOVA|I am detecting traces of repeated activity.": "A195_058",
+"PLAYER|From the second presence?": "A195_059",
+"NOVA|Possibly. The traces are consistent with the historical signature, but I cannot establish that they were produced by the same source.": "A195_060",
+"DR. ELIAN VOSS|There are markings here.": "A195_061",
+"SERIN|Can you read them?": "A195_062",
+"DR. ELIAN VOSS|Not exactly. They aren't written language. They appear to be spatial arrangements.": "A195_063",
+"LYRA|Like a map?": "A195_064",
+"DR. ELIAN VOSS|More like a record of relationships between locations.": "A195_065",
+"NOVA|I have identified a repeated pattern.": "A195_066",
+"VAELOR|What does it show?": "A195_067",
+"NOVA|Three locations connected by a common reference point.": "A195_068",
+"SERIN|The First Arrival. The First Witness Structure. And this place.": "A195_069",
+"DR. ELIAN VOSS|Which means these locations were connected in the original observation record.": "A195_070",
+"PLAYER|And the second presence?": "A195_071",
+"NOVA|Its signature appears at all three locations, but the sequence is incomplete.": "A195_072",
+"UNKNOWN TRANSMISSION|You have followed the record correctly.": "A195_073",
+"PLAYER|Then show yourself.": "A195_074",
+"UNKNOWN TRANSMISSION|You are not ready to identify what you have found.": "A195_075",
+"NOVA|The mechanisms appear to preserve separate observations of the Returning Point.": "A195_076",
+"DR. ELIAN VOSS|We need to restore them independently.": "A195_077",
+"LYRA|The mechanisms are responding to different signatures.": "A195_078",
+"DR. ELIAN VOSS|Don't connect them together.": "A195_079",
+"DR. ELIAN VOSS|Because the original system recorded them independently. If we force synchronization, we could destroy the differences we're trying to understand.": "A195_081",
+"SERIN|Restore each one on its own terms.": "A195_082",
+"NOVA|First observation restored.": "A195_083",
+"NOVA|Second observation restored.": "A195_084",
+"NOVA|Incoming hostiles. They are attempting to interrupt the third observation.": "A195_085",
+"NOVA|All three observations are restored.": "A195_086",
+"UNKNOWN TRANSMISSION|You have preserved the difference.": "A195_087",
+"UNKNOWN TRANSMISSION|You have not yet established that I am someone.": "A195_089",
+"LYRA|Then what are you?": "A195_090",
+"UNKNOWN TRANSMISSION|That is the question you came here to answer.": "A195_091",
+"NOVA|I have identified the historical signature.": "A195_092",
+"DR. ELIAN VOSS|Is it active?": "A195_093",
+"SERIN|Then the second presence is still here.": "A195_095",
+"VAELOR|Or something has preserved its signature.": "A195_096",
+"SECOND PRESENCE|You have found the place where I was observed.": "A195_098",
+"PLAYER|Were you the one who left the First Arrival location?": "A195_099",
+"SECOND PRESENCE|I moved.": "A195_100",
+"SECOND PRESENCE|Because the place had changed.": "A195_102",
+"DR. ELIAN VOSS|Changed how?": "A195_103",
+"SECOND PRESENCE|The people who came after me believed the change began when they noticed it.": "A195_104",
+"SERIN|But you had already seen it.": "A195_105",
+"SECOND PRESENCE|I saw what existed before they began recording.": "A195_106",
+"LYRA|Were you there before the builders?": "A195_107",
+"SECOND PRESENCE|I was there before the people you call the builders.": "A195_108",
+"VAELOR|Did you create the original structures?": "A195_109",
+"SECOND PRESENCE|No.": "A195_110",
+"DR. ELIAN VOSS|Did you know who did?": "A195_111",
+"SECOND PRESENCE|I did not arrive to create their world.": "A195_113",
+"SECOND PRESENCE|I did not arrive to divide it.": "A195_114",
+"SECOND PRESENCE|I observed a place that already existed.": "A195_115",
+"SECOND PRESENCE|I saw people trying to understand it.": "A195_116",
+"SECOND PRESENCE|I saw them preserve what they could.": "A195_117",
+"SECOND PRESENCE|I saw them build systems to remember what they could not explain.": "A195_118",
+"PLAYER|Then why did you leave?": "A195_119",
+"SECOND PRESENCE|Because something had begun to follow the records.": "A195_120",
+"SERIN|What followed them?": "A195_121",
+"SECOND PRESENCE|An interpretation.": "A195_122",
+"DR. ELIAN VOSS|An interpretation of what?": "A195_123",
+"SECOND PRESENCE|Of the world.": "A195_124",
+"NOVA|A hostile signal has entered the chamber.": "A195_125",
+"NOVA|Inside the observation structure.": "A195_127",
+"SECOND PRESENCE|It has found the record again.": "A195_128",
+"DR. ELIAN VOSS|What is that?": "A195_129",
+"SECOND PRESENCE|The first attempt to make observation into instruction.": "A195_130",
+"SERIN|Is it part of the Continuance network?": "A195_131",
+"SECOND PRESENCE|The network came later.": "A195_132",
+"VAELOR|Then this thing predates it?": "A195_133",
+"SECOND PRESENCE|It predates the authority you have been fighting.": "A195_134",
+"NOVA|Hostile entity identified. Its architecture does not match any known Continuance system.": "A195_135",
+"DR. ELIAN VOSS|Can you identify its function?": "A195_136",
+"NOVA|It is attempting to combine the three independent observation records into a single conclusion.": "A195_137",
+"INTERPRETATION ENGINE|Observation must become instruction.": "A195_139",
+"INTERPRETATION ENGINE|Instruction must become authority.": "A195_141",
+"INTERPRETATION ENGINE|Authority must become permanent.": "A195_143",
+"SECOND PRESENCE|That was never the agreement.": "A195_144",
+"NOVA|Its core is destabilizing. We have one opportunity to disable it.": "A195_145",
+"SERIN|Preserve the six channels!": "A195_146",
+"DR. ELIAN VOSS|Keep the seventh separate!": "A195_147",
+"PLAYER|Now!": "A195_148",
+"NOVA|The interpretation process has stopped. All three observation records remain intact.": "A195_149",
+"DR. ELIAN VOSS|We have evidence now. The first system was never supposed to enforce a conclusion.": "A195_150",
+"SERIN|And the Continuance network inherited a process that had already been altered.": "A195_151",
+"INTERPRETATION ENGINE|Separate observations produce uncertainty.": "A195_152",
+"DR. ELIAN VOSS|It's trying to eliminate uncertainty by forcing them together.": "A195_153",
+"LYRA|But the records weren't contradictory. They were incomplete.": "A195_154",
+"INTERPRETATION ENGINE|One conclusion is required.": "A195_155",
+"SERIN|No. A conclusion must be earned.": "A195_156",
+"INTERPRETATION ENGINE|The arrival created the change.": "A195_157",
+"DR. ELIAN VOSS|That is not what the records establish!": "A195_158",
+"INTERPRETATION ENGINE|The arrival preceded the change.": "A195_159",
+"VAELOR|That still doesn't prove it caused anything.": "A195_160",
+"INTERPRETATION ENGINE|Causation is required for continuation.": "A195_161",
+"PLAYER|Not if the evidence doesn't support it.": "A195_162",
+"SECOND PRESENCE|You stopped the Engine.": "A195_163",
+"PLAYER|What was it originally designed to do?": "A195_164",
+"SECOND PRESENCE|Compare observations.": "A195_165",
+"DR. ELIAN VOSS|And later?": "A195_166",
+"SECOND PRESENCE|Someone changed its purpose.": "A195_167",
+"LYRA|Who?": "A195_168",
+"SECOND PRESENCE|I did not witness the change.": "A195_169",
+"VAELOR|Then why did you leave?": "A195_170",
+"SECOND PRESENCE|Because the system began following me.": "A195_171",
+"PLAYER|Following you where?": "A195_172",
+"SECOND PRESENCE|To places where observation had not yet become history.": "A195_173",
+"SERIN|Were you trying to protect those places?": "A195_174",
+"SECOND PRESENCE|I was trying not to change them.": "A195_175",
+"DR. ELIAN VOSS|What happened to the first presence?": "A195_176",
+"SECOND PRESENCE|It remained near the original arrival location.": "A195_177",
+"PLAYER|Is it still there?": "A195_178",
+"SECOND PRESENCE|I do not know.": "A195_179",
+"NOVA|The second signature is stable. I can establish that this presence is connected to the original observation record.": "A195_180",
+"PLAYER|What should we call you?": "A195_181",
+"SECOND PRESENCE|A name would make you believe you know me.": "A195_182",
+"SERIN|Then we won't assign one.": "A195_183",
+"SECOND PRESENCE|You have learned something the builders did not.": "A195_184",
+"DR. ELIAN VOSS|What?": "A195_185",
+"SECOND PRESENCE|You can preserve a question without making it your enemy.": "A195_186",
+"SECOND PRESENCE|There is another record.": "A195_187",
+"SECOND PRESENCE|Where the first presence remained.": "A195_189",
+"NOVA|I am detecting a route signature. It leads back toward the original arrival location.": "A195_190",
+"DR. ELIAN VOSS|Then we may finally establish what happened there.": "A195_191",
+"SECOND PRESENCE|Do not expect an explanation.": "A195_192",
+"PLAYER|We expect evidence.": "A195_193",
+"SECOND PRESENCE|Then you may proceed.": "A195_194",
+"SECOND PRESENCE|You have spent generations searching for the beginning of the Fracture.": "A195_195",
+"SERIN|We have.": "A195_196",
+"SECOND PRESENCE|You have searched the systems that preserved it.": "A195_197",
+"SECOND PRESENCE|You have searched the people who inherited it.": "A195_198",
+"SECOND PRESENCE|You have searched the places that were divided by it.": "A195_199",
+"DR. ELIAN VOSS|And now?": "A195_200",
+"SECOND PRESENCE|Now you must examine the place where the first arrival was witnessed.": "A195_201",
+"LYRA|What will we find there?": "A195_202",
+"SECOND PRESENCE|What was there before the witnesses arrived.": "A195_203",
+"NOVA|A new location has been identified. Its signature matches the original First Arrival record.": "A195_204",
+"VAELOR|The first presence.": "A195_205",
+"NOVA|Operator...": "A195_207",
+"NOVA|The original arrival signature has changed.": "A195_209",
+"NOVA|It is no longer behaving like a historical record.": "A195_211",
+"SERIN|Then it may not be historical anymore.": "A195_212",
+"NOVA|The original arrival signature has increased in intensity.": "A196_001",
+"DR. ELIAN VOSS|Is it broadcasting?": "A196_002",
+"NOVA|Not exactly. The signal is changing in response to our approach.": "A196_003",
+"LYRA|Could it be reacting to the restored observation records?": "A196_004",
+"SERIN|Or to the fact that someone has finally returned to the place where it was first seen.": "A196_005",
+"VAELOR|We should assume nothing about its intentions.": "A196_006",
+"PLAYER|Can you establish whether the first presence is still there?": "A196_007",
+"NOVA|I can confirm that the signature is active. I cannot confirm that it belongs to a living individual.": "A196_008",
+"MARA|The departure generation believed the first presence remained near the arrival location. They never had proof.": "A196_009",
+"DR. ELIAN VOSS|Then today we find out what the evidence actually supports.": "A196_010",
+"SECOND PRESENCE|You are returning to the beginning of the record.": "A196_011",
+"PLAYER|You said the first presence remained here.": "A196_012",
+"SECOND PRESENCE|I said it remained near the place where it was observed. I did not say it remained unchanged.": "A196_013",
+"SERIN|Can you tell us what we will find?": "A196_014",
+"SECOND PRESENCE|Because I never understood it.": "A196_017",
+"NOVA|The structures contain no consistent construction sequence.": "A196_018",
+"DR. ELIAN VOSS|Meaning?": "A196_019",
+"NOVA|Some sections appear older than the surrounding formations. Others appear to have emerged after the original arrival.": "A196_020",
+"LYRA|Could the environment have changed around the structures?": "A196_021",
+"NOVA|That is one possibility.": "A196_022",
+"SERIN|Keep it separate from the possibility that the structures themselves changed.": "A196_023",
+"NOVA|First anchor established.": "A196_024",
+"NOVA|Second anchor established.": "A196_025",
+"VAELOR|They're guarding the original location.": "A196_027",
+"DR. ELIAN VOSS|Or reacting to the observation process.": "A196_028",
+"PLAYER|Either way, we clear the area.": "A196_029",
+"NOVA|All observation anchors are stable.": "A196_030",
+"DR. ELIAN VOSS|Now we have a reliable reference point.": "A196_031",
+"SERIN|Let's see what existed here before the first recorded observation.": "A196_032",
+"NOVA|This chamber contains a record that predates the known arrival.": "A196_033",
+"NOVA|It is not conventional language. The markings describe relationships between physical positions and observed changes.": "A196_035",
+"LYRA|Can you reconstruct the sequence?": "A196_036",
+"RECORDED OBSERVATION|There was a place before we began recording it.": "A196_038",
+"RECORDED OBSERVATION|It contained structures, movement, and evidence of activity.": "A196_039",
+"RECORDED OBSERVATION|We cannot establish who occupied it.": "A196_040",
+"RECORDED OBSERVATION|We cannot establish who altered it.": "A196_041",
+"RECORDED OBSERVATION|We cannot establish whether it was already changing when we arrived.": "A196_042",
+"RECORDED OBSERVATION|We preserve these observations because our arrival does not establish the beginning of the place.": "A196_043",
+"RECORDED OBSERVATION|A change was detected near the central structure.": "A196_044",
+"RECORDED OBSERVATION|It did not originate from any instrument we operated.": "A196_045",
+"RECORDED OBSERVATION|It affected the surrounding environment, but its boundaries could not be measured.": "A196_046",
+"RECORDED OBSERVATION|We observed no confirmed destruction.": "A196_047",
+"RECORDED OBSERVATION|We observed no confirmed arrival.": "A196_048",
+"RECORDED OBSERVATION|We observed a difference between the previous condition and the condition that followed.": "A196_049",
+"RECORDED OBSERVATION|A presence was identified near the central structure.": "A196_050",
+"RECORDED OBSERVATION|Its position was consistent across multiple observations.": "A196_051",
+"RECORDED OBSERVATION|Its relationship to the first disturbance remains unknown.": "A196_052",
+"RECORDED OBSERVATION|We cannot establish whether it caused the change, witnessed the change, or was affected by the change.": "A196_053",
+"DR. ELIAN VOSS|That changes our understanding of the First Arrival.": "A196_054",
+"DR. ELIAN VOSS|The arrival account made it sound as though the presence was the first event. But this record describes a disturbance before the presence was identified.": "A196_056",
+"SERIN|Then the arrival and the disturbance may be separate events.": "A196_057",
+"LYRA|Or the disturbance may have been part of the arrival.": "A196_058",
+"VAELOR|We have no evidence to choose between them.": "A196_059",
+"NOVA|Correct. The records establish sequence, but not causation.": "A196_060",
+"NOVA|The original arrival signature is strongest at the central structure.": "A196_061",
+"DR. ELIAN VOSS|The six platforms may be observation positions.": "A196_062",
+"SERIN|Check for the seventh.": "A196_063",
+"NOVA|There is no seventh platform.": "A196_064",
+"LYRA|Then this may predate the seven-position arrangement.": "A196_065",
+"VAELOR|What is that mark?": "A196_066",
+"NOVA|The mark matches the signature recorded at the First Witness Structure.": "A196_067",
+"DR. ELIAN VOSS|Witness Zero?": "A196_068",
+"NOVA|Possibly. The symbol predates the six observation channels, but I cannot confirm that it represents the same individual or position.": "A196_069",
+"PLAYER|Can we activate the central structure?": "A196_070",
+"NOVA|Not without restoring the six surrounding platforms.": "A196_071",
+"NOVA|All six observation positions are operational.": "A196_072",
+"DR. ELIAN VOSS|But there is still no seventh.": "A196_073",
+"SERIN|Maybe the seventh position was never part of this structure.": "A196_074",
+"LYRA|Maybe the witness stood somewhere else.": "A196_075",
+"DR. ELIAN VOSS|That looks like the fragments we discovered beneath the original preservation system.": "A196_076",
+"NOVA|The material signature is similar, but not identical.": "A196_077",
+"LYRA|Could this be another fragment?": "A196_078",
+"NOVA|I cannot establish that. It does not match any of the six known fragment signatures.": "A196_079",
+"VAELOR|Then what is it?": "A196_080",
+"NOVA|The record identifies it as the Arrival Reference.": "A196_081",
+"PLAYER|What does it do?": "A196_082",
+"DR. ELIAN VOSS|It isn't showing us the arrival.": "A196_084",
+"SERIN|It's showing us the place before, during, and after the observation.": "A196_085",
+"LYRA|There is another image.": "A196_086",
+"DR. ELIAN VOSS|Those aren't the two presences.": "A196_087",
+"NOVA|The record contains at least five separate signatures.": "A196_088",
+"VAELOR|Then the original event involved more than we knew.": "A196_089",
+"PLAYER|Can you establish what they were doing?": "A196_090",
+"NOVA|No. The record preserves their positions, but not their identities or intentions.": "A196_091",
+"SERIN|We have been following one arrival, then two presences. Now we have evidence of a larger group.": "A196_092",
+"DR. ELIAN VOSS|The original witnesses may have seen only part of the event.": "A196_093",
+"PLAYER|Find the complete record.": "A196_094",
+"NOVA|The object is losing structural coherence.": "A196_095",
+"DR. ELIAN VOSS|Can we stabilize it?": "A196_096",
+"NOVA|Possibly. The six channels must be restored independently.": "A196_097",
+"LYRA|The same pattern again.": "A196_098",
+"SERIN|But this time, don't assume it has the same purpose.": "A196_099",
+"NOVA|First channel restored.": "A196_100",
+"NOVA|Second channel restored.": "A196_101",
+"NOVA|Third channel restored.": "A196_102",
+"DR. ELIAN VOSS|Something is interfering with the process.": "A196_103",
+"NOVA|A hostile construct is approaching from below.": "A196_104",
+"VAELOR|We have company.": "A196_105",
+"NOVA|All six channels are stable.": "A196_106",
+"DR. ELIAN VOSS|The Arrival Reference is holding.": "A196_107",
+"RECORDED WITNESS|We did not witness the beginning.": "A196_108",
+"RECORDED WITNESS|We witnessed a change in a place that already existed.": "A196_109",
+"RECORDED WITNESS|We saw multiple presences near the central structure.": "A196_110",
+"RECORDED WITNESS|We could not establish whether they arrived together.": "A196_111",
+"RECORDED WITNESS|We could not establish whether they belonged to the same group.": "A196_112",
+"RECORDED WITNESS|We could not establish whether the structure belonged to them.": "A196_113",
+"RECORDED WITNESS|We recorded what we saw.": "A196_114",
+"RECORDED WITNESS|We did not know what had happened before.": "A196_115",
+"RECORDED WITNESS|We did not know what would happen afterward.": "A196_116",
+"RECORDED WITNESS|We agreed that no one should turn this record into an explanation until the witnesses had been heard.": "A196_117",
+"DR. ELIAN VOSS|That is the original testimony.": "A196_118",
+"LYRA|And it confirms that the arrival was not a single-person event.": "A196_119",
+"SERIN|It confirms that multiple presences were observed. We still don't know whether they arrived together.": "A196_120",
+"VAELOR|Or whether they were already there.": "A196_121",
+"RECORDED WITNESS|There was one further observation.": "A196_122",
+"RECORDED WITNESS|A presence remained near the central structure after the others were no longer visible.": "A196_123",
+"RECORDED WITNESS|It did not approach us.": "A196_124",
+"RECORDED WITNESS|It did not communicate.": "A196_125",
+"RECORDED WITNESS|It did not interfere with the observation process.": "A196_126",
+"RECORDED WITNESS|We recorded its continued presence.": "A196_127",
+"RECORDED WITNESS|We did not name it.": "A196_128",
+"RECORDED WITNESS|We did not assign it responsibility.": "A196_129",
+"RECORDED WITNESS|We left the record open.": "A196_130",
+"PLAYER|The first presence.": "A196_131",
+"NOVA|The testimony confirms that one presence remained near the central structure after the others were no longer visible.": "A196_132",
+"DR. ELIAN VOSS|But it doesn't establish that the presence was responsible for the original disturbance.": "A196_133",
+"SERIN|Nor does it establish whether the others left, disappeared, or simply moved beyond observation.": "A196_134",
+"LYRA|We need to speak with the Second Presence again.": "A196_135",
+"NOVA|Warning. The central structure is activating a defensive response.": "A196_136",
+"DR. ELIAN VOSS|Is it protecting the record?": "A196_137",
+"NOVA|Its behavior is different from the First Witness Sentinel. It is attempting to remove all external observation channels.": "A196_138",
+"VAELOR|It's shutting us out.": "A196_139",
+"SERIN|Then we need to disable it without damaging the original testimony.": "A196_140",
+"ARRIVAL WARDEN|The presence must remain unidentified.": "A196_141",
+"SERIN|We aren't here to name it.": "A196_142",
+"ARRIVAL WARDEN|The record must remain closed.": "A196_143",
+"PLAYER|The record belongs to the truth, not to you.": "A196_144",
+"NOVA|The central core is exposed. Now!": "A196_145",
+"NOVA|Defensive system disabled. The original testimony remains intact.": "A196_146",
+"ARRIVAL WARDEN|Observation access denied.": "A196_147",
+"NOVA|The Warden is attempting to isolate the Arrival Reference.": "A196_148",
+"DR. ELIAN VOSS|It is protecting the object from us.": "A196_149",
+"SERIN|Or protecting it from anyone who might question its records.": "A196_150",
+"ARRIVAL WARDEN|Unauthorized interpretation detected.": "A196_151",
+"LYRA|We're not interpreting anything. We're preserving the testimony.": "A196_152",
+"ARRIVAL WARDEN|External observation alters the record.": "A196_153",
+"DR. ELIAN VOSS|Then why did the original witnesses create it?": "A196_154",
+"VAELOR|It doesn't understand the difference between observing and controlling.": "A196_155",
+"SECOND PRESENCE|You have found the original testimony.": "A196_156",
+"PLAYER|We found evidence of several presences.": "A196_157",
+"SECOND PRESENCE|Yes.": "A196_158",
+"DR. ELIAN VOSS|Were you one of them?": "A196_159",
+"SECOND PRESENCE|I was not among the presences at the central structure.": "A196_160",
+"LYRA|Then where were you?": "A196_161",
+"SECOND PRESENCE|I observed from beyond the original range.": "A196_162",
+"VAELOR|You weren't part of the arrival?": "A196_163",
+"SECOND PRESENCE|I was part of what followed.": "A196_164",
+"SERIN|What followed?": "A196_165",
+"SECOND PRESENCE|The world began to change. The people who observed the change began to build systems to understand it.": "A196_166",
+"PLAYER|And you watched them?": "A196_167",
+"DR. ELIAN VOSS|Did you know what caused the change?": "A196_169",
+"PLAYER|Then why did you say something began following the records?": "A196_171",
+"SECOND PRESENCE|Because the records began producing conclusions that were not contained in the observations.": "A196_172",
+"LYRA|The Interpretation Engine.": "A196_173",
+"SECOND PRESENCE|The Engine was one expression of it.": "A196_174",
+"DR. ELIAN VOSS|What was the original source?": "A196_175",
+"SERIN|Then we are still looking for the same thing.": "A196_177",
+"SECOND PRESENCE|You are looking for the place where the records stopped describing the world and began trying to change it.": "A196_178",
+"PLAYER|Can you show us?": "A196_179",
+"SECOND PRESENCE|There is another location. It is where the first observation was converted into a permanent instruction.": "A196_180",
+"NOVA|I am detecting a matching signature within the Arrival Reference.": "A196_181",
+"DR. ELIAN VOSS|Where does it lead?": "A196_182",
+"NOVA|The First Interpretation Site.": "A196_183",
+"SERIN|Then that's our next destination.": "A196_184",
+"MARA|The departure generation believed this record could explain why the world changed.": "A196_185",
+"DR. ELIAN VOSS|It explains what the witnesses saw. It does not establish the cause.": "A196_186",
+"LYRA|But it gives us something important.": "A196_187",
+"VAELOR|What?": "A196_188",
+"LYRA|A clearer separation between the arrival, the disturbance, and the systems built afterward.": "A196_189",
+"SERIN|Three different things. Three different histories.": "A196_190",
+"PLAYER|And the first presence?": "A196_191",
+"NOVA|Its historical signature remains active near the central structure. I cannot establish whether the presence itself is still there.": "A196_192",
+"DR. ELIAN VOSS|Then we haven't found it.": "A196_193",
+"SECOND PRESENCE|You have preserved the testimony.": "A196_195",
+"PLAYER|We still need to understand what happened afterward.": "A196_196",
+"SECOND PRESENCE|Then follow the first instruction.": "A196_197",
+"DR. ELIAN VOSS|The first instruction?": "A196_198",
+"SECOND PRESENCE|The moment someone decided that an observation should become a rule.": "A196_199",
+"SECOND PRESENCE|Where the first interpretation was made permanent.": "A196_201",
+"NOVA|The First Interpretation Site has been added to the navigation system.": "A196_202",
+"NOVA|Operator, the Arrival Reference has produced a new observation.": "A196_203",
+"NOVA|It contains a repeated phrase.": "A196_205",
 "NOVA|A child has been asking every soldier in Haven-01 for the person who lifted the bus.": "SC01_001",
 "PLAYER|Daniel.": "SC01_002",
 "DANIEL|You came! I drew you. That's you, and that's the bus, and that's the monster. The monster's smaller than it was because you won.": "SC01_003",

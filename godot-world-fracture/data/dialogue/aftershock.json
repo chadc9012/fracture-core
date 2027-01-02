@@ -161,6 +161,8 @@
   "165-the-habitat-sovereign": "fracture-commander",
   "166-the-silent-witness": "subject-zero",
   "167-the-first-recognizer": "fracture-executioner",
+  "196-the-arrival-warden": "archive-warden",
+  "195-the-interpretation-engine": "relay-guardian",
   "194-first-witness-sentinel": "outer-seal-guardian",
   "193-departure-warden": "fracture-executioner",
   "192-the-legacy-executor": "subject-zero",
@@ -37524,6 +37526,770 @@
      ],
      "close": [],
      "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "195",
+   "title": "Mission 195",
+   "region": "Mission 195",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A195A",
+     "title": "Beyond The Record",
+     "location": "MISSION 195",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "beyond_the_record_195",
+     "open": [
+      "A195_001",
+      "A195_002",
+      "A195_003",
+      "A195_004",
+      "A195_005",
+      "A195_006",
+      "A195_007",
+      "A195_008",
+      "A195_009",
+      "A195_010",
+      "A195_011",
+      "A195_012",
+      "A195_013",
+      "A195_014",
+      "A195_015",
+      "A195_016",
+      "A195_017",
+      "A195_018"
+     ],
+     "close": [],
+     "stage": "vault"
+    },
+    {
+     "id": "A195B",
+     "title": "Cross The Beyond Observation Expanse",
+     "location": "MISSION 195",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Cross The Beyond Observation Expanse",
+     "music": "cross_the_beyond_observation_195",
+     "open": [],
+     "close": [
+      "A195_019",
+      "A195_020",
+      "A195_021",
+      "A195_022",
+      "A195_023",
+      "A195_024",
+      "A195_025",
+      "A195_026"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A195C",
+     "title": "Cross The Beyond Observation Expanse — Combat",
+     "location": "MISSION 195",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "cross_the_beyond_observation_b_195",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A195_027",
+      "A195_028",
+      "A195_029",
+      "A195_030"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A195D",
+     "title": "Investigate The Abandoned Observation Station",
+     "location": "MISSION 195",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Investigate The Abandoned Observation Station",
+     "music": "investigate_the_abandoned_ob_195",
+     "open": [],
+     "close": [
+      "A195_031",
+      "A195_032",
+      "A195_033",
+      "A195_034",
+      "A195_035",
+      "A195_036",
+      "A195_037",
+      "A195_038",
+      "A195_039",
+      "A195_040",
+      "A195_041",
+      "A195_042",
+      "A195_043",
+      "A195_044",
+      "A195_045",
+      "A195_046",
+      "A195_047",
+      "A195_048",
+      "A195_049",
+      "A195_050",
+      "A195_051",
+      "A195_052",
+      "A195_053",
+      "A195_054"
+     ],
+     "stage": "observatory"
+    },
+    {
+     "id": "A195E",
+     "title": "Reach The Returning Point",
+     "location": "MISSION 195",
+     "kind": "reach",
+     "to": "sr-vault",
+     "label": "Reach The Returning Point",
+     "music": "reach_the_returning_point_195",
+     "open": [],
+     "close": [
+      "A195_055",
+      "A195_056",
+      "A195_057",
+      "A195_058",
+      "A195_059",
+      "A195_060",
+      "A195_061",
+      "A195_062",
+      "A195_063",
+      "A195_064",
+      "A195_065",
+      "A195_066",
+      "A195_067",
+      "A195_068",
+      "A195_069",
+      "A195_070",
+      "A195_071",
+      "A195_072",
+      "A195_073",
+      "A195_074",
+      "A195_075"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A195F",
+     "title": "Restore The Returning Point",
+     "location": "MISSION 195",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore The Returning Point",
+     "music": "restore_the_returning_point_195",
+     "open": [],
+     "close": [
+      "A195_076",
+      "A195_077",
+      "A195_078",
+      "A195_079",
+      "A195_080",
+      "A195_081",
+      "A195_082",
+      "A195_083",
+      "A195_084",
+      "A195_085"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A195G",
+     "title": "Restore The Returning Point — Combat",
+     "location": "MISSION 195",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "restore_the_returning_point__195",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A195_086",
+      "A195_087",
+      "A195_088",
+      "A195_089",
+      "A195_090",
+      "A195_091"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A195H",
+     "title": "Follow The Second Presence",
+     "location": "MISSION 195",
+     "kind": "reach",
+     "to": "sr-spire",
+     "label": "Follow The Second Presence",
+     "music": "follow_the_second_presence_195",
+     "open": [],
+     "close": [
+      "A195_092",
+      "A195_093",
+      "A195_094",
+      "A195_095",
+      "A195_096",
+      "A195_097",
+      "A195_098",
+      "A195_099",
+      "A195_100",
+      "A195_101",
+      "A195_102",
+      "A195_103",
+      "A195_104",
+      "A195_105",
+      "A195_106",
+      "A195_107",
+      "A195_108",
+      "A195_109",
+      "A195_110",
+      "A195_111",
+      "A195_112",
+      "A195_113",
+      "A195_114",
+      "A195_115",
+      "A195_116",
+      "A195_117",
+      "A195_118",
+      "A195_119",
+      "A195_120",
+      "A195_121",
+      "A195_122",
+      "A195_123",
+      "A195_124",
+      "A195_125",
+      "A195_126",
+      "A195_127"
+     ],
+     "stage": "desert_road"
+    },
+    {
+     "id": "A195I",
+     "title": "Stop The Interpretation Process",
+     "location": "MISSION 195",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Stop The Interpretation Process",
+     "music": "stop_the_interpretation_proc_195",
+     "open": [],
+     "close": [
+      "A195_128",
+      "A195_129",
+      "A195_130",
+      "A195_131",
+      "A195_132",
+      "A195_133",
+      "A195_134",
+      "A195_135",
+      "A195_136",
+      "A195_137",
+      "A195_138"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A195J",
+     "title": "The Interpretation Engine",
+     "location": "MISSION 195",
+     "kind": "boss",
+     "label": "Defeat The Interpretation Engine",
+     "boss": "195-the-interpretation-engine",
+     "boss_name": "The Interpretation Engine",
+     "music": "the_interpretation_engine_195",
+     "open": [],
+     "close": [
+      "A195_139",
+      "A195_140",
+      "A195_141",
+      "A195_142",
+      "A195_143",
+      "A195_144",
+      "A195_145",
+      "A195_146",
+      "A195_147",
+      "A195_148",
+      "A195_149",
+      "A195_150",
+      "A195_151"
+     ],
+     "radio": [
+      "A195_152",
+      "A195_153",
+      "A195_154",
+      "A195_155",
+      "A195_156",
+      "A195_157",
+      "A195_158",
+      "A195_159",
+      "A195_160",
+      "A195_161",
+      "A195_162"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A195K",
+     "title": "Speak With The Second Presence",
+     "location": "MISSION 195",
+     "kind": "cutscene",
+     "music": "speak_with_the_second_presen_195",
+     "open": [
+      "A195_163",
+      "A195_164",
+      "A195_165",
+      "A195_166",
+      "A195_167",
+      "A195_168",
+      "A195_169",
+      "A195_170",
+      "A195_171",
+      "A195_172",
+      "A195_173",
+      "A195_174",
+      "A195_175",
+      "A195_176",
+      "A195_177",
+      "A195_178",
+      "A195_179",
+      "A195_180",
+      "A195_181",
+      "A195_182",
+      "A195_183",
+      "A195_184",
+      "A195_185",
+      "A195_186",
+      "A195_187",
+      "A195_188",
+      "A195_189",
+      "A195_190",
+      "A195_191",
+      "A195_192",
+      "A195_193",
+      "A195_194"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A195L",
+     "title": "The Original Arrival",
+     "location": "MISSION 195",
+     "kind": "cutscene",
+     "music": "the_original_arrival_195",
+     "open": [
+      "A195_195",
+      "A195_196",
+      "A195_197",
+      "A195_198",
+      "A195_199",
+      "A195_200",
+      "A195_201",
+      "A195_202",
+      "A195_203",
+      "A195_204",
+      "A195_205",
+      "A195_206",
+      "A195_207",
+      "A195_208",
+      "A195_209",
+      "A195_210",
+      "A195_211",
+      "A195_212"
+     ],
+     "close": [],
+     "stage": "memory"
+    }
+   ]
+  },
+  {
+   "id": "196",
+   "title": "The Original Arrival",
+   "region": "The Original Arrival",
+   "world": "wastelands",
+   "beat": "Story mission (the owner's conversation scripts)",
+   "chapter": [
+    15,
+    "The Unfinished World"
+   ],
+   "chapters": [
+    {
+     "id": "A196A",
+     "title": "The Signal That Remained",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "cutscene",
+     "start": "wl-old-highway",
+     "music": "the_signal_that_remained_196",
+     "open": [
+      "A196_001",
+      "A196_002",
+      "A196_003",
+      "A196_004",
+      "A196_005",
+      "A196_006",
+      "A196_007",
+      "A196_008",
+      "A196_009",
+      "A196_010",
+      "A196_011",
+      "A196_012",
+      "A196_013",
+      "A196_014",
+      "A196_015",
+      "A196_016",
+      "A196_017"
+     ],
+     "close": [],
+     "stage": "observatory"
+    },
+    {
+     "id": "A196B",
+     "title": "Enter The Original Arrival Site",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "reach",
+     "to": "vault-gate",
+     "label": "Enter The Original Arrival Site",
+     "music": "enter_the_original_arrival_s_196",
+     "open": [],
+     "close": [
+      "A196_018",
+      "A196_019",
+      "A196_020",
+      "A196_021",
+      "A196_022",
+      "A196_023",
+      "A196_024",
+      "A196_025",
+      "A196_026",
+      "A196_027",
+      "A196_028",
+      "A196_029"
+     ],
+     "stage": "shaft"
+    },
+    {
+     "id": "A196C",
+     "title": "Enter The Original Arrival Site — Combat",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "enter_the_original_arrival_s_b_196",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A196_030",
+      "A196_031",
+      "A196_032"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A196D",
+     "title": "Recover The Pre-Arrival Record",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "trace",
+     "to": "wl-crater",
+     "label": "Recover The Pre-Arrival Record",
+     "music": "recover_the_pre_arrival_reco_196",
+     "open": [],
+     "close": [
+      "A196_033",
+      "A196_034",
+      "A196_035",
+      "A196_036",
+      "A196_037",
+      "A196_038",
+      "A196_039",
+      "A196_040",
+      "A196_041",
+      "A196_042",
+      "A196_043",
+      "A196_044",
+      "A196_045",
+      "A196_046",
+      "A196_047",
+      "A196_048",
+      "A196_049",
+      "A196_050",
+      "A196_051",
+      "A196_052",
+      "A196_053",
+      "A196_054",
+      "A196_055",
+      "A196_056",
+      "A196_057",
+      "A196_058",
+      "A196_059",
+      "A196_060"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A196E",
+     "title": "Find The Central Structure",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "cutscene",
+     "music": "find_the_central_structure_196",
+     "open": [
+      "A196_061",
+      "A196_062",
+      "A196_063",
+      "A196_064",
+      "A196_065",
+      "A196_066",
+      "A196_067",
+      "A196_068",
+      "A196_069",
+      "A196_070",
+      "A196_071",
+      "A196_072",
+      "A196_073",
+      "A196_074",
+      "A196_075"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A196F",
+     "title": "Examine The Original Arrival Chamber",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "trace",
+     "to": "sr-vault",
+     "label": "Examine The Original Arrival Chamber",
+     "music": "examine_the_original_arrival_196",
+     "open": [],
+     "close": [
+      "A196_076",
+      "A196_077",
+      "A196_078",
+      "A196_079",
+      "A196_080",
+      "A196_081",
+      "A196_082",
+      "A196_083",
+      "A196_084",
+      "A196_085",
+      "A196_086",
+      "A196_087",
+      "A196_088",
+      "A196_089",
+      "A196_090",
+      "A196_091",
+      "A196_092",
+      "A196_093",
+      "A196_094"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A196G",
+     "title": "Restore The Arrival Reference",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Restore The Arrival Reference",
+     "music": "restore_the_arrival_referenc_196",
+     "open": [],
+     "close": [
+      "A196_095",
+      "A196_096",
+      "A196_097",
+      "A196_098",
+      "A196_099",
+      "A196_100",
+      "A196_101",
+      "A196_102",
+      "A196_103",
+      "A196_104",
+      "A196_105"
+     ],
+     "stage": "memory"
+    },
+    {
+     "id": "A196H",
+     "title": "Restore The Arrival Reference — Combat",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "survive",
+     "amount": 60,
+     "label": "Survive the attack",
+     "music": "restore_the_arrival_referenc_b_196",
+     "open": [],
+     "close": [],
+     "radio": [
+      "A196_106",
+      "A196_107"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A196I",
+     "title": "Discover The Original Arrival Testimony",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "cutscene",
+     "music": "discover_the_original_arriva_196",
+     "open": [
+      "A196_108",
+      "A196_109",
+      "A196_110",
+      "A196_111",
+      "A196_112",
+      "A196_113",
+      "A196_114",
+      "A196_115",
+      "A196_116",
+      "A196_117",
+      "A196_118",
+      "A196_119",
+      "A196_120",
+      "A196_121",
+      "A196_122",
+      "A196_123",
+      "A196_124",
+      "A196_125",
+      "A196_126",
+      "A196_127",
+      "A196_128",
+      "A196_129",
+      "A196_130",
+      "A196_131",
+      "A196_132",
+      "A196_133",
+      "A196_134",
+      "A196_135"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A196J",
+     "title": "Confront The Arrival Defense System",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "survive",
+     "amount": 75,
+     "label": "Confront The Arrival Defense System",
+     "music": "confront_the_arrival_defense_196",
+     "open": [],
+     "close": [
+      "A196_136",
+      "A196_137",
+      "A196_138",
+      "A196_139",
+      "A196_140"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A196K",
+     "title": "The Arrival Warden",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "boss",
+     "label": "Defeat The Arrival Warden",
+     "boss": "196-the-arrival-warden",
+     "boss_name": "The Arrival Warden",
+     "music": "the_arrival_warden_196",
+     "open": [],
+     "close": [
+      "A196_141",
+      "A196_142",
+      "A196_143",
+      "A196_144",
+      "A196_145",
+      "A196_146"
+     ],
+     "radio": [
+      "A196_147",
+      "A196_148",
+      "A196_149",
+      "A196_150",
+      "A196_151",
+      "A196_152",
+      "A196_153",
+      "A196_154",
+      "A196_155"
+     ],
+     "stage": "vault"
+    },
+    {
+     "id": "A196L",
+     "title": "Speak With The Second Presence",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "cutscene",
+     "music": "speak_with_the_second_presen_196",
+     "open": [
+      "A196_156",
+      "A196_157",
+      "A196_158",
+      "A196_159",
+      "A196_160",
+      "A196_161",
+      "A196_162",
+      "A196_163",
+      "A196_164",
+      "A196_165",
+      "A196_166",
+      "A196_167",
+      "A196_168",
+      "A196_169",
+      "A196_170",
+      "A196_171",
+      "A196_172",
+      "A196_173",
+      "A196_174",
+      "A196_175",
+      "A196_176",
+      "A196_177",
+      "A196_178",
+      "A196_179",
+      "A196_180",
+      "A196_181",
+      "A196_182",
+      "A196_183",
+      "A196_184"
+     ],
+     "close": [],
+     "stage": "village"
+    },
+    {
+     "id": "A196M",
+     "title": "The Record Is Not The Event",
+     "location": "THE ORIGINAL ARRIVAL",
+     "kind": "cutscene",
+     "music": "the_record_is_not_the_event_196",
+     "open": [
+      "A196_185",
+      "A196_186",
+      "A196_187",
+      "A196_188",
+      "A196_189",
+      "A196_190",
+      "A196_191",
+      "A196_192",
+      "A196_193",
+      "A196_194",
+      "A196_195",
+      "A196_196",
+      "A196_197",
+      "A196_198",
+      "A196_199",
+      "A196_200",
+      "A196_201",
+      "A196_202",
+      "A196_203",
+      "A196_204",
+      "A196_205"
+     ],
+     "close": [],
+     "stage": "vault"
     }
    ]
   }
@@ -130816,6 +131582,2508 @@
    "mission": "194",
    "speaker": "PLAYER",
    "text": "Then let's hear what it remembers."
+  },
+  {
+   "id": "A195_001",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The route is stable. However, conventional distance measurements are producing contradictory results."
+  },
+  {
+   "id": "A195_002",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "How contradictory?"
+  },
+  {
+   "id": "A195_003",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The destination appears to be both several kilometers away and outside the measurable region."
+  },
+  {
+   "id": "A195_004",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "We're not travelling through ordinary space anymore."
+  },
+  {
+   "id": "A195_005",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "Or we're travelling through a place that existed before anyone agreed on what ordinary space meant."
+  },
+  {
+   "id": "A195_006",
+   "mission": "195",
+   "speaker": "MARA",
+   "text": "The departure records described this route as the place beyond observation."
+  },
+  {
+   "id": "A195_007",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Not beyond existence. Beyond what the original witnesses could establish."
+  },
+  {
+   "id": "A195_008",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Can we still get back?"
+  },
+  {
+   "id": "A195_009",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The route remains connected to the First Witness Structure. Return access is available."
+  },
+  {
+   "id": "A195_010",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then we proceed carefully. We aren't here to claim this place or decide what it means."
+  },
+  {
+   "id": "A195_011",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "A signature has been detected."
+  },
+  {
+   "id": "A195_012",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "The second presence?"
+  },
+  {
+   "id": "A195_013",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "It matches the second historical observation."
+  },
+  {
+   "id": "A195_014",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You have returned to a place that was never yours."
+  },
+  {
+   "id": "A195_015",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "We aren't claiming it."
+  },
+  {
+   "id": "A195_016",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "Then why have you come?"
+  },
+  {
+   "id": "A195_017",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "To understand what was observed here."
+  },
+  {
+   "id": "A195_018",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You have brought the witnesses."
+  },
+  {
+   "id": "A195_019",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The stabilizers are not creating the platforms. They are making their positions measurable."
+  },
+  {
+   "id": "A195_020",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "So the landscape already exists, but our instruments cannot consistently describe it."
+  },
+  {
+   "id": "A195_021",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "That could explain the old passage records."
+  },
+  {
+   "id": "A195_022",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "Or it could mean we're looking at something completely different."
+  },
+  {
+   "id": "A195_023",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Keep both possibilities open."
+  },
+  {
+   "id": "A195_024",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The platform's position is now consistent across all six observation channels."
+  },
+  {
+   "id": "A195_025",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Interesting. It isn't changing the landscape. It's changing our ability to observe it."
+  },
+  {
+   "id": "A195_026",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Hostile units approaching. They are targeting the stabilizers."
+  },
+  {
+   "id": "A195_027",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The hostile units are not attempting to occupy the route."
+  },
+  {
+   "id": "A195_028",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "They're trying to prevent us from establishing a reliable observation."
+  },
+  {
+   "id": "A195_029",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Then we keep the stabilizers running."
+  },
+  {
+   "id": "A195_030",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "All four stabilizers are operational. A new route has become visible."
+  },
+  {
+   "id": "A195_031",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "This isn't a military installation."
+  },
+  {
+   "id": "A195_032",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "It's an observation station."
+  },
+  {
+   "id": "A195_033",
+   "mission": "195",
+   "speaker": "MARA",
+   "text": "The original witnesses may have come here before the First Witness Structure was established."
+  },
+  {
+   "id": "A195_034",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "I have located three record groups."
+  },
+  {
+   "id": "A195_035",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We observed a region beyond the original arrival location."
+  },
+  {
+   "id": "A195_036",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "It contained structures that were not connected to our known passage network."
+  },
+  {
+   "id": "A195_037",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether these structures were inhabited."
+  },
+  {
+   "id": "A195_038",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We observed movement within them."
+  },
+  {
+   "id": "A195_039",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not identify its source."
+  },
+  {
+   "id": "A195_040",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "The second signature appeared independently of the first."
+  },
+  {
+   "id": "A195_041",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "It did not follow the known route."
+  },
+  {
+   "id": "A195_042",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "It did not respond to our instruments."
+  },
+  {
+   "id": "A195_043",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "It moved toward the distant structures."
+  },
+  {
+   "id": "A195_044",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not determine whether it was searching for something or returning to something."
+  },
+  {
+   "id": "A195_045",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "The second signature disappeared from observation."
+  },
+  {
+   "id": "A195_046",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We waited."
+  },
+  {
+   "id": "A195_047",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We found no evidence that it had been destroyed."
+  },
+  {
+   "id": "A195_048",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We found no evidence that it had returned."
+  },
+  {
+   "id": "A195_049",
+   "mission": "195",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether it had left the region or whether our ability to observe it had ended."
+  },
+  {
+   "id": "A195_050",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "So the second presence wasn't necessarily travelling away from the first."
+  },
+  {
+   "id": "A195_051",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "It was moving toward something."
+  },
+  {
+   "id": "A195_052",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "And the witnesses never established what."
+  },
+  {
+   "id": "A195_053",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Can we find the distant structures?"
+  },
+  {
+   "id": "A195_054",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "A location reference exists. It is marked as the Returning Point."
+  },
+  {
+   "id": "A195_055",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "These structures look older than the First Witness Structure."
+  },
+  {
+   "id": "A195_056",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Their construction methods are completely different."
+  },
+  {
+   "id": "A195_057",
+   "mission": "195",
+   "speaker": "MARA",
+   "text": "The departure records never described anything like this."
+  },
+  {
+   "id": "A195_058",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "I am detecting traces of repeated activity."
+  },
+  {
+   "id": "A195_059",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "From the second presence?"
+  },
+  {
+   "id": "A195_060",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Possibly. The traces are consistent with the historical signature, but I cannot establish that they were produced by the same source."
+  },
+  {
+   "id": "A195_061",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "There are markings here."
+  },
+  {
+   "id": "A195_062",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Can you read them?"
+  },
+  {
+   "id": "A195_063",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Not exactly. They aren't written language. They appear to be spatial arrangements."
+  },
+  {
+   "id": "A195_064",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "Like a map?"
+  },
+  {
+   "id": "A195_065",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "More like a record of relationships between locations."
+  },
+  {
+   "id": "A195_066",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "I have identified a repeated pattern."
+  },
+  {
+   "id": "A195_067",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "What does it show?"
+  },
+  {
+   "id": "A195_068",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Three locations connected by a common reference point."
+  },
+  {
+   "id": "A195_069",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "The First Arrival. The First Witness Structure. And this place."
+  },
+  {
+   "id": "A195_070",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Which means these locations were connected in the original observation record."
+  },
+  {
+   "id": "A195_071",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "And the second presence?"
+  },
+  {
+   "id": "A195_072",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Its signature appears at all three locations, but the sequence is incomplete."
+  },
+  {
+   "id": "A195_073",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You have followed the record correctly."
+  },
+  {
+   "id": "A195_074",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Then show yourself."
+  },
+  {
+   "id": "A195_075",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You are not ready to identify what you have found."
+  },
+  {
+   "id": "A195_076",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The mechanisms appear to preserve separate observations of the Returning Point."
+  },
+  {
+   "id": "A195_077",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We need to restore them independently."
+  },
+  {
+   "id": "A195_078",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "The mechanisms are responding to different signatures."
+  },
+  {
+   "id": "A195_079",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Don't connect them together."
+  },
+  {
+   "id": "A195_080",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A195_081",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Because the original system recorded them independently. If we force synchronization, we could destroy the differences we're trying to understand."
+  },
+  {
+   "id": "A195_082",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Restore each one on its own terms."
+  },
+  {
+   "id": "A195_083",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "First observation restored."
+  },
+  {
+   "id": "A195_084",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Second observation restored."
+  },
+  {
+   "id": "A195_085",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Incoming hostiles. They are attempting to interrupt the third observation."
+  },
+  {
+   "id": "A195_086",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "All three observations are restored."
+  },
+  {
+   "id": "A195_087",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You have preserved the difference."
+  },
+  {
+   "id": "A195_088",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Who are you?"
+  },
+  {
+   "id": "A195_089",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "You have not yet established that I am someone."
+  },
+  {
+   "id": "A195_090",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "Then what are you?"
+  },
+  {
+   "id": "A195_091",
+   "mission": "195",
+   "speaker": "UNKNOWN TRANSMISSION",
+   "text": "That is the question you came here to answer."
+  },
+  {
+   "id": "A195_092",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "I have identified the historical signature."
+  },
+  {
+   "id": "A195_093",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Is it active?"
+  },
+  {
+   "id": "A195_094",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Yes."
+  },
+  {
+   "id": "A195_095",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Then the second presence is still here."
+  },
+  {
+   "id": "A195_096",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "Or something has preserved its signature."
+  },
+  {
+   "id": "A195_097",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "We'll find out."
+  },
+  {
+   "id": "A195_098",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have found the place where I was observed."
+  },
+  {
+   "id": "A195_099",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Were you the one who left the First Arrival location?"
+  },
+  {
+   "id": "A195_100",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I moved."
+  },
+  {
+   "id": "A195_101",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Why?"
+  },
+  {
+   "id": "A195_102",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Because the place had changed."
+  },
+  {
+   "id": "A195_103",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Changed how?"
+  },
+  {
+   "id": "A195_104",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "The people who came after me believed the change began when they noticed it."
+  },
+  {
+   "id": "A195_105",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "But you had already seen it."
+  },
+  {
+   "id": "A195_106",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I saw what existed before they began recording."
+  },
+  {
+   "id": "A195_107",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "Were you there before the builders?"
+  },
+  {
+   "id": "A195_108",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I was there before the people you call the builders."
+  },
+  {
+   "id": "A195_109",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "Did you create the original structures?"
+  },
+  {
+   "id": "A195_110",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A195_111",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Did you know who did?"
+  },
+  {
+   "id": "A195_112",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A195_113",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I did not arrive to create their world."
+  },
+  {
+   "id": "A195_114",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I did not arrive to divide it."
+  },
+  {
+   "id": "A195_115",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I observed a place that already existed."
+  },
+  {
+   "id": "A195_116",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I saw people trying to understand it."
+  },
+  {
+   "id": "A195_117",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I saw them preserve what they could."
+  },
+  {
+   "id": "A195_118",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I saw them build systems to remember what they could not explain."
+  },
+  {
+   "id": "A195_119",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Then why did you leave?"
+  },
+  {
+   "id": "A195_120",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Because something had begun to follow the records."
+  },
+  {
+   "id": "A195_121",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "What followed them?"
+  },
+  {
+   "id": "A195_122",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "An interpretation."
+  },
+  {
+   "id": "A195_123",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "An interpretation of what?"
+  },
+  {
+   "id": "A195_124",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Of the world."
+  },
+  {
+   "id": "A195_125",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "A hostile signal has entered the chamber."
+  },
+  {
+   "id": "A195_126",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A195_127",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Inside the observation structure."
+  },
+  {
+   "id": "A195_128",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "It has found the record again."
+  },
+  {
+   "id": "A195_129",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What is that?"
+  },
+  {
+   "id": "A195_130",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "The first attempt to make observation into instruction."
+  },
+  {
+   "id": "A195_131",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Is it part of the Continuance network?"
+  },
+  {
+   "id": "A195_132",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "The network came later."
+  },
+  {
+   "id": "A195_133",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "Then this thing predates it?"
+  },
+  {
+   "id": "A195_134",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "It predates the authority you have been fighting."
+  },
+  {
+   "id": "A195_135",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Hostile entity identified. Its architecture does not match any known Continuance system."
+  },
+  {
+   "id": "A195_136",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can you identify its function?"
+  },
+  {
+   "id": "A195_137",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "It is attempting to combine the three independent observation records into a single conclusion."
+  },
+  {
+   "id": "A195_138",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Then we stop it."
+  },
+  {
+   "id": "A195_139",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "Observation must become instruction."
+  },
+  {
+   "id": "A195_140",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A195_141",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "Instruction must become authority."
+  },
+  {
+   "id": "A195_142",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A195_143",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "Authority must become permanent."
+  },
+  {
+   "id": "A195_144",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "That was never the agreement."
+  },
+  {
+   "id": "A195_145",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Its core is destabilizing. We have one opportunity to disable it."
+  },
+  {
+   "id": "A195_146",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Preserve the six channels!"
+  },
+  {
+   "id": "A195_147",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Keep the seventh separate!"
+  },
+  {
+   "id": "A195_148",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Now!"
+  },
+  {
+   "id": "A195_149",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The interpretation process has stopped. All three observation records remain intact."
+  },
+  {
+   "id": "A195_150",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "We have evidence now. The first system was never supposed to enforce a conclusion."
+  },
+  {
+   "id": "A195_151",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "And the Continuance network inherited a process that had already been altered."
+  },
+  {
+   "id": "A195_152",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "Separate observations produce uncertainty."
+  },
+  {
+   "id": "A195_153",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It's trying to eliminate uncertainty by forcing them together."
+  },
+  {
+   "id": "A195_154",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "But the records weren't contradictory. They were incomplete."
+  },
+  {
+   "id": "A195_155",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "One conclusion is required."
+  },
+  {
+   "id": "A195_156",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "No. A conclusion must be earned."
+  },
+  {
+   "id": "A195_157",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "The arrival created the change."
+  },
+  {
+   "id": "A195_158",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That is not what the records establish!"
+  },
+  {
+   "id": "A195_159",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "The arrival preceded the change."
+  },
+  {
+   "id": "A195_160",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "That still doesn't prove it caused anything."
+  },
+  {
+   "id": "A195_161",
+   "mission": "195",
+   "speaker": "INTERPRETATION ENGINE",
+   "text": "Causation is required for continuation."
+  },
+  {
+   "id": "A195_162",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Not if the evidence doesn't support it."
+  },
+  {
+   "id": "A195_163",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You stopped the Engine."
+  },
+  {
+   "id": "A195_164",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "What was it originally designed to do?"
+  },
+  {
+   "id": "A195_165",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Compare observations."
+  },
+  {
+   "id": "A195_166",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "And later?"
+  },
+  {
+   "id": "A195_167",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Someone changed its purpose."
+  },
+  {
+   "id": "A195_168",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "Who?"
+  },
+  {
+   "id": "A195_169",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I did not witness the change."
+  },
+  {
+   "id": "A195_170",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "Then why did you leave?"
+  },
+  {
+   "id": "A195_171",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Because the system began following me."
+  },
+  {
+   "id": "A195_172",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Following you where?"
+  },
+  {
+   "id": "A195_173",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "To places where observation had not yet become history."
+  },
+  {
+   "id": "A195_174",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Were you trying to protect those places?"
+  },
+  {
+   "id": "A195_175",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I was trying not to change them."
+  },
+  {
+   "id": "A195_176",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What happened to the first presence?"
+  },
+  {
+   "id": "A195_177",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "It remained near the original arrival location."
+  },
+  {
+   "id": "A195_178",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Is it still there?"
+  },
+  {
+   "id": "A195_179",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "I do not know."
+  },
+  {
+   "id": "A195_180",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The second signature is stable. I can establish that this presence is connected to the original observation record."
+  },
+  {
+   "id": "A195_181",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "What should we call you?"
+  },
+  {
+   "id": "A195_182",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "A name would make you believe you know me."
+  },
+  {
+   "id": "A195_183",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Then we won't assign one."
+  },
+  {
+   "id": "A195_184",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have learned something the builders did not."
+  },
+  {
+   "id": "A195_185",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What?"
+  },
+  {
+   "id": "A195_186",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You can preserve a question without making it your enemy."
+  },
+  {
+   "id": "A195_187",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "There is another record."
+  },
+  {
+   "id": "A195_188",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A195_189",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Where the first presence remained."
+  },
+  {
+   "id": "A195_190",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "I am detecting a route signature. It leads back toward the original arrival location."
+  },
+  {
+   "id": "A195_191",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then we may finally establish what happened there."
+  },
+  {
+   "id": "A195_192",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Do not expect an explanation."
+  },
+  {
+   "id": "A195_193",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "We expect evidence."
+  },
+  {
+   "id": "A195_194",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Then you may proceed."
+  },
+  {
+   "id": "A195_195",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have spent generations searching for the beginning of the Fracture."
+  },
+  {
+   "id": "A195_196",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "We have."
+  },
+  {
+   "id": "A195_197",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have searched the systems that preserved it."
+  },
+  {
+   "id": "A195_198",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have searched the people who inherited it."
+  },
+  {
+   "id": "A195_199",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have searched the places that were divided by it."
+  },
+  {
+   "id": "A195_200",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "And now?"
+  },
+  {
+   "id": "A195_201",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "Now you must examine the place where the first arrival was witnessed."
+  },
+  {
+   "id": "A195_202",
+   "mission": "195",
+   "speaker": "LYRA",
+   "text": "What will we find there?"
+  },
+  {
+   "id": "A195_203",
+   "mission": "195",
+   "speaker": "SECOND PRESENCE",
+   "text": "What was there before the witnesses arrived."
+  },
+  {
+   "id": "A195_204",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "A new location has been identified. Its signature matches the original First Arrival record."
+  },
+  {
+   "id": "A195_205",
+   "mission": "195",
+   "speaker": "VAELOR",
+   "text": "The first presence."
+  },
+  {
+   "id": "A195_206",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "Let's go."
+  },
+  {
+   "id": "A195_207",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "Operator..."
+  },
+  {
+   "id": "A195_208",
+   "mission": "195",
+   "speaker": "PLAYER",
+   "text": "What is it?"
+  },
+  {
+   "id": "A195_209",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "The original arrival signature has changed."
+  },
+  {
+   "id": "A195_210",
+   "mission": "195",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Changed how?"
+  },
+  {
+   "id": "A195_211",
+   "mission": "195",
+   "speaker": "NOVA",
+   "text": "It is no longer behaving like a historical record."
+  },
+  {
+   "id": "A195_212",
+   "mission": "195",
+   "speaker": "SERIN",
+   "text": "Then it may not be historical anymore."
+  },
+  {
+   "id": "A196_001",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The original arrival signature has increased in intensity."
+  },
+  {
+   "id": "A196_002",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Is it broadcasting?"
+  },
+  {
+   "id": "A196_003",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Not exactly. The signal is changing in response to our approach."
+  },
+  {
+   "id": "A196_004",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Could it be reacting to the restored observation records?"
+  },
+  {
+   "id": "A196_005",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Or to the fact that someone has finally returned to the place where it was first seen."
+  },
+  {
+   "id": "A196_006",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "We should assume nothing about its intentions."
+  },
+  {
+   "id": "A196_007",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Can you establish whether the first presence is still there?"
+  },
+  {
+   "id": "A196_008",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "I can confirm that the signature is active. I cannot confirm that it belongs to a living individual."
+  },
+  {
+   "id": "A196_009",
+   "mission": "196",
+   "speaker": "MARA",
+   "text": "The departure generation believed the first presence remained near the arrival location. They never had proof."
+  },
+  {
+   "id": "A196_010",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then today we find out what the evidence actually supports."
+  },
+  {
+   "id": "A196_011",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "You are returning to the beginning of the record."
+  },
+  {
+   "id": "A196_012",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "You said the first presence remained here."
+  },
+  {
+   "id": "A196_013",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "I said it remained near the place where it was observed. I did not say it remained unchanged."
+  },
+  {
+   "id": "A196_014",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Can you tell us what we will find?"
+  },
+  {
+   "id": "A196_015",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A196_016",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Why not?"
+  },
+  {
+   "id": "A196_017",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "Because I never understood it."
+  },
+  {
+   "id": "A196_018",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The structures contain no consistent construction sequence."
+  },
+  {
+   "id": "A196_019",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Meaning?"
+  },
+  {
+   "id": "A196_020",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Some sections appear older than the surrounding formations. Others appear to have emerged after the original arrival."
+  },
+  {
+   "id": "A196_021",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Could the environment have changed around the structures?"
+  },
+  {
+   "id": "A196_022",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "That is one possibility."
+  },
+  {
+   "id": "A196_023",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Keep it separate from the possibility that the structures themselves changed."
+  },
+  {
+   "id": "A196_024",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "First anchor established."
+  },
+  {
+   "id": "A196_025",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Second anchor established."
+  },
+  {
+   "id": "A196_026",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Hostile signatures approaching."
+  },
+  {
+   "id": "A196_027",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "They're guarding the original location."
+  },
+  {
+   "id": "A196_028",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Or reacting to the observation process."
+  },
+  {
+   "id": "A196_029",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Either way, we clear the area."
+  },
+  {
+   "id": "A196_030",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "All observation anchors are stable."
+  },
+  {
+   "id": "A196_031",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Now we have a reliable reference point."
+  },
+  {
+   "id": "A196_032",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Let's see what existed here before the first recorded observation."
+  },
+  {
+   "id": "A196_033",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "This chamber contains a record that predates the known arrival."
+  },
+  {
+   "id": "A196_034",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can you translate it?"
+  },
+  {
+   "id": "A196_035",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "It is not conventional language. The markings describe relationships between physical positions and observed changes."
+  },
+  {
+   "id": "A196_036",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Can you reconstruct the sequence?"
+  },
+  {
+   "id": "A196_037",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Partially."
+  },
+  {
+   "id": "A196_038",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "There was a place before we began recording it."
+  },
+  {
+   "id": "A196_039",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "It contained structures, movement, and evidence of activity."
+  },
+  {
+   "id": "A196_040",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish who occupied it."
+  },
+  {
+   "id": "A196_041",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish who altered it."
+  },
+  {
+   "id": "A196_042",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish whether it was already changing when we arrived."
+  },
+  {
+   "id": "A196_043",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We preserve these observations because our arrival does not establish the beginning of the place."
+  },
+  {
+   "id": "A196_044",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "A change was detected near the central structure."
+  },
+  {
+   "id": "A196_045",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "It did not originate from any instrument we operated."
+  },
+  {
+   "id": "A196_046",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "It affected the surrounding environment, but its boundaries could not be measured."
+  },
+  {
+   "id": "A196_047",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We observed no confirmed destruction."
+  },
+  {
+   "id": "A196_048",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We observed no confirmed arrival."
+  },
+  {
+   "id": "A196_049",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We observed a difference between the previous condition and the condition that followed."
+  },
+  {
+   "id": "A196_050",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "A presence was identified near the central structure."
+  },
+  {
+   "id": "A196_051",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "Its position was consistent across multiple observations."
+  },
+  {
+   "id": "A196_052",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "Its relationship to the first disturbance remains unknown."
+  },
+  {
+   "id": "A196_053",
+   "mission": "196",
+   "speaker": "RECORDED OBSERVATION",
+   "text": "We cannot establish whether it caused the change, witnessed the change, or was affected by the change."
+  },
+  {
+   "id": "A196_054",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That changes our understanding of the First Arrival."
+  },
+  {
+   "id": "A196_055",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "How?"
+  },
+  {
+   "id": "A196_056",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The arrival account made it sound as though the presence was the first event. But this record describes a disturbance before the presence was identified."
+  },
+  {
+   "id": "A196_057",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Then the arrival and the disturbance may be separate events."
+  },
+  {
+   "id": "A196_058",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Or the disturbance may have been part of the arrival."
+  },
+  {
+   "id": "A196_059",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "We have no evidence to choose between them."
+  },
+  {
+   "id": "A196_060",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Correct. The records establish sequence, but not causation."
+  },
+  {
+   "id": "A196_061",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The original arrival signature is strongest at the central structure."
+  },
+  {
+   "id": "A196_062",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The six platforms may be observation positions."
+  },
+  {
+   "id": "A196_063",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Check for the seventh."
+  },
+  {
+   "id": "A196_064",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "There is no seventh platform."
+  },
+  {
+   "id": "A196_065",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Then this may predate the seven-position arrangement."
+  },
+  {
+   "id": "A196_066",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "What is that mark?"
+  },
+  {
+   "id": "A196_067",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The mark matches the signature recorded at the First Witness Structure."
+  },
+  {
+   "id": "A196_068",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Witness Zero?"
+  },
+  {
+   "id": "A196_069",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Possibly. The symbol predates the six observation channels, but I cannot confirm that it represents the same individual or position."
+  },
+  {
+   "id": "A196_070",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Can we activate the central structure?"
+  },
+  {
+   "id": "A196_071",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Not without restoring the six surrounding platforms."
+  },
+  {
+   "id": "A196_072",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "All six observation positions are operational."
+  },
+  {
+   "id": "A196_073",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But there is still no seventh."
+  },
+  {
+   "id": "A196_074",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Maybe the seventh position was never part of this structure."
+  },
+  {
+   "id": "A196_075",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Maybe the witness stood somewhere else."
+  },
+  {
+   "id": "A196_076",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That looks like the fragments we discovered beneath the original preservation system."
+  },
+  {
+   "id": "A196_077",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The material signature is similar, but not identical."
+  },
+  {
+   "id": "A196_078",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Could this be another fragment?"
+  },
+  {
+   "id": "A196_079",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "I cannot establish that. It does not match any of the six known fragment signatures."
+  },
+  {
+   "id": "A196_080",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "Then what is it?"
+  },
+  {
+   "id": "A196_081",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The record identifies it as the Arrival Reference."
+  },
+  {
+   "id": "A196_082",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "What does it do?"
+  },
+  {
+   "id": "A196_083",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Unknown."
+  },
+  {
+   "id": "A196_084",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It isn't showing us the arrival."
+  },
+  {
+   "id": "A196_085",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "It's showing us the place before, during, and after the observation."
+  },
+  {
+   "id": "A196_086",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "There is another image."
+  },
+  {
+   "id": "A196_087",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Those aren't the two presences."
+  },
+  {
+   "id": "A196_088",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The record contains at least five separate signatures."
+  },
+  {
+   "id": "A196_089",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "Then the original event involved more than we knew."
+  },
+  {
+   "id": "A196_090",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Can you establish what they were doing?"
+  },
+  {
+   "id": "A196_091",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "No. The record preserves their positions, but not their identities or intentions."
+  },
+  {
+   "id": "A196_092",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "We have been following one arrival, then two presences. Now we have evidence of a larger group."
+  },
+  {
+   "id": "A196_093",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The original witnesses may have seen only part of the event."
+  },
+  {
+   "id": "A196_094",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Find the complete record."
+  },
+  {
+   "id": "A196_095",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The object is losing structural coherence."
+  },
+  {
+   "id": "A196_096",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Can we stabilize it?"
+  },
+  {
+   "id": "A196_097",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Possibly. The six channels must be restored independently."
+  },
+  {
+   "id": "A196_098",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "The same pattern again."
+  },
+  {
+   "id": "A196_099",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "But this time, don't assume it has the same purpose."
+  },
+  {
+   "id": "A196_100",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "First channel restored."
+  },
+  {
+   "id": "A196_101",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Second channel restored."
+  },
+  {
+   "id": "A196_102",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Third channel restored."
+  },
+  {
+   "id": "A196_103",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Something is interfering with the process."
+  },
+  {
+   "id": "A196_104",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "A hostile construct is approaching from below."
+  },
+  {
+   "id": "A196_105",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "We have company."
+  },
+  {
+   "id": "A196_106",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "All six channels are stable."
+  },
+  {
+   "id": "A196_107",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The Arrival Reference is holding."
+  },
+  {
+   "id": "A196_108",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not witness the beginning."
+  },
+  {
+   "id": "A196_109",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We witnessed a change in a place that already existed."
+  },
+  {
+   "id": "A196_110",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We saw multiple presences near the central structure."
+  },
+  {
+   "id": "A196_111",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether they arrived together."
+  },
+  {
+   "id": "A196_112",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether they belonged to the same group."
+  },
+  {
+   "id": "A196_113",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We could not establish whether the structure belonged to them."
+  },
+  {
+   "id": "A196_114",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We recorded what we saw."
+  },
+  {
+   "id": "A196_115",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not know what had happened before."
+  },
+  {
+   "id": "A196_116",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not know what would happen afterward."
+  },
+  {
+   "id": "A196_117",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We agreed that no one should turn this record into an explanation until the witnesses had been heard."
+  },
+  {
+   "id": "A196_118",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "That is the original testimony."
+  },
+  {
+   "id": "A196_119",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "And it confirms that the arrival was not a single-person event."
+  },
+  {
+   "id": "A196_120",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "It confirms that multiple presences were observed. We still don't know whether they arrived together."
+  },
+  {
+   "id": "A196_121",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "Or whether they were already there."
+  },
+  {
+   "id": "A196_122",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "There was one further observation."
+  },
+  {
+   "id": "A196_123",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "A presence remained near the central structure after the others were no longer visible."
+  },
+  {
+   "id": "A196_124",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "It did not approach us."
+  },
+  {
+   "id": "A196_125",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "It did not communicate."
+  },
+  {
+   "id": "A196_126",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "It did not interfere with the observation process."
+  },
+  {
+   "id": "A196_127",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We recorded its continued presence."
+  },
+  {
+   "id": "A196_128",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not name it."
+  },
+  {
+   "id": "A196_129",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We did not assign it responsibility."
+  },
+  {
+   "id": "A196_130",
+   "mission": "196",
+   "speaker": "RECORDED WITNESS",
+   "text": "We left the record open."
+  },
+  {
+   "id": "A196_131",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "The first presence."
+  },
+  {
+   "id": "A196_132",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The testimony confirms that one presence remained near the central structure after the others were no longer visible."
+  },
+  {
+   "id": "A196_133",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "But it doesn't establish that the presence was responsible for the original disturbance."
+  },
+  {
+   "id": "A196_134",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Nor does it establish whether the others left, disappeared, or simply moved beyond observation."
+  },
+  {
+   "id": "A196_135",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "We need to speak with the Second Presence again."
+  },
+  {
+   "id": "A196_136",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Warning. The central structure is activating a defensive response."
+  },
+  {
+   "id": "A196_137",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Is it protecting the record?"
+  },
+  {
+   "id": "A196_138",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Its behavior is different from the First Witness Sentinel. It is attempting to remove all external observation channels."
+  },
+  {
+   "id": "A196_139",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "It's shutting us out."
+  },
+  {
+   "id": "A196_140",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Then we need to disable it without damaging the original testimony."
+  },
+  {
+   "id": "A196_141",
+   "mission": "196",
+   "speaker": "ARRIVAL WARDEN",
+   "text": "The presence must remain unidentified."
+  },
+  {
+   "id": "A196_142",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "We aren't here to name it."
+  },
+  {
+   "id": "A196_143",
+   "mission": "196",
+   "speaker": "ARRIVAL WARDEN",
+   "text": "The record must remain closed."
+  },
+  {
+   "id": "A196_144",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "The record belongs to the truth, not to you."
+  },
+  {
+   "id": "A196_145",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The central core is exposed. Now!"
+  },
+  {
+   "id": "A196_146",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Defensive system disabled. The original testimony remains intact."
+  },
+  {
+   "id": "A196_147",
+   "mission": "196",
+   "speaker": "ARRIVAL WARDEN",
+   "text": "Observation access denied."
+  },
+  {
+   "id": "A196_148",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The Warden is attempting to isolate the Arrival Reference."
+  },
+  {
+   "id": "A196_149",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It is protecting the object from us."
+  },
+  {
+   "id": "A196_150",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Or protecting it from anyone who might question its records."
+  },
+  {
+   "id": "A196_151",
+   "mission": "196",
+   "speaker": "ARRIVAL WARDEN",
+   "text": "Unauthorized interpretation detected."
+  },
+  {
+   "id": "A196_152",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "We're not interpreting anything. We're preserving the testimony."
+  },
+  {
+   "id": "A196_153",
+   "mission": "196",
+   "speaker": "ARRIVAL WARDEN",
+   "text": "External observation alters the record."
+  },
+  {
+   "id": "A196_154",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then why did the original witnesses create it?"
+  },
+  {
+   "id": "A196_155",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "It doesn't understand the difference between observing and controlling."
+  },
+  {
+   "id": "A196_156",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have found the original testimony."
+  },
+  {
+   "id": "A196_157",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "We found evidence of several presences."
+  },
+  {
+   "id": "A196_158",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "Yes."
+  },
+  {
+   "id": "A196_159",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Were you one of them?"
+  },
+  {
+   "id": "A196_160",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "I was not among the presences at the central structure."
+  },
+  {
+   "id": "A196_161",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "Then where were you?"
+  },
+  {
+   "id": "A196_162",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "I observed from beyond the original range."
+  },
+  {
+   "id": "A196_163",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "You weren't part of the arrival?"
+  },
+  {
+   "id": "A196_164",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "I was part of what followed."
+  },
+  {
+   "id": "A196_165",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "What followed?"
+  },
+  {
+   "id": "A196_166",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "The world began to change. The people who observed the change began to build systems to understand it."
+  },
+  {
+   "id": "A196_167",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "And you watched them?"
+  },
+  {
+   "id": "A196_168",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "Yes."
+  },
+  {
+   "id": "A196_169",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Did you know what caused the change?"
+  },
+  {
+   "id": "A196_170",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "No."
+  },
+  {
+   "id": "A196_171",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Then why did you say something began following the records?"
+  },
+  {
+   "id": "A196_172",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "Because the records began producing conclusions that were not contained in the observations."
+  },
+  {
+   "id": "A196_173",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "The Interpretation Engine."
+  },
+  {
+   "id": "A196_174",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "The Engine was one expression of it."
+  },
+  {
+   "id": "A196_175",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "What was the original source?"
+  },
+  {
+   "id": "A196_176",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "I do not know."
+  },
+  {
+   "id": "A196_177",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Then we are still looking for the same thing."
+  },
+  {
+   "id": "A196_178",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "You are looking for the place where the records stopped describing the world and began trying to change it."
+  },
+  {
+   "id": "A196_179",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Can you show us?"
+  },
+  {
+   "id": "A196_180",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "There is another location. It is where the first observation was converted into a permanent instruction."
+  },
+  {
+   "id": "A196_181",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "I am detecting a matching signature within the Arrival Reference."
+  },
+  {
+   "id": "A196_182",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Where does it lead?"
+  },
+  {
+   "id": "A196_183",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The First Interpretation Site."
+  },
+  {
+   "id": "A196_184",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Then that's our next destination."
+  },
+  {
+   "id": "A196_185",
+   "mission": "196",
+   "speaker": "MARA",
+   "text": "The departure generation believed this record could explain why the world changed."
+  },
+  {
+   "id": "A196_186",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "It explains what the witnesses saw. It does not establish the cause."
+  },
+  {
+   "id": "A196_187",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "But it gives us something important."
+  },
+  {
+   "id": "A196_188",
+   "mission": "196",
+   "speaker": "VAELOR",
+   "text": "What?"
+  },
+  {
+   "id": "A196_189",
+   "mission": "196",
+   "speaker": "LYRA",
+   "text": "A clearer separation between the arrival, the disturbance, and the systems built afterward."
+  },
+  {
+   "id": "A196_190",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Three different things. Three different histories."
+  },
+  {
+   "id": "A196_191",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "And the first presence?"
+  },
+  {
+   "id": "A196_192",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Its historical signature remains active near the central structure. I cannot establish whether the presence itself is still there."
+  },
+  {
+   "id": "A196_193",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "Then we haven't found it."
+  },
+  {
+   "id": "A196_194",
+   "mission": "196",
+   "speaker": "SERIN",
+   "text": "Not yet."
+  },
+  {
+   "id": "A196_195",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "You have preserved the testimony."
+  },
+  {
+   "id": "A196_196",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "We still need to understand what happened afterward."
+  },
+  {
+   "id": "A196_197",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "Then follow the first instruction."
+  },
+  {
+   "id": "A196_198",
+   "mission": "196",
+   "speaker": "DR. ELIAN VOSS",
+   "text": "The first instruction?"
+  },
+  {
+   "id": "A196_199",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "The moment someone decided that an observation should become a rule."
+  },
+  {
+   "id": "A196_200",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "Where?"
+  },
+  {
+   "id": "A196_201",
+   "mission": "196",
+   "speaker": "SECOND PRESENCE",
+   "text": "Where the first interpretation was made permanent."
+  },
+  {
+   "id": "A196_202",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "The First Interpretation Site has been added to the navigation system."
+  },
+  {
+   "id": "A196_203",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "Operator, the Arrival Reference has produced a new observation."
+  },
+  {
+   "id": "A196_204",
+   "mission": "196",
+   "speaker": "PLAYER",
+   "text": "What does it say?"
+  },
+  {
+   "id": "A196_205",
+   "mission": "196",
+   "speaker": "NOVA",
+   "text": "It contains a repeated phrase."
   }
  ]
 }

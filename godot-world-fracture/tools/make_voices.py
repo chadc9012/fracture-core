@@ -159,6 +159,10 @@ CAST = {
     "UNKNOWN WITNESS": (LT, 328, "radio"),
     "WITNESS ZERO": (LT, 71, "tv"),
     "FIRST WITNESS SENTINEL": ("en-gb-alan-low", None, "fracture"),
+    # Missions 195-196 (conv-16)
+    "SECOND PRESENCE": ("en-gb-alan-low", None, "crown"),
+    "INTERPRETATION ENGINE": ("en-gb-alan-low", None, "fracture"),
+    "ARRIVAL WARDEN": ("en-gb-alan-low", None, "fracture"),
     # Missions 173-175 (Jan 1, conv-13/conv-14)
     "ANCIENT REPRESENTATIVE": (LT, 133, "tv"),
     "ASSEMBLY DEFENDER": ("en-gb-alan-low", None, "fracture"),

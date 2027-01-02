@@ -48,7 +48,7 @@ for mid in sorted(SRC):
     chs = []; ti = 0
     for g in groups:
         i0, s0 = g[0]; h = s0["title"]; hl = h.lower()
-        if hl.startswith(SKIP) or re.match(r"mission \d+", hl) or hl.strip() == "world fracture":
+        if hl.startswith(SKIP) or re.match(r"mission \d+", hl) or hl.strip() == "world fracture" or re.match(r"chapter \d+", hl):
             continue
         t = title_of(h)
         if t.lower() == "opening cinematic":

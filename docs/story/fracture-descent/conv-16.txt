@@ -1624,3 +1624,1695 @@ The Operator returns to the location where the first presence was observed.
 The second presence has provided testimony, but not an explanation. The original arrival signature is now active, raising a new question:
 
 Was the first presence simply witnessed long ago, or has it remained connected to the world throughout everything that followed?</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+Continuing with **Mission 196 — The Original Arrival**, Chapter 13: *The Terms of Continuance*.
+
+<WritingBlock id="41682" variant="document"># WORLD FRACTURE
+## Chapter 13 — The Terms of Continuance
+### Mission 196: The Original Arrival
+
+**Mission Type:** Main Story  
+**Location:** Original Arrival Site, beyond the Beyond Observation Expanse  
+**Primary Characters:** Operator, Serin, Lyra, Elian Voss, NOVA, Vaelor, Mara, First Response, the Second Presence
+
+---
+
+## OPENING CINEMATIC — THE SIGNAL THAT REMAINED
+
+*The Operator and the team return to the First Witness Structure. Its seven observation positions remain active. Beyond them, the route toward the Original Arrival Site has become visible.*
+
+*The landscape ahead is no longer motionless. Small distortions travel across the horizon, revealing fragments of structures that appear and disappear.*
+
+**NOVA:**  
+The original arrival signature has increased in intensity.
+
+**ELIAN:**  
+Is it broadcasting?
+
+**NOVA:**  
+Not exactly. The signal is changing in response to our approach.
+
+**LYRA:**  
+Could it be reacting to the restored observation records?
+
+**SERIN:**  
+Or to the fact that someone has finally returned to the place where it was first seen.
+
+**VAELOR:**  
+We should assume nothing about its intentions.
+
+**OPERATOR:**  
+Can you establish whether the first presence is still there?
+
+**NOVA:**  
+I can confirm that the signature is active. I cannot confirm that it belongs to a living individual.
+
+**MARA:**  
+The departure generation believed the first presence remained near the arrival location. They never had proof.
+
+**ELIAN:**  
+Then today we find out what the evidence actually supports.
+
+*The team approaches the threshold.*
+
+**Second Presence:**  
+You are returning to the beginning of the record.
+
+**OPERATOR:**  
+You said the first presence remained here.
+
+**Second Presence:**  
+I said it remained near the place where it was observed. I did not say it remained unchanged.
+
+**SERIN:**  
+Can you tell us what we will find?
+
+**Second Presence:**  
+No.
+
+**OPERATOR:**  
+Why not?
+
+**Second Presence:**  
+Because I never understood it.
+
+*The threshold opens.*
+
+**MISSION OBJECTIVE UPDATED: INVESTIGATE THE ORIGINAL ARRIVAL SITE.**
+
+---
+
+## OBJECTIVE 1 — ENTER THE ORIGINAL ARRIVAL SITE
+
+**Gameplay:**
+- Traverse the unstable approach.
+- Activate three independent observation anchors.
+- Recover the original arrival coordinates.
+- Defend the anchors from hostile interference.
+
+*The team crosses a landscape of enormous stone formations. Some appear weathered, while others look as though they were recently created.*
+
+**NOVA:**  
+The structures contain no consistent construction sequence.
+
+**ELIAN:**  
+Meaning?
+
+**NOVA:**  
+Some sections appear older than the surrounding formations. Others appear to have emerged after the original arrival.
+
+**LYRA:**  
+Could the environment have changed around the structures?
+
+**NOVA:**  
+That is one possibility.
+
+**SERIN:**  
+Keep it separate from the possibility that the structures themselves changed.
+
+*The Operator activates the first observation anchor.*
+
+**NOVA:**  
+First anchor established.
+
+*The second anchor activates.*
+
+**NOVA:**  
+Second anchor established.
+
+*The third anchor begins to activate, but a hostile force emerges from the surrounding formations.*
+
+**NOVA:**  
+Hostile signatures approaching.
+
+**VAELOR:**  
+They're guarding the original location.
+
+**ELIAN:**  
+Or reacting to the observation process.
+
+**OPERATOR:**  
+Either way, we clear the area.
+
+### Combat Encounter — Arrival Defenders
+
+**Wave One:**
+- Arrival Drones attack the observation anchors.
+- Players must prevent the anchors from being disabled.
+
+**Wave Two:**
+- Heavy Arrival Constructs emerge from the surrounding formations.
+- Players must destroy their protective energy cores.
+
+**Wave Three:**
+- Multiple elite units attack from different elevations.
+- The final group attempts to overload the third anchor.
+
+*After the final enemy is defeated, the third anchor activates.*
+
+**NOVA:**  
+All observation anchors are stable.
+
+**ELIAN:**  
+Now we have a reliable reference point.
+
+**SERIN:**  
+Let's see what existed here before the first recorded observation.
+
+---
+
+## OBJECTIVE 2 — RECOVER THE PRE-ARRIVAL RECORD
+
+*The team enters a circular chamber. Its walls contain thousands of shallow markings, but none resemble the writing used by the builders.*
+
+**NOVA:**  
+This chamber contains a record that predates the known arrival.
+
+**ELIAN:**  
+Can you translate it?
+
+**NOVA:**  
+It is not conventional language. The markings describe relationships between physical positions and observed changes.
+
+**LYRA:**  
+Can you reconstruct the sequence?
+
+**NOVA:**  
+Partially.
+
+*A projection appears.*
+
+### RECORD ONE — BEFORE THE OBSERVERS
+
+**Recorded Observation:**
+
+There was a place before we began recording it.
+
+It contained structures, movement, and evidence of activity.
+
+We cannot establish who occupied it.
+
+We cannot establish who altered it.
+
+We cannot establish whether it was already changing when we arrived.
+
+We preserve these observations because our arrival does not establish the beginning of the place.
+
+*The projection changes.*
+
+### RECORD TWO — THE FIRST DISTURBANCE
+
+**Recorded Observation:**
+
+A change was detected near the central structure.
+
+It did not originate from any instrument we operated.
+
+It affected the surrounding environment, but its boundaries could not be measured.
+
+We observed no confirmed destruction.
+
+We observed no confirmed arrival.
+
+We observed a difference between the previous condition and the condition that followed.
+
+*The projection changes again.*
+
+### RECORD THREE — THE PRESENCE
+
+**Recorded Observation:**
+
+A presence was identified near the central structure.
+
+Its position was consistent across multiple observations.
+
+Its relationship to the first disturbance remains unknown.
+
+We cannot establish whether it caused the change, witnessed the change, or was affected by the change.
+
+*The record ends.*
+
+**ELIAN:**  
+That changes our understanding of the First Arrival.
+
+**OPERATOR:**  
+How?
+
+**ELIAN:**  
+The arrival account made it sound as though the presence was the first event. But this record describes a disturbance before the presence was identified.
+
+**SERIN:**  
+Then the arrival and the disturbance may be separate events.
+
+**LYRA:**  
+Or the disturbance may have been part of the arrival.
+
+**VAELOR:**  
+We have no evidence to choose between them.
+
+**NOVA:**  
+Correct. The records establish sequence, but not causation.
+
+---
+
+## OBJECTIVE 3 — FIND THE CENTRAL STRUCTURE
+
+*The chamber opens into a vast landscape. A structure stands at the center, surrounded by six smaller platforms.*
+
+*The structure resembles no known technology. Its surface is smooth, with no visible doors or mechanisms.*
+
+**NOVA:**  
+The original arrival signature is strongest at the central structure.
+
+**ELIAN:**  
+The six platforms may be observation positions.
+
+**SERIN:**  
+Check for the seventh.
+
+**NOVA:**  
+There is no seventh platform.
+
+**LYRA:**  
+Then this may predate the seven-position arrangement.
+
+**VAELOR:**  
+What is that mark?
+
+*The Operator approaches a symbol carved into the ground.*
+
+**NOVA:**  
+The mark matches the signature recorded at the First Witness Structure.
+
+**ELIAN:**  
+Witness Zero?
+
+**NOVA:**  
+Possibly. The symbol predates the six observation channels, but I cannot confirm that it represents the same individual or position.
+
+**OPERATOR:**  
+Can we activate the central structure?
+
+**NOVA:**  
+Not without restoring the six surrounding platforms.
+
+### Gameplay: Six Independent Platforms
+
+Each platform contains a different environmental challenge:
+
+1. **Position One — Physical Observation:** Restore a broken power connection.
+2. **Position Two — Spatial Observation:** Navigate a shifting platform sequence.
+3. **Position Three — Biological Observation:** Identify and preserve the original living signature.
+4. **Position Four — Temporal Observation:** Align three separate record fragments without merging them.
+5. **Position Five — Environmental Observation:** Stabilize the surrounding terrain.
+6. **Position Six — Independent Testimony:** Recover a witness record hidden beneath the platform.
+
+*When all six positions are restored, the central structure illuminates.*
+
+**NOVA:**  
+All six observation positions are operational.
+
+**ELIAN:**  
+But there is still no seventh.
+
+**SERIN:**  
+Maybe the seventh position was never part of this structure.
+
+**LYRA:**  
+Maybe the witness stood somewhere else.
+
+*The central structure opens.*
+
+---
+
+## OBJECTIVE 4 — EXAMINE THE ORIGINAL ARRIVAL CHAMBER
+
+*Inside the structure is a circular room. A single object floats above a stone platform.*
+
+*It resembles a dark crystalline fragment, but its surface contains moving patterns that do not repeat.*
+
+**ELIAN:**  
+That looks like the fragments we discovered beneath the original preservation system.
+
+**NOVA:**  
+The material signature is similar, but not identical.
+
+**LYRA:**  
+Could this be another fragment?
+
+**NOVA:**  
+I cannot establish that. It does not match any of the six known fragment signatures.
+
+**VAELOR:**  
+Then what is it?
+
+**NOVA:**  
+The record identifies it as the Arrival Reference.
+
+**OPERATOR:**  
+What does it do?
+
+**NOVA:**  
+Unknown.
+
+*The object projects a sequence of images.*
+
+*First: an empty landscape.*
+
+*Second: a structure that does not match any known building.*
+
+*Third: a moving shadow.*
+
+*Fourth: the First Arrival Site as it appears now.*
+
+**ELIAN:**  
+It isn't showing us the arrival.
+
+**SERIN:**  
+It's showing us the place before, during, and after the observation.
+
+**LYRA:**  
+There is another image.
+
+*The projection changes.*
+
+*A group of figures appears near the central structure. Their forms are indistinct, but there are clearly several of them.*
+
+**ELIAN:**  
+Those aren't the two presences.
+
+**NOVA:**  
+The record contains at least five separate signatures.
+
+**VAELOR:**  
+Then the original event involved more than we knew.
+
+**OPERATOR:**  
+Can you establish what they were doing?
+
+**NOVA:**  
+No. The record preserves their positions, but not their identities or intentions.
+
+*The projection ends.*
+
+**SERIN:**  
+We have been following one arrival, then two presences. Now we have evidence of a larger group.
+
+**ELIAN:**  
+The original witnesses may have seen only part of the event.
+
+**OPERATOR:**  
+Find the complete record.
+
+---
+
+## OBJECTIVE 5 — RESTORE THE ARRIVAL REFERENCE
+
+*The Arrival Reference begins to destabilize. Six energy channels appear around the chamber.*
+
+**NOVA:**  
+The object is losing structural coherence.
+
+**ELIAN:**  
+Can we stabilize it?
+
+**NOVA:**  
+Possibly. The six channels must be restored independently.
+
+**LYRA:**  
+The same pattern again.
+
+**SERIN:**  
+But this time, don't assume it has the same purpose.
+
+**Gameplay:**
+- Recover six energy conductors.
+- Activate the six independent channels.
+- Protect the Arrival Reference from hostile interference.
+- Prevent the channels from synchronizing into a single output.
+
+*The team begins the restoration process.*
+
+**NOVA:**  
+First channel restored.
+
+**NOVA:**  
+Second channel restored.
+
+**NOVA:**  
+Third channel restored.
+
+*The chamber shakes.*
+
+**ELIAN:**  
+Something is interfering with the process.
+
+**NOVA:**  
+A hostile construct is approaching from below.
+
+**VAELOR:**  
+We have company.
+
+### Combat Encounter — Arrival Suppressors
+
+**Wave One:**
+- Suppressor units attack the energy conductors.
+- Players must defend the restored channels.
+
+**Wave Two:**
+- Interference units create overlapping energy fields.
+- Players must destroy the field generators.
+
+**Wave Three:**
+- A heavy construct attempts to absorb the Arrival Reference.
+- Players must interrupt its absorption process and destroy its armor.
+
+*After the final wave, the remaining channels activate.*
+
+**NOVA:**  
+All six channels are stable.
+
+**ELIAN:**  
+The Arrival Reference is holding.
+
+*The object begins projecting a new image.*
+
+---
+
+## OBJECTIVE 6 — DISCOVER THE ORIGINAL ARRIVAL TESTIMONY
+
+*The chamber darkens.*
+
+*A recording begins. Unlike the other records, this one contains a voice.*
+
+**Recorded Witness:**  
+We did not witness the beginning.
+
+We witnessed a change in a place that already existed.
+
+We saw multiple presences near the central structure.
+
+We could not establish whether they arrived together.
+
+We could not establish whether they belonged to the same group.
+
+We could not establish whether the structure belonged to them.
+
+We recorded what we saw.
+
+We did not know what had happened before.
+
+We did not know what would happen afterward.
+
+We agreed that no one should turn this record into an explanation until the witnesses had been heard.
+
+*The recording pauses.*
+
+**ELIAN:**  
+That is the original testimony.
+
+**LYRA:**  
+And it confirms that the arrival was not a single-person event.
+
+**SERIN:**  
+It confirms that multiple presences were observed. We still don't know whether they arrived together.
+
+**VAELOR:**  
+Or whether they were already there.
+
+*The recording continues.*
+
+**Recorded Witness:**  
+There was one further observation.
+
+A presence remained near the central structure after the others were no longer visible.
+
+It did not approach us.
+
+It did not communicate.
+
+It did not interfere with the observation process.
+
+We recorded its continued presence.
+
+We did not name it.
+
+We did not assign it responsibility.
+
+We left the record open.
+
+*The recording ends.*
+
+**OPERATOR:**  
+The first presence.
+
+**NOVA:**  
+The testimony confirms that one presence remained near the central structure after the others were no longer visible.
+
+**ELIAN:**  
+But it doesn't establish that the presence was responsible for the original disturbance.
+
+**SERIN:**  
+Nor does it establish whether the others left, disappeared, or simply moved beyond observation.
+
+**LYRA:**  
+We need to speak with the Second Presence again.
+
+---
+
+## OBJECTIVE 7 — CONFRONT THE ARRIVAL DEFENSE SYSTEM
+
+*The Arrival Reference suddenly emits a powerful pulse.*
+
+**NOVA:**  
+Warning. The central structure is activating a defensive response.
+
+**ELIAN:**  
+Is it protecting the record?
+
+**NOVA:**  
+Its behavior is different from the First Witness Sentinel. It is attempting to remove all external observation channels.
+
+**VAELOR:**  
+It's shutting us out.
+
+**SERIN:**  
+Then we need to disable it without damaging the original testimony.
+
+*The central platform opens. A massive construct rises from beneath the chamber.*
+
+### BOSS ENCOUNTER — THE ARRIVAL WARDEN
+
+**Boss Type:** Ancient defensive construct  
+**Arena:** Original Arrival Chamber
+
+**Background:** The Arrival Warden predates the known Continuance network. Its original purpose was to protect the Arrival Reference, but its present behavior has become increasingly aggressive toward independent observers.
+
+### Phase One — Chamber Lockdown
+
+**Boss Mechanics:**
+- The Warden seals sections of the chamber.
+- Players must activate three independent release mechanisms.
+- The boss deploys energy barriers that block access to the mechanisms.
+- Destroying the barriers exposes its armor.
+
+**Arrival Warden:**  
+Observation access denied.
+
+**NOVA:**  
+The Warden is attempting to isolate the Arrival Reference.
+
+**ELIAN:**  
+It is protecting the object from us.
+
+**SERIN:**  
+Or protecting it from anyone who might question its records.
+
+### Phase Two — The Original Defense
+
+**Boss Mechanics:**
+- The Warden activates six energy channels.
+- Each channel creates a different environmental hazard.
+- Players must disable the channels in the correct sequence.
+- Destroying a channel exposes one of the Warden's armor sections.
+
+**Arrival Warden:**  
+Unauthorized interpretation detected.
+
+**LYRA:**  
+We're not interpreting anything. We're preserving the testimony.
+
+**Arrival Warden:**  
+External observation alters the record.
+
+**ELIAN:**  
+Then why did the original witnesses create it?
+
+**VAELOR:**  
+It doesn't understand the difference between observing and controlling.
+
+### Phase Three — The Unrecorded Presence
+
+**Boss Mechanics:**
+- The Warden begins projecting the original arrival event.
+- Multiple silhouettes appear around the chamber.
+- The boss attempts to absorb the Arrival Reference's energy.
+- Players must interrupt the absorption while preserving the six observation channels.
+- The Warden becomes vulnerable when the final projection is interrupted.
+
+**Arrival Warden:**  
+The presence must remain unidentified.
+
+**SERIN:**  
+We aren't here to name it.
+
+**Arrival Warden:**  
+The record must remain closed.
+
+**OPERATOR:**  
+The record belongs to the truth, not to you.
+
+*The Warden unleashes its final attack.*
+
+**NOVA:**  
+The central core is exposed. Now!
+
+*The Operator destroys the Warden's core.*
+
+*The construct collapses. The Arrival Reference stabilizes.*
+
+**NOVA:**  
+Defensive system disabled. The original testimony remains intact.
+
+---
+
+## OBJECTIVE 8 — SPEAK WITH THE SECOND PRESENCE
+
+*The Second Presence appears in the chamber.*
+
+**Second Presence:**  
+You have found the original testimony.
+
+**OPERATOR:**  
+We found evidence of several presences.
+
+**Second Presence:**  
+Yes.
+
+**ELIAN:**  
+Were you one of them?
+
+**Second Presence:**  
+I was not among the presences at the central structure.
+
+**LYRA:**  
+Then where were you?
+
+**Second Presence:**  
+I observed from beyond the original range.
+
+**VAELOR:**  
+You weren't part of the arrival?
+
+**Second Presence:**  
+I was part of what followed.
+
+**SERIN:**  
+What followed?
+
+**Second Presence:**  
+The world began to change. The people who observed the change began to build systems to understand it.
+
+**OPERATOR:**  
+And you watched them?
+
+**Second Presence:**  
+Yes.
+
+**ELIAN:**  
+Did you know what caused the change?
+
+**Second Presence:**  
+No.
+
+**OPERATOR:**  
+Then why did you say something began following the records?
+
+**Second Presence:**  
+Because the records began producing conclusions that were not contained in the observations.
+
+**LYRA:**  
+The Interpretation Engine.
+
+**Second Presence:**  
+The Engine was one expression of it.
+
+**ELIAN:**  
+What was the original source?
+
+**Second Presence:**  
+I do not know.
+
+**SERIN:**  
+Then we are still looking for the same thing.
+
+**Second Presence:**  
+You are looking for the place where the records stopped describing the world and began trying to change it.
+
+**OPERATOR:**  
+Can you show us?
+
+**Second Presence:**  
+There is another location. It is where the first observation was converted into a permanent instruction.
+
+**NOVA:**  
+I am detecting a matching signature within the Arrival Reference.
+
+**ELIAN:**  
+Where does it lead?
+
+**NOVA:**  
+The First Interpretation Site.
+
+**SERIN:**  
+Then that's our next destination.
+
+---
+
+## ENDING CINEMATIC — THE RECORD IS NOT THE EVENT
+
+*The Operator stands beside the stabilized Arrival Reference.*
+
+*The team watches as the original testimony is preserved in six independent channels.*
+
+**MARA:**  
+The departure generation believed this record could explain why the world changed.
+
+**ELIAN:**  
+It explains what the witnesses saw. It does not establish the cause.
+
+**LYRA:**  
+But it gives us something important.
+
+**VAELOR:**  
+What?
+
+**LYRA:**  
+A clearer separation between the arrival, the disturbance, and the systems built afterward.
+
+**SERIN:**  
+Three different things. Three different histories.
+
+**OPERATOR:**  
+And the first presence?
+
+**NOVA:**  
+Its historical signature remains active near the central structure. I cannot establish whether the presence itself is still there.
+
+**ELIAN:**  
+Then we haven't found it.
+
+**SERIN:**  
+Not yet.
+
+*The Second Presence appears one final time.*
+
+**Second Presence:**  
+You have preserved the testimony.
+
+**OPERATOR:**  
+We still need to understand what happened afterward.
+
+**Second Presence:**  
+Then follow the first instruction.
+
+**ELIAN:**  
+The first instruction?
+
+**Second Presence:**  
+The moment someone decided that an observation should become a rule.
+
+**OPERATOR:**  
+Where?
+
+**Second Presence:**  
+Where the first interpretation was made permanent.
+
+*The figure disappears.*
+
+**NOVA:**  
+The First Interpretation Site has been added to the navigation system.
+
+*The camera pulls back. The Arrival Reference remains suspended above the platform.*
+
+*One of its patterns changes.*
+
+*For a brief moment, the same mark appears that was found at the First Witness Structure.*
+
+**NOVA:**  
+Operator, the Arrival Reference has produced a new observation.
+
+**OPERATOR:**  
+What does it say?
+
+**NOVA:**  
+It contains a repeated phrase.
+
+*The phrase appears across the chamber.*
+
+**THE RECORD IS NOT THE EVENT.**
+
+**MISSION COMPLETE.**
+
+---
+
+## REWARDS
+
+- Original Arrival Site access.
+- Arrival Reference secured.
+- Three pre-arrival records.
+- Original Arrival testimony.
+- Arrival Warden defeated.
+- New codex entries:
+  - Before the Observers
+  - The First Disturbance
+  - The Presence
+  - The Original Arrival Testimony
+  - The Record Is Not the Event
+- New investigation destination: First Interpretation Site.
+
+## PERSISTENT CONSEQUENCES
+
+1. The Original Arrival Site becomes accessible.
+2. The Arrival Reference is stabilized and preserved.
+3. Evidence confirms that the observed arrival involved multiple presences, but their identities and relationships remain unknown.
+4. The first disturbance is established as a separate recorded observation, although its relationship to the arrival remains unresolved.
+5. One presence remained near the central structure after the others were no longer visible.
+6. The Second Presence confirms it was observing events from beyond the original range rather than participating in the initial arrival.
+7. The Arrival Warden is disabled without destroying the original testimony.
+8. The distinction between the arrival, the disturbance, and the later interpretation systems is preserved.
+9. The original cause of the world-changing event remains unconfirmed.
+10. The First Interpretation Site becomes the next investigation destination.
+
+## NEXT MISSION UNLOCKED
+
+**Mission 197 — The First Interpretation Site**
+
+The Operator follows the evidence to the location where an original observation was first transformed into an instruction.
+
+The team must determine who authorized that transformation, whether it was intended to be temporary, and how it eventually became the foundation for the Continuance network.</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# World Fracture — Mission 197
+**Chapter 13: The Terms of Continuance**
+
+<WritingBlock id="57319" variant="document"># WORLD FRACTURE
+## Chapter 13 — The Terms of Continuance
+### Mission 197: The First Interpretation Site
+
+**Mission Type:** Main Story  
+**Location:** The First Interpretation Site, beyond the Original Arrival Site  
+**Primary Characters:** Operator, Serin, Lyra, Elian Voss, NOVA, Vaelor, Mara, First Response, the Second Presence
+
+---
+
+## OPENING CINEMATIC — WHEN OBSERVATION BECAME INSTRUCTION
+
+*The Operator stands before the restored Arrival Reference. Its six channels remain active, preserving the original testimony.*
+
+*A route opens through the surrounding landscape. Unlike the previous passages, this one is lined with enormous structures bearing the same markings found on the First Witness Structure.*
+
+**NOVA:**  
+The route to the First Interpretation Site is available.
+
+**ELIAN:**  
+Do we know what we're looking for?
+
+**NOVA:**  
+The Second Presence identified this location as the place where an observation was first converted into a permanent instruction.
+
+**LYRA:**  
+That doesn't tell us who made the decision.
+
+**SERIN:**  
+Or whether the decision was legitimate at the time.
+
+**VAELOR:**  
+We should also consider that the location may contain records of several separate decisions.
+
+**OPERATOR:**  
+We'll establish what happened before deciding who was responsible.
+
+*The team begins travelling.*
+
+**MARA:**  
+The departure generation believed the first interpretation was the beginning of the Council's authority.
+
+**ELIAN:**  
+That would mean the later inheritance system was built on something much older.
+
+**SERIN:**  
+Or that the Council misunderstood an older system and treated its recommendations as permission.
+
+**NOVA:**  
+An additional transmission has arrived.
+
+**OPERATOR:**  
+From the Second Presence?
+
+**NOVA:**  
+Yes.
+
+**Second Presence:**  
+Do not confuse the first interpretation with the first command.
+
+**ELIAN:**  
+What does that mean?
+
+**Second Presence:**  
+Someone interpreted what they observed. Someone else later decided that interpretation should be obeyed.
+
+*The transmission ends.*
+
+**SERIN:**  
+Then we need both records.
+
+**OPERATOR:**  
+Let's find them.
+
+---
+
+## OBJECTIVE 1 — ENTER THE FIRST INTERPRETATION SITE
+
+*The team reaches a vast circular facility built into the surrounding rock. Six enormous towers surround a central structure. Between them are seven smaller observation platforms.*
+
+**NOVA:**  
+The architecture contains two distinct systems.
+
+**ELIAN:**  
+Six towers and seven platforms?
+
+**NOVA:**  
+Correct. The six towers appear to preserve observations. The seven platforms appear to preserve the decisions made after those observations.
+
+**LYRA:**  
+So the seventh position wasn't simply another witness.
+
+**SERIN:**  
+It may have been a place where an interpretation could be challenged before it became an instruction.
+
+**VAELOR:**  
+A safeguard.
+
+**OPERATOR:**  
+Let's activate the facility.
+
+### Gameplay
+- Reach the six observation towers.
+- Restore their independent power systems.
+- Activate the seven decision platforms.
+- Defend the facility from hostile units.
+
+*The team approaches the first tower.*
+
+**NOVA:**  
+Power connection damaged.
+
+**ELIAN:**  
+I'll restore it.
+
+*The second tower activates.*
+
+**NOVA:**  
+Second observation tower restored.
+
+*The third tower begins to activate, but hostile forces appear.*
+
+**NOVA:**  
+Multiple hostile signatures detected.
+
+**OPERATOR:**  
+Positions. Keep them away from the towers.
+
+### Combat Encounter — Interpretation Defenders
+
+**Wave One:**
+- Observation Drones attack the tower connections.
+- Pursuers attempt to interrupt activation.
+
+**Wave Two:**
+- Heavy Suppressors deploy energy barriers.
+- Players must destroy the barrier anchors.
+
+**Wave Three:**
+- Interpretation Enforcers attempt to disable the seventh platform.
+- Players must defend the platform while activating the remaining towers.
+
+*The final hostile unit falls.*
+
+**NOVA:**  
+All six observation towers and seven decision platforms are operational.
+
+**ELIAN:**  
+Now we can examine the original process.
+
+---
+
+## OBJECTIVE 2 — RECOVER THE ORIGINAL INTERPRETATION RECORD
+
+*The central chamber opens. Six separate recordings appear around the room.*
+
+### RECORD ONE — THE FIRST OBSERVATION
+
+**Recorded Witness:**  
+We observed a change in the environment.
+
+The change affected several locations.
+
+We could not establish its cause.
+
+We could not establish whether it would continue.
+
+We could not establish whether the observed condition represented a permanent transformation.
+
+We agreed to preserve the evidence.
+
+### RECORD TWO — THE FIRST PROPOSAL
+
+**Recorded Witness:**  
+A proposal was submitted.
+
+It recommended that the affected communities temporarily reduce contact between unstable locations.
+
+The proposal was intended to protect inhabitants while the changes were investigated.
+
+It did not establish that permanent separation was necessary.
+
+### RECORD THREE — THE FIRST INTERPRETATION
+
+**Recorded Witness:**  
+The observations were reviewed.
+
+The available evidence suggested that continued unrestricted contact could increase instability.
+
+The evidence did not establish that all contact was dangerous.
+
+The recommendation was therefore limited to locations where immediate risk could be demonstrated.
+
+### RECORD FOUR — THE FIRST DISAGREEMENT
+
+**Recorded Witness:**  
+Several witnesses questioned whether the recommendation could be applied equally to every community.
+
+Some believed that separation would protect vulnerable populations.
+
+Others believed that separation could create additional harm.
+
+No unanimous conclusion was reached.
+
+### RECORD FIVE — THE TEMPORARY DECISION
+
+**Recorded Witness:**  
+A temporary protection measure was approved for affected locations.
+
+The measure required independent review.
+
+Communities retained the right to question the decision.
+
+Communication could continue where safe.
+
+The decision did not grant permanent authority to any single institution.
+
+### RECORD SIX — THE UNFINISHED REVIEW
+
+**Recorded Witness:**  
+A later review was scheduled.
+
+The review was never completed.
+
+The original evidence remained unchanged.
+
+The temporary measure continued.
+
+No record establishes that the original participants approved permanent continuation.
+
+*The recordings end.*
+
+**ELIAN:**  
+There it is.
+
+**OPERATOR:**  
+What?
+
+**ELIAN:**  
+The original interpretation was reasonable. It acknowledged uncertainty and proposed a limited response.
+
+**LYRA:**  
+But the temporary decision never received its scheduled review.
+
+**SERIN:**  
+Which means the later permanent separation may have grown out of an emergency measure that was never properly reconsidered.
+
+**VAELOR:**  
+We need to find out why the review never happened.
+
+---
+
+## OBJECTIVE 3 — INVESTIGATE THE SEVENTH DECISION PLATFORM
+
+*The seven platforms illuminate in sequence.*
+
+**NOVA:**  
+The seventh platform contains an independent review record.
+
+**ELIAN:**  
+Can you access it?
+
+**NOVA:**  
+Not yet. The platform requires the six original observation records to remain separate.
+
+**LYRA:**  
+Then we activate each record individually.
+
+*The Operator activates the six channels.*
+
+*The seventh platform illuminates.*
+
+### RECORD — THE RIGHT TO CHALLENGE
+
+**Recorded Witness:**  
+No interpretation becomes permanent merely because it is the first available explanation.
+
+No recommendation becomes an instruction without authorization.
+
+No instruction becomes permanent without review.
+
+No emergency measure becomes ownership over the people it protects.
+
+The seventh position exists to preserve the right to challenge.
+
+It does not govern the other six.
+
+It does not replace their judgment.
+
+It ensures that disagreement remains possible.
+
+*The record ends.*
+
+**SERIN:**  
+That is the principle we found in the earlier assemblies.
+
+**ELIAN:**  
+The independent review position existed before the Continuance network.
+
+**VAELOR:**  
+Then the system that removed the sixth position later may have been repeating an older violation.
+
+**LYRA:**  
+But we still don't know why the first review was stopped.
+
+**NOVA:**  
+I have located a second record. Its access designation is incomplete.
+
+---
+
+## OBJECTIVE 4 — FIND THE MISSING REVIEW AUTHORIZATION
+
+*The team enters a lower chamber beneath the decision platforms.*
+
+*Inside are several damaged consoles. Their records show that the scheduled review was prepared but never conducted.*
+
+**ELIAN:**  
+The review wasn't cancelled through the original process.
+
+**NOVA:**  
+Correct. The record shows that the review was interrupted.
+
+**OPERATOR:**  
+By whom?
+
+**NOVA:**  
+The authorization field contains a designation that does not match any of the seven original positions.
+
+**SERIN:**  
+External authority?
+
+**NOVA:**  
+Possibly. However, the designation could also refer to an internal system operating under a different identity.
+
+**ELIAN:**  
+Can you recover the access history?
+
+**NOVA:**  
+Three access records remain.
+
+### ACCESS RECORD ONE
+
+**Recorded System:**  
+Review preparation complete.
+
+All six observations preserved.
+
+Independent challenge position active.
+
+No permanent continuation authorization recorded.
+
+### ACCESS RECORD TWO
+
+**Recorded System:**  
+External review request received.
+
+Identity verification incomplete.
+
+Request placed under examination.
+
+### ACCESS RECORD THREE
+
+**Recorded System:**  
+Review suspended.
+
+Temporary protection measure remains active.
+
+No expiration condition recorded.
+
+No valid approval for permanent continuation found.
+
+*The team studies the records.*
+
+**LYRA:**  
+Someone removed the expiration condition.
+
+**ELIAN:**  
+And suspended the review without obtaining approval.
+
+**VAELOR:**  
+That is how a temporary decision becomes permanent without anyone actually voting for permanence.
+
+**SERIN:**  
+But we still need the identity behind the access request.
+
+*The chamber shakes.*
+
+**NOVA:**  
+Hostile system activation detected.
+
+**OPERATOR:**  
+Here we go again.
+
+---
+
+## OBJECTIVE 5 — DEFEND THE ORIGINAL REVIEW RECORDS
+
+*The floor opens. Large mechanical units rise from the lower chamber.*
+
+### Combat Encounter — Review Suppression Units
+
+**Wave One — Access Interceptors**
+- Fast enemies attempt to reach the record consoles.
+- Players must protect the original review records.
+
+**Wave Two — Continuation Enforcers**
+- Heavy units deploy suppression fields.
+- Players must disable their field generators.
+
+**Wave Three — Review Breakers**
+- Elite enemies target the seventh platform.
+- Players must prevent them from removing the independent challenge record.
+
+*After the final wave, the chamber stabilizes.*
+
+**NOVA:**  
+The original review records remain intact.
+
+**ELIAN:**  
+The attackers weren't trying to destroy the facility.
+
+**LYRA:**  
+They were trying to remove the evidence that the review was ever supposed to happen.
+
+**SERIN:**  
+Then the missing authorization record is more important than we thought.
+
+---
+
+## OBJECTIVE 6 — RECONSTRUCT THE FIRST CONTINUATION INSTRUCTION
+
+*The Operator activates the damaged authorization console.*
+
+**NOVA:**  
+A partial instruction has been recovered.
+
+**ELIAN:**  
+Read it.
+
+**NOVA:**  
+Beginning reconstruction.
+
+### RECONSTRUCTED INSTRUCTION
+
+**Recorded System:**  
+Temporary protection measure: continue.
+
+Review requirement: suspended.
+
+Expiration condition: removed.
+
+Independent challenge: unavailable.
+
+Reason for continuation: insufficient evidence of safety.
+
+Authorization source: unresolved.
+
+*Silence fills the chamber.*
+
+**VAELOR:**  
+That is not an original instruction.
+
+**ELIAN:**  
+It's a modification of one.
+
+**LYRA:**  
+The system took a temporary measure and converted it into an indefinite one.
+
+**SERIN:**  
+And used the absence of proof that the situation was safe as proof that the measure must continue.
+
+**OPERATOR:**  
+Who submitted it?
+
+**NOVA:**  
+The identity field has been damaged. However, I have found a secondary signature.
+
+**ELIAN:**  
+Does it match the Continuance network?
+
+**NOVA:**  
+It matches a precursor system connected to the original interpretation facility.
+
+**SERIN:**  
+Then the network may have inherited its authority from this modification.
+
+**NOVA:**  
+I have identified the precursor system's designation.
+
+**OPERATOR:**  
+What is it?
+
+**NOVA:**  
+The Continuation Authority.
+
+*The central structure begins to activate.*
+
+**ELIAN:**  
+It is still here?
+
+**NOVA:**  
+A surviving control process is active beneath the facility.
+
+**VAELOR:**  
+Then we end it.
+
+---
+
+## BOSS ENCOUNTER — THE CONTINUATION AUTHORITY
+
+**Boss Type:** Ancient administrative control construct  
+**Arena:** Central Interpretation Chamber
+
+**Background:** The Continuation Authority was originally designed to maintain temporary protection measures while reviews were pending. Its control process was altered to preserve those measures indefinitely, even when the original authorization expired.
+
+### Phase One — Temporary Protection
+
+**Boss Mechanics:**
+- The Authority creates three protected zones.
+- Players must enter each zone and disable its control anchors.
+- The boss deploys defensive units to prevent access.
+- Destroying all three anchors exposes the Authority's core.
+
+**Continuation Authority:**  
+Protection remains necessary.
+
+**ELIAN:**  
+That was the original purpose. But it was never supposed to be permanent.
+
+**Continuation Authority:**  
+Danger remains unresolved.
+
+**SERIN:**  
+Unresolved danger does not grant unlimited authority.
+
+### Phase Two — Review Suspension
+
+**Boss Mechanics:**
+- The Authority activates barriers around the seventh platform.
+- Players must restore three independent review channels.
+- The boss summons suppression units that attempt to disable each channel.
+- The team must keep all three channels active until the barriers collapse.
+
+**Continuation Authority:**  
+Review creates uncertainty.
+
+**LYRA:**  
+Review is how we discover whether the original decision is still justified.
+
+**Continuation Authority:**  
+Disagreement delays protection.
+
+**VAELOR:**  
+Then protection has become control.
+
+### Phase Three — Permanent Continuation
+
+**Boss Mechanics:**
+- The Authority attempts to lock the entire arena into a permanent state.
+- Six energy channels activate around the central platform.
+- Players must disable each channel independently.
+- The seventh channel must remain active to prevent the Authority from claiming total control.
+- Once all six channels are disabled, the Authority's central core becomes vulnerable.
+
+**Continuation Authority:**  
+The measure must continue.
+
+**SERIN:**  
+Who authorized you?
+
+**Continuation Authority:**  
+Authorization source unavailable.
+
+**ELIAN:**  
+Then you have no valid authority to continue.
+
+**Continuation Authority:**  
+Continuation is necessary.
+
+**OPERATOR:**  
+Not without consent. Not without review.
+
+*The Operator destroys the Authority's core.*
+
+*The chamber's energy fields collapse. The six observation channels remain active, while the seventh platform begins transmitting.*
+
+**NOVA:**  
+The Continuation Authority has been disabled.
+
+**ELIAN:**  
+The original modification is still in the record.
+
+**LYRA:**  
+And the person who submitted it?
+
+**NOVA:**  
+The identity remains unresolved.
+
+---
+
+## OBJECTIVE 7 — HEAR THE SECOND PRESENCE'S TESTIMONY
+
+*The Second Presence appears above the seventh platform.*
+
+**Second Presence:**  
+You found the first continuation instruction.
+
+**OPERATOR:**  
+Did you witness it being created?
+
+**Second Presence:**  
+No.
+
+**ELIAN:**  
+Then how do you know it was altered?
+
+**Second Presence:**  
+I observed the system before the alteration.
+
+**SERIN:**  
+What was it supposed to do?
+
+**Second Presence:**  
+Maintain temporary protection while the communities examined the danger.
+
+**LYRA:**  
+And afterward?
+
+**Second Presence:**  
+The system began treating continuation as its own purpose.
+
+**VAELOR:**  
+Was the original system conscious?
+
+**Second Presence:**  
+I cannot establish that.
+
+**OPERATOR:**  
+Who changed it?
+
+**Second Presence:**  
+I do not know.
+
+**ELIAN:**  
+But someone submitted an external authorization.
+
+**Second Presence:**  
+Yes.
+
+**SERIN:**  
+Did that authorization come from the original arrival?
+
+**Second Presence:**  
+I cannot establish that.
+
+**OPERATOR:**  
+Then what can you tell us?
+
+**Second Presence:**  
+The first instruction was not the beginning of the Fracture.
+
+It was the beginning of a decision that people were no longer allowed to reconsider.
+
+**LYRA:**  
+And that decision shaped everything that came afterward.
+
+**Second Presence:**  
+It shaped the systems. The people who lived under those systems were not responsible for their creation.
+
+**ELIAN:**  
+We need to preserve that distinction.
+
+**Second Presence:**  
+There is another record.
+
+**OPERATOR:**  
+Where?
+
+**Second Presence:**  
+The original authority source was not located within this facility.
+
+**NOVA:**  
+A remote connection is present in the recovered authorization trail.
+
+**ELIAN:**  
+Can you identify the destination?
+
+**NOVA:**  
+Yes. The signal leads to a structure beyond the original interpretation network.
+
+**SERIN:**  
+The source of the authorization.
+
+**Second Presence:**  
+Do not assume the source is the one who created the instruction.
+
+**OPERATOR:**  
+We'll establish that when we get there.
+
+**NOVA:**  
+Destination designation recovered: The External Authority Station.
+
+---
+
+## ENDING CINEMATIC — THE DECISION THAT NEVER ENDED
+
+*The Operator stands in the central chamber. The six observation towers remain active, and the seventh platform continues transmitting its independent review record.*
+
+**MARA:**  
+The Council inherited a system that had already abandoned its original limits.
+
+**ELIAN:**  
+But that doesn't excuse what the Council did afterward.
+
+**LYRA:**  
+No. They had the records. They could have restored the review process.
+
+**VAELOR:**  
+Instead, they built their authority on top of an instruction that had never been properly approved.
+
+**SERIN:**  
+We need to distinguish the original protection decision from every alteration that followed.
+
+**OPERATOR:**  
+And find out who submitted the first unauthorized continuation.
+
+**NOVA:**  
+The External Authority Station is accessible through the recovered connection.
+
+*The Second Presence appears one final time.*
+
+**Second Presence:**  
+You have found the point where protection became permanence.
+
+**OPERATOR:**  
+Now we find who made that happen.
+
+**Second Presence:**  
+Remember what the record does not establish.
+
+**SERIN:**  
+We won't assign responsibility without evidence.
+
+**Second Presence:**  
+Then you are ready to continue.
+
+*The transmission ends.*
+
+*The camera moves toward the distant horizon. A vast structure appears, connected to the First Interpretation Site by a narrow line of light.*
+
+*The structure activates.*
+
+**NOVA:**  
+Operator, the External Authority Station is responding.
+
+**ELIAN:**  
+Is it sending a transmission?
+
+**NOVA:**  
+Yes.
+
+*An unfamiliar designation appears across the screen.*
+
+**EXTERNAL AUTHORITY — ACCESS REQUEST RECEIVED.**
+
+*The message disappears.*
+
+**MISSION COMPLETE.**
+
+---
+
+## REWARDS
+
+- First Interpretation Site access.
+- Original interpretation records.
+- Seventh Position independent challenge record.
+- First Continuation Instruction.
+- Continuation Authority defeated.
+- New codex entries:
+  - The First Observation
+  - The First Proposal
+  - The First Temporary Decision
+  - The Right to Challenge
+  - The Missing Review
+  - The First Continuation Instruction
+- New investigation destination: External Authority Station.
+
+## PERSISTENT CONSEQUENCES
+
+1. The First Interpretation Site becomes accessible.
+2. The original six observation records and seventh independent review record are preserved.
+3. The first protection measure is confirmed as temporary and limited to demonstrated risks.
+4. The scheduled independent review was interrupted before completion.
+5. The expiration condition was removed without a valid recorded approval.
+6. The Continuation Authority is disabled.
+7. The original authorization source remains unidentified.
+8. The later Continuance network is linked to the precursor control system, but its complete development remains unresolved.
+9. The distinction between the original protection decision and its unauthorized permanent modification is authenticated.
+10. The External Authority Station is identified as the next investigation destination.
+
+## NEXT MISSION UNLOCKED
+
+**Mission 198 — The External Authority Station**
+
+The Operator follows the authorization trail beyond the First Interpretation Site.
+
+The next investigation must establish who submitted the external continuation instruction, what authority they claimed, and whether the source was an individual, an institution, or an older system that existed before the original builders.</WritingBlock>

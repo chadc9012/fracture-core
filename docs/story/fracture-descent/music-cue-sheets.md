@@ -7847,3 +7847,132 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** The One Who Moved Beyond
 - **Prompt:** Mysterious cinematic exploration music, the one who moved beyond in The First Witness Structure, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 195 — Mission 195
+
+### beyond_the_record_195 — Beyond The Record
+- **File:** `godot-world-fracture/audio/score/m195/beyond_the_record_195.ogg`
+- **Direction (your script):** Beyond The Record
+- **Prompt:** Mysterious cinematic exploration music, beyond the record in Mission 195, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_beyond_observation_195 — Cross The Beyond Observation Expanse
+- **File:** `godot-world-fracture/audio/score/m195/cross_the_beyond_observation_195.ogg`
+- **Direction (your script):** Cross The Beyond Observation Expanse
+- **Prompt:** Cinematic tension, cross the beyond observation expanse in Mission 195, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### cross_the_beyond_observation_b_195 — Cross The Beyond Observation Expanse — Combat
+- **File:** `godot-world-fracture/audio/score/m195/cross_the_beyond_observation_b_195.ogg`
+- **Direction (your script):** Cross The Beyond Observation Expanse — Combat
+- **Prompt:** Driving hybrid orchestral combat music, cross the beyond observation expanse — combat in Mission 195, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### investigate_the_abandoned_ob_195 — Investigate The Abandoned Observation Station
+- **File:** `godot-world-fracture/audio/score/m195/investigate_the_abandoned_ob_195.ogg`
+- **Direction (your script):** Investigate The Abandoned Observation Station
+- **Prompt:** Mysterious cinematic exploration music, investigate the abandoned observation station in Mission 195, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_returning_point_195 — Reach The Returning Point
+- **File:** `godot-world-fracture/audio/score/m195/reach_the_returning_point_195.ogg`
+- **Direction (your script):** Reach The Returning Point
+- **Prompt:** Cinematic tension, reach the returning point in Mission 195, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_returning_point_195 — Restore The Returning Point
+- **File:** `godot-world-fracture/audio/score/m195/restore_the_returning_point_195.ogg`
+- **Direction (your script):** Restore The Returning Point
+- **Prompt:** Mysterious cinematic exploration music, restore the returning point in Mission 195, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_returning_point__195 — Restore The Returning Point — Combat
+- **File:** `godot-world-fracture/audio/score/m195/restore_the_returning_point__195.ogg`
+- **Direction (your script):** Restore The Returning Point — Combat
+- **Prompt:** Driving hybrid orchestral combat music, restore the returning point — combat in Mission 195, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### follow_the_second_presence_195 — Follow The Second Presence
+- **File:** `godot-world-fracture/audio/score/m195/follow_the_second_presence_195.ogg`
+- **Direction (your script):** Follow The Second Presence
+- **Prompt:** Cinematic tension, follow the second presence in Mission 195, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### stop_the_interpretation_proc_195 — Stop The Interpretation Process
+- **File:** `godot-world-fracture/audio/score/m195/stop_the_interpretation_proc_195.ogg`
+- **Direction (your script):** Stop The Interpretation Process
+- **Prompt:** Driving hybrid orchestral combat music, stop the interpretation process in Mission 195, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_interpretation_engine_195 — The Interpretation Engine
+- **File:** `godot-world-fracture/audio/score/m195/the_interpretation_engine_195.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Interpretation Engine
+- **Prompt:** Epic cinematic boss battle music, the interpretation engine in Mission 195, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### speak_with_the_second_presen_195 — Speak With The Second Presence
+- **File:** `godot-world-fracture/audio/score/m195/speak_with_the_second_presen_195.ogg`
+- **Direction (your script):** Speak With The Second Presence
+- **Prompt:** Mysterious cinematic exploration music, speak with the second presence in Mission 195, glassy synth textures, low strings, slow, curious, loopable
+
+### the_original_arrival_195 — The Original Arrival
+- **File:** `godot-world-fracture/audio/score/m195/the_original_arrival_195.ogg`
+- **Direction (your script):** The Original Arrival
+- **Prompt:** Mysterious cinematic exploration music, the original arrival in Mission 195, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 196 — The Original Arrival
+
+### the_signal_that_remained_196 — The Signal That Remained
+- **File:** `godot-world-fracture/audio/score/m196/the_signal_that_remained_196.ogg`
+- **Direction (your script):** The Signal That Remained
+- **Prompt:** Mysterious cinematic exploration music, the signal that remained in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_original_arrival_s_196 — Enter The Original Arrival Site
+- **File:** `godot-world-fracture/audio/score/m196/enter_the_original_arrival_s_196.ogg`
+- **Direction (your script):** Enter The Original Arrival Site
+- **Prompt:** Cinematic tension, enter the original arrival site in The Original Arrival, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_original_arrival_s_b_196 — Enter The Original Arrival Site — Combat
+- **File:** `godot-world-fracture/audio/score/m196/enter_the_original_arrival_s_b_196.ogg`
+- **Direction (your script):** Enter The Original Arrival Site — Combat
+- **Prompt:** Driving hybrid orchestral combat music, enter the original arrival site — combat in The Original Arrival, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### recover_the_pre_arrival_reco_196 — Recover The Pre-Arrival Record
+- **File:** `godot-world-fracture/audio/score/m196/recover_the_pre_arrival_reco_196.ogg`
+- **Direction (your script):** Recover The Pre-Arrival Record
+- **Prompt:** Mysterious cinematic exploration music, recover the pre-arrival record in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_central_structure_196 — Find The Central Structure
+- **File:** `godot-world-fracture/audio/score/m196/find_the_central_structure_196.ogg`
+- **Direction (your script):** Find The Central Structure
+- **Prompt:** Mysterious cinematic exploration music, find the central structure in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### examine_the_original_arrival_196 — Examine The Original Arrival Chamber
+- **File:** `godot-world-fracture/audio/score/m196/examine_the_original_arrival_196.ogg`
+- **Direction (your script):** Examine The Original Arrival Chamber
+- **Prompt:** Mysterious cinematic exploration music, examine the original arrival chamber in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_arrival_referenc_196 — Restore The Arrival Reference
+- **File:** `godot-world-fracture/audio/score/m196/restore_the_arrival_referenc_196.ogg`
+- **Direction (your script):** Restore The Arrival Reference
+- **Prompt:** Mysterious cinematic exploration music, restore the arrival reference in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_arrival_referenc_b_196 — Restore The Arrival Reference — Combat
+- **File:** `godot-world-fracture/audio/score/m196/restore_the_arrival_referenc_b_196.ogg`
+- **Direction (your script):** Restore The Arrival Reference — Combat
+- **Prompt:** Driving hybrid orchestral combat music, restore the arrival reference — combat in The Original Arrival, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### discover_the_original_arriva_196 — Discover The Original Arrival Testimony
+- **File:** `godot-world-fracture/audio/score/m196/discover_the_original_arriva_196.ogg`
+- **Direction (your script):** Discover The Original Arrival Testimony
+- **Prompt:** Mysterious cinematic exploration music, discover the original arrival testimony in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### confront_the_arrival_defense_196 — Confront The Arrival Defense System
+- **File:** `godot-world-fracture/audio/score/m196/confront_the_arrival_defense_196.ogg`
+- **Direction (your script):** Confront The Arrival Defense System
+- **Prompt:** Driving hybrid orchestral combat music, confront the arrival defense system in The Original Arrival, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_arrival_warden_196 — The Arrival Warden
+- **File:** `godot-world-fracture/audio/score/m196/the_arrival_warden_196.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Arrival Warden
+- **Prompt:** Epic cinematic boss battle music, the arrival warden in The Original Arrival, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### speak_with_the_second_presen_196 — Speak With The Second Presence
+- **File:** `godot-world-fracture/audio/score/m196/speak_with_the_second_presen_196.ogg`
+- **Direction (your script):** Speak With The Second Presence
+- **Prompt:** Mysterious cinematic exploration music, speak with the second presence in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+
+### the_record_is_not_the_event_196 — The Record Is Not The Event
+- **File:** `godot-world-fracture/audio/score/m196/the_record_is_not_the_event_196.ogg`
+- **Direction (your script):** The Record Is Not The Event
+- **Prompt:** Mysterious cinematic exploration music, the record is not the event in The Original Arrival, glassy synth textures, low strings, slow, curious, loopable
+

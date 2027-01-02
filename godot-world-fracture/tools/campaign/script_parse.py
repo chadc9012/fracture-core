@@ -95,7 +95,7 @@ _FIELDS = {"location", "chapter", "mission", "mission type", "objective", "objec
            "tone", "theme", "goal", "purpose", "type", "status", "level", "difficulty", "unlock", "unlocks", "next mission",
            "consequence", "consequences", "discovery", "record", "environment", "visual", "audio", "sound", "action",
            "player action", "ui", "hud", "prompt", "title", "estimated playtime", "primary characters", "characters",
-           "classification", "designation", "threat level", "origin", "appearance", "boss mechanic", "combat waves", "boss identity", "boss type", "arena"}
+           "classification", "designation", "threat level", "origin", "appearance", "boss mechanic", "combat waves", "boss identity", "boss type", "arena", "background"}
 def _speakerish(label):
     l = label.strip()
     if not l or l.lower() in _FIELDS or len(l.split()) > 5 or not l[0].isupper():
