@@ -8,6 +8,8 @@ test are there, not that it feels right on a phone. Only the boss tests were re-
 | Row | Evidence |
 | --- | --- |
 | 7 Weather that matters | `world/weather.gd` (ground wetness from the last day's rain, `grip`, `crosswind`, `sight`), `region_weather.gd`, cars and enemies read them; `weather_test` and `weather_effects_test` pass (re-run Jan 1) |
+| 11 Caves, tunnels, underwater caves | `explore/caves.gd` (9 sites: 2 tunnels, 5 caves, the flooded Drowned Grotto, the Undervault; keys, caches, relics, lore), `cave_build.gd`, `cave_mouths.gd`; `caves_test`, `cave_mouth_play` pass (re-run Jan 1) |
+| 9 Dirt roads and trails | `roads/road_presets.gd` DIRT_ROAD and TRAIL presets (grip 0.55-0.85), `driving/car_mud.gd` |
 | 4 Player cover | `combat/cover.gd`, `tests/combat/cover_test.gd`, `cover_wiring_test.gd`, used by `player/operator_player.gd` |
 | 5 Boss learning | `combat/player_habits.gd` + `boss.gd`; `boss_learning_test`, `boss_watch_test` pass |
 | 6 Free-flow combat | `combat/freeflow.gd`, `tests/combat/freeflow_test.gd`; `close_combat.gd` |
@@ -26,14 +28,13 @@ test are there, not that it feels right on a phone. Only the boss tests were re-
 - **Sound for aircraft, tanks**: `audio.gd` has rotor and engine loops; per-craft tank and jet loops not checked one by one.
 - **1 Voices**: 15,848+ lines exist and the Dec casting moved them to Kokoro; the owner's opinion of them is not recorded since.
 
-## Not found in the code (real gaps)
-- **9 Road grammar**: no dirt roads (grep: 0).
-- **11 Cave systems and underwater caves**: no cave-system code found.
-- **18 GTA-V-style vehicles**: another session's row (Blender vehicles, `docs/vehicles/blender-jan1`); not touched here.
+## Not found in the code
+Nothing left from rows 7, 9 and 11 (all three turned out to be built). Row 18 (GTA-V-style vehicles) is another session's Blender row (`docs/vehicles/blender-jan1`).
 
 ## Suggested order
-1. Cave systems with secrets, above and below water (11).
-2. Dirt-road grammar (9).
-3. A shot-count audit of cinematics (14).
+The Dec 5 list has no real code gap left that this audit could find. What is still open is judgement, not missing code:
+1. Cinematics: count shots against the story's 156 missions (row 14).
+2. Retro-future Thalassia transport (row 19) and per-craft aircraft and tank sounds.
+3. Play-testing on the S22 Ultra (the owner's own open item: frame time in a Nexus firefight, cloud save, release keystore).
 
-**Correction, Jan 1 20:20:** the first version of this audit listed row 7 (weather) as a gap from a grep for "rain memory" and similar words. Reading `world/weather.gd` showed it is built; the grep missed it because the code says `wetness`, `grip` and `sight`. Other "not found" rows (caves, dirt roads) were found the same way, so read the code before building them.
+**Correction, Jan 1 20:25:** rows 7, 9 and 11 were first listed as gaps from word searches; reading the code showed all three built.
