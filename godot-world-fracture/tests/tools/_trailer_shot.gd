@@ -88,6 +88,9 @@ func _ready() -> void:
 	if act == "fight" and st and st.get("enemies") and _scene == null:
 		_fight(st)
 		await _settle(10, 0.0)
+	if act in ["squad", "boss"] and st:
+		_squad(st, act == "boss")
+		await _settle(20, 0.0)
 	if _env("HUD", "1") == "0":
 		_hide_hud(get_tree().root)
 	_camera()
@@ -104,6 +107,7 @@ func _ready() -> void:
 		_hold_line(st)
 		_fight_beat(st, i)
 		_ability_beat(i)
+		_team_beat(st, i)
 		_step_cam(float(i) / maxf(1.0, n - 1.0), st)
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png("%s/%04d.png" % [out, i])
@@ -128,8 +132,16 @@ func _place_on_street(v: Control, pick: int) -> void:
 			if reg.cover_at(a.x, a.y) in ["urban", "paved", "town"]:
 				pts.append({ "p": a, "d": (b - a).normalized() })
 	if pts.is_empty():
+		# a wild land: its dirt roads and trails (region_3d `_build_tracks`) instead of the airport it sets you down at
+		for road in (reg.m.get("roads", []) as Array):
+			var p2: Array = road.pts
+			for k in range(1, p2.size() - 1, 2):
+				var a2: Vector2 = reg._loc(float(p2[k][0]), float(p2[k][1]))
+				var b2: Vector2 = reg._loc(float(p2[k + 1][0]), float(p2[k + 1][1]))
+				pts.append({ "p": a2, "d": (b2 - a2).normalized() })
+	if pts.is_empty():
 		return
-	var sp: Dictionary = pts[(pick * maxi(1, pts.size() / 7)) % pts.size()]
+	var sp: Dictionary = pts[(pick * maxi(1, int(pts.size() / 7.0))) % pts.size()]
 	op.position = Vector3(sp.p.x, reg.ground(sp.p.x, sp.p.y) + 0.1, sp.p.y)
 	op.heading = atan2(sp.d.x, sp.d.y)
 	op.cam_yaw = op.heading + PI
@@ -230,6 +242,89 @@ func _fight(st: Node) -> void:
 		if en.has_method("spawn"):
 			en.spawn("soldier", at, [at, op], 2)
 
+## ACT=squad / boss: a fire team — you and two allies (a Nexus Heavy in a Goliath frame, a Nexus Executor in a Nyx frame,
+## enemies.gd bots on your team) — against a Raider squad 14–22 m ahead (squad), or round the boss (boss). While filming
+## you fire in bursts and each operator uses an ability in their element (`_team_beat`): the Heavy a Solar blast, the
+## Executor a Void blast (a bolt flies, the burst lands and hurts what's in it), you your grenade then your super.
+var _allies: Array = []
+var _foes: Array = []
+func _squad(st: Node, boss: bool) -> void:
+	var en: Node = st.get("enemies")
+	if en == null:
+		return
+	var op: Vector3 = (st.operator as Node3D).global_position
+	var cam := _game_cam()
+	var fwd := -cam.global_transform.basis.z if cam else Vector3.FORWARD
+	if boss and st.get("boss"):
+		fwd = ((st.boss as Node3D).global_position - op)
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	var right := fwd.cross(Vector3.UP)
+	for k in 2:
+		var at := op + right * (3.0 if k == 0 else -3.0) - fwd * 1.0
+		var a: Variant = en.spawn("elite" if k == 0 else "executor", at, [], int(en.operator_team))
+		if a:
+			a.set_meta("squad", true)
+			a.state = 2      # enemies.gd State.ENGAGE
+			_allies.append(a)
+	if boss:
+		return
+	var types := ["raider", "raider", "brute", "raider", "captain", "raider", "raider"]
+	for i in types.size():
+		var at2 := op + fwd * (14.0 + (i % 3) * 3.5) + right * (float(i % 4) - 1.5) * 3.0
+		var f: Variant = en.spawn(String(types[i]), at2, [at2, op], 0)
+		if f:
+			_foes.append(f)
+
+func _foe_centre(st: Node) -> Vector3:
+	if st.get("boss") and _env("ACT", "") == "boss":
+		return (st.boss as Node3D).global_position
+	var c := Vector3.ZERO
+	var n := 0
+	for f in _foes:
+		if f.target.alive():
+			c += (f.mover as Node3D).global_position
+			n += 1
+	return c / n if n > 0 else (st.operator as Node3D).global_position + Vector3(0, 0, -16)
+
+func _ally_cast(st: Node, k: int, col: Color) -> void:
+	var fx := load("res://scripts/vfx/ability_fx.gd")
+	var at := _foe_centre(st) + Vector3(randf_range(-1.5, 1.5), 0.0, randf_range(-1.5, 1.5))
+	var from: Vector3 = (st.operator as Node3D).global_position + Vector3(0, 1.4, 0)
+	if k < _allies.size() and is_instance_valid(_allies[k].mover):
+		from = (_allies[k].mover as Node3D).global_position + Vector3(0, 1.4, 0)
+	var parent := (st.operator as Node3D).get_parent() as Node3D
+	fx.bolt(parent, from, at + Vector3(0, 1.0, 0), col)
+	fx.blast(parent, at + Vector3(0, 0.95, 0), 4.5, col, Color(1, 1, 1), null, Callable())
+	var en: Node = st.get("enemies")
+	if en:
+		for f in _foes:
+			if f.target.alive() and (f.mover as Node3D).global_position.distance_to(at) < 4.5:
+				en._damage_foe(f, 160.0)
+
+func _team_beat(st: Node, i: int) -> void:
+	var act := _env("ACT", "")
+	if st == null or not act in ["squad", "boss"]:
+		return
+	st.controls.scripted = true
+	st.controls.fire = i % 36 < 24
+	if i == 18:
+		_ally_cast(st, 0, Color(1.0, 0.56, 0.16))      # the Heavy (Goliath): Solar
+	if i == 50:
+		_ally_cast(st, 1, Color(0.72, 0.42, 1.0))      # the Executor (Nyx): Void
+	var gp: Variant = st.get("gunplay")
+	var ab: Variant = gp.close.abilities if gp and gp.get("close") and gp.close.get("abilities") else null
+	if i == 78:
+		if ab:
+			ab.cast(0)
+		else:
+			_ally_cast(st, 2, Color(0.42, 0.88, 1.0))
+	if i == 104:
+		if ab:
+			ab.energy = 999.0
+			ab.cast(2)
+		_ally_cast(st, 2, Color(0.42, 0.88, 1.0))     # and your Arc on them
+
 ## ACT=abilities: the four elements going off one after another down the road ahead of the camera (vfx/ability_fx.gd
 ## `blast`, as a super lands): solar at 0.2 s, void 1.2, arc 2.2, frost 3.2, left, right, left, right of the lane
 const ELEMENT_COLS := [Color(1.0, 0.56, 0.16), Color(0.72, 0.42, 1.0), Color(0.42, 0.88, 1.0), Color(0.45, 0.58, 1.0)]
@@ -290,6 +385,15 @@ func _step_cam(t: float, st: Node) -> void:
 	var look := _anchor * _vec("LOOK", "0,0,-30")
 	var at: Vector3
 	var car: RefCounted = st.get("driving_car") if st else null
+	if mode == "boss" and st and st.get("boss"):
+		var bp: Vector3 = (st.boss as Node3D).global_position
+		var from := _vec("FROM", "0,5,13")
+		var ang := atan2(_anchor.origin.x - bp.x, _anchor.origin.z - bp.z) + deg_to_rad(float(_env("DEG", "50"))) * (e - 0.5)
+		var r := Vector2(from.x, from.z).length()
+		_cam.current = true
+		_cam.global_position = bp + Vector3(sin(ang) * r, from.y, cos(ang) * r)
+		_cam.look_at(bp + Vector3(0, 2.0, 0), Vector3.UP)
+		return
 	if mode == "follow" and car:
 		# beside the car you drive, in its frame (x right, y up, z back), sliding FROM → TO
 		var ct: Transform3D = (car.node as Node3D).global_transform

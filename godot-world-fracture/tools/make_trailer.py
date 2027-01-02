@@ -138,7 +138,7 @@ def cut(args):
     else:
         a, b = GAME / music["intro"], GAME / music["action"]
         turn = float(music["turn"])
-        ins = ["-i", str(a), "-i", str(b)]
+        ins = ["-i", str(a), "-stream_loop", "-1", "-i", str(b)]   # the action cue loops to the end
         mix = (f"[1:a]atrim=0:{turn + 2},afade=in:d=1.5,volume={music.get('intro_gain', 1.0)}[a];"
                f"[2:a]atrim={music.get('action_from', 0)}:{music.get('action_from', 0) + total - turn + 2},asetpts=PTS-STARTPTS,"
                f"volume={music.get('action_gain', 1.0)}[b0];"

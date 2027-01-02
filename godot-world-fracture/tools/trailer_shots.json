@@ -92,14 +92,30 @@
       }
     },
     {
-      "card": "FIGHT FOR EVERY DISTRICT",
+      "card": "FIGHT AS A FIRETEAM",
       "secs": 1.8,
       "hit": "audio/cinema/blast.ogg",
       "hit_db": -6
     },
     {
+      "name": "squad",
+      "secs": 4.6,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:crystal-badlands:1",
+        "ACT": "squad",
+        "CAM": "dolly",
+        "FROM": "4,2.4,5",
+        "TO": "-3,3.2,3",
+        "LOOK": "0,1,-16",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
       "name": "abilities",
-      "secs": 4.2,
+      "secs": 3.6,
       "skip": 0.0,
       "env": {
         "SPOT": "street:nexus:night",
@@ -114,13 +130,21 @@
       "grade": "eq=contrast=1.08:saturation=1.1"
     },
     {
-      "name": "rift_boss",
-      "secs": 2.5,
+      "card": "TAKE DOWN GIANTS",
+      "secs": 1.8,
+      "hit": "audio/cinema/fracture.ogg",
+      "hit_db": -5
+    },
+    {
+      "name": "boss",
+      "secs": 4.0,
       "skip": 0.2,
       "env": {
         "SPOT": "boss:rift-hound",
-        "ACT": "fight",
-        "CAM": "game",
+        "ACT": "boss",
+        "CAM": "boss",
+        "FROM": "0,4.5,13",
+        "DEG": 70,
         "HUD": 0,
         "WAIT": 5,
         "FRAMES": 200
@@ -133,14 +157,90 @@
       "hit_db": -6
     },
     {
-      "name": "land",
-      "secs": 3.0,
+      "name": "c_frostspire",
+      "secs": 2.3,
+      "skip": 0.2,
       "env": {
-        "SPOT": "land:old-harrow:2",
+        "SPOT": "land:frostspire:1",
         "CAM": "dolly",
-        "FROM": "0,1.8,3",
-        "TO": "0,8,-10",
-        "LOOK": "0,3,-50",
+        "FROM": "0,6,8",
+        "TO": "0,18,20",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "c_ember",
+      "secs": 2.3,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:ember:1",
+        "CAM": "dolly",
+        "FROM": "0,6,8",
+        "TO": "0,18,20",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "c_crystal-badlands",
+      "secs": 2.3,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:crystal-badlands:3",
+        "CAM": "dolly",
+        "FROM": "0,6,8",
+        "TO": "0,18,20",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "c_azure-isles",
+      "secs": 2.3,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:azure-isles:1",
+        "CAM": "dolly",
+        "FROM": "0,6,8",
+        "TO": "0,18,20",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "c_eldergrove",
+      "secs": 2.3,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:eldergrove:1",
+        "CAM": "dolly",
+        "FROM": "0,6,8",
+        "TO": "0,18,20",
+        "LOOK": "0,2,-70",
+        "HUD": 0,
+        "WAIT": 5,
+        "FRAMES": 150
+      }
+    },
+    {
+      "name": "c_frostveil",
+      "secs": 2.3,
+      "skip": 0.2,
+      "env": {
+        "SPOT": "land:frostveil:1",
+        "CAM": "dolly",
+        "FROM": "0,6,8",
+        "TO": "0,18,20",
+        "LOOK": "0,2,-70",
         "HUD": 0,
         "WAIT": 5,
         "FRAMES": 150
@@ -148,7 +248,7 @@
     },
     {
       "name": "land2",
-      "secs": 3.5,
+      "secs": 2.6,
       "env": {
         "SPOT": "land:nexus:3",
         "CAM": "dolly",
