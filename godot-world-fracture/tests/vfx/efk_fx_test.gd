@@ -1,6 +1,6 @@
 extends SceneTree
-## Effekseer over the element bursts (vfx/efk_fx.gd): solar and void bursts carry their effect on a computer, arc and
-## frost stay built-in, each effect frees itself, EFK=0 and a parent outside the tree give none.
+## Effekseer over the element bursts (vfx/efk_fx.gd): solar, arc and void bursts carry their effect on a computer, frost
+## stays built-in, each effect frees itself, EFK=0 and a parent outside the tree give none.
 const EfkFx := preload("res://scripts/vfx/efk_fx.gd")
 const AbilityFx := preload("res://scripts/vfx/ability_fx.gd")
 var failed := 0
@@ -22,7 +22,10 @@ func _init() -> void:
 	ok(big != null and big.get_class() == "EffekseerEmitter3D" and bool(big.call("is_playing")), "a solar super plays its Effekseer eruption")
 	ok(small != null and small.scale.x < big.scale.x, "a void grenade's is smaller (%.2f vs %.2f)" % [small.scale.x if small else 0.0, big.scale.x if big else 0.0])
 	ok(Color(small.get("color")).b > Color(small.get("color")).g, "... tinted void violet")
-	ok(EfkFx.burst(stage, Vector3.ZERO, 6.0, "arc", true) == null and EfkFx.burst(stage, Vector3.ZERO, 6.0, "frost", true) == null, "arc and frost keep the built-in bursts alone")
+	var arc: Node3D = EfkFx.burst(stage, Vector3(-5, 0, 0), 6.0, "arc", true)
+	ok(arc != null and bool(arc.call("is_playing")), "an arc super brings its lightning bolt down")
+	ok(EfkFx.burst(stage, Vector3.ZERO, 3.0, "arc", false) != null, "an arc grenade its crackling sphere")
+	ok(EfkFx.burst(stage, Vector3.ZERO, 6.0, "frost", true) == null, "frost keeps the built-in burst alone")
 	ok(EfkFx.burst(Node3D.new(), Vector3.ZERO, 6.0, "solar", true) == null, "no effect on a parent outside the tree")
 	# through the abilities' own burst call
 	var before := stage.get_child_count()

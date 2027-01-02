@@ -27,10 +27,15 @@ func _initialize() -> void:
 			names.append(f)
 	names.sort()
 	if OS.get_environment("EFK_ONLY") != "":
-		names = Array(OS.get_environment("EFK_ONLY").split(",")).map(func(x): return x + ".efkefc")
+		names = Array(OS.get_environment("EFK_ONLY").split(","))   # name[@speed], a path under effects/effekseer/
 	for i in names.size():
 		var em: Node3D = ClassDB.instantiate("EffekseerEmitter3D")
-		em.set("effect", load("res://effects/effekseer/" + names[i]))
+		var nm: String = names[i].trim_suffix(".efkefc")
+		var sp_at := nm.find("@")
+		if sp_at > 0:
+			em.set("speed", float(nm.substr(sp_at + 1)))
+			nm = nm.substr(0, sp_at)
+		em.set("effect", load("res://effects/effekseer/" + nm + ".efkefc"))
 		em.set("autoplay", true)
 		var cols := 3 if names.size() <= 9 else 4
 		var sp := 8.0 if cols == 3 else 11.0
@@ -39,7 +44,7 @@ func _initialize() -> void:
 			em.set("color", Color(OS.get_environment("EFK_TINT")))
 		root.add_child(em)
 		var l := Label3D.new()
-		l.text = "%d %s" % [i, names[i].trim_suffix(".efkefc")]
+		l.text = "%d %s" % [i, names[i].trim_suffix(".efkefc").get_file()]
 		l.font_size = 64
 		l.position = em.position + Vector3(0, 0.1, 4.2)
 		l.rotation_degrees = Vector3(-60, 0, 0)
