@@ -38,6 +38,18 @@ void fragment() {
 	vec3 ash = texture(ash_d, p / 3.0).rgb * vec3(0.62, 0.58, 0.62);
 	float n = vn(p * 0.15) * 0.6 + vn(p * 0.9) * 0.4;
 	vec3 col = mix(rock, ash, smoothstep(0.45, 0.7, n));
+	// the old world's paving (the card's dark stone slabs): staggered flagstones, each its own shade, worn joints, raw
+	// rock breaking up through them where the noise is high
+	vec2 sp = p / vec2(2.4, 1.6);
+	sp.x += floor(sp.y) * 0.5;
+	vec2 cell = floor(sp);
+	vec2 fr = fract(sp);
+	float joint = min(min(fr.x, 1.0 - fr.x) * 2.4, min(fr.y, 1.0 - fr.y) * 1.6);
+	float paved = 1.0 - smoothstep(0.42, 0.62, vn(p * 0.07 + 11.0));
+	float slab = smoothstep(0.03, 0.09, joint);
+	vec3 stone = texture(rock_d, p / 6.0 + h21(cell) * 3.0).rgb * vec3(0.5, 0.47, 0.54) * (0.75 + 0.45 * h21(cell + 5.0));
+	stone = mix(stone, ash * 0.9, 0.35 * vn(p * 1.3));
+	col = mix(col, mix(stone * 0.35, stone, slab), paved);
 	// fissures: the big crack network and a finer one, the coordinates warped so the cells break up into real cracks
 	vec2 q = p + vec2(vn(p * 0.09) - 0.5, vn(p * 0.09 + 31.0) - 0.5) * 9.0 + vec2(vn(p * 0.5) - 0.5, vn(p * 0.5 + 9.0) - 0.5) * 1.6;
 	float c1 = cracks(q * 0.16);
@@ -49,9 +61,15 @@ void fragment() {
 	// a dark rim round each crack so the rock reads broken, not painted
 	col *= 1.0 - 0.35 * (1.0 - smoothstep(0.0, 0.12, c1)) * smoothstep(0.35, 0.6, vn(p * 0.05 + 3.0));
 	ALBEDO = col;
-	NORMAL_MAP = texture(rock_n, p / 4.0).rgb;
+	// the joints read as cut: a normal tipped into each groove
+	vec3 nm = texture(rock_n, p / 4.0).rgb;
+	vec2 gx = vec2(fr.x < 0.5 ? 1.0 : -1.0, fr.y < 0.5 ? 1.0 : -1.0) * (1.0 - slab) * paved;
+	nm.xy = clamp(nm.xy + gx * 0.35, 0.0, 1.0);
+	NORMAL_MAP = nm;
 	NORMAL_MAP_DEPTH = 1.6;
-	ROUGHNESS = 0.9;
+	// polished slabs catch the violet light, raw rock and ash stay dull
+	ROUGHNESS = mix(0.92, 0.62 + 0.2 * vn(p * 0.6), paved * slab);
+	SPECULAR = 0.5;
 	EMISSION = glow * fis * 1.2 * pulse;
 }
 """
@@ -258,7 +276,7 @@ static func ledge_material(_b: AABB, _concrete: Material) -> Material:
 	return _cached("nothing", NOTHING)   # the platforms' edges: invisible walls
 
 static func ramp_material() -> Material:
-	return _rock(24.0, 0.0)
+	return _ground()
 
 static func cover_overrides(_mats: Dictionary) -> void:
 	pass
@@ -417,7 +435,12 @@ static func _islands(arena: RefCounted, world: Node3D) -> void:
 		world.add_child(tmi)
 		if top > 21.0:
 			# a raised floor: a rock mass from the platform up
-			_part(world, _box(Vector3(w, top - 20.0, d)), _rock(top, 0.0), Vector3(c.x, (top + 20.0) * 0.5, c.z))
+			var cliff := MeshInstance3D.new()
+			cliff.mesh = _cliff(Vector3(x0, 20.0, z0), Vector3(x1, top, z1), k)
+			cliff.material_override = _rock(top, 0.6)
+			world.add_child(cliff)
+			_rim(world, x0, x1, z0, z1, top, k)
+			_rubble(world, x0, x1, z0, z1, top, k)
 			continue
 		# the root: the Blender underside (a flat top on the platform, broken cliff faces hanging to a point), stretched
 		# to the platform; a procedural cone if the kit is missing
@@ -433,6 +456,125 @@ static func _islands(arena: RefCounted, world: Node3D) -> void:
 		rmi.position = Vector3(c.x, top - 0.05, c.z)
 		rmi.rotation.y = PI if k % 3 == 0 else 0.0
 		rmi.scale = Vector3(w * 1.04, depth / 1.2, d * 1.04)
+		_rim(world, x0, x1, z0, z1, top, k)
+		_rubble(world, x0, x1, z0, z1, top, k)
+
+## a raised floor's walls as broken rock faces: each side a grid of facets pushed out by noise (never in, so the wall
+## stays outside the solid), flat at the top edge where you step off, ledges of strata every metre or so
+static func _cliff(lo: Vector3, hi: Vector3, seed: int) -> ArrayMesh:
+	var noise := FastNoiseLite.new()
+	noise.seed = 500 + seed
+	noise.frequency = 0.35
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var h := hi.y - lo.y
+	var rows := maxi(2, int(ceil(h / 0.9)))
+	# four sides: origin corner, along vector, outward normal
+	var sides := [
+		[Vector3(lo.x, 0, hi.z), Vector3(hi.x - lo.x, 0, 0), Vector3(0, 0, 1)],
+		[Vector3(hi.x, 0, lo.z), Vector3(lo.x - hi.x, 0, 0), Vector3(0, 0, -1)],
+		[Vector3(lo.x, 0, lo.z), Vector3(0, 0, hi.z - lo.z), Vector3(-1, 0, 0)],
+		[Vector3(hi.x, 0, hi.z), Vector3(0, 0, lo.z - hi.z), Vector3(1, 0, 0)],
+	]
+	for sd in sides:
+		var o: Vector3 = sd[0]
+		var along: Vector3 = sd[1]
+		var out: Vector3 = sd[2]
+		var cols := maxi(2, int(ceil(along.length() / 0.9)))
+		var g: Array = []
+		for r in rows + 1:
+			var t := float(r) / rows
+			var y := lerpf(lo.y - 0.3, hi.y, t)
+			var row: Array = []
+			for cidx in cols + 1:
+				var u := float(cidx) / cols
+				var p := o + along * u + Vector3(0, y, 0)
+				var push := 0.0
+				if r < rows and cidx > 0 and cidx < cols:
+					push = (noise.get_noise_3d(p.x, p.y * 1.6, p.z) * 0.5 + 0.5) * 0.55
+					# strata: a ledge every so often
+					push += 0.18 if fposmod(y * 0.55 + seed * 0.3, 1.0) > 0.5 else 0.0
+				elif r < rows:
+					push = 0.15
+				row.append(p + out * push + Vector3(0, (noise.get_noise_2d(p.x * 3.0, p.z * 3.0) * 0.12 if r > 0 and r < rows else 0.0), 0))
+			g.append(row)
+		for r in rows:
+			for cidx in cols:
+				var a: Vector3 = g[r][cidx]
+				var b: Vector3 = g[r][cidx + 1]
+				var cc: Vector3 = g[r + 1][cidx + 1]
+				var dd: Vector3 = g[r + 1][cidx]
+				var tri := [a, b, cc, a, cc, dd]
+				# wind each face outward
+				if (b - a).cross(dd - a).dot(out) < 0.0:
+					tri = [a, cc, b, a, dd, cc]
+				for v in tri:
+					st.add_vertex(v)
+	st.generate_normals()
+	return st.commit()
+
+## a platform's edge broken up: slabs of rock fallen against it just below the lip, so the outline reads shattered,
+## never above the floor where you walk
+static func _rim(world: Node3D, x0: float, x1: float, z0: float, z1: float, top: float, seed: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 900 + seed
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _kit("chunk-a")
+	if mm.mesh == null:
+		return
+	var xs: Array = []
+	var per := 1.6
+	for edge in 4:
+		var length := (x1 - x0) if edge < 2 else (z1 - z0)
+		var n := int(length / per)
+		for i in n:
+			var u := (float(i) + rng.randf_range(0.2, 0.8)) / n
+			var s := rng.randf_range(0.9, 2.0)
+			var p: Vector3
+			match edge:
+				0: p = Vector3(lerpf(x0, x1, u), 0, z0 - s * 0.18)
+				1: p = Vector3(lerpf(x0, x1, u), 0, z1 + s * 0.18)
+				2: p = Vector3(x0 - s * 0.18, 0, lerpf(z0, z1, u))
+				_: p = Vector3(x1 + s * 0.18, 0, lerpf(z0, z1, u))
+			p.y = top - s * 0.45 - 0.06
+			var b := Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)).scaled(Vector3(s, s * 0.8, s))
+			xs.append(Transform3D(b, p))
+	mm.instance_count = xs.size()
+	for i in xs.size():
+		mm.set_instance_transform(i, xs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = _rock(top, 0.5)
+	world.add_child(mi)
+
+## loose stones and grit on a floor, too small to stand on or trip over (under 25 cm)
+static func _rubble(world: Node3D, x0: float, x1: float, z0: float, z1: float, top: float, seed: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1300 + seed
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _kit("chunk-b")
+	if mm.mesh == null:
+		return
+	var n := int((x1 - x0) * (z1 - z0) / 7.0)
+	var xs: Array = []
+	for i in n:
+		# in clusters toward the edges, where the rock breaks
+		var p := Vector3(rng.randf_range(x0 + 0.3, x1 - 0.3), top, rng.randf_range(z0 + 0.3, z1 - 0.3))
+		var edge := minf(minf(p.x - x0, x1 - p.x), minf(p.z - z0, z1 - p.z))
+		if edge > 3.0 and rng.randf() < 0.65:
+			continue
+		var s := rng.randf_range(0.12, 0.45)
+		var b := Basis.from_euler(Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)).scaled(Vector3(s, s * 0.5, s))
+		xs.append(Transform3D(b, p + Vector3(0, s * 0.12, 0)))
+	mm.instance_count = xs.size()
+	for i in xs.size():
+		mm.set_instance_transform(i, xs[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.material_override = _rock(top + 30.0, 0.0)
+	world.add_child(mi)
 
 ## a piece of the rock kit (scripts/build-fracture-rocks.py, models/fracture/): its mesh, loaded once
 static var _kit_cache := {}
