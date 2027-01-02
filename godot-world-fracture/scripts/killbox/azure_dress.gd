@@ -8,6 +8,7 @@ extends RefCounted
 
 const Materials := preload("res://scripts/city/materials.gd")
 const CoastWater := preload("res://scripts/world/coast_water.gd")
+const Flora := preload("res://scripts/region_flora.gd")
 
 const WATER_Y := 19.82
 const SEABED_Y := 12.0
@@ -375,7 +376,8 @@ static func _sea(world: Node3D) -> void:
 ## the beaches on the owner's beach shader: flat dry sand on the land, a step down into the shallows (walkable, calf
 ## deep), then the seabed falling away to the deep; the heights key his wet/dry bands to the sea's level
 static func _beaches(world: Node3D, y0: float) -> void:
-	var sand := CoastWater.sand_material(WATER_Y, Color(0.88, 0.82, 0.7))
+	# warm sand, a touch darker than paper white so it holds detail in the midday sun
+	var sand := CoastWater.sand_material(WATER_Y, Color(0.78, 0.71, 0.58))
 	sand.set_shader_parameter("uv_scale", 0.5)
 	sand.set_shader_parameter("wet_band_height", 0.32)
 	sand.set_shader_parameter("dry_sand_height", 40.0)
@@ -534,24 +536,25 @@ static func _resort(view: Node, world: Node3D, y0: float) -> void:
 			var sz := Vector3(8.4, 0.1, 0.25) if e.x == 0.0 else Vector3(0.25, 0.1, 8.4)
 			_part(world, _box(sz), _pbr("marble_01", Color(0.92, 0.9, 0.86), 1.0), pc + e + Vector3(0, 0.52, 0))
 
-## boats moored in the slips between the finger piers (the fleet's own boats; hulls sit in the water)
+## boats moored in the slips between the finger piers: a motor yacht and two sailboats built for this map in Blender
+## (scripts/build-boats.py; waterline 0.7 m above the keel), and a harbour launch from the fleet; buoys where no boat lies
 static func _boats(world: Node3D) -> void:
-	# only the harbour launches (the fleet has no yachts, and the skiff reads as a submarine); the other slips hold buoys
-	var spots := [["res://models/fleet/scrap-patrol-boat.glb", Vector3(-16.5, 0, 5.5), 0.0], ["res://models/fleet/scrap-patrol-boat.glb", Vector3(5.5, 0, 6.0), PI], ["res://models/fleet/scrap-patrol-boat.glb", Vector3(14.0, 0, 5.5), 0.0]]
+	var spots := [["res://models/marine/motor-yacht.glb", Vector3(-7.75, 0, 1.0), PI, 0.7], ["res://models/marine/sailboat.glb", Vector3(14.7, 0, 4.0), PI, 0.7], ["res://models/marine/sailboat.glb", Vector3(-17.0, 0, 4.2), 0.0, 0.7], ["res://models/fleet/scrap-patrol-boat.glb", Vector3(5.5, 0, 5.5), PI, 0.45]]
 	for s: float in [1.0, -1.0]:
 		for sp: Array in spots:
 			var path: String = sp[0]
 			if not ResourceLoader.exists(path):
 				continue
+			var ps := load(path) as PackedScene
+			if ps == null:
+				continue
 			var holder := Node3D.new()
 			world.add_child(holder)
+			holder.add_child(ps.instantiate())
 			var p: Vector3 = sp[1]
-			var model := (load(path) as PackedScene).instantiate() as Node3D
-			holder.add_child(model)
-			holder.position = Vector3(p.x * s, WATER_Y - 0.45, p.z * s)
+			holder.position = Vector3(p.x * s, WATER_Y - float(sp[3]), p.z * s)
 			holder.rotation.y = float(sp[2]) + (PI if s < 0.0 else 0.0)
-		# mooring buoys in the empty slips
-		for bz in [Vector3(-9.5, 0, 6.0), Vector3(11.0, 0, 3.0), Vector3(17.5, 0, 7.0)]:
+		for bz in [Vector3(11.0, 0, 8.5), Vector3(-14.5, 0, -2.0)]:
 			var sm := SphereMesh.new()
 			sm.radius = 0.35
 			sm.height = 0.7
@@ -586,6 +589,7 @@ static func _islands(world: Node3D) -> void:
 	var noise := FastNoiseLite.new()
 	noise.seed = 15
 	noise.frequency = 0.012
+	var jungle: Array = []
 	var isles := [[Vector3(-420, 0, 160), 180.0, 120.0], [Vector3(-380, 0, -260), 120.0, 80.0], [Vector3(360, 0, -320), 200.0, 140.0], [Vector3(460, 0, 220), 140.0, 90.0], [Vector3(60, 0, 520), 160.0, 110.0], [Vector3(-60, 0, -540), 150.0, 100.0]]
 	for isle: Array in isles:
 		var c: Vector3 = isle[0]
@@ -618,6 +622,28 @@ static func _islands(world: Node3D) -> void:
 		mi.material_override = sand
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		world.add_child(mi)
+		# jungle: the forest's leaf-card trees packed over everything above the beach (reference 15's green hills)
+		for i in range(2, rings - 1):
+			for j in segs:
+				var v: Vector3 = pts[i][j]
+				if v.y < WATER_Y + 4.0:
+					continue
+				for k in 2:
+					var jit := Vector3(noise.get_noise_2d(v.x * 7.0 + k, v.z) * 14.0, 0, noise.get_noise_2d(v.z * 7.0, v.x + k) * 14.0)
+					var h := 14.0 + 8.0 * (noise.get_noise_2d(v.x * 3.0, v.z * 3.0 + k) * 0.5 + 0.5)
+					jungle.append(Transform3D(Basis(Vector3.UP, float(i * 7 + j + k)).scaled(Vector3.ONE * (h / 16.0)), v + jit - Vector3(0, 1.5, 0)))
+	var lods := Flora.tree_lods("broadleaf", 16.0)
+	if not lods.is_empty() and not jungle.is_empty():
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = lods[1][0]
+		mm.instance_count = jungle.size()
+		for i in jungle.size():
+			mm.set_instance_transform(i, jungle[i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		world.add_child(mmi)
 	# the sea arch off the first island
 	var rock := _pbr("dark_rock", Color(0.55, 0.55, 0.52), 8.0, 0.9)
 	var ac := Vector3(-300, WATER_Y, 120)
