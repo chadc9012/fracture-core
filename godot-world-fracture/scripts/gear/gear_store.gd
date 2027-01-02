@@ -305,6 +305,41 @@ static func worn_exotic(d: Dictionary) -> Dictionary:
 static func exotic_piece(e: Dictionary) -> Dictionary:
 	return { "name": e.name, "slot": e.slot, "element": "BALLISTIC", "exo": e.id, "frame": "", "cls": "", "rarity": "exotic", "atier": 5 }
 
+# --------------------------------------------------------------------------------------------- catalysts
+## (owner, Jan 1 19:54 "no continue": Destiny's exotic catalysts). Every relic (exotic) weapon carries a catalyst: kills
+## with it (counted on the item as `cat_kills`, gunplay.gd) up to its slot's goal; once full, the gun gains a second
+## relic perk (one it doesn't already have) and is masterworked (+15 handling, +5% damage). A relic melee weapon's
+## catalyst gives its strikes +20% (apply_mods).
+const CATALYST_GOAL := { "primary": 150, "secondary": 100, "heavy": 60, "melee": 100 }
+
+static func has_catalyst(it: Dictionary) -> bool:
+	return not it.is_empty() and rarity_of(it) == "exotic" and String(it.get("slot", "")) in CATALYST_GOAL and exo_of(it) == ""
+
+static func catalyst_goal(it: Dictionary) -> int:
+	return int(CATALYST_GOAL.get(String(it.get("slot", "")), 100))
+
+static func catalyzed(it: Dictionary) -> bool:
+	return has_catalyst(it) and int(it.get("cat_kills", 0)) >= catalyst_goal(it)
+
+## the relic perk a gun's catalyst adds: the first of the relic perks its signature isn't, by its id
+static func catalyst_perk(it: Dictionary) -> String:
+	if String(it.get("slot", "")) == "melee":
+		return ""
+	var sig := Weapons.item_perks(String(it.get("id", it.get("name", ""))), Weapons.frame_for(it), "exotic", String(it.get("name", "")))
+	var pool: Array = Weapons.EXOTIC_PERKS.filter(func(x: String) -> bool: return not sig.has(x))
+	if pool.is_empty():
+		return ""
+	return String(pool[absi(String(it.get("id", it.get("name", ""))).hash()) % pool.size()])
+
+## adds kills to a relic weapon's catalyst; true when this completes it
+static func add_catalyst_kills(d: Dictionary, id: String, n: int) -> bool:
+	var at := find_any(d, id)
+	if at.is_empty() or not has_catalyst(at.item):
+		return false
+	var was := catalyzed(at.item)
+	at.item.cat_kills = mini(catalyst_goal(at.item), int(at.item.get("cat_kills", 0)) + n)
+	return catalyzed(at.item) and not was
+
 # --------------------------------------------------------------------------------------------- set bonuses in play
 ## (owner, Jan 1: "Yes" — the armour sets' 2- and 4-piece bonuses had shown on the card and done nothing). The worn
 ## pieces of each set counted; a set's "two" bonus is live at 2, its "four" too at 4 (the four is "more", on top).
@@ -818,6 +853,8 @@ static func apply_mods(feats: Dictionary, d: Dictionary) -> void:
 	preload("res://scripts/combat/subclass.gd").apply_feats(feats, build())     # aspects and fragments
 	apply_exotic(feats, d)
 	apply_sets(feats, d)
+	if catalyzed(worn(d, "melee")):
+		feats["melee"] = float(feats.get("melee", 1.0)) * 1.2      # a relic blade's catalyst
 	apply_stats(feats, d)
 
 # --------------------------------------------------------------------------------------------- engrams

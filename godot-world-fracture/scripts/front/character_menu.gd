@@ -1396,7 +1396,28 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 			if pd.get("exotic", false):
 				l.modulate = RARITY.exotic
 			body.add_child(l)
-	else:
+	# a relic weapon's catalyst (gear_store.gd catalysts): its kills toward the goal, and what it unlocks
+	if Gear.has_catalyst(it):
+		_heading("CATALYST", body)
+		var cl := Label.new()
+		cl.name = "Catalyst"
+		var cp := Gear.catalyst_perk(it)
+		var what := ("%s — %s, and masterworked" % [Weapons.PERKS[cp].name, Weapons.PERKS[cp].text]) if cp != "" else "its strikes hit 20% harder"
+		if Gear.catalyzed(it):
+			cl.text = "◆ COMPLETE — %s" % what
+			cl.modulate = RARITY.exotic
+		else:
+			cl.text = "%d / %d kills with it → %s" % [int(it.get("cat_kills", 0)), Gear.catalyst_goal(it), what]
+		cl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cl.add_theme_font_size_override("font_size", 13)
+		body.add_child(cl)
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.custom_minimum_size = Vector2(0, 6)
+		bar.max_value = Gear.catalyst_goal(it)
+		bar.value = int(it.get("cat_kills", 0))
+		body.add_child(bar)
+	if slot not in Gear.WEAPON_SLOTS:
 		# a relic armour piece's perk, and the one-at-a-time rule (gear_store.gd equip)
 		var exo := Gear.exotic_armor(Gear.exo_of(it))
 		if not exo.is_empty():

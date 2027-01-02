@@ -790,6 +790,7 @@ func set_loadout(list: Array) -> void:
 		g.element = String(w.get("element", "BALLISTIC")).to_upper()
 		g.rarity = String(w.get("rarity", ""))
 		g.perks = Weapons.item_perks(String(w.get("id", w.name)), f, g.rarity, String(w.name))
+		g.item_id = String(w.get("id", ""))
 		# the piece's mod and the legs' Nimble Hands (gear_store.gd MODS, folded into feats by apply_mods)
 		var md: Dictionary = Gear.MODS.get(String(w.get("mod", "")), {})
 		g.mod = String(w.get("mod", ""))
@@ -797,6 +798,14 @@ func set_loadout(list: Array) -> void:
 		g.reload_bonus = float(md.get("reload", 1.0))
 		g.damage_bonus = float(md.get("damage", 1.0))
 		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
+		# a relic gun's finished catalyst: its second relic perk, masterworked (gear_store.gd catalysts)
+		var full := Gear.find_any(Gear.load_save(), g.item_id) if g.item_id != "" and g.rarity == "exotic" else {}
+		if not full.is_empty() and Gear.catalyzed(full.item):
+			var cp := Gear.catalyst_perk(full.item)
+			if cp != "" and cp not in g.perks:
+				g.perks.append(cp)
+			g.handling_bonus += 15.0
+			g.damage_bonus *= 1.05
 		g.mag = g.mag_max()
 		g.reserve = Weapons.start_reserve(f, g.arch)
 		g.model = String(w.get("model", ""))
@@ -804,7 +813,9 @@ func set_loadout(list: Array) -> void:
 		g.evo = int(w.get("evo", 0))
 		guns.append(g)
 	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
-	melee_model = Gear.model_for(Gear.worn(Gear.load_save(), "melee"))
+	var mw := Gear.worn(Gear.load_save(), "melee")
+	melee_model = Gear.model_for(mw)
+	_cat_melee = String(mw.id) if Gear.has_catalyst(mw) else ""
 	_mount_melee()
 	current = 0
 	for i in guns.size():
@@ -1628,6 +1639,7 @@ func _sprint_to_fire(dt: float, trigger: bool) -> bool:
 
 ## leaving a fight: what the hidden classes / techniques counted is written down, and the next view reads the profile fresh
 func _exit_tree() -> void:
+	flush_catalysts()
 	Feats.forget()
 
 ## what the hidden class / techniques add to everything the operator deals now (feats.gd out_mult: Last Stand under
@@ -1640,8 +1652,46 @@ func feat_out() -> float:
 
 ## a hostile downed by the operator: the hidden classes and techniques count it (feats.gd), and it may salvage alloy.
 ## Only real foes count — a Killbox prop, broken cover or a range target does not.
+## relic catalysts' kills not yet written to the gear save: {item id: n} (flushed every ten, and on leaving)
+var _cat_kills := {}
+var _cat_melee := ""     # the worn relic blade's id, when it has a catalyst
+var _cat_unsaved := 0
+
+func _catalyst_kill(kind: String) -> void:
+	var id := ""
+	if kind == "GUN" and not guns.is_empty() and gun().rarity == "exotic":
+		id = gun().item_id
+	elif kind in ["MELEE", "FINISHER"]:
+		id = _cat_melee
+	if id == "":
+		return
+	_cat_kills[id] = int(_cat_kills.get(id, 0)) + 1
+	_cat_unsaved += 1
+	if _cat_unsaved >= 10:
+		flush_catalysts()
+
+## writes the pending catalyst kills to the gear save; a catalyst finished shows a toast and the gun reloads with it
+func flush_catalysts() -> void:
+	if _cat_kills.is_empty():
+		return
+	var d := Gear.load_save()
+	var done: Array = []
+	for id in _cat_kills:
+		if Gear.add_catalyst_kills(d, String(id), int(_cat_kills[id])):
+			done.append(String(Gear.find_any(d, String(id)).item.name))
+	Gear.save(d)
+	_cat_kills.clear()
+	_cat_unsaved = 0
+	var cc := _controls()
+	for n in done:
+		if cc and cc.has_method("toast"):
+			cc.toast("CATALYST COMPLETE · %s" % n)
+	if not done.is_empty() and has_method("reload_gear"):
+		call_deferred("reload_gear")
+
 func _feat_kill(t: Target, kind: String, head: bool) -> void:
 	if t.has_meta("enemy") or t.has_meta("boss"):
+		_catalyst_kill(kind)
 		Feats.note_kill(kind, head, Feats.now_s(), randf())
 		# the kill confirmed (feel.gd, CoD): ELIMINATED <who> · HEADSHOT under the crosshair
 		var cc := _controls()
