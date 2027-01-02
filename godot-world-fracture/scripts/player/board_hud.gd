@@ -112,7 +112,23 @@ const KIT_KEYS := { "grenade": "J", "dodge": "C", "jump": "SP" }
 var ability_keys := ["1", "2", "3"]
 var tiles_on := true
 
+## Destiny's Crucible screen (owner, Jan 1: "remove HUD display and make it look and run like destiny"): on a wide screen
+## the board strips to what the Crucible shows — the radar top left, the score and clock top centre, the three guns top
+## right, the health bar only while you are hurt, the grenade / class / jump and ability tiles bottom left over the super
+## bar. No quest panel, compass or operator plate. A view turns it on (arena_view.gd); an upright phone keeps its layout.
+var crucible := false
+## nothing drawn at all (H in the arena; WF_KB_NOHUD for clean captures)
+var hud_hidden := false
+## the Crucible score: { us, them, clock, mode, target, zones: [{id, owner}] } (owner 1 ours, 0 theirs, -1 nobody)
+var score: Dictionary = {}
+## the radar: [{p: Vector2 metres (x right, y ahead of the camera), foe: bool}] within RADAR_M
+var radar: Array = []
+const RADAR_M := 40.0
+var _hurt_show := 0.0
+var _last_hp := -1.0
+
 func _process(dt: float) -> void:
+	_hurt_show -= dt
 	_daily_open -= dt
 	_profile_t -= dt
 	_top_t -= dt
@@ -184,6 +200,11 @@ func _read_profile() -> void:
 
 func _draw() -> void:
 	var w := size.x
+	if hud_hidden:
+		return
+	if crucible and not narrow():
+		_crucible_screen()
+		return
 	_weapon_card()
 	if narrow():
 		_quest(w * 0.5)
@@ -203,6 +224,142 @@ func _draw() -> void:
 		for i in kit.size():
 			var r := Rect2(right - (kit.size() - i) * 60.0, size.y - 76.0, 52.0, 52.0)
 			tile(self, r, kit[i], i, String(KIT_KEYS.get(String(kit[i].get("glyph", "")), "")), _font)
+
+# --------------------------------------------------------------------------------------------- the Crucible screen
+const FOE := Color(0.95, 0.28, 0.24)
+const ALLY := Color(0.3, 0.66, 1.0)
+func _crucible_screen() -> void:
+	var w := size.x
+	var h := size.y
+	_radar(Vector2(86, 86), 66.0)
+	_score_bar(w * 0.5)
+	_gun_stack(w - 24.0)
+	_health(w * 0.5, 96.0)
+	# bottom left: the kit row (grenade, class, jump) then the ability tiles, the super bar under them
+	var x := 24.0
+	var y := h - 98.0
+	for i in kit.size():
+		tile(self, Rect2(x, y + 10.0, 48.0, 48.0), kit[i], i, String(KIT_KEYS.get(String(kit[i].get("glyph", "")), "")), _font)
+		x += 56.0
+	x += 10.0
+	var sup: Dictionary = {}
+	for i in abilities.size():
+		var a: Dictionary = abilities[i]
+		if bool(a.get("super", false)) or i == 2:
+			sup = a
+		tile(self, Rect2(x, y + 4.0, 56.0, 56.0), a, i, ability_keys[i] if i < ability_keys.size() else "", _font)
+		x += 64.0
+	if not sup.is_empty():
+		var bw := x - 34.0
+		var ready := clampf(float(sup.get("ready", 0.0)), 0.0, 1.0)
+		var sc: Color = sup.get("color", Color(0.7, 0.4, 1.0))
+		draw_rect(Rect2(24, h - 28, bw, 6), Color(0, 0, 0, 0.55))
+		draw_rect(Rect2(24, h - 28, bw * ready, 6), sc if ready >= 1.0 else Color(sc.r, sc.g, sc.b, 0.75))
+		if ready >= 1.0:
+			draw_rect(Rect2(22, h - 30, bw + 4, 10), Color(sc.r, sc.g, sc.b, 0.4), false, 2.0)
+			_text("SUPER READY", Vector2(24, h - 34), 11, sc.lerp(Color.WHITE, 0.4))
+
+## Destiny's radar: a dark disc, a forward cone lighter, rings at half and full range, foes as red wedges, allies as blue
+## dots, you as the chevron in the middle
+func _radar(c: Vector2, r: float) -> void:
+	draw_circle(c, r, Color(0.02, 0.02, 0.05, 0.5))
+	var cone := PackedVector2Array([c])
+	for k in 13:
+		cone.append(c + Vector2.from_angle(-PI / 2 - 0.6 + 1.2 * k / 12.0) * r)
+	draw_colored_polygon(cone, Color(1, 1, 1, 0.05))
+	draw_arc(c, r, 0, TAU, 48, Color(1, 1, 1, 0.35), 1.5, true)
+	draw_arc(c, r * 0.5, 0, TAU, 32, Color(1, 1, 1, 0.14), 1.0, true)
+	for b in radar:
+		var p: Vector2 = b.p
+		if p.length() > RADAR_M:
+			continue
+		var q := c + Vector2(p.x, -p.y) / RADAR_M * r
+		if bool(b.foe):
+			# a wedge pointing at the foe, brighter the closer
+			var d := (q - c).normalized() if (q - c).length() > 1.0 else Vector2.UP
+			var side := Vector2(-d.y, d.x) * 6.0
+			var near := 1.0 - p.length() / RADAR_M
+			draw_colored_polygon(PackedVector2Array([q + d * 6.0, q - d * 4.0 + side, q - d * 4.0 - side]), Color(FOE.r, FOE.g, FOE.b, 0.55 + 0.45 * near))
+		else:
+			draw_circle(q, 3.5, ALLY)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -8), c + Vector2(6, 6), c + Vector2(0, 3), c + Vector2(-6, 6)]), Color(1, 1, 1, 0.95))
+
+## the score: our blue block and number, the clock, their red block and number; the mode and the target under; the
+## zones as letters in their holder's colour
+func _score_bar(cx: float) -> void:
+	if score.is_empty():
+		return
+	var y := 14.0
+	var bw := 74.0
+	draw_rect(Rect2(cx - 48 - bw, y, bw, 34), Color(ALLY.r, ALLY.g, ALLY.b, 0.78))
+	draw_rect(Rect2(cx + 48, y, bw, 34), Color(FOE.r, FOE.g, FOE.b, 0.78))
+	draw_rect(Rect2(cx - 48, y, 96, 34), Color(0.02, 0.02, 0.05, 0.62))
+	_text(str(score.get("us", 0)), Vector2(cx - 48 - bw, y + 27), 24, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, bw)
+	_text(str(score.get("them", 0)), Vector2(cx + 48, y + 27), 24, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, bw)
+	_text(String(score.get("clock", "")), Vector2(cx - 48, y + 24), 17, Color(0.92, 0.93, 0.97), HORIZONTAL_ALIGNMENT_CENTER, 96)
+	var sub := String(score.get("mode", "")).to_upper()
+	if int(score.get("target", 0)) > 0:
+		sub += "  ·  FIRST TO %d" % int(score.target)
+	_text(sub, Vector2(cx - 150, y + 50), 11, Color(0.85, 0.86, 0.92, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 300)
+	var zs: Array = score.get("zones", [])
+	for i in zs.size():
+		var z: Dictionary = zs[i]
+		var zc := Vector2(cx + (i - (zs.size() - 1) * 0.5) * 30.0, y + 72.0)
+		var own := int(z.get("owner", -1))
+		var col := ALLY if own == 1 else (FOE if own == 0 else Color(0.8, 0.8, 0.85))
+		var pts := PackedVector2Array()
+		for k in 7:
+			pts.append(zc + Vector2.from_angle(k * TAU / 6.0 - PI / 2) * 11.0)
+		draw_colored_polygon(pts, Color(col.r, col.g, col.b, 0.35 if own < 0 else 0.7))
+		draw_polyline(pts, col, 1.5, true)
+		_text(String(z.get("id", "")), zc + Vector2(-11, 5), 12, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 22)
+
+## the three guns top right, the one in hand on top and bright with its magazine big, the others dim with their rounds;
+## each with its ammo colour as a bar at the right edge (Destiny 2)
+func _gun_stack(right: float) -> void:
+	var y := 18.0
+	if weapons.is_empty():
+		if source and source.ammo:
+			_text(source.weapon_name.text.to_upper() if source.weapon_name else "", Vector2(right - 260, y + 14), 12, Color(0.9, 0.92, 0.97), HORIZONTAL_ALIGNMENT_RIGHT, 260)
+			_text(source.ammo.text, Vector2(right - 260, y + 44), 26, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT, 260)
+		return
+	var order: Array = weapons.filter(func(g: Dictionary) -> bool: return bool(g.current))
+	order.append_array(others())
+	for g in order:
+		var cur := bool(g.current)
+		var ac: Color = AMMO_COLOR[String(g.ammo)]
+		var dim := 1.0 if cur else (0.35 if bool(g.empty) else 0.6)
+		var rh := 46.0 if cur else 26.0
+		draw_rect(Rect2(right - 4, y, 4, rh), Color(ac.r, ac.g, ac.b, dim))
+		var nm := String(g.name).to_upper()
+		if cur:
+			_text(nm if nm.length() <= 24 else nm.left(23) + "…", Vector2(right - 270, y + 13), 11, Color(0.9, 0.92, 0.97), HORIZONTAL_ALIGNMENT_RIGHT, 258)
+			var reload: bool = source != null and source.ammo != null and source.ammo.text == "RELOADING"
+			var mag := "RELOADING" if reload else str(int(g.mag))
+			_text(str(int(g.reserve)), Vector2(right - 270, y + 42), 14, Color(0.78, 0.8, 0.88), HORIZONTAL_ALIGNMENT_RIGHT, 258)
+			var rw := _font.get_string_size(str(int(g.reserve)), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+			_text(mag, Vector2(right - 280 - rw, y + 44), 30 if not reload else 16, Color.WHITE, HORIZONTAL_ALIGNMENT_RIGHT, 258)
+		else:
+			var kind := String(SHORT.get(String(g.category), String(g.category).get_slice(" ", 0))).to_upper()
+			_text("%s   %d" % [kind, int(g.mag) + int(g.reserve)], Vector2(right - 270, y + 18), 12, Color(0.88, 0.9, 0.95, dim), HORIZONTAL_ALIGNMENT_RIGHT, 258)
+		y += rh + 6.0
+
+## the health bar under the score, only while you are hurt (and a moment after)
+func _health(cx: float, y: float) -> void:
+	var hp := hull + (maxf(shield, 0.0) if shield >= 0.0 else 0.0)
+	if _last_hp >= 0.0 and hp < _last_hp - 0.001:
+		_hurt_show = 3.0
+	_last_hp = hp
+	var full := hull >= 0.999 and (shield < 0.0 or shield >= 0.999)
+	if full and _hurt_show <= 0.0:
+		return
+	var a := clampf(_hurt_show, 0.0, 1.0) if full else 1.0
+	var bw := 280.0
+	var x := cx - bw * 0.5
+	draw_rect(Rect2(x - 1, y - 1, bw + 2, 10), Color(0, 0, 0, 0.55 * a))
+	draw_rect(Rect2(x, y, bw * clampf(hull, 0.0, 1.0), 8), Color(0.95, 0.95, 0.97, 0.9 * a) if hull > 0.3 else Color(FOE.r, FOE.g, FOE.b, a))
+	if shield >= 0.0:
+		draw_rect(Rect2(x, y - 5, bw * clampf(shield, 0.0, 1.0), 3), Color(BLUE.r, BLUE.g, BLUE.b, 0.9 * a))
 
 # --------------------------------------------------------------------------------------------- pieces
 func _text(t: String, at: Vector2, sz: int, c: Color, align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0) -> void:

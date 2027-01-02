@@ -528,6 +528,11 @@ func _lay_toast() -> void:
 		_toast.offset_top = vw.y * 0.5 + 60.0      # under the crosshair, over the prompt
 		_toast.offset_left = 24
 		_toast.offset_right = -24
+	elif hud and bool(hud.get("crucible")):
+		# the Crucible screen: the lines sit low in the middle, over the ability row, off the fight (Destiny)
+		_toast.offset_top = vw.y - 170.0
+		_toast.offset_left = 260
+		_toast.offset_right = -260
 	else:
 		_toast.offset_top = 228.0                  # under the compass and the quest panel's chip
 		_toast.offset_left = 260                   # clear of the weapon column …

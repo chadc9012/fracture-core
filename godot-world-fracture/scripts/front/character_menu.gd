@@ -35,6 +35,7 @@ const Grenades := preload("res://scripts/combat/grenades.gd")
 const Abilities := preload("res://scripts/combat/abilities.gd")
 const Triumphs := preload("res://scripts/progress/triumphs.gd")
 const Season := preload("res://scripts/progress/season.gd")
+const Artifact := preload("res://scripts/progress/artifact.gd")
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -761,6 +762,7 @@ func _season_sheet(body: VBoxContainer) -> void:
 	top.add_theme_font_size_override("font_size", 12)
 	body.add_child(top)
 	body.add_child(_bar(rp.x, rp.y, Color(0.55, 0.85, 1.0)))
+	_artifact_panel(body)
 	var acts := HBoxContainer.new()
 	acts.add_theme_constant_override("separation", 6)
 	body.add_child(acts)
@@ -892,6 +894,75 @@ func _nex_store_sheet(body: VBoxContainer) -> void:
 	body.add_child(fine)
 	if _said != "":
 		_heading(_said, body)
+
+## the season's artifact (progress/artifact.gd): its points and power, five columns of perks; tap one to pick it (or
+## take it back), RESET to start over
+func _artifact_panel(body: VBoxContainer) -> void:
+	_heading("%s  ·  %d / %d PERKS  ·  +%d POWER" % [Artifact.NAME, Artifact.picks(profile).size(), Artifact.points(profile), Artifact.power_bonus(profile)], body)
+	var hint := Label.new()
+	hint.text = "A perk point every %d season ranks (up to %d), then +1 power a rank (up to +%d). A column opens after %d picks in the ones before it." % [Artifact.RANKS_PER_POINT, Artifact.MAX_POINTS, Artifact.MAX_POWER, Artifact.COLUMN_GATE]
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_font_size_override("font_size", 11)
+	hint.modulate = Color(0.7, 0.75, 0.84)
+	body.add_child(hint)
+	var grid := GridContainer.new()
+	grid.name = "ArtifactGrid"
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 4)
+	grid.add_theme_constant_override("v_separation", 4)
+	body.add_child(grid)
+	var by_col := [[], [], [], [], []]
+	for id in Artifact.PERKS:
+		(by_col[int(Artifact.PERKS[id].col)] as Array).append(String(id))
+	var picked := Artifact.picks(profile)
+	for row in 5:
+		for col in 5:
+			var id: String = by_col[col][row]
+			var pd: Dictionary = Artifact.PERKS[id]
+			var on := id in picked
+			var open := Artifact.column_open(profile, col)
+			var b := Button.new()
+			b.name = "Art_" + id
+			b.focus_mode = Control.FOCUS_NONE
+			b.text = pd.name
+			b.clip_text = true
+			b.custom_minimum_size = Vector2(0, 40)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.add_theme_font_size_override("font_size", 10)
+			b.modulate = Color(0.96, 0.82, 0.4) if on else (Color(1, 1, 1) if open else Color(1, 1, 1, 0.35))
+			b.tooltip_text = pd.text
+			b.pressed.connect(func() -> void: artifact_tap(id))
+			grid.add_child(b)
+	var row2 := HBoxContainer.new()
+	body.add_child(row2)
+	var note := Label.new()
+	note.name = "ArtifactNote"
+	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.add_theme_font_size_override("font_size", 11)
+	note.text = _art_said if _art_said != "" else "%d perk point%s to spend." % [Artifact.points_free(profile), "" if Artifact.points_free(profile) == 1 else "s"]
+	row2.add_child(note)
+	var rb := _small(row2, "RESET", artifact_reset)
+	rb.name = "ArtifactReset"
+
+var _art_said := ""
+func artifact_tap(id: String) -> void:
+	if id in Artifact.picks(profile):
+		Artifact.unpick(profile, id)
+		_art_said = "%s taken back." % Artifact.PERKS[id].name
+	else:
+		var why := Artifact.pick(profile, id)
+		_art_said = why if why != "" else "%s — %s." % [Artifact.PERKS[id].name, Artifact.PERKS[id].text]
+	Gear.profile_save(profile)
+	gear_dirty = true
+	_refresh()
+
+func artifact_reset() -> void:
+	Artifact.reset(profile)
+	_art_said = "The Lens is reset: every point back to spend."
+	Gear.profile_save(profile)
+	gear_dirty = true
+	_refresh()
 
 func _season_power() -> float:
 	return Gear.operator_power(gear, Progression.level_for(int(profile.get("xp", 0))))

@@ -337,6 +337,18 @@ func _ready() -> void:
 		for i in 4:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png("%s_season.png" % OS.get_environment("OUT"))
+	# the season artifact (Jan 1): rank 12 = three perk points; a first-column pick, a locked fourth column
+	check("the artifact sits on the season sheet", m._picker.find_child("ArtifactGrid", true, false) != null)
+	(m._picker.find_child("Art_rifle_tuning", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("a first-column perk picked and saved", Gear.profile_load().season.get("artifact", []).has("rifle_tuning"))
+	(m._picker.find_child("Art_hard_shell", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("the fourth column stays shut with one pick before it (%s)" % m._art_said, not Gear.profile_load().season.get("artifact", []).has("hard_shell"))
+	if OS.has_environment("OUT"):
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png("%s_artifact.png" % OS.get_environment("OUT"))
 	m.seasoning = false
 	# NEX STORE: five packs with prices; off Android they point to Google Play and pay nothing
 	m._refresh()

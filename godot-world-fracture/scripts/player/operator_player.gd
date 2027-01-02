@@ -213,6 +213,11 @@ var tactical := false
 var fire_hold := 0.0
 var jump_ability: Dictionary = {}
 var _clock := 0.0
+## Destiny's Crucible (owner, Jan 1: "make it look and run like destiny"): a view can raise the ground jump and the air
+## control for its fights (arena_view.gd: a Guardian's ~1 m jump and the strafe in the air Destiny keeps); 1.0 / the
+## constant everywhere else
+var jump_mult := 1.0
+var air_control := AIR_CONTROL
 
 ## the frame's air jump (gunplay sets it from the class); "" takes it away
 func set_jump_frame(frame: String) -> void:
@@ -968,7 +973,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		flat = _weighted(Vector3(velocity.x, 0, velocity.z), target, dt)
 	if not grounded and (jump_ability.is_empty() or not bool(jump_ability.glide)):
 		var was := Vector3(velocity.x, 0, velocity.z)
-		flat = was + (flat - was) * AIR_CONTROL
+		flat = was + (flat - was) * air_control
 	iframes = maxf(0.0, iframes - dt)
 	if dodge_t > 0.0:
 		dodge_t = maxf(0.0, dodge_t - dt)
@@ -1055,7 +1060,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		_coyote = 0.0
 		_jump_buf = 0.0
 		jump = false   # the press is spent on the ground jump, not the frame's air jump as well
-		y_vel = P_JUMP_V if parkour else JUMP_V
+		y_vel = (P_JUMP_V * jump_mult) if parkour else JUMP_V
 		grounded = false
 		_air_t = 0.0
 		if rig and rig.has_method("act") and not (rig.action and rig.action.busy()):

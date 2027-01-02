@@ -710,12 +710,14 @@ static func _effects(view: Node, world: Node3D) -> void:
 			bm.position = at + Vector3(0, 45.0, 0)
 			world.add_child(bm)
 			view.signs.append(bm)
-		var ol := OmniLight3D.new()
-		ol.light_color = Color(0.72, 0.35, 1.0)
-		ol.light_energy = 2.0
-		ol.omni_range = 12.0
-		ol.position = at + Vector3(0, 1.5, 0)
-		world.add_child(ol)
+		if at.y > 18.0:
+			# a light only where you fight (the void's wells are glow alone: fewer lights, a steadier frame rate)
+			var ol := OmniLight3D.new()
+			ol.light_color = Color(0.72, 0.35, 1.0)
+			ol.light_energy = 2.0
+			ol.omni_range = 12.0
+			ol.position = at + Vector3(0, 1.5, 0)
+			world.add_child(ol)
 	# lightning among the clouds and down onto the far spires
 	for i in 6:
 		var a := rng.randf_range(-2.6, -0.5) if i < 4 else rng.randf() * TAU
@@ -725,23 +727,16 @@ static func _effects(view: Node, world: Node3D) -> void:
 		var bolt := _bolt(from, to, rng)
 		world.add_child(bolt)
 		var m := bolt.material_override as ShaderMaterial
-		var fl := OmniLight3D.new()
-		fl.light_color = Color(0.8, 0.6, 1.0)
-		fl.omni_range = 260.0
-		fl.light_energy = 0.0
-		fl.position = (from + to) * 0.5
-		world.add_child(fl)
 		var tw := bolt.create_tween().set_loops()
 		tw.tween_interval(0.5 if i == 0 else rng.randf_range(2.0, 7.0))
 		for f in [1.0, 0.0, 0.8, 0.3, 0.0]:
 			tw.tween_callback(func() -> void:
-				m.set_shader_parameter("flash", f)
-				fl.light_energy = f * 1.6)
+				m.set_shader_parameter("flash", f))
 			tw.tween_interval(0.06)
 		tw.tween_interval(rng.randf_range(3.0, 9.0))
 	# embers: violet sparks rising through the arena
 	var em := CPUParticles3D.new()
-	em.amount = 500
+	em.amount = 320
 	em.lifetime = 9.0
 	em.preprocess = 9.0
 	em.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX

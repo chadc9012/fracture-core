@@ -451,7 +451,8 @@ static func operator_power(d: Dictionary, level := 1) -> float:
 		for p in ps:
 			avg += p
 		avg /= ps.size()
-	return avg + LEVEL_POWER * (maxi(1, level) - 1)
+	# the season artifact's power bonus (progress/artifact.gd, cached when its perks are applied)
+	return avg + LEVEL_POWER * (maxi(1, level) - 1) + float(load("res://scripts/progress/artifact.gd").cached_power)
 
 ## hull bonus from the worn armour: +1 hull for every 5 power the average piece has over 75
 static func hull_bonus(d: Dictionary) -> float:
