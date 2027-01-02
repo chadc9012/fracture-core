@@ -118,6 +118,8 @@ var hit_kind := ""
 signal killed(target: Target)
 ## a piece of destructible cover went (not a kill: no drop, no scavenge)
 signal cover_broken(target: Target)
+## a round landed on an obstacle (not a target): where and the face it struck (killbox voxel cover chips there)
+signal struck(at: Vector3, normal: Vector3)
 
 var player: Node3D            # operator_player.gd
 ## the Operator's grenades (grenades.gd), stepped here so every combat view has them; `roster` is enemies.gd (set by its
@@ -1288,6 +1290,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		_debris(end, 2, hit_t.get_meta("cover_color", Color(0.5, 0.5, 0.5)), 0.05)
 	elif hit_t == null or hit_t.shield <= 0.0:
 		spark(end, hit_t != null, Color(hit_t.get_meta("blood", Color(0.85, 0.1, 0.08))) if hit_t != null else Color.WHITE)
+	if hit_t == null and dist < 399.0:
+		struck.emit(end, _hit_normal)
 	if hit_t == null and gun().frame == "HEAVY":
 		_debris(end, 6, Color(0.42, 0.4, 0.38), 0.12)     # a cannon round throws up chunks of whatever it hit
 	# the round's sound where it lands (Dec 30 sound pass): a wall, a car, a tree, the dirt, the water, glass, a body

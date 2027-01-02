@@ -14,6 +14,7 @@ const Phone := preload("res://scripts/phone.gd")
 signal closed
 
 const Arena := preload("res://scripts/killbox/arena.gd")
+const VoxelCover := preload("res://scripts/killbox/voxel_cover.gd")   # rock / concrete cover chipped and blown through (computers)
 const Look := preload("res://scripts/killbox/arena_look.gd")
 const Materials := preload("res://scripts/city/materials.gd")
 const Match := preload("res://scripts/killbox/killbox_match.gd")
@@ -71,6 +72,7 @@ var net: Node
 var arena: Arena
 var match_state: Match
 var world: Node3D
+var vox: Node3D    # killbox/voxel_cover.gd: the arena's rock and concrete cover, destructible, on computers
 var cam: Camera3D
 var controls: Control
 var operator: Node3D
@@ -262,6 +264,10 @@ func _start() -> void:
 	world.add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
 	gunplay.killed.connect(_on_prop_killed)
+	if vox:
+		gunplay.struck.connect(func(at: Vector3, nrm: Vector3) -> void: vox.chip(at, nrm))
+		gunplay.ordnance.exploded.connect(func(at: Vector3, r: float) -> void: vox.blast(at, r))
+		gunplay.grenades.exploded.connect(func(at: Vector3, r: float, _d: float) -> void: vox.blast(at, r))
 	for id in _cover_targets:
 		gunplay.targets.append(_cover_targets[id])
 	enemies = Enemies.new()
@@ -530,6 +536,12 @@ func _cover() -> void:
 		"dropship": _cover_mat("metal_plate_02", Color(0.6, 0.65, 0.72), 2.5, Color(0.3, 0.33, 0.38), 0.4, 0.7), "wall": _cover_mat("cracked_concrete_wall", Color(0.95, 0.95, 0.95), 3.0, Color(0.5, 0.5, 0.5), 0.85) }
 	if _real():
 		_dresser().cover_overrides(mats)
+	if VoxelCover.available():
+		vox = VoxelCover.new()
+		vox.name = "VoxelCover"
+		world.add_child(vox)
+		vox.setup(arena)
+	var dress := String(Look.scene(String(arena.def.look)).get("dress", ""))
 	for c in arena.def.cover:
 		var top: float = arena.surface_at(float(c.x), float(c.z))
 		if top == -INF:
@@ -537,6 +549,9 @@ func _cover() -> void:
 		if c.kind == "car" or (_streets() and StreetDress.DRAWN.has(String(c.kind))):
 			continue   # drawn by street_dress.gd (a fleet car, a CC0 street-furniture model, the holo statue); the box stays the solid
 		var m: Material = mats.get(String(c.kind), mats.crate)
+		if vox and VoxelCover.takes(String(c.kind), dress):
+			vox.add(c, top, _vox_mat(String(c.kind), m, dress))
+			continue
 		if Arena.breakable(String(c.kind)):
 			_breakable_cover(c, top, m)
 			continue
@@ -564,6 +579,22 @@ func _cover() -> void:
 				signs.append(face)
 			elif not _real():
 				signs.append_array(Look.dress(world, String(c.kind), Vector3(float(c.x), top + float(c.h) / 2.0, float(c.z)), Vector3(float(c.w), float(c.h), float(c.d)), look))
+
+## the voxel cover's surface for a kind: the arena's own (concrete wall, planter, barrier), a rock set for the rocks by the
+## arena's dress (the dressers' rock models wear these sets too)
+func _vox_mat(kind: String, m: Material, dress: String) -> Material:
+	if kind == "rock":
+		var rs: Array = {"forest": ["rock_face_03", Color(0.85, 0.88, 0.82)], "fracture": ["dark_rock", Color(0.8, 0.78, 0.85)],
+			"frost": ["rock_wall_08", Color(0.86, 0.9, 0.98)], "canyon": ["rock_wall_08", Color(1.0, 0.78, 0.6)],
+			"azure": ["rock_face_03", Color(0.95, 0.9, 0.82)]}.get(dress, ["rock_wall_08", Color(0.9, 0.88, 0.85)])
+		if Materials.has(String(rs[0])):
+			return Materials.pbr(String(rs[0]), rs[1], 1.0)
+		return _mat(Color(0.45, 0.42, 0.4), 0.9)
+	if kind == "barrier" and dress in ["canyon", "frost"]:
+		# those arenas' barriers are the Poly Haven grey road barrier: plain cast concrete
+		if Materials.has("brushed_concrete"):
+			return Materials.pbr("brushed_concrete", Color(0.92, 0.92, 0.9), 1.0)
+	return m
 
 ## destructible cover (asset catalog §5): a crate, barrier, vent, HVAC unit, console or sign is a Gunplay target with the
 ## arena's hull for its kind; the operator's bolts chip it and the last one breaks it — the mesh goes, chips fly, the
@@ -927,6 +958,8 @@ func _steer_bots() -> void:
 			e.goal = null
 
 func _new_round() -> void:
+	if vox:
+		vox.reset()     # the chipped and blown cover stands whole again
 	enemies.revive_all()
 	for e in enemies.enemies:
 		e.spawn = arena.spawn("us" if e.team == 1 else "them", [], int(e.get_meta("slot", 0)))
@@ -970,6 +1003,9 @@ func _process(dt: float) -> void:
 	if match_state.round_reset:
 		Sound.sfx("buzzer", -4.0)
 		_new_round()
+	if vox and vox.changed:
+		vox.changed = false
+		_sync_obstacles()   # the cover's holes: the bolts, the bots' sight lines and the movers go through at once
 	var paused: bool = (match_state.is_rounds() or match_state.kind == "convoy") and match_state.round_over > 0.0
 	if not paused:
 		enemies.step(dt)
