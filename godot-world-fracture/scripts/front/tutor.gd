@@ -62,7 +62,7 @@ func set_stage(s: String) -> void:
 
 ## the mission's next step waits while this is true
 func holding() -> bool:
-	return stage != "" and not Rules.stage_clear(stage, done, _waited, skip)
+	return stage != "" and not Rules.stage_clear(stage, done, skip)
 
 ## the lesson on screen, "" when none (tests, captures)
 func showing() -> String:
@@ -98,14 +98,10 @@ func _process(dt: float) -> void:
 		_label.visible = true
 	_waited += dt
 	var sample: Dictionary = sampler.call() if sampler.is_valid() else {}
-	if Rules.complete(id, sample) or _waited >= Rules.WAIT_MAX:
-		if Rules.complete(id, sample):
-			done.append(id)
-			_save(id)
-			_label.text = "✓  " + _label.text.split("  ·  ")[0]
-		else:
-			# let the stage go on, untaught: the lesson shows again next time this stage comes
-			_label.visible = false
-			skip.append(id)
+	# no timeout: the stage waits for the player (owner, Jan 2: "let them get stuck if they can't do it")
+	if Rules.complete(id, sample):
+		done.append(id)
+		_save(id)
+		_label.text = "✓  " + _label.text.split("  ·  ")[0]
 		_gap = GAP_S
 		_shown = ""

@@ -305,7 +305,7 @@ func controls_toast(t: String) -> void:
 
 func _complete() -> void:
 	var id := String(quest.id)
-	# the tutorial: the chapter waits for its lesson (tutor.gd lets go by itself after WAIT_MAX)
+	# the tutorial: the chapter waits for its lesson (no timeout: it waits for the player)
 	if tutor and tutor.holding() and _closing != id:
 		if not _tutor_wait:
 			_tutor_wait = true

@@ -822,9 +822,15 @@ func build(look: Dictionary = {}) -> void:
 		# in a fight, a worn chest set that has its own Meshy body (catalog.gd armour_body) is worn as that body, with the
 		# operator's own face on it (owner, Nov 28: "i want more weapons and armor")
 		var G := preload("res://scripts/gear/gear_store.gd")
-		var set_id := String(G.worn(G.load_save(), "chest").get("set", ""))
+		# Destiny-style modular armour (owner, Jan 2): every slot's look on its own (armour_parts.gd); the base body is the
+		# chest's set, else the legs', else the gauntlets'
+		var parts: Dictionary = preload("res://scripts/character/armour_parts.gd").looks(G.load_save(), String(l.get("body", "male")))
+		var set_id := String(preload("res://scripts/character/armour_parts.gd").base_set(parts))
+		if set_id == "":
+			set_id = String(G.worn(G.load_save(), "chest").get("set", ""))
 		l = l.duplicate()
 		l.armour_set = set_id
+		l.armour_parts = parts
 		if l.has("hero_suit"):
 			l.hero = l.hero_suit        # a rebuild (restyle) of a look that wore an armour body: its own hero choice back
 		if Rig.Catalog.armour_body(set_id, String(l.get("body", "male"))) != "":

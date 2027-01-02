@@ -90,6 +90,10 @@ func build(new_look: Dictionary, animate := true) -> void:
 	skeleton = _find(body_root, "Skeleton3D")
 	anim = _find(body_root, "AnimationPlayer")
 	_body_meshes = body_root.find_children("*", "MeshInstance3D", true, false)   # the body itself, before the head and hair join
+	# Destiny-style modular armour (armour_parts.gd): each slot's piece from the set it shows, on this one skeleton
+	helmet_on = false
+	if skeleton and hero == "" and look.get("armour_parts") is Dictionary:
+		_assemble_armour(look.armour_parts)
 	if not bool(look.get("civ", false)):
 		for mi: MeshInstance3D in _body_meshes:
 			for si in mi.mesh.get_surface_count():
@@ -118,7 +122,25 @@ func build(new_look: Dictionary, animate := true) -> void:
 	if hero != "":
 		return    # a whole Meshy character: its own face, hair and clothes
 	real_body = Catalog.is_real_body(ps.resource_path)
+	var before := skeleton.get_children()
 	_attach_head(hb)
+	if helmet_on:
+		# the helmet covers the face: the operator's head and what sits on it (hair, hats, glasses) are hidden, the neck stays
+		# the neck stays, in the dark undersuit a helmet's wearer has under it
+		var under := StandardMaterial3D.new()
+		under.albedo_color = Color(0.07, 0.075, 0.085)
+		under.roughness = 0.85
+		if skeleton.find_children("NeckTube", "MeshInstance3D", true, false).is_empty():
+			_real_neck(hb)      # a MakeHuman head brings its own neck, hidden with it: the helmet still needs one under it
+		for c in skeleton.get_children():
+			if c in before or c.name == "HelmetMount":
+				continue
+			if c == head_mesh or (c is BoneAttachment3D and (c as BoneAttachment3D).bone_idx == hb):
+				(c as Node3D).visible = false
+			elif c is BoneAttachment3D:
+				for m in c.find_children("NeckTube", "MeshInstance3D", true, false):
+					(m as MeshInstance3D).material_override = under
+					(m as MeshInstance3D).scale = Vector3(1.35, 1.0, 1.35)     # the undersuit's collar, fuller than a bare neck
 	if real_body:
 		# the armour body's bare skin (neck, hands) turned to the face's tone, unless the armour covers the hands: there
 		# the tint would learn the gloves as skin
@@ -126,6 +148,189 @@ func build(new_look: Dictionary, animate := true) -> void:
 			_tint_real_skin()
 	elif bool(look.get("civ", false)) and String(look.get("body", "")) != "robot":
 		dress(String(look.get("outfit", "")))
+
+## Modular armour: the base body keeps the regions its set supplies; each other set's body (or a helmet character) gives
+## its regions as a cut piece bound onto this skeleton with its own binds turned into this skeleton's bone frames
+const ArmourParts := preload("res://scripts/character/armour_parts.gd")
+var helmet_on := false
+var armour_pieces: Array = []      # the cut pieces added (tests)
+
+func _assemble_armour(looks: Dictionary) -> void:
+	armour_pieces.clear()
+	var body := String(look.get("body", "male"))
+	var base := ArmourParts.base_set(looks)
+	if base == "":
+		return
+	var plan := ArmourParts.plan(looks)
+	var base_regions: Array = (plan.get(base, []) as Array).duplicate()
+	if base_regions.size() < 3:
+		base_regions.append("head")     # the collar scraps the Head bone carries stay with the base
+		for mi: MeshInstance3D in _body_meshes:
+			if mi.skin and mi.mesh:
+				mi.mesh = ArmourParts.cut(mi.mesh, mi.skin, skeleton, base_regions)
+	for s in plan:
+		if s != base:
+			_add_piece(Catalog.armour_body(String(s), body), plan[s])
+	var hs := String(looks.get("helmet", ""))
+	if hs != "" and ArmourParts.HELMETS.has(hs):
+		helmet_on = _add_helmet(Catalog.model_path(String(ArmourParts.HELMETS[hs])))
+
+## a helmet: the Head-bone region of a whole Meshy character, baked rigid into that character's head-bone space and
+## carried on this body's Head bone (a helmet does not bend; the characters' own rigs differ in scale and bone names, and
+## skinning their head onto this skeleton threw it to pieces)
+const HELMET_H := 0.34     # m: a helmet's height, the size a donor's is fitted to when its rig is scaled oddly
+func _add_helmet(path: String) -> bool:
+	var hb := _bone(skeleton, "Head")
+	if path == "" or not ResourceLoader.exists(path) or hb < 0:
+		return false
+	var root: Node = (load(path) as PackedScene).instantiate()
+	var dsk: Skeleton3D = _find(root, "Skeleton3D")
+	var out := ArrayMesh.new()
+	var donor_rest := Transform3D.IDENTITY
+	var donor_scale := 1.0
+	var donor_neck := Vector3(INF, 0, 0)
+	for src: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		if src.skin == null or src.mesh == null:
+			continue
+		var head_bind := -1
+		for i in src.skin.get_bind_count():
+			var nm := String(src.skin.get_bind_name(i))
+			if nm == "" and dsk:
+				nm = dsk.get_bone_name(src.skin.get_bind_bone(i))
+			if nm.ends_with("Head") and not nm.contains("Top"):
+				head_bind = i
+		if head_bind < 0:
+			continue
+		var bind: Transform3D = src.skin.get_bind_pose(head_bind)
+		donor_rest = bind.affine_inverse()
+		donor_scale = bind.basis.get_scale().x
+		for i in src.skin.get_bind_count():
+			if String(src.skin.get_bind_name(i)).ends_with("Neck"):
+				donor_neck = bind * src.skin.get_bind_pose(i).affine_inverse().origin     # the neck joint in head space
+		var cut := ArmourParts.cut(src.mesh, src.skin, dsk, ["head", "neck"], 3)
+		for si in cut.get_surface_count():
+			var arr := cut.surface_get_arrays(si)
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL] if arr[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
+			# only the vertices the helmet's triangles use, moved into the head bone's space
+			var remap := {}
+			var nv := PackedVector3Array()
+			var nn := PackedVector3Array()
+			var nuv := PackedVector2Array()
+			var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV] if arr[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+			var tang: PackedFloat32Array = arr[Mesh.ARRAY_TANGENT] if arr[Mesh.ARRAY_TANGENT] != null else PackedFloat32Array()
+			var nt := PackedFloat32Array()
+			var ni := PackedInt32Array()
+			for k in idx:
+				if not remap.has(k):
+					remap[k] = nv.size()
+					nv.append(bind * v[k])
+					if not nrm.is_empty():
+						nn.append((bind.basis * nrm[k]).normalized())
+					if not uv.is_empty():
+						nuv.append(uv[k])
+					if not tang.is_empty():
+						var tv := (bind.basis * Vector3(tang[k * 4], tang[k * 4 + 1], tang[k * 4 + 2])).normalized()
+						nt.append_array([tv.x, tv.y, tv.z, tang[k * 4 + 3]])
+				ni.append(remap[k])
+			var na := []
+			na.resize(Mesh.ARRAY_MAX)
+			na[Mesh.ARRAY_VERTEX] = nv
+			na[Mesh.ARRAY_INDEX] = ni
+			if not nn.is_empty():
+				na[Mesh.ARRAY_NORMAL] = nn
+			if not nuv.is_empty():
+				na[Mesh.ARRAY_TEX_UV] = nuv
+			if not nt.is_empty():
+				na[Mesh.ARRAY_TANGENT] = nt
+			out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, na)
+			out.surface_set_material(out.get_surface_count() - 1, _two_sided(src.get_active_material(si) if src.mesh.get_surface_count() == cut.get_surface_count() else cut.surface_get_material(si)))
+	root.free()
+	if out.get_surface_count() == 0:
+		return false
+	var mi := MeshInstance3D.new()
+	mi.name = "Helmet_" + path.get_file().get_basename()
+	mi.mesh = out
+	# the donor's head frame turned into this body's, and fitted to a helmet's size if the donor rig is scaled oddly
+	var aabb := out.get_aabb()
+	var k := 1.0 / maxf(donor_scale, 0.0001)      # the donor's head space may be in its rig's units (centimetres)
+	if aabb.size.y * k > HELMET_H * 1.8 or aabb.size.y * k < HELMET_H * 0.45:
+		k = HELMET_H / maxf(aabb.size.y, 0.0001)
+	var turn := skeleton.get_bone_global_rest(hb).basis.orthonormalized().inverse() * donor_rest.basis.orthonormalized()
+	var basis := turn.scaled_local(Vector3.ONE * k)
+	# seated by the neck: the donor's neck joint put on this body's, so the helmet meets the collar whatever the two rigs'
+	# head-to-neck lengths
+	var at := Vector3.ZERO
+	var ni := _bone(skeleton, "Neck")
+	if donor_neck.x != INF and ni >= 0:
+		var hr := skeleton.get_bone_global_rest(hb)
+		var body_neck := Transform3D(hr.basis.orthonormalized(), hr.origin).affine_inverse() * skeleton.get_bone_global_rest(ni).origin
+		at = body_neck - basis * donor_neck
+		if at.length() > 0.25:
+			at = Vector3.ZERO      # a rig too odd to trust: stay on the head joint
+	mi.transform = Transform3D(basis, at)
+	var att := BoneAttachment3D.new()
+	att.name = "HelmetMount"
+	att.bone_idx = hb
+	skeleton.add_child(att)
+	att.add_child(mi)
+	armour_pieces.append(mi)
+	return true
+
+## a piece's binds that name bones this skeleton lacks (a donor with finger bones on a base without them) are moved to
+## the nearest of their parents that it has, with that parent's bind: unknown binds threw the hands into shreds
+static func _piece_skin(skin: Skin, dsk: Skeleton3D, sk: Skeleton3D) -> Skin:
+	if skin == null or dsk == null:
+		return skin
+	var by_name := {}
+	for i in skin.get_bind_count():
+		by_name[String(skin.get_bind_name(i))] = i
+	var out: Skin = null
+	for i in skin.get_bind_count():
+		var nm := String(skin.get_bind_name(i))
+		if nm == "" or (nm.contains("mixamorig") and sk.find_bone(nm) >= 0):
+			continue
+		var b := dsk.find_bone(nm)
+		if b < 0:
+			continue
+		# a finger goes to its hand, a Meshy helper bone (Bone_0xx: twist and segment bones, arbitrary names that another
+		# body may use for something else entirely) to the nearest Mixamo bone up its own chain
+		var anc := dsk.get_bone_parent(b)
+		while anc >= 0 and not (dsk.get_bone_name(anc).contains("mixamorig") and sk.find_bone(dsk.get_bone_name(anc)) >= 0):
+			anc = dsk.get_bone_parent(anc)
+		if anc < 0:
+			continue
+		var an := dsk.get_bone_name(anc)
+		if out == null:
+			out = skin.duplicate()
+		out.set_bind_name(i, an)
+		out.set_bind_pose(i, skin.get_bind_pose(by_name[an]) if by_name.has(an) else dsk.get_bone_global_rest(anc).affine_inverse())
+	return out if out != null else skin
+
+func _add_piece(path: String, regions: Array) -> int:
+	if path == "" or not ResourceLoader.exists(path):
+		return 0
+	var root: Node = (load(path) as PackedScene).instantiate()
+	var dsk: Skeleton3D = _find(root, "Skeleton3D")
+	var n := 0
+	for src: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		if src.skin == null or src.mesh == null:
+			continue
+		var cut := ArmourParts.cut(src.mesh, src.skin, dsk, regions)
+		if cut.get_surface_count() == 0:
+			continue
+		var mi := MeshInstance3D.new()
+		mi.name = "Armour_%s_%s" % [path.get_file().get_basename(), "_".join(regions)]
+		mi.mesh = cut
+		mi.skin = _align_binds(_piece_skin(src.skin, dsk, skeleton), dsk, skeleton)
+		skeleton.add_child(mi)
+		mi.skeleton = mi.get_path_to(skeleton)
+		_body_meshes.append(mi)
+		armour_pieces.append(mi)
+		n += 1
+	root.free()
+	return n
 
 ## a real body's own skin (neck, arms, hands) turned to the face's tone: the person it came from has their own, and a
 ## pale face on dark hands, or the reverse, read as two people. Skin texels are scaled from the body's own lit skin tone

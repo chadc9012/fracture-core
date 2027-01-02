@@ -1,8 +1,8 @@
 extends RefCounted
 ## The tutorial missions (owner, Jan 2 06:09: "missions 1-4 should really be tutorial so player learns how to play"; he
 ## picked the split): every stage of missions 1-4 teaches a few controls. A lesson shows once, the first time its stage
-## comes, as one line at the top of the screen; the stage waits until the player has done it (or WAIT_MAX has gone by, so
-## a lesson can never lock the story), then ticks it off. Done lessons are kept in the profile (`tutored`), so a replay
+## comes, as one line at the top of the screen; the stage waits until the player has done it, however long that takes
+## (owner, Jan 2 11:23: "No let them get stuck if they can't do it that's on them"), then ticks it off. Done lessons are kept in the profile (`tutored`), so a replay
 ## teaches nothing twice, and after mission 4 there are no lesson lines. Pure rules: tests/front/tutor_test.gd.
 ##
 ##   M01 The Fracture         the apartment: move, look, sprint, use · the street as the powers wake: fire, reload, melee,
@@ -11,9 +11,6 @@ extends RefCounted
 ##   M03 The Missing Signal   aim, fire, reload · swap guns, cover
 ##   M04 First Contact        the class ability, the air jump · the grenade, the abilities and the super
 ## (the main story, mission/aftershock.gd, the line Mission 01 rolls into; the original set's Missions 02-04 teach nothing)
-
-## how long a lesson holds its stage before it lets go (the player may not find a low wall, or a super may be spent)
-const WAIT_MAX := 45.0
 
 ## id -> key the sample sets, desk line, touch line. `m01_` lessons read Mission 01's controller.
 const LESSONS := {
@@ -64,7 +61,7 @@ const STAGES := {
 	"A04F": ["grenade", "ability"],                  # · Communications Breach
 }
 
-## lessons a session can't teach (the frame has no air jump) are left out; `skip` names them
+## lessons the game can't teach this session (the frame has no air jump at all) are left out; `skip` names them
 static func stage_lessons(stage: String, skip: Array = []) -> Array:
 	return (STAGES.get(stage, []) as Array).filter(func(id: String) -> bool: return not skip.has(id))
 
@@ -75,9 +72,9 @@ static func next(stage: String, done: Array, skip: Array = []) -> String:
 			return id
 	return ""
 
-## the stage may go on: nothing left to teach, or the lesson on show has waited WAIT_MAX
-static func stage_clear(stage: String, done: Array, waited: float, skip: Array = []) -> bool:
-	return next(stage, done, skip) == "" or waited >= WAIT_MAX
+## the stage may go on only when it has nothing left to teach: no timeout, however long the player takes
+static func stage_clear(stage: String, done: Array, skip: Array = []) -> bool:
+	return next(stage, done, skip) == ""
 
 ## a lesson completes when its key is truthy in the sample (a Vector2 counts when it is pushed)
 static func complete(id: String, sample: Dictionary) -> bool:

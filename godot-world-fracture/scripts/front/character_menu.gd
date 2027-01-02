@@ -40,6 +40,8 @@ const Collections := preload("res://scripts/progress/collections.gd")   # emblem
 const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down strikes carried (Jan 2)
 const Companion := preload("res://scripts/combat/companion.gd")  # the companion at your side (Jan 2)
+const Mastery := preload("res://scripts/gear/mastery.gd")        # weapon ranks, reforges, Mastery Rank (Jan 2)
+const Foundry := preload("res://scripts/gear/foundry.gd")        # blueprints, parts, builds on a clock (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1057,6 +1059,13 @@ func _collections_panel(body: VBoxContainer) -> void:
 			buy.name = "ColBuy_" + kind
 			buy.size_flags_horizontal = Control.SIZE_FILL
 			buy.custom_minimum_size.x = 64
+	_heading("MASTERY RANK %d  ·  %d / %d MASTERY" % [Mastery.mastery_rank(profile), Mastery.mastery_points(profile), Mastery.points_for(Mastery.mastery_rank(profile) + 1)], body)
+	var mhint := Label.new()
+	mhint.name = "MasteryHint"
+	mhint.text = "Every weapon's ranks count once (%d a rank, by name): rank new weapons to climb." % Mastery.MASTERY_PER_RANK
+	mhint.add_theme_font_size_override("font_size", 11)
+	mhint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(mhint)
 	_heading("COMPANION", body)
 	var cid := Companion.worn(profile)
 	var ctext := "None — you fight alone"
@@ -1127,6 +1136,7 @@ func _collections_panel(body: VBoxContainer) -> void:
 			ub.name = "StrikeUp_" + String(sid)
 			ub.size_flags_horizontal = Control.SIZE_FILL
 			ub.custom_minimum_size.x = 110
+	_foundry_panel(body)
 	_heading("CONSUMABLES", body)
 	for id in Collections.CONSUMABLES:
 		var c: Dictionary = Collections.CONSUMABLES[id]
@@ -1161,6 +1171,119 @@ func _collections_panel(body: VBoxContainer) -> void:
 		note.add_theme_font_size_override("font_size", 11)
 		note.text = _col_said
 		body.add_child(note)
+
+## the foundry (foundry.gd): the parts carried, the builds on the clock (CLAIM when ready, RUSH for Nex), the blueprints
+## (BUILD with their parts, BUY the ones not had)
+func _foundry_panel(body: VBoxContainer) -> void:
+	var q := Foundry.queue(gear)
+	_heading("FOUNDRY  ·  %d / %d BUILDING" % [q.size(), Foundry.QUEUE], body)
+	var pl := Label.new()
+	pl.name = "FoundryParts"
+	var bits: Array = []
+	for k in Foundry.PARTS:
+		bits.append("%s %d" % [Foundry.PARTS[k].name, Foundry.part(gear, k)])
+	bits.append("Reforge Core %d" % Foundry.part(gear, "reforge_core"))
+	pl.text = "   ·   ".join(bits)
+	pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pl.add_theme_font_size_override("font_size", 12)
+	body.add_child(pl)
+	for i in q.size():
+		var job: Dictionary = q[i]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "FndJob_%d" % i
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.add_theme_font_size_override("font_size", 13)
+		var lf := Foundry.left(job)
+		l.text = "%s   ·   %s" % [Foundry.BLUEPRINTS[job.bp].name, Foundry.time_text(lf)]
+		row.add_child(l)
+		if lf <= 0:
+			var cb := _small(row, "CLAIM", func() -> void: foundry_claim(i))
+			cb.name = "FndClaim_%d" % i
+			cb.size_flags_horizontal = Control.SIZE_FILL
+			cb.custom_minimum_size.x = 80
+		else:
+			var rb := _small(row, "RUSH %d" % Foundry.rush_cost(job), func() -> void: foundry_rush(i))
+			rb.name = "FndRush_%d" % i
+			rb.size_flags_horizontal = Control.SIZE_FILL
+			rb.custom_minimum_size.x = 100
+	for bp in Foundry.BLUEPRINTS:
+		var b: Dictionary = Foundry.BLUEPRINTS[bp]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "FndBp_" + String(bp)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 12)
+		var needs: Array = []
+		for k in b.needs:
+			needs.append("%d/%d %s" % [mini(Foundry.part(gear, k), int(b.needs[k])), int(b.needs[k]), Foundry.PARTS[k].name])
+		if int(b.nex) > 0:
+			needs.append("%d Nex" % int(b.nex))
+		var mins := int(b.mins)
+		l.text = "%s   ·   %s\n%s" % [b.name, ("%dh" % (mins / 60)) if mins >= 60 and mins % 60 == 0 else "%d min" % mins, ", ".join(needs)]
+		var own := Foundry.owns(profile, bp)
+		if not own:
+			l.modulate = Color(1, 1, 1, 0.6)
+		row.add_child(l)
+		if own:
+			var bb := _small(row, "BUILD", func() -> void: foundry_build(bp))
+			bb.name = "FndBuild_" + String(bp)
+			bb.size_flags_horizontal = Control.SIZE_FILL
+			bb.custom_minimum_size.x = 80
+			bb.disabled = not Foundry.missing(gear, profile, bp).is_empty() or q.size() >= Foundry.QUEUE
+		else:
+			var ub := _small(row, "BLUEPRINT %d" % int(b.price), func() -> void: foundry_buy(bp))
+			ub.name = "FndBuy_" + String(bp)
+			ub.size_flags_horizontal = Control.SIZE_FILL
+			ub.custom_minimum_size.x = 130
+
+func foundry_buy(bp: String) -> void:
+	var why := Foundry.buy(profile, bp)
+	_col_said = why if why != "" else "The %s blueprint is yours." % Foundry.BLUEPRINTS[bp].name
+	Gear.profile_save(profile)
+	_refresh()
+
+func foundry_build(bp: String) -> void:
+	var why := Foundry.build(gear, profile, bp)
+	_col_said = why if why != "" else "Building: %s." % Foundry.BLUEPRINTS[bp].name
+	if why == "":
+		Gear.save(gear)
+		Gear.profile_save(profile)
+	_refresh()
+
+func foundry_rush(i: int) -> void:
+	var why := Foundry.rush(gear, profile, i)
+	_col_said = why if why != "" else "Rushed."
+	if why == "":
+		Gear.save(gear)
+		Gear.profile_save(profile)
+	_refresh()
+
+func foundry_claim(i: int) -> void:
+	var got := Foundry.claim(gear, profile, i)
+	_col_said = ("Claimed: %s%s" % [got.name, " (in your engrams)" if String(got.kind) == "weapon" else ""]) if not got.is_empty() else "Not ready."
+	if not got.is_empty():
+		Gear.save(gear)
+		Gear.profile_save(profile)
+		gear_dirty = true
+	_refresh()
+
+## reforges a rank-30 weapon (mastery.gd)
+var reforge_said := ""
+func reforge(id: String) -> void:
+	var why := Mastery.reforge(gear, profile, id)
+	reforge_said = why if why != "" else "Reforged — back to rank 0, stronger for good."
+	if why == "":
+		Gear.save(gear)
+		Gear.profile_save(profile)
+		gear_dirty = true
+	_col_said = reforge_said
+	_refresh()
 
 ## a tap on the companion row: the next one you've opened (or none)
 func companion_next() -> void:
@@ -1622,6 +1745,8 @@ func _picker_refresh() -> void:
 			return String(a.id) == worn_id
 		return float(a.power) > float(b.power))
 	t.text = "%s · %d / %d IN THE BAG" % [String(Gear.SLOT_NAME[slot]).to_upper(), Gear.bag_count(gear, slot), Gear.BAG_CAP]
+	if slot in ["helmet", "chest", "gauntlets", "legs"]:
+		_appearance_row(body)
 	if bag.is_empty():
 		_heading("Nothing for this slot yet: enemies, bosses, chests and the shops drop gear.", body)
 		return
@@ -1634,6 +1759,46 @@ func _picker_refresh() -> void:
 			waiting += 1
 	if waiting > 0:
 		_heading("The DEAD DROP holds %d more for this slot (INVENTORY)." % waiting, body)
+
+## Destiny's appearance for an armour slot (owner, Jan 2: "Make the armor editable and character like destiny"): the look
+## this slot shows on the body, any set that has the piece (armour_parts.gd), whatever piece gives the stats; on the
+## helmet, SHOW HELMET puts the face back
+const ArmourParts := preload("res://scripts/character/armour_parts.gd")
+func _appearance_row(body: VBoxContainer) -> void:
+	_heading("APPEARANCE · what this piece looks like on you (the stats stay the worn piece's)", body)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	body.add_child(row)
+	var pick := OptionButton.new()
+	pick.name = "AppearancePick"
+	pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pick.custom_minimum_size = Vector2(0, 44)
+	pick.focus_mode = Control.FOCUS_NONE
+	pick.add_item("The worn piece's own look", 0)
+	var sets := ArmourParts.sets_for(slot, String(look.get("body", "male")))
+	var cur := String(gear.get("transmog", {}).get(slot, ""))
+	for i in sets.size():
+		pick.add_item(String(sets[i].name), i + 1)
+		if String(sets[i].id) == cur:
+			pick.select(i + 1)
+	var s := slot
+	pick.item_selected.connect(func(index: int) -> void:
+		Gear.set_transmog(gear, s, "" if index == 0 else String(sets[index - 1].id))
+		_gear_saved())
+	row.add_child(pick)
+	if slot == "helmet":
+		var show := CheckButton.new()
+		show.name = "ShowHelmet"
+		show.text = "SHOW HELMET"
+		show.focus_mode = Control.FOCUS_NONE
+		show.button_pressed = not bool(gear.get("helmet_off", false))
+		show.toggled.connect(func(on: bool) -> void:
+			if on:
+				gear.erase("helmet_off")
+			else:
+				gear.helmet_off = true
+			_gear_saved())
+		row.add_child(show)
 
 func _grid(into: Control) -> GridContainer:
 	var grid := GridContainer.new()
@@ -1768,6 +1933,30 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 		bar.max_value = Gear.catalyst_goal(it)
 		bar.value = int(it.get("cat_kills", 0))
 		body.add_child(bar)
+	# the weapon's rank from its kills, and the reforge at 30 (mastery.gd)
+	if Mastery.ranks(it):
+		_heading("RANK", body)
+		var rl := Label.new()
+		rl.name = "RankLine"
+		rl.text = Mastery.line(it)
+		rl.add_theme_font_size_override("font_size", 13)
+		body.add_child(rl)
+		var rb := ProgressBar.new()
+		rb.name = "RankBar"
+		rb.show_percentage = false
+		rb.custom_minimum_size = Vector2(0, 6)
+		rb.max_value = 1.0
+		rb.step = 0.001
+		rb.value = Mastery.share(it)
+		body.add_child(rb)
+		if Mastery.rank(it) >= Mastery.RANK_MAX and int(it.get("reforged", 0)) < Mastery.REFORGE_MAX:
+			var cores := int((gear.get("parts", {}) as Dictionary).get("reforge_core", 0))
+			var fb := Button.new()
+			fb.name = "Reforge"
+			fb.text = "REFORGE  (%s)  →  rank 0, +%d%% damage for good" % ["a Reforge Core" if cores > 0 else "%d Nex" % Mastery.REFORGE_NEX, roundi(Mastery.REFORGE_DAMAGE * 100.0)]
+			fb.focus_mode = Control.FOCUS_NONE
+			fb.pressed.connect(func() -> void: reforge(String(it.id)))
+			body.add_child(fb)
 	if not Gear.ornaments_for(it).is_empty() and (slot in Gear.WEAPON_SLOTS or slot == "melee"):
 		_ornament_row(body, it)
 	if slot not in Gear.WEAPON_SLOTS:

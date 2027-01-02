@@ -78,6 +78,34 @@ func _ready() -> void:
 	m.picking = true
 	m._refresh()
 	check("a slot's bag pops up", m._picker.visible and m._picker.get_child_count() > 0)
+	# Destiny's appearance (owner, Jan 2: "Make the armor editable and character like destiny"): an armour slot's bag has
+	# the APPEARANCE picker (the looks any set with the piece has), the helmet's also SHOW HELMET
+	check("a weapon slot has no appearance row", m._picker.find_child("AppearancePick", true, false) == null)
+	m.slot = "gauntlets"
+	m._refresh()
+	var ap := m._picker.find_child("AppearancePick", true, false) as OptionButton
+	check("an armour slot has the APPEARANCE picker with the looks (%d)" % (ap.item_count if ap else 0), ap != null and ap.item_count >= 16)
+	if ap:
+		ap.select(3)
+		ap.item_selected.emit(3)
+		check("picking a look saves it on the slot", String(m.gear.get("transmog", {}).get("gauntlets", "")) != "")
+		m._refresh()
+		ap = m._picker.find_child("AppearancePick", true, false) as OptionButton
+		ap.select(0)
+		ap.item_selected.emit(0)
+		check("and the worn piece's own look puts it back", not m.gear.get("transmog", {}).has("gauntlets"))
+	m.slot = "helmet"
+	m._refresh()
+	var sh := m._picker.find_child("ShowHelmet", true, false) as CheckButton
+	check("the helmet has SHOW HELMET", sh != null)
+	if sh:
+		sh.button_pressed = false
+		check("turning it off is saved", bool(m.gear.get("helmet_off", false)))
+		m._refresh()
+		(m._picker.find_child("ShowHelmet", true, false) as CheckButton).button_pressed = true
+		check("and on again", not m.gear.has("helmet_off"))
+	m.slot = "primary"
+	m._refresh()
 	# the hover card (owner's spec, Dec 25): name, rarity, power and perks by the cursor, inside the screen, never in the way
 	var tip_on := String(Gear.in_slot(m.gear, "primary")[0].id)
 	m.show_tip(tip_on)
@@ -200,6 +228,19 @@ func _ready() -> void:
 	m._refresh()
 	var perk := m._picker.find_child("RelicPerk", true, false) as Label
 	check("a relic armour piece's card shows its perk", perk != null and perk.text.contains("Stonewall"))
+	# a rank-30 weapon's card: its rank and REFORGE (mastery.gd, Jan 2)
+	var rg := { "id": "rank-test", "name": "Rank Test Rifle", "slot": "primary", "frame": "AUTO", "element": "BALLISTIC", "rarity": "legendary", "power": 150, "level": 1, "rxp": 13500 }
+	(m.gear.items as Array).append(rg)
+	m.inspect_id = "rank-test"
+	m.profile.nex = int(m.profile.get("nex", 0)) + 6000
+	m._refresh()
+	var rl := m._picker.find_child("RankLine", true, false) as Label
+	var rf := m._picker.find_child("Reforge", true, false) as Button
+	check("a weapon's card shows its rank: %s" % (rl.text if rl else "none"), rl != null and rl.text.begins_with("RANK 30 / 30") and rf != null)
+	if rf:
+		rf.pressed.emit()
+	check("REFORGE takes it back to rank 0, reforged once (%s)" % m.reforge_said, int(rg.get("reforged", 0)) == 1 and int(rg.rxp) == 0)
+	(m.gear.items as Array).erase(rg)
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -208,12 +249,14 @@ func _ready() -> void:
 	# a weapon's ornaments (Jan 1 22:02): ▶ to one, BUY with Nex, worn
 	m.inspect_id = String(m.gear.equipped.primary)
 	m._refresh()
+	await get_tree().process_frame      # (the last card, a weapon's with its own ornament row, freed first)
 	check("the primary's card has an ORNAMENT row", m._picker.find_child("OrnNext", true, false) != null)
 	m.profile.nex = int(m.profile.get("nex", 0)) + 5000
 	(m._picker.find_child("OrnNext", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	var ob := m._picker.find_child("OrnBuy", true, false) as Button
-	check("an unowned ornament shows BUY", ob != null)
+	var onl := m._picker.find_child("OrnName", true, false) as Label
+	check("an unowned ornament shows BUY (%s; card %s)" % [onl.text if onl else "no name", m.inspect_id], ob != null)
 	if ob:
 		var nx := int(m.profile.nex)
 		ob.pressed.emit()
@@ -395,6 +438,31 @@ func _ready() -> void:
 		crow.pressed.emit()
 		await get_tree().process_frame
 		check("a tap moves to the next opened companion (%s)" % m._col_said, String(Gear.profile_load().get("companion", "hound")) != "hound")
+	# the foundry (Jan 2): a basic blueprint BUILD with its parts, RUSH, CLAIM
+	for k in ["alloy_plate", "circuit_braid"]:
+		var gp2: Dictionary = m.gear
+		if not (gp2.get("parts") is Dictionary):
+			gp2.parts = {}
+		gp2.parts[k] = 50
+	m._refresh()
+	await get_tree().process_frame
+	var fb := m._picker.find_child("FndBuild_bp-special-synth", true, false) as Button
+	check("the foundry lists the Special Ammo Synth with BUILD", fb != null and not fb.disabled)
+	if fb:
+		fb.pressed.emit()
+		await get_tree().process_frame
+	var rush := m._picker.find_child("FndRush_0", true, false) as Button
+	check("building: it's on the clock with RUSH (%s)" % m._col_said, rush != null and (Gear.load_save().get("foundry", []) as Array).size() == 1)
+	if rush:
+		rush.pressed.emit()
+		await get_tree().process_frame
+	var claim := m._picker.find_child("FndClaim_0", true, false) as Button
+	check("rushed: CLAIM", claim != null)
+	var syn0 := int((Gear.profile_load().get("consumables", {}) as Dictionary).get("special-synth", 0))
+	if claim:
+		claim.pressed.emit()
+		await get_tree().process_frame
+	check("claimed into the consumables (%s)" % m._col_said, int((Gear.profile_load().get("consumables", {}) as Dictionary).get("special-synth", 0)) == syn0 + 1)
 	# the strike armory: buy one at its level, upgrade it, swap it into a slot
 	check("the sheet carries the Supply Pod and the armory", m._picker.find_child("StrikeSlot_0", true, false) != null and m._picker.find_child("StrikeBuy_sky_lance", true, false) != null)
 	m.profile.xp = maxi(int(m.profile.get("xp", 0)), Progression.total_for_level(12))
