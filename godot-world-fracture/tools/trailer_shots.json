@@ -99,8 +99,8 @@
     },
     {
       "name": "rift_boss",
-      "secs": 4.0,
-      "skip": 1.0,
+      "secs": 2.5,
+      "skip": 0.2,
       "env": {
         "SPOT": "boss:rift-hound",
         "ACT": "fight",
@@ -118,7 +118,7 @@
     },
     {
       "name": "land",
-      "secs": 4.0,
+      "secs": 3.0,
       "env": {
         "SPOT": "land:old-harrow:2",
         "CAM": "dolly",

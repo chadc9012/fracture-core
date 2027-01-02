@@ -43,9 +43,13 @@ def capture(args):
                "--resolution", f"{W}x{H}", "--rendering-driver", "opengl3", "--path", str(GAME),
                "res://tests/tools/_trailer_shot.tscn"]
         print("capture", shot["name"], flush=True)
-        r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=1500)
+        try:
+            r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=2400)
+            tail = r.stdout[-1500:] + r.stderr[-1500:]
+        except subprocess.TimeoutExpired:
+            tail = "timed out (the frames so far are kept)"
         n = len(list(out.glob("*.png"))) if out.exists() else 0
-        print("  frames", n, "" if n else r.stdout[-1500:] + r.stderr[-1500:], flush=True)
+        print("  frames", n, "" if n else tail, flush=True)
 
 
 def card_frame(text, sub, font, path, bg=None):
