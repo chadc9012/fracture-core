@@ -21,20 +21,23 @@ test are there, not that it feels right on a phone. Only the boss tests were re-
 | 12 The hood | `city/hood.gd` |
 | Sound: engines, tyres, underwater | `audio/vehicle_sound.gd`, `engine_bank.gd`, `audio.gd set_underwater`, tests in `tests/audio` |
 
-## Partly there (worth a closer look before building)
-- **14 Cinematics**: runner has letterbox, grade, comic-panel cutaways (`cinema/cutscene.gd`); gap-audit's "few shots" is not
-  re-measured. Check the shot count in `cinema/scenes.gd` / `shots.gd` against the story's 156 missions.
-- **19 Retro-future Thalassia**: `thalassia_retro.gd`, `thalassia_skyline.gd` exist; tube transport and flying traffic not confirmed.
-- **Sound for aircraft, tanks**: `audio.gd` has rotor and engine loops; per-craft tank and jet loops not checked one by one.
-- **1 Voices**: 15,848+ lines exist and the Dec casting moved them to Kokoro; the owner's opinion of them is not recorded since.
+## Checked Jan 2 (were "partly there"; all built)
+- **14 Cinematics**: `cinema/shots.gd` edits every dialogue scene (wide, close, over-the-shoulder, reaction, low, orbit; never the same
+  framing twice; every shot moves) and `mission/campaign.gd` `_beats` runs it for each cutscene chapter (584 in the main story);
+  `tests/mission/shots_test.gd` passes (re-run). Comic-panel cutaways and the grade are in `cinema/cutscene.gd`.
+- **19 Retro-future Thalassia**: `thalassia_retro.gd`: towers, THE LOOP glass transport tube with four stations and capsules,
+  kiosks; flying cars are the skyline's hover traffic (`thalassia_skyline.gd`). Not looked at in a render here.
+- **Craft sounds**: `flying/skyways_view.gd` maps HELI to `rotor`, JET to `jet`, AIRSHIP/SUB/HOVERCRAFT to `hover`, BOAT to engine
+  plus water; tanks have `tank_tread` on top of the engine (`street_slice.gd`); all four files are in `audio/sfx`.
+- **1 Voices**: the bank is 15,848+ lines, moved to Kokoro in December. Whether the owner likes them now is his call.
 
 ## Not found in the code
 Nothing left from rows 7, 9 and 11 (all three turned out to be built). Row 18 (GTA-V-style vehicles) is another session's Blender row (`docs/vehicles/blender-jan1`).
 
-## Suggested order
-The Dec 5 list has no real code gap left that this audit could find. What is still open is judgement, not missing code:
-1. Cinematics: count shots against the story's 156 missions (row 14).
-2. Retro-future Thalassia transport (row 19) and per-craft aircraft and tank sounds.
-3. Play-testing on the S22 Ultra (the owner's own open item: frame time in a Nexus firefight, cloud save, release keystore).
+## What is left
+No code gap found on the Dec 5 list. Only the owner's own checks remain: frame time on the S22 Ultra in a Nexus firefight
+(gate: 30 fps), the cloud save both ways, the release keystore secrets, and a listen to the voices. Nothing in this audit was
+played on a device.
 
-**Correction, Jan 1 20:25:** rows 7, 9 and 11 were first listed as gaps from word searches; reading the code showed all three built.
+**Corrections:** Jan 1 20:25, rows 7, 9 and 11 were first listed as gaps from word searches and are built. Jan 2, the rest of
+the "partly there" rows are built too.
