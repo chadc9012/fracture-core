@@ -77,7 +77,7 @@ func _play(id: String) -> void:
 	add_child(d)
 	await _frames(5)
 	var m := SideMission.mission_of(id)
-	ok(d.chapters.size() == (m.chapters as Array).size() and String(d.quest.get("id", "")) == "S" + String(m.chapters[0].id).trim_prefix("S"),
+	ok(d.chapters.size() == (m.chapters as Array).size() and String(d.quest.get("id", "")) == String(m.chapters[0].id),
 		"%s %s: only its own %d chapters, from the first" % [id, m.title, (m.chapters as Array).size()])
 	var guard := 0
 	while String(d.progress.current) != d.ACT_END and guard < 30:

@@ -460,7 +460,13 @@ func _ready() -> void:
 	if touch_ui:
 		_layout_ready()
 	if not touch_ui and not scripted:
-		toast.call_deferred("Click to aim with the mouse · Esc frees the cursor · P pauses")
+		_aim_hint.call_deferred()
+
+## a view can turn off the "Click to aim" line before it shows (the Killbox: owner, Jan 2 "No hint needed")
+var no_hints := false
+func _aim_hint() -> void:
+	if not no_hints:
+		toast("Click to aim with the mouse · Esc frees the cursor · P pauses")
 
 ## ⏸ in the top-right corner of every view that wears these controls (owner, Nov 28: "In game needs a pause button for
 ## offline"); pause_menu.gd stops the tree offline. P on a keyboard, START on a pad.

@@ -68,6 +68,7 @@ const ACT_KINDS := {
 	"side": { "label": "SIDE MISSION", "glyph": "◇", "color": Color(0.4, 0.92, 0.85) },     # mission/world_jobs.gd: a giver standing here
 	"event": { "label": "WORLD EVENT", "glyph": "!", "color": Color(1.0, 0.7, 0.25) },
 	"dungeon": { "label": "DUNGEON", "glyph": "∏", "color": Color(0.72, 0.5, 1.0) },     # dungeon_entrances.gd: once found
+	"lost": { "label": "LOST SECTOR", "glyph": "◇", "color": Color(1.0, 0.82, 0.35) },     # lost_sectors.gd: once found
 	"cave": { "label": "CAVE", "glyph": "⌒", "color": Color(0.55, 0.9, 0.7) },     # explore/cave_mouths.gd: once found
 	"place": { "label": "ATTRACTION", "glyph": "★", "color": Color(1.0, 0.5, 0.82) },     # Thalassia's park, cinema and theatre (no POI of their own)
 }
@@ -981,6 +982,7 @@ func _show_card() -> void:
 			"story": go_txt = "LAUNCH"
 			"side": go_txt = "LAUNCH"
 			"dungeon": go_txt = "LAUNCH DUNGEON"
+			"lost": go_txt = "LAUNCH LOST SECTOR"
 		if go_txt != "" and not in_game:
 			var gb := _btn(go_txt)
 			gb.add_theme_color_override("font_color", (ACT_KINDS[String(_picked.act)].color as Color).lightened(0.2))
@@ -1103,6 +1105,14 @@ static func activities(id: String, md: Dictionary) -> Array:
 		var dd: Dictionary = load("res://scripts/dungeon/dungeon_view.gd").dungeon(String(DE.LANDS[id].id))
 		out.append({ "act": "dungeon", "name": String(dd.get("name", "Dungeon")).to_upper(), "x": dp.x, "z": dp.y, "action": "dungeon",
 			"arg": String(DE.LANDS[id].id), "power": 0, "desc": String(dd.get("blurb", "A dungeon. Its way in stands here, sealed."))})
+	# the land's lost sector, once its hatch has been found (dungeon/lost_sectors.gd): where it was found
+	var LS := load("res://scripts/dungeon/lost_sectors.gd")
+	var lfound: Dictionary = Gear.profile_load().get("dungeons_found", {})
+	var lid: String = LS.sector_id(id)
+	if LS.LANDS.has(id) and lfound.has(lid):
+		var ld: Dictionary = LS.dungeon(lid)
+		out.append({ "act": "lost", "name": String(ld.name).to_upper(), "x": float(lfound[lid].x), "z": float(lfound[lid].z), "action": "dungeon",
+			"arg": lid, "power": 0, "desc": "A lost sector: two rooms and a keeper, for one operator. The keeper can drop a relic — the first clear each day always does." })
 	# the land's cave, once its mouth has been found out here (explore/cave_mouths.gd): where it was found
 	var cspots: Dictionary = Gear.profile_load().get("cave_spots", {})
 	for cid in cspots:
@@ -1290,7 +1300,7 @@ func _lbl(t: String, sz: int, c: Color, spaced := true) -> Label:
 ## art; its LAUNCH travels, then `launch` goes out as before
 const LaunchCard := preload("res://scripts/front/launch_card.gd")
 const REWARDS := { "patrol": "XP  ·  Nex  ·  Ciphers", "strike": "Legendary Ciphers  ·  Relic chance  ·  the job's chest",
-	"dungeon": "Relic chance  ·  the dungeon's own gear", "cave": "Materials  ·  Ciphers" }
+	"dungeon": "Relic chance  ·  the dungeon's own gear", "lost": "Relic chance (first clear each day: a relic)  ·  gear", "cave": "Materials  ·  Ciphers" }
 var launch_card: Control
 
 func open_launch(a: Dictionary) -> void:

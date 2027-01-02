@@ -83,7 +83,7 @@ static func jobs(land: String, profile: Variant = null, next_story: Variant = nu
 			if String(m.id) == nxt and String(m.get("world", "")) == land:
 				var st := String((m.chapters as Array)[0].get("start", ""))
 				if pois.has(st):
-					out.append({ "kind": "story", "id": nxt, "title": "MISSION %s · %s" % [nxt.trim_prefix("0"), String(m.title).to_upper()],
+					out.append({ "kind": "story", "id": nxt, "title": "MISSION %s · %s" % [str(int(m.no)) if m.has("no") else nxt.trim_prefix("0"), String(m.title).to_upper()],
 						"giver": first_giver(m, _lines(STORY_DATA)), "poi": st, "map": pois[st], "land": land, "place": String(m.get("region", "")),
 						"power": int((load("res://scripts/mission/ops.gd") as GDScript).recommended_power(nxt)) })
 				break

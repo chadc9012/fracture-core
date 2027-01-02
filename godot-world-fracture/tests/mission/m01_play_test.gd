@@ -34,6 +34,21 @@ func _ready() -> void:
 	add_child(m)
 	await m.built        # the mission builds behind its loading card, a step a frame
 	ok(m.room == "apt" and m.story.phase == "MORNING", "wakes in 12-04")
+	# the tutorial (front/tutor.gd): a fresh player is taught to move first; a lesson done is kept; then this run takes them as done
+	var tt := Time.get_ticks_msec()
+	while m.tutor == null and Time.get_ticks_msec() - tt < 3000:
+		await get_tree().process_frame
+	m.tutor.done = []
+	tt = Time.get_ticks_msec()
+	while m.tutor.showing() == "" and Time.get_ticks_msec() - tt < 4000:
+		await get_tree().process_frame
+	ok(m.tutor.showing() == "m01_move", "the apartment teaches MOVE first (%s)" % m.tutor.showing())
+	m.op.move = Vector2(0, 1)
+	for i in 3:
+		await get_tree().process_frame
+	m.op.move = Vector2.ZERO
+	ok(m.tutor.done.has("m01_move"), "moving ticks MOVE off")
+	m.tutor.done = m.tutor.Rules.LESSONS.keys()
 	await use_tag("news")
 	ok(m.story.phase == "MORNING" and not m.story.done.has("news"), "the news waits")
 	for t: String in ["dress", "breakfast", "phone", "mail"]:

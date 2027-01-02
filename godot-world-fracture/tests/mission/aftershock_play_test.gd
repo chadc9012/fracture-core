@@ -1,4 +1,5 @@
 extends "res://tests/mission/descent_play_test.gd"
+const Tutor := preload("res://scripts/front/tutor.gd")   # the tutorial lessons are marked done: these tests drive the story, not the controls
 ## Plays the main story — Chapter 1, The Aftershock, onward (scripts/mission/aftershock.gd, data/dialogue/aftershock.json)
 ## without a window: every chapter of Missions 2 onward loads on its own story line (not the original campaign's save or profile keys),
 ## every line of every chapter is voiced, every story person stands where the talk chapters need them and every boss
@@ -34,6 +35,7 @@ func _ready() -> void:
 		var f := FileAccess.open(p, FileAccess.READ)
 		_kept[p] = f.get_as_text() if f else null
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	Tutor.mark_all_done()
 	await _data_checks()
 	await _play_through()
 	for p in SAVES:

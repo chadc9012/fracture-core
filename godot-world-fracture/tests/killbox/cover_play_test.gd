@@ -6,6 +6,8 @@ extends Node
 ##   godot --headless --path godot-world-fracture res://tests/killbox/cover_play.tscn
 const ArenaView := preload("res://scripts/killbox/arena_view.gd")
 const Arena := preload("res://scripts/killbox/arena.gd")
+const VoxelCover := preload("res://scripts/killbox/voxel_cover.gd")
+const Look := preload("res://scripts/killbox/arena_look.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 var fails := 0
 
@@ -30,10 +32,17 @@ func _run() -> void:
 	add_child(v)
 	await _frames(4)
 	var breakable := 0
+	var voxels := 0
+	var dress := String(Look.scene(String(v.arena.def.look)).get("dress", ""))
 	for c in v.arena.def.cover:
+		# on a computer the rock and concrete cover is Voxel Tools cover (chipped and blown through: voxel_cover_test)
+		if v.vox and VoxelCover.takes(String(c.kind), dress):
+			voxels += 1
+			continue
 		if Arena.breakable(String(c.kind)):
 			breakable += 1
 	ok(breakable > 0 and v._cover_targets.size() == breakable, "every breakable cover row is a target: %d of %d rows" % [v._cover_targets.size(), v.arena.def.cover.size()])
+	ok(v.vox == null or v.vox.pieces.size() == voxels, "the rock and concrete rows are voxel cover: %d" % voxels)
 	var registered := 0
 	for t in v.gunplay.targets:
 		if t.has_meta("prop"):

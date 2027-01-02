@@ -52,13 +52,19 @@ func _audit(path: String, voiced: Dictionary) -> void:
 	var problems: Array[String] = []
 	var ids := {}
 	var prev_num := -1
+	var last_no := 1
 	var prev_world := ""
 	var chapters := 0
 	var last_chapter: Dictionary = {}
 	var pois_cache := {}
 	for m in d.get("missions", []):
 		var num := int(String(m.id))
-		if prev_num >= 0 and num != prev_num + 1 and not (prev_num + 1 in DESCENT and num > prev_num + 1 and tag_is_campaign):
+		# the Canon Bible's main story (Jan 2 2027) keeps its spine in the old order, with its numbers `no` consecutive
+		if m.has("no"):
+			if prev_num >= 0 and (num <= prev_num or int(m.no) != int(last_no) + 1):
+				problems.append("mission %s (no %d) out of the canon's order after %d" % [m.id, int(m.no), prev_num])
+			last_no = int(m.no)
+		elif prev_num >= 0 and num != prev_num + 1 and not (prev_num + 1 in DESCENT and num > prev_num + 1 and tag_is_campaign):
 			problems.append("mission %s follows %d" % [m.id, prev_num])
 		prev_num = num
 		var world := String(m.world)

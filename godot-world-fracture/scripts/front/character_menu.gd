@@ -39,6 +39,7 @@ const Artifact := preload("res://scripts/progress/artifact.gd")
 const Collections := preload("res://scripts/progress/collections.gd")   # emblems, transmats, consumables (Jan 2)
 const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down strikes carried (Jan 2)
+const Companion := preload("res://scripts/combat/companion.gd")  # the companion at your side (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1056,14 +1057,76 @@ func _collections_panel(body: VBoxContainer) -> void:
 			buy.name = "ColBuy_" + kind
 			buy.size_flags_horizontal = Control.SIZE_FILL
 			buy.custom_minimum_size.x = 64
-	_heading("CALL-DOWN STRIKES  ·  T + ARROWS (CALL ON THE PHONE)", body)
+	_heading("COMPANION", body)
+	var cid := Companion.worn(profile)
+	var ctext := "None — you fight alone"
+	var ccol := Color(0.7, 0.7, 0.75)
+	if cid != "none":
+		var cd: Dictionary = Companion.COMPANIONS[cid]
+		var cr := Companion.rank(profile, cid)
+		var cst := Companion.stage_of(cr)
+		var nxt := ""
+		if cst + 1 < Companion.STAGES.size():
+			var ns: Dictionary = Companion.STAGES[cst + 1]
+			nxt = "   ·   EVOLVES AT RANK %d (%s)" % [int(ns.rank), String(ns.ability)]
+		var cxp := int((profile.get("companion_xp", {}) as Dictionary).get(cid, 0))
+		ctext = "%s   ·   RANK %d / %d   ·   %d / %d XP%s\n%s%s" % [Companion.stage_name(cid, cr).to_upper(), cr, Companion.RANK_MAX, cxp,
+			Companion.xp_for(mini(cr + 1, Companion.RANK_MAX)), nxt, cd.text,
+			("  Has: " + ", ".join(Companion.abilities(cr))) if not Companion.abilities(cr).is_empty() else ""]
+		ccol = Color(0.55, 0.85, 1.0)
+	var locked: Array = []
+	for k in Companion.COMPANIONS:
+		if not Companion.unlocked(profile, k):
+			locked.append("%s at level %d" % [Companion.COMPANIONS[k].name, int(Companion.COMPANIONS[k].level)])
+	if not locked.is_empty():
+		ctext += "\nNext: " + ", ".join(locked)
+	var cb := _row(ctext, false, ccol, companion_next, 52, body)
+	cb.name = "CompanionRow"
+	_heading("CALL-DOWN STRIKES  ·  T + ARROWS (CALL ON THE PHONE)  ·  TAP A SLOT TO SWAP", body)
 	var carried := Strikes.carried_in(profile)
 	for i in carried.size():
 		var sid: String = carried[i]
-		var sd: Dictionary = Strikes.STRIKES[sid]
-		var b := _row("%s   %s   ·   %ds\n%s" % [sd.name.to_upper(), Strikes.code_text(sid), int(sd.cooldown), sd.text], false, sd.color,
+		var sd: Dictionary = Strikes.spec_at(sid, Strikes.mark(profile, sid))
+		var b := _row("%s %s   %s   ·   %ds\n%s" % [String(sd.name).to_upper(), Strikes.MARKS[int(sd.mark)], Strikes.code_text(sid), int(sd.cooldown), sd.text], false, sd.color,
 			func() -> void: strike_slot(i), 52, body)
 		b.name = "StrikeSlot_%d" % i
+	_heading("STRIKE ARMORY", body)
+	var lvl := Progression.level_for(int(profile.get("xp", 0)))
+	for sid in Strikes.STRIKES:
+		var sd: Dictionary = Strikes.STRIKES[sid]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "Armory_" + String(sid)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 12)
+		var own := Strikes.owns(profile, sid)
+		var m := Strikes.mark(profile, sid)
+		var sh: Dictionary = Strikes.SHOP[sid]
+		if own:
+			var nxt := ""
+			if m < Strikes.UPGRADE_COSTS.size():
+				var now_s := Strikes.spec_at(sid, m)
+				var up_s := Strikes.spec_at(sid, m + 1)
+				nxt = "  →  %s: cooldown %ds → %ds, blast %.1f → %.1f m" % [Strikes.MARKS[m + 1], int(now_s.cooldown), int(up_s.cooldown), float(now_s.radius), float(up_s.radius)]
+			l.text = "%s %s%s" % [sd.name, Strikes.MARKS[m], nxt]
+		else:
+			l.text = "%s  ·  %s\n%s" % [sd.name, ("LEVEL %d" % int(sh.level)) if lvl < int(sh.level) else "%d NEX" % int(sh.price), sd.text]
+			l.modulate = Color(1, 1, 1, 0.7 if lvl >= int(sh.level) else 0.45)
+		row.add_child(l)
+		if not own:
+			var bb := _small(row, "BUY %d" % int(sh.price), func() -> void: strike_buy(sid))
+			bb.name = "StrikeBuy_" + String(sid)
+			bb.size_flags_horizontal = Control.SIZE_FILL
+			bb.custom_minimum_size.x = 100
+			bb.disabled = lvl < int(sh.level)
+		elif m < Strikes.UPGRADE_COSTS.size():
+			var ub := _small(row, "%s %d" % [Strikes.MARKS[m + 1], int(Strikes.UPGRADE_COSTS[m])], func() -> void: strike_upgrade(sid))
+			ub.name = "StrikeUp_" + String(sid)
+			ub.size_flags_horizontal = Control.SIZE_FILL
+			ub.custom_minimum_size.x = 110
 	_heading("CONSUMABLES", body)
 	for id in Collections.CONSUMABLES:
 		var c: Dictionary = Collections.CONSUMABLES[id]
@@ -1099,9 +1162,31 @@ func _collections_panel(body: VBoxContainer) -> void:
 		note.text = _col_said
 		body.add_child(note)
 
+## a tap on the companion row: the next one you've opened (or none)
+func companion_next() -> void:
+	var nid := Companion.cycle(profile)
+	_col_said = "Companion: %s" % ("none" if nid == "none" else String(Companion.COMPANIONS[nid].name))
+	Gear.profile_save(profile)
+	gear_dirty = true
+	_refresh()
+
+func strike_buy(sid: String) -> void:
+	var why := Strikes.buy(profile, sid)
+	_col_said = why if why != "" else "%s bought — code %s." % [Strikes.STRIKES[sid].name, Strikes.code_text(sid)]
+	Gear.profile_save(profile)
+	_refresh()
+
+func strike_upgrade(sid: String) -> void:
+	var why := Strikes.upgrade(profile, sid)
+	_col_said = why if why != "" else "%s upgraded to %s." % [Strikes.STRIKES[sid].name, Strikes.MARKS[Strikes.mark(profile, sid)]]
+	Gear.profile_save(profile)
+	_refresh()
+
 ## a tap on a strike slot swaps it to the next strike not carried
 func strike_slot(i: int) -> void:
 	var nid := Strikes.cycle_slot(profile, i)
+	if nid == "":
+		return
 	_col_said = "Slot %d: %s — %s" % [i + 1, Strikes.STRIKES[nid].name, Strikes.code_text(nid)]
 	Gear.profile_save(profile)
 	_refresh()

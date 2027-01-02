@@ -59,6 +59,25 @@ def main():
                 co.setdefault("stage", c.get("stage", STAGE_BY_WORLD.get(m["world"], "street")))
                 mo["chapters"].append(co)
             out["missions"].append(mo)
+    # the story missions that left the main story (Canon Bible, Jan 2 2027; written by aftershock.py apply_canon — run
+    # aftershock.py first): played from this board, each opening after the main mission it used to follow
+    story_side = os.path.join(ROOT, "data", "dialogue", "story_side.json")
+    if os.path.exists(story_side):
+        sd = json.load(open(story_side))
+        for k, v in sd["bosses"].items():
+            out["bosses"].setdefault(k, v)
+        out["missions"] += sd["missions"]
+        out["lines"] += sd["lines"]
+    # a side mission that opens after (or closes at) a mission the Canon Bible moved off the main story opens after the
+    # main mission before it instead, so it still opens
+    sys.path.insert(0, HERE.rsplit(os.sep, 1)[0] if HERE.endswith("side") else HERE)
+    import canon
+    main_ids = [x for x in canon.main_order() if x not in canon.UNWRITTEN]
+    for m in out["missions"]:
+        for key in ("after", "until"):
+            v = m.get(key, "")
+            if v and v.isdigit() and v not in main_ids:
+                m[key] = [x for x in main_ids if int(x) < int(v)][-1]
     ids_ = [c["id"] for m in out["missions"] for c in m["chapters"]]
     assert len(ids_) == len(set(ids_)), "duplicate chapter ids"
     path = os.path.join(ROOT, "data", "dialogue", "side_missions.json")

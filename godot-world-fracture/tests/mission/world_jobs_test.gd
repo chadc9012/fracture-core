@@ -69,13 +69,22 @@ func _ready() -> void:
 			lands_with += 1
 	ok(lands_with >= 9, "with the story through, %d of 10 lands have jobs waiting" % lands_with)
 	Gear.profile_save(p)
-	# the story reaches the nine lands it never went to (Dec 30: 40 of the late missions moved out of the Reefs' and the
-	# Wastelands' long runs): each has its mission waiting when the story gets there
+	# the story reaches the lands it never went to (Dec 30: 40 of the late missions moved out of the Reefs' and the
+	# Wastelands' long runs): each has its mission waiting when the story gets there. The Canon Bible (Jan 2 2027) keeps
+	# two on the main story (116, 130), moves five to the SIDE MISSIONS board (they wait there once the story is past the
+	# main mission before them) and keeps Azure Isles' 93 and Horizon Gate's 157 for the space DLC.
 	var reached: Array = []
-	for pair in [["storm", "73"], ["veridan", "78"], ["riverdale", "83"], ["swamps", "84"], ["azure-isles", "93"], ["goldenreach", "104"], ["crystal-badlands", "116"], ["frostspire", "130"], ["horizon-gate", "157"]]:
+	for pair in [["crystal-badlands", "116"], ["frostspire", "130"]]:
 		if WorldJobs.jobs(pair[0], p, pair[1]).filter(func(j): return j.kind == "story" and j.id == pair[1]).size() == 1:
 			reached.append(pair[0])
-	ok(reached.size() == 9, "the story reaches all nine lands it never visited (%s)" % [reached])
+	var pd := p.duplicate(true)
+	pd.aftershock_done = []
+	for i in range(2, 160):
+		pd.aftershock_done.append("%02d" % i)
+	for pair in [["storm", "73"], ["veridan", "78"], ["riverdale", "83"], ["swamps", "84"], ["goldenreach", "104"]]:
+		if WorldJobs.jobs(pair[0], pd, "").filter(func(j): return j.kind == "side" and j.id == "A" + pair[1]).size() == 1:
+			reached.append(pair[0])
+	ok(reached.size() == 7, "the story reaches the seven lands it never visited, on the main story or the side board (%s)" % [reached])
 	# 3 · the land's map
 	var acts := RegionMap.activities("neon-city", Data.map("neon-city"))
 	var side := acts.filter(func(a): return a.act == "side" and a.arg == "V01")

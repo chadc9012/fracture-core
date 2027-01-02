@@ -36,6 +36,9 @@ var def: Dictionary = {}
 ## cover the operator has shot to pieces (destructible cover, asset catalog §5): id → true; `boxes()` leaves it out so the
 ## operator, the bots' line of sight and the bots' movers all walk through the gap at once
 var broken: Dictionary = {}
+## cover chipped and blown through (killbox/voxel_cover.gd, computers): id → the boxes of what is left, standing in
+## `boxes()` for the row's one box
+var carved: Dictionary = {}
 ## the kinds a bolt can break and the hull of each; the structural kinds (tank, container, pillar, monolith, dropship,
 ## planter) are solid
 const BREAKABLE := { "crate": 40.0, "barrier": 70.0, "vent": 60.0, "hvac": 120.0, "console": 90.0, "sign": 80.0 }
@@ -89,7 +92,11 @@ func break_cover(id: String) -> bool:
 func boxes(shifted := false) -> Array[AABB]:
 	var out: Array[AABB] = []
 	for c in def.cover:
-		if broken.has(String(c.get("id", ""))):
+		var cid := String(c.get("id", ""))
+		if broken.has(cid):
+			continue
+		if carved.has(cid):
+			out.append_array(carved[cid])
 			continue
 		out.append(cover_box(c))
 	for l in def.ledges:

@@ -553,7 +553,7 @@ static func story_line(p: Dictionary) -> String:
 		return "The main story"
 	for m in (d as Dictionary).get("missions", []):
 		if not done.has(String(m.id)):
-			return "Mission %s · %s" % [String(m.id), String(m.title)]
+			return "Mission %s · %s" % [str(int(m.no)) if m.has("no") else String(m.id), String(m.title)]
 	return "The story so far — every mission played"
 
 # ------------------------------------------------------------------------------------------------- layout

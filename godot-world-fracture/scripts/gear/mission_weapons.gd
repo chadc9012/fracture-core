@@ -1,7 +1,7 @@
 extends RefCounted
 ## The story's weapon rewards (Nov 28: "a balanced mission-by-mission assignment for the 22 weapon rewards that cannot currently
 ## be earned"). The catalogue's 22 mission and quest weapons that no mission paid are handed out one by one over the nine
-## chapters of the main story (data/dialogue/aftershock.json, Missions 02-82: re-spread Dec 6 over the owner's seven
+## chapters of the main story (data/dialogue/aftershock.json; re-spread Jan 2 2027 over the Canon Bible's ten chapters, first Dec 6 over the owner's seven
 ## chapters), each on the FIRST clear of its mission only:
 ##  - the four epics come first (Chapters 1-2), the eighteen exotics after, and the power they land at climbs with the story
 ##    (operator power + 10..16 for the epics, +20 rising to +49 for the exotics, so the last one is never worse than a boss drop)
@@ -13,15 +13,19 @@ extends RefCounted
 
 const Gear := preload("res://scripts/gear/gear_store.gd")
 
-## [mission, catalogue weapon id], in story order
+## [mission, catalogue weapon id], in story order: two or three for each of the Canon Bible's ten chapters (Jan 2 2027,
+## tools/campaign/canon.py), the same weapons in the same order as before, re-spread so the last chapters pay too
 const ORDER := [
 	["06", "cat-phase-katana"], ["08", "cat-skyline-longbow"], ["10", "cat-sunforged-blade"],
-	["12", "cat-resonance-staff"], ["14", "cat-fracture-edge"], ["16", "cat-echo-lance"],
-	["19", "cat-core-crusher"], ["22", "cat-staff-of-the-deepmind"], ["25", "cat-dawnbreaker-katana"],
-	["28", "cat-starfall-edge"], ["34", "cat-aether-rifle"], ["40", "cat-tidebreaker-maul"],
-	["43", "cat-tidebreaker"], ["46", "cat-bow-of-the-fractured-sun"], ["52", "cat-solara-spear"],
-	["55", "cat-sunder-of-pyrrath"], ["57", "cat-fracture-core-shard"], ["63", "cat-solara-blade"],
-	["72", "cat-whisper-of-solara"], ["75", "cat-sunpillar"], ["79", "cat-worldsplitter"], ["82", "cat-reality-shift-carbine"],
+	["12", "cat-resonance-staff"], ["16", "cat-fracture-edge"],
+	["19", "cat-echo-lance"], ["25", "cat-core-crusher"],
+	["28", "cat-staff-of-the-deepmind"], ["40", "cat-dawnbreaker-katana"],
+	["43", "cat-starfall-edge"], ["52", "cat-aether-rifle"],
+	["55", "cat-tidebreaker-maul"], ["63", "cat-tidebreaker"],
+	["75", "cat-bow-of-the-fractured-sun"], ["88", "cat-solara-spear"],
+	["103", "cat-sunder-of-pyrrath"], ["112", "cat-fracture-core-shard"],
+	["116", "cat-solara-blade"], ["124", "cat-whisper-of-solara"],
+	["129", "cat-sunpillar"], ["130", "cat-worldsplitter"], ["137", "cat-reality-shift-carbine"],
 ]
 
 ## the twelve campaign exotics, paid by the Fracture Descent's chapters and the story bosses' first kills: [key, weapon, power bonus]

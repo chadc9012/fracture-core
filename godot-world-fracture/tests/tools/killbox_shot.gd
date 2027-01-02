@@ -27,7 +27,36 @@ func _process(_d: float) -> bool:
 		if a.size() > 4:
 			_view.operator.heading = deg_to_rad(float(a[4]))
 			_view.operator.cam_yaw = deg_to_rad(float(a[4])) + PI
-	if _tile and (_n == int(OS.get_environment("WF_SHOT_FRAMES")) - 10 or (_n == 40 and OS.get_environment("WF_SHOT_FRAMES") == "")):
+	# VOXSHOT=1: the voxel cover under fire (killbox/voxel_cover.gd): a rocket through the first wall, a burst into the
+	# first rock, then a camera 7 m off the wall's face (the HUD stays out: the world's own viewport is saved)
+	if OS.get_environment("VOXSHOT") != "" and _n == 12 and _view.vox:
+		var wall: Dictionary = {}
+		var rock: Dictionary = {}
+		for p in _view.vox.pieces:
+			if p.kind in ["wall", "barrier", "planter"] and wall.is_empty():
+				wall = p
+			if p.kind == "rock" and rock.is_empty():
+				rock = p
+		var wb: AABB = wall.box
+		var thin_x := wb.size.x < wb.size.z
+		var across := Vector3(1, 0, 0) if thin_x else Vector3(0, 0, 1)
+		var face := wb.get_center() - across * (wb.size.x if thin_x else wb.size.z) * 0.5 + Vector3(0, -wb.size.y * 0.15, 0)
+		_view.vox.blast(face + (Vector3(0, 0, 1) if thin_x else Vector3(1, 0, 0)) * 1.4, 6.0)
+		for i in 24:
+			_view.vox.chip(face + (Vector3(0, 0, 1) if thin_x else Vector3(1, 0, 0)) * (-1.6 + (i % 6) * 0.12) + Vector3(0, 0.5 + (i / 6) * 0.12, 0), -across)
+		if not rock.is_empty():
+			var rb: AABB = rock.box
+			for i in 30:
+				_view.vox.chip(rb.get_center() + Vector3(0, rb.size.y * 0.15, -rb.size.z * 0.45) + Vector3((i % 5) * 0.1 - 0.2, (i / 5) * 0.05, 0), Vector3(0, 0, -1))
+		_view.operator.visible = false
+		var cam := Camera3D.new()
+		cam.fov = 60.0
+		_view.world.add_child(cam)
+		cam.position = face - across * 7.0 + Vector3(0, 1.2, 0) + (Vector3(0, 0, 1) if thin_x else Vector3(1, 0, 0)) * 2.0
+		cam.look_at(face + Vector3(0, 0.3, 0))
+		cam.current = true
+		_tile = true
+	if _tile and OS.get_environment("VOXSHOT") == "" and (_n == int(OS.get_environment("WF_SHOT_FRAMES")) - 10 or (_n == 40 and OS.get_environment("WF_SHOT_FRAMES") == "")):
 		var b: Rect2 = _view.arena.bounds()
 		var top := 0.0
 		for r in _view.arena.def.roofs:

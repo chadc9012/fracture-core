@@ -245,10 +245,20 @@ void fragment() {
 		}
 		rough = 0.97;
 	} else if (cover == i_desert || cover == i_dunes || cover == i_sandstone || cover == i_wash) {
+		// the ripples and drifts are patterns laid across the flat; up a cliff they stretch into smooth vertical smears
+		// (region-vs-reference pass, Jan 2: Solara's canyon walls read as poured taffy) — there the face takes sandstone
+		// beds that follow the height instead, broken by a noise that runs across the face
+		float cliff = smoothstep(0.18, 0.45, 1.0 - gn.y);
 		float rip = sin(w.x * 0.5 + w.y * 0.3 + vnoise(w * 0.03) * 8.0);
-		c += (vec3(8.0, 6.0, 4.0) * rip + vec3(12.0, 10.0, 8.0) * grain) / 255.0;
+		c += (vec3(8.0, 6.0, 4.0) * rip * (1.0 - cliff) + vec3(12.0, 10.0, 8.0) * grain) / 255.0;
 		// wind-blown sand: broad lighter and darker drifts so the dunes read under a high sun
-		c *= 0.88 + 0.22 * vnoise(w * 0.012 + vnoise(w * 0.004) * 2.0);
+		c *= mix(0.88 + 0.22 * vnoise(w * 0.012 + vnoise(w * 0.004) * 2.0), 1.0, cliff);
+		vec2 across = vec2(w.x + w.y, wy);
+		float bed = wy * 0.9 + vnoise(across * 0.05) * 4.0;
+		float beds = 0.78 + 0.12 * sin(bed) + 0.07 * sin(bed * 3.7 + 1.1) + 0.05 * (vnoise(across * vec2(0.6, 2.2)) - 0.5);
+		float ledge = smoothstep(0.55, 0.9, vnoise(vec2(across.x * 0.08, wy * 0.45)));   // harder beds stand out paler
+		vec3 face = c * beds * mix(1.0, 1.12, ledge) * (0.9 + 0.2 * vnoise(across * 0.7));
+		c = mix(c, face, cliff);
 	} else if (cover == i_lava || cover == i_magma) {
 		// a lava flow: cooled crust plates drifting downstream, molten seams glowing between them, the seams breathing
 		vec2 fl = w * 0.14 + vec2(TIME * 0.025, TIME * 0.04);

@@ -239,7 +239,7 @@ static func stage(profile: Dictionary) -> String:
 		return "kept"
 	if main.has("28") or done.has("22"):
 		return "unbound"
-	if main.has("20") or done.has("16"):
+	if main.has("19") or done.has("16"):   # 20 left the main story (Canon Bible, Jan 2 2027)
 		return "masks"
 	if main.has("05") or String(profile.get("a05_choice", "")) != "" or done.has("05") or String(profile.get("m05_choice", "")) != "":
 		return "allied"

@@ -784,8 +784,10 @@ func _style_for(id: String) -> Dictionary:
 			# Nov 22, the owner's Ember Peaks / Obsidian Reach boards: a burning dusk — a dark violet zenith over a red-orange
 			# horizon under heavy cloud lit from below, the sun down behind the peaks, black rock and the lava the brightest thing
 			# (first render: one red wash over everything — a darker violet zenith, a grey-brown haze, more contrast)
-			s.merge({"top": "#120a24", "hor": "#f0642a", "fog": "#2c1e22", "fog_d": 0.0016, "sun": 1.2, "sun_col": "#ff9050", "sun_el": 8.0, "sun_az": 150.0,
-				"amb": 0.6, "amb_col": "#5a4a58", "night": 0.4, "sat": 1.05, "exp": 1.0, "planet": false, "sky": "sunset",
+			# (Jan 2, against the "EMBER PEAKS" profile: the land was near black away from the lava - the board's whole
+			# scene is lit from below by the fire, so a warm ambient off the glow and the sun a little higher)
+			s.merge({"top": "#1a0e2a", "hor": "#f0642a", "fog": "#4a2a24", "fog_d": 0.0014, "sun": 1.35, "sun_col": "#ff9a58", "sun_el": 12.0, "sun_az": 150.0,
+				"amb": 0.95, "amb_col": "#8a5448", "night": 0.25, "sat": 1.08, "exp": 1.15, "planet": false, "sky": "sunset",
 				"sky_set": {"cover": 0.55, "cloud_dark": Color("#1e0e1c"), "cloud_lit": Color("#ff8a48"), "streak": 0.5},
 				"glow": "#ff4a14", "glow_amt": 0.32, "embers": 1.0}, true)
 		"frostspire":
@@ -822,9 +824,11 @@ func _style_for(id: String) -> Dictionary:
 			# the owner's Solmara boards (Nov 22, docs/reference/regions/solmara-*.jpg): late golden hour — the sun low
 			# over the dunes, a blue zenith over gold and coral cloud, orange sand and red rock in long shadow (the Nov 18
 			# "DAY - SOLARA" noon read pale next to the boards)
-			s.merge({"top": "#2d5aa8", "hor": "#ffc27a", "fog": "#d8925a", "fog_d": 0.0011, "sun": 1.6, "sun_col": "#ffb468", "sun_el": 13.0, "sun_az": 150.0,
-				"amb": 0.5, "amb_col": "#9a7a7a", "exp": 0.78, "sat": 1.15, "sky": "sunset", "sky_set": {"cover": 0.38, "cloud_lit": Color("#ffcf8a"), "cloud_dark": Color("#8a5a6a"), "streak": 0.5},
-				"glow": "#ff9a48", "glow_amt": 0.3, "tint": Vector3(1.0, 0.74, 0.5)}, true)
+			# (Jan 2, against the newer "SOLARA DESERT" profile: golden sand and tan-ochre rock, not the deep orange the
+			# 0.74 green tint and the orange sun gave - the sun a touch higher and yellower, the tint lifted)
+			s.merge({"top": "#2d5aa8", "hor": "#ffc882", "fog": "#d8a068", "fog_d": 0.0011, "sun": 1.6, "sun_col": "#ffc47e", "sun_el": 17.0, "sun_az": 150.0,
+				"amb": 0.52, "amb_col": "#9a8a80", "exp": 0.8, "sat": 1.08, "sky": "sunset", "sky_set": {"cover": 0.38, "cloud_lit": Color("#ffcf8a"), "cloud_dark": Color("#8a5a6a"), "streak": 0.5},
+				"glow": "#ffa850", "glow_amt": 0.28, "tint": Vector3(1.0, 0.85, 0.64)}, true)
 		"storm":
 			# the board's floating islands under a storm at dusk: a heavy cloud deck, the low sun breaking warm along the
 			# horizon, the crystals glowing (Nov 18 pass: the region_sky storm deck with a warm horizon, lightning on)
@@ -860,15 +864,19 @@ func _style_for(id: String) -> Dictionary:
 				# panorama read as a dark storm top)
 		"frostveil":
 			# a low polar sun across the ice under thin high cloud, blue shadows (it read as white haze)
-			s.merge({"top": "#3a64a0", "hor": "#d8e6f2", "fog": "#b8cade", "fog_d": 0.0016, "sun": 1.15, "sun_col": "#ffe0c4", "sun_el": 11.0, "sun_az": 150.0,
-				"amb": 0.4, "exp": 0.48, "sat": 1.1, "sky": "day", "sky_set": {"cover": 0.22, "cloud_scale": 0.7}, "glow": "#ffd2b0", "glow_amt": 0.2,
+			# (region-vs-reference pass, Jan 2: at exposure 0.48 and an 11° sun the land rendered as a moonlit night — the
+			# Frostveil board is a bright snow day under an aurora; the sun up to 22°, the exposure near the other lands')
+			s.merge({"top": "#3a64a0", "hor": "#d8e6f2", "fog": "#b8cade", "fog_d": 0.0016, "sun": 1.15, "sun_col": "#ffe8d4", "sun_el": 22.0, "sun_az": 150.0,
+				"amb": 0.55, "exp": 0.85, "sat": 1.1, "sky": "day", "sky_set": {"cover": 0.22, "cloud_scale": 0.7}, "glow": "#ffd2b0", "glow_amt": 0.2,
 				"tint": Vector3(0.84, 0.9, 1.0)}, true)
 		"eldergrove":
 			# the 12-airport board's Eldergrove (Nov 22): an old forest in late-afternoon light — sun shafts low through
 			# the canopy, a green-gold haze down the valley, the falls' spray catching the light
-			s.merge({"top": "#4f7fae", "hor": "#d8dcc0", "fog": "#9fae92", "fog_d": 0.0021, "sun": 1.2, "sun_col": "#ffe2b0", "sun_el": 24.0, "sun_az": 140.0,
-				"amb": 0.55, "amb_col": "#5d7458", "sat": 1.12, "exp": 0.78, "sky": "day", "glow": "#ffd08a", "glow_amt": 0.2,
-				"tint": Vector3(0.72, 0.92, 0.62)}, true)
+			# (Jan 2, against the Eldergrove key art in clear weather: the valley haze a little thinner and greener, the
+			# meadow's lime pulled back toward the art's deep, mossy greens)
+			s.merge({"top": "#4579ae", "hor": "#d0dcc0", "fog": "#8aa48a", "fog_d": 0.0016, "sun": 1.2, "sun_col": "#ffe2b0", "sun_el": 24.0, "sun_az": 140.0,
+				"amb": 0.55, "amb_col": "#5d7458", "sat": 1.05, "exp": 0.78, "sky": "day", "glow": "#ffd08a", "glow_amt": 0.2,
+				"tint": Vector3(0.7, 0.82, 0.6)}, true)
 		"skyhaven":
 			# the board's Skyhaven: bright high air over the Sea of Gales, cloud below the pinnacles' tops, a clean sun
 			s.merge({"top": "#2f6fc6", "hor": "#d6e8f6", "fog": "#c4d8ea", "fog_d": 0.0013, "sun": 1.35, "sun_col": "#fff4e0", "sun_el": 36.0, "sun_az": 140.0,

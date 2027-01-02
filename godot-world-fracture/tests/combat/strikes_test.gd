@@ -37,10 +37,34 @@ func _rules() -> void:
 				var b: Array = Strikes.STRIKES[id2].code
 				ok(not (a.size() <= b.size() and b.slice(0, a.size()) == a), "%s's code isn't the start of %s's" % [id, id2])
 	ok(codes.size() == 5, "each has its own code")
-	var p := {}
-	ok(Strikes.carried_in(p) == Strikes.DEFAULT, "four carried to start: %s" % [Strikes.carried_in(p)])
+	# had by buying them at their level, then upgraded (owner Jan 2 06:18: "2&4")
+	var Prog := load("res://scripts/progress/progression.gd")
+	var p := { "xp": 0, "nex": 20000 }
+	ok(Strikes.carried_in(p) == ["supply_pod"], "at the start only the Supply Pod is yours: %s" % [Strikes.carried_in(p)])
+	ok(Strikes.buy(p, "sky_lance") != "" and not Strikes.owns(p, "sky_lance"), "the Sky Lance can't be bought below level 3")
+	p.xp = Prog.total_for_level(6)
+	ok(Strikes.buy(p, "sky_lance") == "" and int(p.nex) == 18500 and Strikes.carried_in(p).size() == 2 and Strikes.carried_in(p).has("sky_lance"), "at level 6 it's bought for 1,500 and goes in a free slot")
+	ok(Strikes.buy(p, "raptor_run") == "" and Strikes.buy(p, "warden_sentry") != "", "the Raptor Run too; the Sentry waits for level 10")
+	var poor := { "xp": Prog.total_for_level(20), "nex": 100 }
+	ok(Strikes.buy(poor, "burning_halo") != "" and int(poor.nex) == 100, "not enough Nex: nothing bought")
+	p.xp = Prog.total_for_level(20)
+	Strikes.buy(p, "warden_sentry")
+	Strikes.buy(p, "burning_halo")
+	ok(Strikes.carried_in(p).size() == 4 and Strikes.owned(p).size() == 5, "five owned, four carried")
 	var nid := Strikes.cycle_slot(p, 0)
-	ok(nid == "burning_halo" and Strikes.carried_in(p)[0] == "burning_halo" and Strikes.carried_in(p).size() == 4, "a slot swapped to the one not carried (%s)" % nid)
+	ok(nid == "burning_halo" and Strikes.carried_in(p)[0] == "burning_halo", "a slot swapped to the one left out (%s)" % nid)
+	# upgrades
+	var s0 := Strikes.spec_at("raptor_run", 0)
+	p.nex = int(p.nex) + 10000
+	var nex0 := int(p.nex)
+	ok(Strikes.upgrade(p, "raptor_run") == "" and Strikes.mark(p, "raptor_run") == 1 and int(p.nex) == nex0 - 1000, "Mk II for 1,000 Nex")
+	Strikes.upgrade(p, "raptor_run")
+	Strikes.upgrade(p, "raptor_run")
+	ok(Strikes.mark(p, "raptor_run") == 3 and Strikes.upgrade(p, "raptor_run") != "", "Mk IV is the top")
+	var s3 := Strikes.spec_at("raptor_run", 3)
+	ok(float(s3.cooldown) < float(s0.cooldown) * 0.65 and float(s3.radius) > float(s0.radius) * 1.3 and int(s3.bombs) == int(s0.bombs) + 3, "Mk IV: %ds cooldown (was %d), %.1f m blast (was %.1f), %d bombs" % [int(s3.cooldown), int(s0.cooldown), float(s3.radius), float(s0.radius), int(s3.bombs)])
+	ok(Strikes.upgrade({ "xp": 0, "nex": 9999 }, "sky_lance") != "", "a strike you don't own can't be upgraded")
+	ok(float(Strikes.spec_at("warden_sentry", 2).secs) == 60.0 and float(Strikes.spec_at("burning_halo", 1).secs) == 10.0, "the Sentry fires longer, the Halo burns longer")
 
 func _nearest_enemy(en, at: Vector3):
 	var best = null
@@ -89,7 +113,7 @@ func _stack() -> void:
 	var thrown := false
 	for a in Strikes.STRIKES.sky_lance.code:
 		thrown = sk.arrow(a) or thrown
-	ok(thrown and sk.live.size() == 1 and sk.cooldown.sky_lance > 80.0, "the Sky Lance's code throws its beacon, and it cools down")
+	ok(thrown and sk.live.size() == 1 and sk.cooldown.sky_lance > 60.0, "the Sky Lance's code throws its beacon, and it cools down")
 	sk.live[0].pos = e1.mover.position
 	if is_instance_valid(sk.live[0].node):
 		sk.live[0].node.global_position = e1.mover.position

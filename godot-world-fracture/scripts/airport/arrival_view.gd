@@ -28,6 +28,7 @@ const Enemies := preload("res://scripts/combat/enemies.gd")
 const Progression := preload("res://scripts/progress/progression.gd")
 const SafeZones := preload("res://scripts/world/safe_zones.gd")
 const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
+const LostSectors := preload("res://scripts/dungeon/lost_sectors.gd")     # the land's lost sector (Jan 2)
 const DungeonView := preload("res://scripts/dungeon/dungeon_view.gd")
 
 var dest := "THA"
@@ -105,6 +106,10 @@ func _ready() -> void:
 	if not gate.is_empty():
 		taken.append(gate.at_map)
 	mouth = CaveMouths.build(region, id, taken)
+	# and its lost sector (dungeon/lost_sectors.gd), off another place again
+	if not mouth.is_empty() and mouth.has("at_map"):
+		taken.append(mouth.at_map)
+	sector = LostSectors.build(region, id, taken)
 	controls = TouchControls.new()
 	add_child(controls)
 	(load("res://scripts/front/coach.gd") as GDScript).call("attach", self, controls)   # the first-hour lessons (front/coach_rules.gd)
@@ -307,6 +312,8 @@ func _process(dt: float) -> void:
 			return
 		if _step_mouth():
 			return
+		if _step_sector(dt):
+			return
 		if _step_jobs():
 			return
 	if map_id == "thalassia" and _step_tube(dt):
@@ -507,6 +514,54 @@ func _rift_break() -> void:
 
 ## into the land's dungeon from its way in: this view sleeps under it (its 3D not drawn) and you walk back out of the
 ## doorway when it closes
+## the land's lost sector: found within FIND_R (a toast, the profile, a marker from then on); ENTER at the hatch plays it
+## in dungeon_view.gd and you climb back out beside it (true: this frame went to that)
+var sector: Dictionary = {}
+var _sector_prompt := false
+func _step_sector(dt: float) -> bool:
+	if sector.is_empty():
+		return false
+	(sector.ring as Node3D).rotate_object_local(Vector3.UP, dt * 0.8)
+	var name := String(LostSectors.dungeon(String(sector.id)).get("name", "Lost Sector"))
+	var at: Vector3 = sector.at
+	var d := Vector2(operator.position.x - at.x, operator.position.z - at.z).length()
+	if not sector.get("shown", false) and (d < LostSectors.FIND_R or Entrances.is_found(String(sector.id), profile)):
+		if d < LostSectors.FIND_R and Entrances.mark_found(String(sector.id), map_id, sector.at_map):
+			controls.toast("LOST SECTOR DISCOVERED · %s" % name)
+		sector.shown = true
+		LostSectors.show_marker(sector, name)
+	var near := d < LostSectors.ENTER_R and absf(operator.position.y - at.y) < 3.0
+	if near != _sector_prompt:
+		_sector_prompt = near
+		controls.prompt(("ENTER LOST SECTOR  %s" % name.to_upper()) if near else "")
+	if near and controls.take_enter():
+		_sector_prompt = false
+		controls.prompt("")
+		enter_sector()
+		return true
+	return false
+
+func enter_sector() -> void:
+	if dungeon_view or sector.is_empty():
+		return
+	var v := DungeonView.new()
+	v.dungeon_id = String(sector.id)
+	dungeon_view = v
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.closed.connect(func():
+		v.queue_free()
+		dungeon_view = null
+		visible = true
+		process_mode = Node.PROCESS_MODE_INHERIT
+		region._vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		var out: Vector3 = (sector.node as Node3D).transform * Vector3(0, 0, 4.0)
+		operator.position = Vector3(out.x, region.ground(out.x, out.z), out.z)
+		operator.velocity = Vector3.ZERO)
+	visible = false
+	process_mode = Node.PROCESS_MODE_DISABLED
+	region._vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	get_parent().add_child(v)
+
 func enter_dungeon() -> void:
 	if dungeon_view or gate.is_empty():
 		return

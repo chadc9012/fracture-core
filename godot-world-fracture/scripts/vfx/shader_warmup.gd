@@ -78,6 +78,22 @@ func _queue_all(env: Environment) -> void:
 	_queue.append(func() -> void: _world.add_child(Fx.hologram("globe")))
 	_queue.append(func() -> void: _world.add_child(Fx.portal(1.0)))
 	_queue.append(func() -> void: _world.add_child(Fx.energy_field(2.0)))
+	# the Effekseer effects over the element bursts (computers): each played once, so its materials compile here and not on
+	# the first super
+	var Efk := load("res://scripts/vfx/efk_fx.gd")
+	if Efk.available():
+		var names := {}
+		for el in Efk.PICK:
+			names[Efk.PICK[el][0]] = true
+			names[Efk.PICK[el][1]] = true
+		for n in names:
+			_queue.append(func() -> void:
+				var em := load("res://scripts/world/addons.gd").make("EffekseerEmitter3D") as Node3D
+				if em:
+					em.set("effect", Efk.effect(String(n)))
+					em.set("autofree", true)
+					_world.add_child(em)
+					em.call("play"))
 
 func _draw_shader(sh: Shader, env: Environment) -> void:
 	if sh == null:

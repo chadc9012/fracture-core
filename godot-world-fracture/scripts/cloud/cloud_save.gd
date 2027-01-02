@@ -15,6 +15,10 @@ const Merge := preload("res://scripts/cloud/cloud_merge.gd")
 const URL := "https://gonsxecjmpemkguhheal.supabase.co"
 const KEY := "sb_publishable_3JNGD-S_XEMNHahvllbxXg_bWPWegFs"
 const SESSION := "user://session.json"
+## the `updated` stamp each file had when it last matched the cloud, with a hash of what it held then: a file changed since
+## (its hash differs) is stamped by its modified time, a file that is still the synced copy keeps the cloud's own stamp
+## (without this, a download stamped "now" would beat a newer edit another device pushed meanwhile)
+const STAMPS := "user://cloud_stamps.json"
 ## every save the account carries (owner, Nov 28: "saved profiles" — the story, garage, street career and raid progress
 ## stayed on the phone; the web merge keeps any Godot file by its own `updated`, so adding one needs no web change)
 const FILES := { "profile": "user://profile.json", "character": "user://character.json", "inventory": "user://inventory.json", "mission01": "user://mission01.json", "quests": "user://quests.json", "npcs": "user://npcs.json", "aftershock": "user://aftershock.json", "campaign": "user://campaign.json", "garage": "user://garage.json", "street_career": "user://street_career.json", "raids": "user://raids.json", "drive_records": "user://drive_records.json", "royale_kit": "user://royale_kit.json", "nav": "user://nav.json" }
@@ -246,6 +250,7 @@ static func _err(r: Dictionary) -> String:
 ## the local files as a namespace: {file: {updated, data}}
 static func local_namespace() -> Dictionary:
 	var out := {}
+	var stamps := _load_stamps()
 	for k in FILES:
 		var path: String = FILES[k]
 		if not FileAccess.file_exists(path):
@@ -255,8 +260,32 @@ static func local_namespace() -> Dictionary:
 			continue
 		var d: Variant = JSON.parse_string(f.get_as_text())
 		if d is Dictionary:
-			out[k] = { "updated": Time.get_datetime_string_from_unix_time(FileAccess.get_modified_time(path), true) + "Z", "data": d }
+			var at := Time.get_datetime_string_from_unix_time(FileAccess.get_modified_time(path), true) + "Z"
+			var st: Variant = stamps.get(k)
+			if st is Dictionary and str(st.get("hash", "")) == _hash(d):
+				at = str(st.get("updated", at))
+			out[k] = { "updated": at, "data": d }
 	return out
+
+static func _hash(d: Variant) -> String:
+	# through JSON first: 7 and 7.0 are the same number once a file is read back
+	return JSON.stringify(JSON.parse_string(JSON.stringify(d)), "", true).sha256_text()
+
+static func _load_stamps() -> Dictionary:
+	if not FileAccess.file_exists(STAMPS):
+		return {}
+	var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(STAMPS))
+	return v if v is Dictionary else {}
+
+## after a sync the files hold the merged namespace: remember each one's cloud stamp
+static func remember_stamps(ns: Dictionary) -> void:
+	var out := {}
+	for k in ns:
+		if FILES.has(k) and ns[k] is Dictionary and ns[k].has("data"):
+			out[k] = { "updated": str(ns[k].get("updated", "")), "hash": _hash(ns[k].data) }
+	var f := FileAccess.open(STAMPS, FileAccess.WRITE)
+	if f:
+		f.store_string(JSON.stringify(out))
 
 ## writes the merged winners that differ from the local files
 static func apply_namespace(ns: Dictionary, local: Dictionary) -> int:
@@ -314,6 +343,7 @@ func sync() -> String:
 				result = "Cloud write failed: " + _err(up)
 	busy = false
 	if not result.begins_with("Cloud") and not result.begins_with("Another"):
+		remember_stamps(merged)
 		last_sync = Time.get_time_string_from_system().left(5)
 	status_changed.emit(status())
 	return result

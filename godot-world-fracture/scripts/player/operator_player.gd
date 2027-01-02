@@ -905,8 +905,55 @@ func attach_camera(c: Camera3D) -> void:
 
 ## `move`: x right / y forward on the screen, relative to the camera; `look`: drag in px; `crouch` the crouch input
 ## (held or toggled by the controls — touch_controls.gd `crouch`)
+## Warframe's movement (owner Jan 2: "faster movement", our own names) — the player's body only (parkour):
+##   BULLET JUMP  a jump out of a slide or a crouch throws the body along where the camera looks (up a roof, across a
+##                street), fast and high
+##   WALL RUN     airborne at speed alongside a tall wall: the body runs along it for up to WALL_RUN_T s, barely
+##                falling; a jump kicks off it, away from the wall and up
+##   AIM GLIDE    aiming in the air after a jump: the fall slows to a drift for up to AIM_GLIDE_T s, to line up shots
+const BULLET_JUMP_V := 15.0       # m/s along the look
+const BULLET_JUMP_UP := 9.5       # the least upward speed it leaves the ground with (~3.5 m up, a first-floor roof)
+const BULLET_JUMP_GRAVITY := 0.55 # gravity's share through the arc's first BULLET_JUMP_T s: a long, floating throw
+const BULLET_JUMP_T := 0.7
+var _bj_t := 0.0
+const WALL_RUN_T := 1.2
+const WALL_RUN_MIN_SPEED := 4.5   # how fast along the wall you must be moving to catch it
+const WALL_RUN_REACH := 0.75      # how close to the wall's face
+const WALL_RUN_GRAVITY := 0.12
+const WALL_KICK_OUT := 6.0
+const WALL_KICK_UP := 6.2
+const AIM_GLIDE_T := 2.6
+const AIM_GLIDE_FALL := -1.6      # m/s, the slowest an aim glide falls
+const AIM_GLIDE_GRAVITY := 0.18
+var bullet_jumps := 0             # (tests)
+var wall_runs := 0                # (tests)
+var wall_kicks := 0               # (tests)
+var wall_run_t := 0.0             # >0 while running along a wall
+var _wall_n := Vector3.ZERO       # the wall's outward normal
+var _wall_used := 0.0             # wall run spent this airtime
+var aim_glide_t := 0.0            # aim glide spent this airtime
+var aim_gliding := false
+
+## the nearest tall face within reach: {normal, box} or {}
+func wall_near(at: Vector3) -> Dictionary:
+	var best := WALL_RUN_REACH
+	var out := {}
+	for b in obstacles:
+		if b.size.y < 2.2 or at.y + 0.3 < b.position.y or at.y + 1.4 > b.end.y + 0.4:
+			continue
+		var cx := clampf(at.x, b.position.x, b.end.x)
+		var cz := clampf(at.z, b.position.z, b.end.z)
+		var d := Vector2(at.x - cx, at.z - cz)
+		var dl := d.length()
+		if dl > 0.001 and dl < best:
+			best = dl
+			out = { "normal": Vector3(d.x, 0, d.y) / dl, "box": b }
+	return out
+
 func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, crouch := false) -> void:
 	_pin_contact()
+	# a jump out of a slide or a crouch is a bullet jump (read before the slide spends the press)
+	var bullet_jump := parkour and jump and grounded and (slide_t > 0.0 or (crouch and _crouch_was)) and locked <= 0.0 and dodge_t <= 0.0
 	# grass, bushes and low branches part round the body (weather.gd body_push)
 	if is_inside_tree():
 		preload("res://scripts/world/weather.gd").apply_player(global_position, Vector2(velocity.x, velocity.z).length() / 7.0)
@@ -1059,7 +1106,28 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 		_coyote = COYOTE if grounded else maxf(0.0, _coyote - dt)
 		_jump_buf = JUMP_BUFFER if jump else maxf(0.0, _jump_buf - dt)
 		ground_jump = (grounded or (_coyote > 0.0 and y_vel <= 0.0)) and (jump or (grounded and _jump_buf > 0.0))
-	if ground_jump:
+	if ground_jump and bullet_jump:
+		_coyote = 0.0
+		_jump_buf = 0.0
+		jump = false
+		var look_dir := Vector3(-sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), -cos(cam_yaw) * cos(cam_pitch))
+		var v := look_dir.normalized() * BULLET_JUMP_V * jump_mult
+		y_vel = maxf(v.y, BULLET_JUMP_UP)
+		flat = Vector3(v.x, 0, v.z)
+		grounded = false
+		slide_t = 0.0
+		crouched = false
+		_air_t = 0.0
+		bullet_jumps += 1
+		_bj_t = BULLET_JUMP_T
+		if rig and rig.has_method("act") and not (rig.action and rig.action.busy()):
+			rig.act("jump")
+		if cam:
+			Sound.sfx("jump", -6.0)
+			Sound.sfx("shield", -12.0, 0.1)
+			add_shake(0.12)
+			feel_fov = maxf(feel_fov, 9.0)
+	elif ground_jump:
 		_coyote = 0.0
 		_jump_buf = 0.0
 		jump = false   # the press is spent on the ground jump, not the frame's air jump as well
@@ -1089,6 +1157,59 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			var air := Feel.jump_air(jump_ability, dt, y_vel)
 			y_vel = float(air.y_vel)
 			grav_k = float(air.gravity)
+	# the wall run: airborne at speed beside a tall wall, moving along it
+	if parkour and not grounded:
+		var along_speed := 0.0
+		var wn := {}
+		if wall_run_t > 0.0 or _wall_used < WALL_RUN_T:
+			wn = wall_near(position)
+		if not wn.is_empty():
+			var n: Vector3 = wn.normal
+			var along := flat - n * flat.dot(n)
+			along_speed = along.length()
+			if wall_run_t > 0.0:
+				if jump:
+					# the kick off the wall: away and up
+					flat = along + n * WALL_KICK_OUT
+					y_vel = WALL_KICK_UP
+					wall_run_t = 0.0
+					_wall_used = WALL_RUN_T
+					wall_kicks += 1
+					jump = false
+					if cam:
+						Sound.sfx("jump", -7.0)
+				else:
+					wall_run_t = maxf(0.0, wall_run_t - dt)
+					_wall_used += dt
+					flat = along.normalized() * maxf(along_speed, SPRINT) if along_speed > 0.1 else along
+					y_vel = maxf(y_vel, -0.5)
+					grav_k = minf(grav_k, WALL_RUN_GRAVITY)
+					_wall_n = n
+			elif along_speed >= WALL_RUN_MIN_SPEED and absf(flat.normalized().dot(n)) < 0.75 and mag > 0.3 and _wall_used < WALL_RUN_T:
+				wall_run_t = WALL_RUN_T - _wall_used
+				_wall_n = n
+				y_vel = maxf(y_vel, 1.2)
+				wall_runs += 1
+				if cam:
+					Sound.sfx("land", -14.0, 0.1)
+		elif wall_run_t > 0.0:
+			wall_run_t = 0.0      # the wall ended: on into the air
+		# the aim glide: aiming in the air slows the fall
+		aim_gliding = false
+		if wall_run_t <= 0.0 and ads_blend > 0.5 and y_vel < 0.0 and aim_glide_t < AIM_GLIDE_T:
+			aim_gliding = true
+			aim_glide_t += dt
+			grav_k = minf(grav_k, AIM_GLIDE_GRAVITY)
+			y_vel = maxf(y_vel, AIM_GLIDE_FALL)
+	if _bj_t > 0.0:
+		_bj_t = maxf(0.0, _bj_t - dt)
+		if not grounded:
+			grav_k = minf(grav_k, BULLET_JUMP_GRAVITY)
+	if grounded:
+		wall_run_t = 0.0
+		_wall_used = 0.0
+		aim_glide_t = 0.0
+		aim_gliding = false
 	if not grounded:
 		y_vel -= (P_GRAVITY if parkour else GRAVITY) * grav_k * dt
 	var ny := position.y + y_vel * dt
@@ -1164,8 +1285,12 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	if rig:
 		rig.rotation.y = heading
 		_lean_body(dt, flat.length(), sprint)
+		if wall_run_t > 0.0:
+			# leaning off the wall as it runs along it
+			var side := Vector3(cos(heading), 0, -sin(heading)).dot(_wall_n)
+			rig.rotation.z = lerpf(rig.rotation.z, -0.35 * signf(side), minf(1.0, dt * 10.0))
 		_head_follow()
-	_animate(flat.length(), sprint)
+	_animate(RUN if wall_run_t > 0.0 else flat.length(), sprint or wall_run_t > 0.0)
 	_place_camera(dt)
 
 ## weight in the body (realism pass, Nov 24 — owner: "make game look and feel realistic"): the operator leans into a turn

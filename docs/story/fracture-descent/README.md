@@ -1,4 +1,6 @@
-# The Fracture Descent — the owner's campaign scripts (source of truth)
+# The Fracture Descent — the owner's campaign scripts
+
+**Jan 2 2027: the story's source of truth is now the Canon Bible, [docs/story/CANON_BIBLE.md](../CANON_BIBLE.md)** (the owner's picks: this campaign is the backbone, 70 main missions in 10 chapters, the Fracture is the real world broken by an AI experiment). These scripts stay as written; `godot-world-fracture/tools/campaign/canon.py` places each one — the main story, the SIDE MISSIONS board, or the space DLC — and the bible says which edits each still needs.
 
 The owner's storyline (Dec 6, 2026: "We are giving the story what it really needs follow this storyline instead"),
 written with ChatGPT and pasted into the Claude session. These files are the scripts **verbatim**; the game's story data

@@ -1,7 +1,8 @@
 extends Node3D
 const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Collections := preload("res://scripts/progress/collections.gd")   # ammo synthesis (Jan 2)
-const Strikes := preload("res://scripts/combat/strikes.gd")   # call-down strikes (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
+const Strikes := preload("res://scripts/combat/strikes.gd")   # call-down strikes (Jan 2)
+const Companion := preload("res://scripts/combat/companion.gd")   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -118,6 +119,8 @@ var hit_kind := ""
 signal killed(target: Target)
 ## a piece of destructible cover went (not a kill: no drop, no scavenge)
 signal cover_broken(target: Target)
+## a round landed on an obstacle (not a target): where and the face it struck (killbox voxel cover chips there)
+signal struck(at: Vector3, normal: Vector3)
 
 var player: Node3D            # operator_player.gd
 ## the Operator's grenades (grenades.gd), stepped here so every combat view has them; `roster` is enemies.gd (set by its
@@ -125,6 +128,8 @@ var player: Node3D            # operator_player.gd
 var grenades: Node3D
 ## the call-down strikes (strikes.gd): T + arrows on the desk, CALL and the pad on the phone
 var strikes: Node3D
+## the companion (companion.gd) that fights beside the operator
+var companion: Node3D
 ## melee, dodge, block and parry (close_combat.gd), stepped here so every combat view has them with no wiring
 var close: Node3D
 ## the worn hidden class and the known techniques (feats.gd mods), read once at setup
@@ -333,6 +338,9 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	strikes = Strikes.new()
 	add_child(strikes)
 	strikes.setup(self, Feats.profile())
+	companion = Companion.new()
+	add_child(companion)
+	companion.setup(self, Feats.profile())
 	close = CloseCombat.new()
 	add_child(close)
 	close.setup(self)
@@ -1288,6 +1296,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 		_debris(end, 2, hit_t.get_meta("cover_color", Color(0.5, 0.5, 0.5)), 0.05)
 	elif hit_t == null or hit_t.shield <= 0.0:
 		spark(end, hit_t != null, Color(hit_t.get_meta("blood", Color(0.85, 0.1, 0.08))) if hit_t != null else Color.WHITE)
+	if hit_t == null and dist < 399.0:
+		struck.emit(end, _hit_normal)
 	if hit_t == null and gun().frame == "HEAVY":
 		_debris(end, 6, Color(0.42, 0.4, 0.38), 0.12)     # a cannon round throws up chunks of whatever it hit
 	# the round's sound where it lands (Dec 30 sound pass): a wall, a car, a tree, the dirt, the water, glass, a body
@@ -1571,6 +1581,8 @@ func _step_grenades(dt: float, cam: Camera3D) -> void:
 	grenades.step(dt, cam, throw, cyc)
 	if strikes and not holstered:
 		strikes.step(dt)
+	if companion:
+		companion.step(dt)
 	if c:
 		c.show_grenade(grenades.hud() if grenades_on and not holstered else {})
 
@@ -1704,6 +1716,11 @@ func _sprint_to_fire(dt: float, trigger: bool) -> bool:
 ## leaving a fight: what the hidden classes / techniques counted is written down, and the next view reads the profile fresh
 func _exit_tree() -> void:
 	flush_catalysts()
+	# the companion's ranks from this fight
+	if companion and companion.xp != companion._saved_xp:
+		var pr := Gear.profile_load()
+		if companion.save_xp(pr):
+			Gear.profile_save(pr)
 	Feats.forget()
 
 ## what the hidden class / techniques add to everything the operator deals now (feats.gd out_mult: Last Stand under

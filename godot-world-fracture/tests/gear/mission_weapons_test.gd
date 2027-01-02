@@ -34,6 +34,13 @@ func _initialize() -> void:
 	var last_bonus := -1
 	var epics_done := false
 	var bad := 0
+	# the slots a chapter pays (with 9 primaries for 10 chapters, a chapter may pay two melee weapons; Canon Bible, Jan 2 2027)
+	var slots_in := {}
+	for r in MW.ORDER:
+		var c0: int = chapter_of.get(String(r[0]), 0)
+		if not slots_in.has(c0):
+			slots_in[c0] = {}
+		slots_in[c0][String(slot_of.get(String(r[1]), ""))] = true
 	for r in MW.ORDER:
 		var mid := String(r[0])
 		var wid := String(r[1])
@@ -42,7 +49,7 @@ func _initialize() -> void:
 		seen[wid] = true
 		var ch: int = chapter_of.get(mid, 0)
 		per_chapter[ch] = int(per_chapter.get(ch, 0)) + 1
-		if ch == prev_chapter and slot_of.get(wid, "") == prev_slot:
+		if ch == prev_chapter and slot_of.get(wid, "") == prev_slot and (slots_in[ch] as Dictionary).size() > 1:
 			bad += 1
 		prev_chapter = ch
 		prev_slot = String(slot_of.get(wid, ""))
@@ -60,8 +67,8 @@ func _initialize() -> void:
 	for m in story.missions:
 		chapters[int(m.chapter[0])] = true
 	ok(per_chapter.size() == chapters.size() and per_chapter.values().all(func(n): return n >= 2 and n <= 4), "every one of the %d chapters pays two to four" % chapters.size())
-	ok(MW.bonus("06") == 10 and MW.bonus("82") > MW.bonus("12") and MW.bonus("82") <= 50, "the last weapon is the strongest, within a boss drop's band")
-	ok(MW.weapon_of("06") == "cat-phase-katana" and MW.mission_of("cat-reality-shift-carbine") == "82" and MW.weapon_of("07") == "", "lookups both ways")
+	ok(MW.bonus("06") == 10 and MW.bonus("137") > MW.bonus("12") and MW.bonus("137") <= 50, "the last weapon is the strongest, within a boss drop's band")
+	ok(MW.weapon_of("06") == "cat-phase-katana" and MW.mission_of("cat-reality-shift-carbine") == "137" and MW.weapon_of("07") == "", "lookups both ways")
 	var d := Gear.fresh()
 	var it := MW.grant(d, "06", 120.0)
 	ok(not it.is_empty() and it.name == "Phase Katana" and it.slot == "melee" and int(it.power) == 130, "a first clear pays the weapon at operator power + 10")

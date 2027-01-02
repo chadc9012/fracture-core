@@ -124,4 +124,8 @@ static func army_open(m: Dictionary) -> bool:
 	return Army.mission_open(m, _profile())
 
 static func is_done(id: String) -> bool:
-	return (_profile().get("side_done", []) as Array).has(id)
+	var p := _profile()
+	if (p.get("side_done", []) as Array).has(id):
+		return true
+	# a story mission that left the main story (Canon Bible, Jan 2 2027) counts as done if it was played in the main story
+	return id.begins_with("A") and (p.get("aftershock_done", []) as Array).has(id.substr(1))

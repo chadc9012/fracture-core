@@ -1,4 +1,5 @@
 extends "res://tests/mission/descent_play_test.gd"
+const Tutor := preload("res://scripts/front/tutor.gd")   # the tutorial lessons are marked done: these tests drive the story, not the controls
 ## Plays the campaign runner (scripts/mission/campaign.gd) without a window: Mission 02 end to end (the opening lines
 ## as a voiced cutscene, the walk to the stairwell, the twenty-second hold, the walk to the street, the mission going
 ## to the profile), Mission 05's choice (the choice view, the chosen branch's lines, the next mission's world), and
@@ -10,6 +11,7 @@ const Lines := preload("res://scripts/cinema/lines.gd")
 func _clean() -> void:
 	for f in ["user://campaign.json", "user://profile.json", "user://quests.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
+	Tutor.mark_all_done()
 
 func _open() -> void:
 	d = Campaign.new()
