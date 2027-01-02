@@ -101,7 +101,122 @@ static func tree_lods(kind: String, height: float) -> Array:
 	_matte_cards(cards)
 	_sway(full, height, false, kind)
 	_sway(cards, height, true)
-	return [[full, Phone.tree_detail_range()], [cards, 900.0]]
+	var near := Phone.tree_detail_range()
+	var far := impostor(kind, height)
+	if far == null:
+		return [[full, near], [cards, 900.0]]
+	# three levels (the optimisation reel, Jan 1 2027): the full tree, its trimmed crossed cards, then past IMPOSTOR_FROM a
+	# single camera-facing cut-out that shows the view of the tree nearest the way you are looking at it
+	return [[full, near], [cards, maxf(near * 6.0, IMPOSTOR_FROM)], [far, 900.0]]
+
+const IMPOSTOR_FROM := 220.0
+static var _imp_tex := {}
+static var _imp_shader: Shader
+
+## the far level of a tree (tools/bake_impostor.gd + impostor_post.py): one upright billboard, cut to the silhouette of all
+## eight baked views, drawn by `_impostor_shader` which turns it to face the camera and blends the two nearest views.
+## Null when the tree has no baked atlas yet.
+static func impostor(kind: String, height: float) -> Mesh:
+	var key := "imp:%s:%s" % [kind, height]
+	if _glb_cache.has(key):
+		return _glb_cache[key]
+	var jp := "res://models/foliage/%s-impostor.json" % kind
+	var pp := "res://models/foliage/%s-impostor.png" % kind
+	if not FileAccess.file_exists(jp) or not ResourceLoader.exists(pp):
+		return null
+	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(jp))
+	if not (meta is Dictionary) or not (meta as Dictionary).has("profile"):
+		return null
+	var side := float(meta.side) * height
+	var y0 := float(meta.y0) * height
+	var prof: Array = meta.profile
+	var bands := prof.size() - 1
+	var verts := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var norms := PackedVector3Array()
+	var idx := PackedInt32Array()
+	var at := {}
+	for i in prof.size():
+		if prof[i] == null:
+			continue
+		var t := float(i) / bands
+		for e in 2:
+			var sx := float(prof[i][e])
+			at[Vector2i(i, e)] = verts.size()
+			verts.append(Vector3((sx - 0.5) * side, y0 + (1.0 - t) * side, 0.0))
+			uvs.append(Vector2(sx, t))
+			norms.append(Vector3.UP)
+	for i in bands:
+		if at.has(Vector2i(i, 0)) and at.has(Vector2i(i + 1, 0)):
+			var a: int = at[Vector2i(i, 0)]
+			var b: int = at[Vector2i(i, 1)]
+			var c: int = at[Vector2i(i + 1, 1)]
+			var d: int = at[Vector2i(i + 1, 0)]
+			idx.append_array(PackedInt32Array([a, c, b, a, d, c]))
+	var arr := []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = verts
+	arr[Mesh.ARRAY_NORMAL] = norms
+	arr[Mesh.ARRAY_TEX_UV] = uvs
+	arr[Mesh.ARRAY_INDEX] = idx
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	# the billboard is turned in the vertex shader, past the mesh's own box, so it is never culled by it
+	mesh.custom_aabb = AABB(Vector3(-side, y0 - side * 0.2, -side), Vector3(side * 2.0, side * 1.6, side * 2.0))
+	if not _imp_tex.has(kind):
+		var img := (load(pp) as Texture2D).get_image()
+		img.generate_mipmaps()
+		_imp_tex[kind] = ImageTexture.create_from_image(img)
+	if _imp_shader == null:
+		_imp_shader = Shader.new()
+		_imp_shader.code = IMPOSTOR_SHADER
+	var sm := ShaderMaterial.new()
+	sm.shader = _imp_shader
+	sm.set_shader_parameter("atlas", _imp_tex[kind])
+	mesh.surface_set_material(0, sm)
+	_glb_cache[key] = mesh
+	return mesh
+
+## upright camera-facing billboard over an 8-view atlas (4 x 2 cells, view k = the tree turned 45 k degrees, seen from +Z).
+## The camera's bearing in the tree's own frame picks the two nearest views, which cross-fade; the tree's yaw is read from
+## its instance transform, so a forest of randomly turned trees shows each one's own side. Lit like the leaf cards (the
+## normal straight up: it shades like the ground instead of going black on its far side)
+const IMPOSTOR_SHADER := """shader_type spatial;
+render_mode cull_disabled;
+uniform sampler2D atlas : source_color, filter_linear_mipmap, repeat_disable;
+varying float vk;
+void vertex() {
+	vec3 centre = MODEL_MATRIX[3].xyz;
+	float sc = length(MODEL_MATRIX[1].xyz);
+	vec3 d = CAMERA_POSITION_WORLD - centre;
+	vec3 fwd = normalize(vec3(d.x, 0.0, d.z) + vec3(0.0, 0.0, 1e-5));
+	vec3 right = vec3(fwd.z, 0.0, -fwd.x);
+	vec3 world = centre + right * VERTEX.x * sc + vec3(0.0, VERTEX.y * sc, 0.0);
+	POSITION = PROJECTION_MATRIX * VIEW_MATRIX * vec4(world, 1.0);
+	// the camera's bearing from +Z toward +X, in the tree's own frame: its world bearing less the tree's yaw
+	float yaw = atan(-MODEL_MATRIX[0].z, MODEL_MATRIX[0].x);
+	float local = atan(d.x, d.z) - yaw;
+	vk = mod(-local / 0.785398163 + 8.0, 8.0);
+}
+vec4 view(float k, vec2 uv) {
+	float f = mod(floor(k + 0.5), 8.0);
+	vec2 cell = vec2(mod(f, 4.0), floor(f / 4.0));
+	return texture(atlas, (cell + clamp(uv, 0.002, 0.998)) * vec2(0.25, 0.5));
+}
+void fragment() {
+	float k0 = floor(vk);
+	float w = vk - k0;
+	vec4 a = view(k0, UV);
+	vec4 b = view(k0 + 1.0, UV);
+	vec4 c = mix(a, b, w);
+	ALBEDO = c.rgb;
+	ALPHA = c.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
+	ROUGHNESS = 0.9;
+	SPECULAR = 0.1;
+}
+"""
 
 ## Trees in the wind (owner, Nov 28 "Add wind a breeze"): the Meshy tree's own materials become a shader that leans the
 ## crown downwind and lets the leaves flutter, by the `wind` shader global (scripts/world/weather.gd) — the trunk's foot
