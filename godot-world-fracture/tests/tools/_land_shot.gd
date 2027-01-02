@@ -32,6 +32,17 @@ func _ready() -> void:
 		var wk: Node3D = v.region.works[int(OS.get_environment("WORKS")) % v.region.works.size()]
 		var tgt := wk.global_position + Vector3(0, 4, 0)
 		v.look_from(tgt + wk.global_transform.basis * Vector3(10, 6, 26), tgt)
+	# CRATER=n: n rocket blasts on the ground 18 m ahead (world/craters.gd), the camera looking down at them
+	if OS.get_environment("CRATER") != "":
+		var flat := Vector3(dir.x, 0.0, dir.z).normalized()
+		var hit := op.position + flat * 18.0
+		for k in int(OS.get_environment("CRATER")):
+			var p := hit + Vector3(cos(k * 2.1), 0.0, sin(k * 2.1)) * (3.5 if k > 0 else 0.0)
+			p.y = v.region.ground(p.x, p.z)
+			print("CRATER ", k, " ", v.region.crater(p, 8.0))
+		for i in 90:
+			await get_tree().process_frame
+		v.look_from(eye, hit + Vector3(0, -1.0, 0))
 	for i in 20:
 		await get_tree().process_frame
 	if OS.get_environment("DUMPENV") != "":

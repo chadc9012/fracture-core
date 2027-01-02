@@ -173,6 +173,9 @@ func _ready() -> void:
 	gunplay = Gunplay.new()
 	region.world().add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
+	# rockets, shells and grenades leave craters in the land (region_3d.crater → world/craters.gd, computers)
+	gunplay.ordnance.exploded.connect(func(at: Vector3, r: float) -> void: if region.has_method("crater"): region.crater(at, r))
+	gunplay.grenades.exploded.connect(func(at: Vector3, r: float, _d: float) -> void: if region.has_method("crater"): region.crater(at, r))
 	# what the rounds hit out here, for their sound (gunplay.impact_surface): rock and dirt in the wild, the street in town
 	gunplay.surface = String({ "town": "concrete", "volcanic": "concrete" }.get(String(WILD_KIND.get(map_id, "")), "dirt"))
 	if People.ROSTERS.has(dest) and region_id == "":

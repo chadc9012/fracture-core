@@ -65,7 +65,22 @@ float vnoise(vec2 p) {
 	return mix(mix(a, b, s.x), mix(c, d, s.x), s.y);
 }
 
+// Voxel Tools craters (scripts/world/craters.gd, computers only): compiled in only where craters.gd prepends
+// #define WF_CRATERS (the land's ground: a round hole at each crater) or WF_VOXEL too (the voxel patch: drawn only inside
+// its own craters' holes, UV from the world position) — web and phones never get the discard.
+#ifdef WF_CRATERS
+uniform vec4 craters[16];   // engine x, z, hole radius, 0
+uniform int crater_n = 0;
+uniform float crater_pad = 0.0;   // the voxel patch reaches this far past the ground's hole, so no crack shows between them
+#endif
+#ifdef WF_VOXEL
+uniform vec2 vox_map_min = vec2(0.0);   // the map's engine-space corner (UV 0,0)
+#endif
+
 void vertex() {
+#ifdef WF_VOXEL
+	UV = ((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz - vox_map_min) / bounds.z;
+#endif
 	wpos = bounds.xy + UV * bounds.z;
 	ewpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	wy = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
@@ -89,6 +104,19 @@ vec3 dtl(int layer, vec2 w, float tile) {
 }
 
 void fragment() {
+#ifdef WF_CRATERS
+	{
+		bool in_hole = false;
+		for (int k = 0; k < crater_n; k++) {
+			if (distance(ewpos, craters[k].xy) < craters[k].z + crater_pad) { in_hole = true; }
+		}
+#ifdef WF_VOXEL
+		if (!in_hole) { discard; }
+#else
+		if (in_hole) { discard; }
+#endif
+	}
+#endif
 	// dither the lookup by a texel so cover edges read as ragged ground, not pixels (the index itself must stay exact)
 	// The stepped edges still showed from the ground (polish, Nov 21), so: warp the lookup at the texel's own scale, blend
 	// the four nearest covers' colours, and keep the nearest one's index for the detail below.
@@ -410,6 +438,15 @@ void fragment() {
 		c = mix(c, seam, rock_w * detail_on);
 	}
 	float occ = mix(1.0, texture(occ_tex, (wpos - bounds.xy) / bounds.z).r, occ_amt);
+#ifdef WF_CRATERS
+	// the blast's scorch, fading out past the hole onto the ground (the same on both sides of the seam)
+	for (int k = 0; k < crater_n; k++) {
+		float sd = distance(ewpos, craters[k].xy) / max(craters[k].z, 0.5);
+		float sc = (1.0 - smoothstep(0.5, 1.35, sd + (vnoise(ewpos * 0.9) - 0.5) * 0.35)) * 0.8;
+		c *= mix(1.0, 0.38, sc);
+		rough = mix(rough, 0.95, sc);
+	}
+#endif
 	ALBEDO = clamp(c * tint * mix(0.55, 1.0, occ), 0.0, 1.0);
 	AO = occ;
 	AO_LIGHT_AFFECT = 0.35;

@@ -6,7 +6,8 @@ const Weather := preload("res://scripts/region_weather.gd")
 const WeatherRules := preload("res://scripts/world/weather.gd")
 const TerrainBake := preload("res://scripts/world/terrain_bake.gd")
 const Chunks := preload("res://scripts/world/terrain_chunks.gd")
-const T3DGround := preload("res://scripts/world/t3d_ground.gd")   # Terrain3D ground under ULTRA on computers (Jan 1)
+const T3DGround := preload("res://scripts/world/t3d_ground.gd")
+const Craters := preload("res://scripts/world/craters.gd")        # Voxel Tools explosion craters on computers (Jan 1)   # Terrain3D ground under ULTRA on computers (Jan 1)
 const CoastWater := preload("res://scripts/world/coast_water.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 ## A region in 3D (owner's map packs: "3D City" and "Street View"), built from the same data as its map: the ground from the
@@ -56,6 +57,7 @@ var _season_btn: Button
 var _ground_mat: ShaderMaterial
 var _chunks: Node3D   # the chunked ground (terrain_chunks.gd), when the grid allows
 var _t3d: Node3D      # the Terrain3D ground (t3d_ground.gd) in its place under ULTRA
+var _craters: Node3D  # explosion craters (craters.gd), computers with Voxel Tools
 var _base_pal := PackedVector3Array()
 var _tree_mats: Array[ShaderMaterial] = []
 var _weather: Node3D
@@ -1039,6 +1041,8 @@ func _build_ground() -> void:
 		mesh = _ground_mesh()
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://shaders/terrain3d.gdshader")
+	if Craters.available():
+		mat.shader = Craters.ground_variant(mat.shader)   # the round holes the craters cut
 	var covers: Array = Data.styles.get("covers", [])
 	var pal := PackedVector3Array()
 	for cv in covers:
@@ -1083,6 +1087,12 @@ func _build_ground() -> void:
 			["i_urban", "urban"], ["i_paved", "paved"], ["i_town", "town"], ["i_snow", "snow"], ["i_ice", "ice"], ["i_crystal", "crystal"], ["i_rift", "rift"],
 			["i_ash", "ash"], ["i_basalt", "basalt"], ["i_dirt", "dirt"], ["i_crop", "crop"]]:
 		mat.set_shader_parameter(pair[0], covers.find(pair[1]))
+	_craters = null
+	if Craters.available():
+		_craters = Craters.new()
+		_craters.name = "Craters"
+		_world.add_child(_craters)
+		_craters.setup(self, mat, _cam, _span)
 	_t3d = null
 	if T3DGround.available():
 		# Terrain3D clipmap ground with our own look (t3d_ground.gd); the chunks / single mesh are the fallback
@@ -2795,6 +2805,21 @@ func _exit_tree() -> void:
 func water_level() -> float:
 	return _water
 
+## no crater at q (region-local x, z) within `pad`: a road's ribbon or a building's footprint is there
+func crater_blocked(q: Vector2, pad: float) -> bool:
+	_road_kinds_now()
+	if _on_other_road(q, -1, pad):
+		return true
+	for bd in m.buildings:
+		var c := _loc(bd[0], bd[1])
+		if q.distance_to(c) < maxf(float(bd[2]), float(bd[3])) * 0.75 + pad:
+			return true
+	return false
+
+## a blast on the land (region-local): a crater where it meets open ground (craters.gd; computers with Voxel Tools)
+func crater(at: Vector3, radius: float) -> bool:
+	return _craters != null and _craters.blast(at, radius)
+
 ## what a foot lands on here (operator_player.gd footsteps, Nov 22): "step" (paving, rock, the city), "step_grass",
 ## "step_dirt", "step_sand", "step_snow" or "step_water", from the map's land cover
 const STEP_FOR := { "beach": "step_sand", "desert": "step_sand", "dunes": "step_sand", "sandstone": "step_sand", "wash": "step_sand",
@@ -2962,7 +2987,10 @@ func _ground(lx: float, lz: float, feet := INF) -> float:
 	var fl := _floating_top(lx + _ox, lz + _oz)
 	if fl > -INF:
 		return fl
-	var g := maxf(_h(lx, lz), _water + 0.4)
+	var th := _h(lx, lz)
+	if _craters:
+		th = _craters.floor_at(lx, lz, th)   # down into an explosion's crater
+	var g := maxf(th, _water + 0.4)
 	# a bridge's deck carries you over the river (or the gap between Skyhaven's pinnacles); highways add hundreds of
 	# deck pieces, so look only at the pieces bucketed in this 32 m cell
 	if _deck_grid_n != _decks.size():
