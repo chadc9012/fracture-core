@@ -22,6 +22,7 @@ const Enemies := preload("res://scripts/combat/enemies.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Choice := preload("res://scripts/cinema/choice.gd")
+const EaterBody := preload("res://scripts/mission/m146/memory_eater_body.gd")
 const MISSION := "146"
 
 var r: Node                       # the runner (aftershock.gd)
@@ -182,6 +183,7 @@ func begin(def: Dictionary) -> void:
 			if r.boss:
 				r.boss.position = vault.arena_center
 				r.boss.rules.floor_frac = Rules.P1_FLOOR
+				EaterBody.dress(r.boss)       # its own body of black crystal, not the borrowed hull's
 				_make_dupes()
 	refresh()
 

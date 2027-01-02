@@ -55,6 +55,7 @@ func _shots() -> void:
 	sl.vault.set_pillar(sl.vault.conduit_nodes[1], "active")
 	await _shot("04_archive_crystals", 0, -34, 0, 10, -70)
 	await _shot("05_memory_platform", 8, -50, 0, 2, -58)
+	await _shot("05b_waterfall", -14, -74, -24, 6, -90)
 	await _shot("06_chamber_a", -30, -50, -42, 3, -50)
 	await _shot("07_voss_terminal", 36, -72, 44, 1.5, -72)
 	for i in 3:
@@ -70,6 +71,8 @@ func _shots() -> void:
 	await _frames(10)
 	await _skip()
 	await _shot("09_memory_eater_phase1", 0, -104, 0, 4, -128, 60)
+	d.boss.position = sl.vault.P(0, 0, -118)
+	await _shot("09b_memory_eater_close", 3, -106, 0, 4, -118, 20)
 	sl.rules.phase = 1
 	sl._clear_dupes()
 	for k in sl.vault.markers.size():

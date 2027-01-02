@@ -90,6 +90,7 @@ func build(at: Vector3, obs: Array[AABB], ground_at: Callable) -> void:
 	_chambers()
 	_arena()
 	_roof_and_light()
+	_water_and_growth()
 
 ## the region's own things where the vault stands (rocks, barriers, wrecks: their boxes would block the halls and their
 ## meshes would poke through the walls) are set aside while it is up, and come back when it goes
@@ -618,8 +619,7 @@ func _roof_and_light() -> void:
 		add_child(s)
 		s.global_position = P(sp.x, roof_y - 0.5, sp.y)
 		s.rotation.x = -PI * 0.5
-		var shaft := _cyl(2.6, roof_y - 0.2, sp.x, 0.1, sp.y, _glow(Color(0.022, 0.024, 0.026)), false, 1.8)
-		shaft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# (no shaft geometry: without a GPU's volumetric fog a lit column reads as a solid white pillar)
 
 ## the memories' people (the reconstructions "move, speak, argue"): translucent cyan figures standing round `at`,
 ## gone after `seconds`
@@ -662,6 +662,128 @@ func show_figures(at: Vector3, n: int, seconds := 30.0, radius := 3.0) -> void:
 	var tw := root.create_tween()
 	tw.tween_interval(seconds)
 	tw.tween_callback(root.queue_free)
+
+# --------------------------------------------------------------------------------------------- water and growth
+## the reference's falls and its overgrowth, underground: water pouring through the broken roof in the archive's
+## north-west corner into a stone pool, mist over the pool, moss along the foot of the walls and vines hanging from
+## the roof's broken edges
+const WATER_SHADER := """
+shader_type spatial;
+render_mode blend_mix, cull_disabled, depth_draw_never, unshaded;
+uniform vec4 tint : source_color = vec4(0.62, 0.82, 0.92, 0.55);
+uniform float speed = 1.6;
+uniform float fall = 1.0;          // 1 on the falling sheet, 0 on the pool's surface
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+void fragment() {
+	vec2 uv = UV;
+	float t = TIME * speed;
+	float streaks = noise(vec2(uv.x * 18.0, uv.y * 2.0 + t * fall * 3.0));
+	float ripple = noise(uv * 9.0 + vec2(t * 0.3, t * 0.2 * (1.0 - fall)));
+	float n = mix(ripple, streaks, fall);
+	float edge = fall * smoothstep(0.0, 0.12, uv.x) * smoothstep(1.0, 0.88, uv.x);
+	float foam = fall * smoothstep(0.82, 1.0, uv.y) * 0.6;
+	ALBEDO = tint.rgb * (0.75 + 0.5 * n) + vec3(foam);
+	ALPHA = tint.a * (fall > 0.5 ? edge * (0.55 + 0.45 * n) : (0.75 + 0.25 * n));
+}
+"""
+
+func _water_mat(fall: float) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = WATER_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("fall", fall)
+	return m
+
+func _water_and_growth() -> void:
+	var wx := -24.0
+	var wz := -89.0
+	# the break in the roof it comes through
+	_box(Vector3(6, 0.8, 3), wx, WALL_H + 0.5, wz, _stone_dark, false, 12.0)
+	# the falling sheet, against the north wall
+	var sheet := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(4.5, WALL_H)
+	sheet.mesh = qm
+	sheet.material_override = _water_mat(1.0)
+	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(sheet)
+	sheet.global_position = P(wx, WALL_H * 0.5, wz - 0.9)
+	# the pool: a low stone rim (it can be walked over) and the surface
+	_cyl(5.2, 0.45, wx, 0, wz + 3.0, _stone_dark, false, 5.4, null, 28)
+	var pool := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(9.6, 9.6)
+	pool.mesh = pm
+	pool.material_override = _water_mat(0.0)
+	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(pool)
+	pool.global_position = P(wx, 0.47, wz + 3.0)
+	# mist where it lands (CPU particles: no GPU needed)
+	var mist := CPUParticles3D.new()
+	mist.amount = 36
+	mist.lifetime = 3.5
+	mist.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	mist.emission_box_extents = Vector3(2.2, 0.2, 1.0)
+	mist.direction = Vector3(0, 1, 0.4)
+	mist.spread = 35.0
+	mist.gravity = Vector3(0, 0.15, 0)
+	mist.initial_velocity_min = 0.3
+	mist.initial_velocity_max = 0.9
+	mist.scale_amount_min = 1.2
+	mist.scale_amount_max = 2.6
+	var qmm := QuadMesh.new()
+	qmm.size = Vector2(1, 1)
+	var mm := StandardMaterial3D.new()
+	mm.albedo_color = Color(0.8, 0.9, 0.95, 0.12)
+	mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	qmm.material = mm
+	mist.mesh = qmm
+	add_child(mist)
+	mist.global_position = P(wx, 0.6, wz + 0.6)
+	var glow := _light(wx, 3.0, wz + 3.0, Color(0.5, 0.8, 1.0), 1.2, 14.0)
+	glow.name = "PoolLight"
+	# moss along the foot of the walls and over the monoliths' bases (irregular flat patches)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 14606
+	var runs := [[Vector2(-31, -32), Vector2(-31, -90)], [Vector2(31, -32), Vector2(31, -90)], [Vector2(-30, -91), Vector2(30, -91)],
+		[Vector2(-15, -1), Vector2(-15, -29)], [Vector2(15, -1), Vector2(15, -29)]]
+	for run in runs:
+		var a: Vector2 = run[0]
+		var b: Vector2 = run[1]
+		var n := int(a.distance_to(b) / 5.0)
+		for k in n:
+			if rng.randf() < 0.35:
+				continue
+			var c := a.lerp(b, (k + rng.randf()) / float(n))
+			_moss_cap(c.x, 0.0, c.y, rng.randf_range(1.5, 3.2), rng.randf_range(0.8, 1.6), rng.randf_range(0, 180))
+	# vines hanging from the roof's broken edges (one multimesh)
+	var vm := MultiMeshInstance3D.new()
+	var mmesh := MultiMesh.new()
+	mmesh.transform_format = MultiMesh.TRANSFORM_3D
+	var vb := BoxMesh.new()
+	vb.size = Vector3(0.12, 1.0, 0.12)
+	mmesh.mesh = vb
+	var count := 90
+	mmesh.instance_count = count
+	for k in count:
+		var x := rng.randf_range(-ARCHIVE_HALF + 2.0, ARCHIVE_HALF - 2.0)
+		var row := rng.randi_range(0, 4)
+		var z := ARCHIVE_Z0 - 6.0 - row * 12.5 + (4.5 if rng.randf() < 0.5 else -4.5)
+		var len := rng.randf_range(2.0, 7.0)
+		var t := Transform3D(Basis().scaled(Vector3(1, len, 1)).rotated(Vector3.UP, rng.randf() * TAU), P(x, WALL_H - len * 0.5, z) - global_position)
+		mmesh.set_instance_transform(k, t)
+	vm.multimesh = mmesh
+	vm.material_override = _mat(Color(0.16, 0.26, 0.12), 0.95)
+	vm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(vm)
 
 # --------------------------------------------------------------------------------------------- what changes in it
 func _set_channel(i: int, on: bool) -> void:
@@ -753,6 +875,7 @@ func set_verify(state: String) -> void:
 ## sun and a fill)
 var _envs_was := {}          # Environment -> its values
 var _suns_was := {}          # DirectionalLight3D -> its energy
+var _weathers := {}          # the land's weather node -> [process mode, visible]
 var interior := false
 
 func set_interior(on: bool) -> void:
@@ -770,6 +893,15 @@ func set_interior(on: bool) -> void:
 					"cc": e.adjustment_color_correction, "exp": e.tonemap_exposure }
 		for n in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
 			_suns_was[n] = (n as DirectionalLight3D).light_energy
+		# the land's weather (region_weather.gd) writes the fog and the light every frame, and its sandstorm's dust
+		# falls where the camera is: it stops and hides underground
+		_weathers.clear()
+		var wscript := load("res://scripts/region_weather.gd")
+		for n in (get_parent().get_children() if get_parent() else []):
+			if n.get_script() == wscript:
+				_weathers[n] = [n.process_mode, (n as Node3D).visible]
+				n.process_mode = Node.PROCESS_MODE_DISABLED
+				(n as Node3D).visible = false
 		_apply_interior()
 	else:
 		for e in _envs_was:
@@ -787,6 +919,11 @@ func set_interior(on: bool) -> void:
 		for l in _suns_was:
 			if is_instance_valid(l):
 				(l as DirectionalLight3D).light_energy = float(_suns_was[l])
+		for w in _weathers:
+			if is_instance_valid(w):
+				w.process_mode = _weathers[w][0]
+				(w as Node3D).visible = bool(_weathers[w][1])
+		_weathers.clear()
 		_envs_was.clear()
 		_suns_was.clear()
 
@@ -799,6 +936,7 @@ func _apply_interior() -> void:
 			e.fog_light_color = Color(0.28, 0.38, 0.46)
 			e.fog_density = 0.012
 			e.fog_sky_affect = 0.0
+			e.fog_enabled = true
 			# the land's own grade (the Wastelands' warm dust) does not reach underground
 			e.adjustment_saturation = 1.0
 			e.adjustment_color_correction = null
