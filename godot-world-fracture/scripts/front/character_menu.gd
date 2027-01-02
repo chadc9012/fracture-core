@@ -40,6 +40,7 @@ const Collections := preload("res://scripts/progress/collections.gd")   # emblem
 const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down strikes carried (Jan 2)
 const Companion := preload("res://scripts/combat/companion.gd")  # the companion at your side (Jan 2)
+const Mastery := preload("res://scripts/gear/mastery.gd")        # weapon ranks, reforges, Mastery Rank (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1057,6 +1058,13 @@ func _collections_panel(body: VBoxContainer) -> void:
 			buy.name = "ColBuy_" + kind
 			buy.size_flags_horizontal = Control.SIZE_FILL
 			buy.custom_minimum_size.x = 64
+	_heading("MASTERY RANK %d  ·  %d / %d MASTERY" % [Mastery.mastery_rank(profile), Mastery.mastery_points(profile), Mastery.points_for(Mastery.mastery_rank(profile) + 1)], body)
+	var mhint := Label.new()
+	mhint.name = "MasteryHint"
+	mhint.text = "Every weapon's ranks count once (%d a rank, by name): rank new weapons to climb." % Mastery.MASTERY_PER_RANK
+	mhint.add_theme_font_size_override("font_size", 11)
+	mhint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(mhint)
 	_heading("COMPANION", body)
 	var cid := Companion.worn(profile)
 	var ctext := "None — you fight alone"
@@ -1161,6 +1169,18 @@ func _collections_panel(body: VBoxContainer) -> void:
 		note.add_theme_font_size_override("font_size", 11)
 		note.text = _col_said
 		body.add_child(note)
+
+## reforges a rank-30 weapon (mastery.gd)
+var reforge_said := ""
+func reforge(id: String) -> void:
+	var why := Mastery.reforge(gear, profile, id)
+	reforge_said = why if why != "" else "Reforged — back to rank 0, stronger for good."
+	if why == "":
+		Gear.save(gear)
+		Gear.profile_save(profile)
+		gear_dirty = true
+	_col_said = reforge_said
+	_refresh()
 
 ## a tap on the companion row: the next one you've opened (or none)
 func companion_next() -> void:
@@ -1810,6 +1830,30 @@ func _inspect(body: VBoxContainer, it: Dictionary) -> void:
 		bar.max_value = Gear.catalyst_goal(it)
 		bar.value = int(it.get("cat_kills", 0))
 		body.add_child(bar)
+	# the weapon's rank from its kills, and the reforge at 30 (mastery.gd)
+	if Mastery.ranks(it):
+		_heading("RANK", body)
+		var rl := Label.new()
+		rl.name = "RankLine"
+		rl.text = Mastery.line(it)
+		rl.add_theme_font_size_override("font_size", 13)
+		body.add_child(rl)
+		var rb := ProgressBar.new()
+		rb.name = "RankBar"
+		rb.show_percentage = false
+		rb.custom_minimum_size = Vector2(0, 6)
+		rb.max_value = 1.0
+		rb.step = 0.001
+		rb.value = Mastery.share(it)
+		body.add_child(rb)
+		if Mastery.rank(it) >= Mastery.RANK_MAX and int(it.get("reforged", 0)) < Mastery.REFORGE_MAX:
+			var cores := int((gear.get("parts", {}) as Dictionary).get("reforge_core", 0))
+			var fb := Button.new()
+			fb.name = "Reforge"
+			fb.text = "REFORGE  (%s)  →  rank 0, +%d%% damage for good" % ["a Reforge Core" if cores > 0 else "%d Nex" % Mastery.REFORGE_NEX, roundi(Mastery.REFORGE_DAMAGE * 100.0)]
+			fb.focus_mode = Control.FOCUS_NONE
+			fb.pressed.connect(func() -> void: reforge(String(it.id)))
+			body.add_child(fb)
 	if not Gear.ornaments_for(it).is_empty() and (slot in Gear.WEAPON_SLOTS or slot == "melee"):
 		_ornament_row(body, it)
 	if slot not in Gear.WEAPON_SLOTS:

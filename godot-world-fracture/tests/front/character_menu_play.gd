@@ -228,6 +228,19 @@ func _ready() -> void:
 	m._refresh()
 	var perk := m._picker.find_child("RelicPerk", true, false) as Label
 	check("a relic armour piece's card shows its perk", perk != null and perk.text.contains("Stonewall"))
+	# a rank-30 weapon's card: its rank and REFORGE (mastery.gd, Jan 2)
+	var rg := { "id": "rank-test", "name": "Rank Test Rifle", "slot": "primary", "frame": "AUTO", "element": "BALLISTIC", "rarity": "legendary", "power": 150, "level": 1, "rxp": 13500 }
+	(m.gear.items as Array).append(rg)
+	m.inspect_id = "rank-test"
+	m.profile.nex = int(m.profile.get("nex", 0)) + 6000
+	m._refresh()
+	var rl := m._picker.find_child("RankLine", true, false) as Label
+	var rf := m._picker.find_child("Reforge", true, false) as Button
+	check("a weapon's card shows its rank: %s" % (rl.text if rl else "none"), rl != null and rl.text.begins_with("RANK 30 / 30") and rf != null)
+	if rf:
+		rf.pressed.emit()
+	check("REFORGE takes it back to rank 0, reforged once (%s)" % m.reforge_said, int(rg.get("reforged", 0)) == 1 and int(rg.rxp) == 0)
+	(m.gear.items as Array).erase(rg)
 	if OS.has_environment("OUT"):
 		for i in 4:
 			await get_tree().process_frame
@@ -236,12 +249,14 @@ func _ready() -> void:
 	# a weapon's ornaments (Jan 1 22:02): ▶ to one, BUY with Nex, worn
 	m.inspect_id = String(m.gear.equipped.primary)
 	m._refresh()
+	await get_tree().process_frame      # (the last card, a weapon's with its own ornament row, freed first)
 	check("the primary's card has an ORNAMENT row", m._picker.find_child("OrnNext", true, false) != null)
 	m.profile.nex = int(m.profile.get("nex", 0)) + 5000
 	(m._picker.find_child("OrnNext", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	var ob := m._picker.find_child("OrnBuy", true, false) as Button
-	check("an unowned ornament shows BUY", ob != null)
+	var onl := m._picker.find_child("OrnName", true, false) as Label
+	check("an unowned ornament shows BUY (%s; card %s)" % [onl.text if onl else "no name", m.inspect_id], ob != null)
 	if ob:
 		var nx := int(m.profile.nex)
 		ob.pressed.emit()

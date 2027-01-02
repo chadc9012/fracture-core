@@ -495,7 +495,7 @@ var next_reach := 0.0
 
 func _land() -> void:
 	var spec := _spec
-	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * hold_mult * next_mult * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * flow.mult() * float(feats.get("melee", 1.0))
+	var dmg: float = float(spec.dmg) * float(weapon.get("damage", 1.0)) * hold_mult * next_mult * (float(feats.get("counter", 2.0)) if counter > 0.0 else 1.0) * (float(abilities.melee_mult()) if abilities else 1.0) * flow.mult() * float(feats.get("melee", 1.0)) * float(feats.get("melee_rank", 1.0))
 	var reach := float(spec.get("reach", FINISH_REACH)) + float(weapon.get("reach", 0.0)) * 0.6 + hold_reach + next_reach
 	next_mult = 1.0
 	next_reach = 0.0
