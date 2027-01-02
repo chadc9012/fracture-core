@@ -11,6 +11,8 @@ const Player := preload("res://scripts/player/operator_player.gd")
 const Gunplay := preload("res://scripts/combat/gunplay.gd")
 const Controls := preload("res://scripts/player/touch_controls.gd")
 const Menu := preload("res://scripts/front/character_menu.gd")
+const Strikes := preload("res://scripts/combat/strikes.gd")
+const Progression := preload("res://scripts/progress/progression.gd")
 const FILES := ["user://inventory.json", "user://profile.json", "user://character.json", "user://subclass.json", "user://grenades.json"]
 
 var ok := true
@@ -393,12 +395,21 @@ func _ready() -> void:
 		crow.pressed.emit()
 		await get_tree().process_frame
 		check("a tap moves to the next opened companion (%s)" % m._col_said, String(Gear.profile_load().get("companion", "hound")) != "hound")
-	var slot0 := m._picker.find_child("StrikeSlot_0", true, false) as Button
-	check("the sheet lists the four call-down strikes", slot0 != null and m._picker.find_child("StrikeSlot_3", true, false) != null)
-	if slot0:
-		slot0.pressed.emit()
+	# the strike armory: buy one at its level, upgrade it, swap it into a slot
+	check("the sheet carries the Supply Pod and the armory", m._picker.find_child("StrikeSlot_0", true, false) != null and m._picker.find_child("StrikeBuy_sky_lance", true, false) != null)
+	m.profile.xp = maxi(int(m.profile.get("xp", 0)), Progression.total_for_level(12))
+	m.profile.nex = int(m.profile.get("nex", 0)) + 10000
+	m._refresh()
+	await get_tree().process_frame
+	(m._picker.find_child("StrikeBuy_sky_lance", true, false) as Button).pressed.emit()
+	await get_tree().process_frame
+	check("BUY takes the Sky Lance into a slot (%s)" % m._col_said, Strikes.owns(Gear.profile_load(), "sky_lance") and m._picker.find_child("StrikeSlot_1", true, false) != null)
+	var up := m._picker.find_child("StrikeUp_sky_lance", true, false) as Button
+	check("an owned strike shows its next mark", up != null and up.text.begins_with("Mk II"))
+	if up:
+		up.pressed.emit()
 		await get_tree().process_frame
-		check("a tap swaps slot 1 and it's kept (%s)" % m._col_said, (Gear.profile_load().get("strikes", []) as Array).size() == 4 and String(Gear.profile_load().strikes[0]) != "sky_lance")
+	check("upgraded and kept (%s)" % m._col_said, Strikes.mark(Gear.profile_load(), "sky_lance") == 1)
 	if OS.has_environment("OUT"):
 		var sc := m._picker.find_child("ColNext_emblem", true, false) as Control
 		var scroll := sc.get_parent()

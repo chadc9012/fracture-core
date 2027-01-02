@@ -1082,14 +1082,51 @@ func _collections_panel(body: VBoxContainer) -> void:
 		ctext += "\nNext: " + ", ".join(locked)
 	var cb := _row(ctext, false, ccol, companion_next, 52, body)
 	cb.name = "CompanionRow"
-	_heading("CALL-DOWN STRIKES  ·  T + ARROWS (CALL ON THE PHONE)", body)
+	_heading("CALL-DOWN STRIKES  ·  T + ARROWS (CALL ON THE PHONE)  ·  TAP A SLOT TO SWAP", body)
 	var carried := Strikes.carried_in(profile)
 	for i in carried.size():
 		var sid: String = carried[i]
-		var sd: Dictionary = Strikes.STRIKES[sid]
-		var b := _row("%s   %s   ·   %ds\n%s" % [sd.name.to_upper(), Strikes.code_text(sid), int(sd.cooldown), sd.text], false, sd.color,
+		var sd: Dictionary = Strikes.spec_at(sid, Strikes.mark(profile, sid))
+		var b := _row("%s %s   %s   ·   %ds\n%s" % [String(sd.name).to_upper(), Strikes.MARKS[int(sd.mark)], Strikes.code_text(sid), int(sd.cooldown), sd.text], false, sd.color,
 			func() -> void: strike_slot(i), 52, body)
 		b.name = "StrikeSlot_%d" % i
+	_heading("STRIKE ARMORY", body)
+	var lvl := Progression.level_for(int(profile.get("xp", 0)))
+	for sid in Strikes.STRIKES:
+		var sd: Dictionary = Strikes.STRIKES[sid]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "Armory_" + String(sid)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 12)
+		var own := Strikes.owns(profile, sid)
+		var m := Strikes.mark(profile, sid)
+		var sh: Dictionary = Strikes.SHOP[sid]
+		if own:
+			var nxt := ""
+			if m < Strikes.UPGRADE_COSTS.size():
+				var now_s := Strikes.spec_at(sid, m)
+				var up_s := Strikes.spec_at(sid, m + 1)
+				nxt = "  →  %s: cooldown %ds → %ds, blast %.1f → %.1f m" % [Strikes.MARKS[m + 1], int(now_s.cooldown), int(up_s.cooldown), float(now_s.radius), float(up_s.radius)]
+			l.text = "%s %s%s" % [sd.name, Strikes.MARKS[m], nxt]
+		else:
+			l.text = "%s  ·  %s\n%s" % [sd.name, ("LEVEL %d" % int(sh.level)) if lvl < int(sh.level) else "%d NEX" % int(sh.price), sd.text]
+			l.modulate = Color(1, 1, 1, 0.7 if lvl >= int(sh.level) else 0.45)
+		row.add_child(l)
+		if not own:
+			var bb := _small(row, "BUY %d" % int(sh.price), func() -> void: strike_buy(sid))
+			bb.name = "StrikeBuy_" + String(sid)
+			bb.size_flags_horizontal = Control.SIZE_FILL
+			bb.custom_minimum_size.x = 100
+			bb.disabled = lvl < int(sh.level)
+		elif m < Strikes.UPGRADE_COSTS.size():
+			var ub := _small(row, "%s %d" % [Strikes.MARKS[m + 1], int(Strikes.UPGRADE_COSTS[m])], func() -> void: strike_upgrade(sid))
+			ub.name = "StrikeUp_" + String(sid)
+			ub.size_flags_horizontal = Control.SIZE_FILL
+			ub.custom_minimum_size.x = 110
 	_heading("CONSUMABLES", body)
 	for id in Collections.CONSUMABLES:
 		var c: Dictionary = Collections.CONSUMABLES[id]
@@ -1133,9 +1170,23 @@ func companion_next() -> void:
 	gear_dirty = true
 	_refresh()
 
+func strike_buy(sid: String) -> void:
+	var why := Strikes.buy(profile, sid)
+	_col_said = why if why != "" else "%s bought — code %s." % [Strikes.STRIKES[sid].name, Strikes.code_text(sid)]
+	Gear.profile_save(profile)
+	_refresh()
+
+func strike_upgrade(sid: String) -> void:
+	var why := Strikes.upgrade(profile, sid)
+	_col_said = why if why != "" else "%s upgraded to %s." % [Strikes.STRIKES[sid].name, Strikes.MARKS[Strikes.mark(profile, sid)]]
+	Gear.profile_save(profile)
+	_refresh()
+
 ## a tap on a strike slot swaps it to the next strike not carried
 func strike_slot(i: int) -> void:
 	var nid := Strikes.cycle_slot(profile, i)
+	if nid == "":
+		return
 	_col_said = "Slot %d: %s — %s" % [i + 1, Strikes.STRIKES[nid].name, Strikes.code_text(nid)]
 	Gear.profile_save(profile)
 	_refresh()

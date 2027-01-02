@@ -31,6 +31,19 @@ const STRIKES := {
 		"secs": 40.0, "reach": 35.0, "rate": 0.12, "color": Color(0.5, 1.0, 0.55), "text": "An automatic gun on the beacon: it fires at foes near it for forty seconds." },
 }
 const DEFAULT := ["sky_lance", "raptor_run", "supply_pod", "warden_sentry"]
+## how they're had (owner Jan 2 06:18, "2&4": bought with Nex once you're at the level, then upgraded): the Supply
+## Pod is everyone's; the rest are bought at the ARMORY on the character sheet
+const SHOP := {
+	"supply_pod": { "level": 1, "price": 0 },
+	"sky_lance": { "level": 3, "price": 1500 },
+	"raptor_run": { "level": 6, "price": 2500 },
+	"warden_sentry": { "level": 10, "price": 3500 },
+	"burning_halo": { "level": 18, "price": 6000 },
+}
+## three marks of upgrade per strike, bought in turn: each takes 15% off the cooldown and adds 10% to the blast and
+## its damage; the Raptor Run also drops one more bomb, the Sentry fires 10 s longer, the Halo burns 2 s longer
+const UPGRADE_COSTS := [1000, 2500, 5000]
+const MARKS := ["Mk I", "Mk II", "Mk III", "Mk IV"]
 const SLOTS := 4
 const THROW_REACH := 28.0      # the furthest a beacon lands along the aim
 const POD_REACH := 2.6         # how close you step to a supply pod to take it
@@ -38,6 +51,7 @@ const FF_MULT := 0.25          # what a blast does to the operator (or an ally) 
 
 var gunplay: Node3D
 var carried: Array = []        # strike ids in their slots
+var specs := {}                # id → its numbers at its mark (spec_at)
 var cooldown := {}             # id → seconds left
 var code: Array = []           # the arrows put in so far
 var calling := false           # CALL held / the pad open
@@ -50,26 +64,90 @@ var _pad_list: Label = null
 var _keys_was := {}
 var _mats := {}
 
+static func owns(p: Dictionary, id: String) -> bool:
+	return STRIKES.has(id) and (int(SHOP[id].price) == 0 or id in (p.get("strikes_owned", []) as Array))
+
+static func owned(p: Dictionary) -> Array:
+	return STRIKES.keys().filter(func(id) -> bool: return owns(p, String(id)))
+
+## buys a strike: "" or why not
+static func buy(p: Dictionary, id: String) -> String:
+	if not STRIKES.has(id):
+		return "No such strike."
+	if owns(p, id):
+		return ""
+	var sh: Dictionary = SHOP[id]
+	var lvl := int(load("res://scripts/progress/progression.gd").level_for(int(p.get("xp", 0))))
+	if lvl < int(sh.level):
+		return "%s opens at level %d." % [STRIKES[id].name, int(sh.level)]
+	if int(p.get("nex", 0)) < int(sh.price):
+		return "%s costs %d Nex." % [STRIKES[id].name, int(sh.price)]
+	p.nex = int(p.get("nex", 0)) - int(sh.price)
+	if not (p.get("strikes_owned") is Array):
+		p.strikes_owned = []
+	(p.strikes_owned as Array).append(id)
+	var c := carried_in(p)
+	if c.size() < SLOTS and not c.has(id):
+		c.append(id)
+		p.strikes = c
+	return ""
+
+static func mark(p: Dictionary, id: String) -> int:
+	return clampi(int((p.get("strike_up", {}) as Dictionary).get(id, 0)), 0, UPGRADE_COSTS.size())
+
+## buys the next mark: "" or why not
+static func upgrade(p: Dictionary, id: String) -> String:
+	if not owns(p, id):
+		return "Buy %s first." % STRIKES[id].name
+	var m := mark(p, id)
+	if m >= UPGRADE_COSTS.size():
+		return "%s is at %s." % [STRIKES[id].name, MARKS[m]]
+	var cost: int = UPGRADE_COSTS[m]
+	if int(p.get("nex", 0)) < cost:
+		return "%s costs %d Nex." % [MARKS[m + 1], cost]
+	p.nex = int(p.get("nex", 0)) - cost
+	if not (p.get("strike_up") is Dictionary):
+		p.strike_up = {}
+	p.strike_up[id] = m + 1
+	return ""
+
+## a strike's numbers at mark m
+static func spec_at(id: String, m: int) -> Dictionary:
+	var s: Dictionary = (STRIKES[id] as Dictionary).duplicate(true)
+	s.cooldown = float(s.cooldown) * pow(0.85, m)
+	s.radius = float(s.radius) * pow(1.1, m)
+	s.damage = float(s.damage) * pow(1.1, m)
+	if s.has("bombs"):
+		s.bombs = int(s.bombs) + m
+	if id == "warden_sentry":
+		s.secs = float(s.secs) + 10.0 * m
+	if id == "burning_halo":
+		s.secs = float(s.secs) + 2.0 * m
+	s.mark = m
+	return s
+
 static func carried_in(p: Dictionary) -> Array:
 	var c: Array = []
 	for id in p.get("strikes", DEFAULT):
-		if STRIKES.has(String(id)) and not c.has(String(id)):
+		if owns(p, String(id)) and not c.has(String(id)):
 			c.append(String(id))
 	for id in DEFAULT:
 		if c.size() >= SLOTS:
 			break
-		if not c.has(id):
+		if owns(p, id) and not c.has(id):
 			c.append(id)
 	return c.slice(0, SLOTS)
 
-## swaps slot `i` to the next strike not carried (the character sheet)
+## swaps slot `i` to the next owned strike not carried (the character sheet); "" when there's none to swap in
 static func cycle_slot(p: Dictionary, i: int) -> String:
 	var c := carried_in(p)
+	if i >= c.size():
+		return ""
 	var ids: Array = STRIKES.keys()
 	var at := ids.find(c[i])
 	for k in range(1, ids.size() + 1):
 		var nid: String = ids[(at + k) % ids.size()]
-		if not c.has(nid):
+		if owns(p, nid) and not c.has(nid):
 			c[i] = nid
 			break
 	p.strikes = c
@@ -85,7 +163,8 @@ static func code_text(id: String) -> String:
 func setup(g: Node3D, profile: Dictionary = {}) -> void:
 	gunplay = g
 	carried = carried_in(profile)
-	for id in carried:
+	for id in STRIKES:
+		specs[id] = spec_at(id, mark(profile, id))
 		cooldown[id] = 0.0
 
 ## an arrow into the code: when the code is one carried strike's and it's ready, the beacon flies (true)
@@ -117,7 +196,7 @@ func call_strike(id: String, at := Vector3.INF) -> bool:
 		last_result = "%s ready in %d s" % [STRIKES[id].name, ceili(float(cooldown[id]))]
 		Sound.sfx("dry", -6.0)
 		return false
-	var s: Dictionary = STRIKES[id]
+	var s: Dictionary = _spec(id)
 	var p: Node3D = gunplay.player
 	var from: Vector3 = p.position + Vector3(0, 1.5, 0)
 	var dir := _aim_dir()
@@ -131,6 +210,11 @@ func call_strike(id: String, at := Vector3.INF) -> bool:
 	live.append(b)
 	Sound.sfx("confirm", -4.0)
 	return true
+
+func _spec(id: String) -> Dictionary:
+	if not specs.has(id):
+		specs[id] = spec_at(id, 0)
+	return specs[id]
 
 func _aim_dir() -> Vector3:
 	var cam: Camera3D = gunplay.get("_aim_cam") if gunplay.get("_aim_cam") else null
@@ -202,7 +286,7 @@ func _read_keys() -> void:
 
 func _step_one(e: Dictionary, dt: float) -> void:
 	e.t = float(e.t) - dt
-	var s: Dictionary = STRIKES[e.id]
+	var s: Dictionary = _spec(e.id)
 	match String(e.kind):
 		"beacon":
 			if is_instance_valid(e.node):
