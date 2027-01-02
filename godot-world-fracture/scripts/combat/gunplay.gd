@@ -5,7 +5,8 @@ const Strikes := preload("res://scripts/combat/strikes.gd")   # call-down strike
 const Companion := preload("res://scripts/combat/companion.gd")
 const Mastery := preload("res://scripts/gear/mastery.gd")      # weapon ranks 0-30, reforges, Mastery Rank (Jan 2)
 const Foundry := preload("res://scripts/gear/foundry.gd")      # the parts a kill drops (Jan 2)
-const Rivens := preload("res://scripts/gear/rivens.gd")        # Fault Mods: veiled challenges, rolls on the gun (Jan 2)   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
+const Rivens := preload("res://scripts/gear/rivens.gd")        # Fault Mods: veiled challenges, rolls on the gun (Jan 2)
+const Skywing := preload("res://scripts/combat/skywing.gd")    # the flight suit (Jan 2)   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -133,6 +134,8 @@ var grenades: Node3D
 var strikes: Node3D
 ## the companion (companion.gd) that fights beside the operator
 var companion: Node3D
+## the flight suit (skywing.gd), once it's built
+var skywing: Node3D
 ## melee, dodge, block and parry (close_combat.gd), stepped here so every combat view has them with no wiring
 var close: Node3D
 ## the worn hidden class and the known techniques (feats.gd mods), read once at setup
@@ -345,6 +348,9 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	companion = Companion.new()
 	add_child(companion)
 	companion.setup(self, Feats.profile())
+	skywing = Skywing.new()
+	add_child(skywing)
+	skywing.setup(self, Feats.profile())
 	close = CloseCombat.new()
 	add_child(close)
 	close.setup(self)
@@ -1600,6 +1606,8 @@ func _step_grenades(dt: float, cam: Camera3D) -> void:
 		strikes.step(dt)
 	if companion:
 		companion.step(dt)
+	if skywing:
+		skywing.step(dt)
 	if c:
 		c.show_grenade(grenades.hud() if grenades_on and not holstered else {})
 

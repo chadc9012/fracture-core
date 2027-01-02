@@ -21,7 +21,8 @@ const PARTS := {
 ## a kill's share of parts (rolled per kill in gunplay.gd)
 const KILL_DROPS := { "alloy_plate": 0.25, "circuit_braid": 0.1 }
 
-## makes: "weapon:<catalogue id>", "part:reforge_core", "consumable:<collections id>"
+## makes: "weapon:<catalogue id>", "part:reforge_core", "consumable:<collections id>", "gear:<profile flag>" (built
+## once: the Skywing, combat/skywing.gd)
 const BLUEPRINTS := {
 	"bp-reforge-core": { "name": "Reforge Core", "makes": "part:reforge_core", "mins": 60, "nex": 1000, "price": 0,
 		"needs": { "neural_core": 1, "alloy_plate": 20, "circuit_braid": 8, "fracture_shard": 2 } },
@@ -41,6 +42,8 @@ const BLUEPRINTS := {
 		"needs": { "alloy_plate": 30, "circuit_braid": 10 } },
 	"bp-crucible": { "name": "Crucible LMG", "makes": "weapon:fnd-crucible", "mins": 240, "nex": 4000, "price": 4500,
 		"needs": { "alloy_plate": 60, "circuit_braid": 20, "neural_core": 2, "fracture_shard": 3 } },
+	"bp-skywing": { "name": "Skywing (flight suit)", "makes": "gear:skywing", "mins": 240, "nex": 5000, "price": 4000, "once": true,
+		"needs": { "alloy_plate": 80, "circuit_braid": 30, "neural_core": 3, "fracture_shard": 4 } },
 	"bp-smeltblade": { "name": "Smeltblade", "makes": "weapon:fnd-smeltblade", "mins": 120, "nex": 2000, "price": 2500,
 		"needs": { "alloy_plate": 40, "circuit_braid": 8, "fracture_shard": 2 } },
 }
@@ -101,6 +104,10 @@ static func build(d: Dictionary, p: Dictionary, bp: String, t := -1) -> String:
 		return "You don't have the %s blueprint." % BLUEPRINTS[bp].name
 	if queue(d).size() >= QUEUE:
 		return "The foundry builds %d at a time." % QUEUE
+	if bool(BLUEPRINTS[bp].get("once", false)):
+		var flag := String(BLUEPRINTS[bp].makes).get_slice(":", 1)
+		if bool(p.get(flag, false)) or queue(d).any(func(j): return String(j.bp) == bp):
+			return "You have the %s already." % BLUEPRINTS[bp].name
 	var miss := missing(d, p, bp)
 	if not miss.is_empty():
 		var bits: Array = []
@@ -149,6 +156,9 @@ static func claim(d: Dictionary, p: Dictionary, i: int, t := -1) -> Dictionary:
 		"part":
 			add_part(d, what, 1)
 			return { "kind": "part", "id": what, "name": String(BLUEPRINTS[job.bp].name) }
+		"gear":
+			p[what] = true
+			return { "kind": "gear", "id": what, "name": String(BLUEPRINTS[job.bp].name) }
 		"consumable":
 			if not (p.get("consumables") is Dictionary):
 				p.consumables = {}

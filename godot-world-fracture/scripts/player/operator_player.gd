@@ -939,6 +939,32 @@ var _wall_n := Vector3.ZERO       # the wall's outward normal
 var _wall_used := 0.0             # wall run spent this airtime
 var aim_glide_t := 0.0            # aim glide spent this airtime
 var aim_gliding := false
+## the flight suit (combat/skywing.gd: Warframe's Archwing, our names): while `flying` the body flies where the camera
+## looks (the move stick: forward along the look, up and down with it, strafe beside it), a jump climbs, crouch dives;
+## no gravity; it spends `fly_energy`, which refills on the ground; out of energy it drops into a fall (the aim glide
+## still there to soften it)
+const FLY_SPEED := 17.0
+const FLY_BOOST := 1.6            # sprinting in flight
+const FLY_CLIMB := 7.0            # a jump's climb, m/s
+const FLY_DRAIN := 6.0            # energy a second in the air (100 full: ~16 s)
+const FLY_REFILL := 20.0          # a second on the ground
+const FLY_CEILING := 140.0        # how high over the ground it will go
+var flying := false
+var fly_energy := 100.0
+var fly_time := 0.0               # (tests) seconds flown
+
+## the suit on or off (skywing.gd): true when it's now flying
+func toggle_fly() -> bool:
+	if flying:
+		flying = false
+		return false
+	if not parkour or fly_energy < 15.0 or locked > 0.0:
+		return false
+	flying = true
+	grounded = false
+	y_vel = maxf(y_vel, 4.0)
+	wall_run_t = 0.0
+	return true
 
 ## the nearest tall face within reach: {normal, box} or {}
 func wall_near(at: Vector3) -> Dictionary:
@@ -1107,11 +1133,11 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 	var was_grounded := grounded
 	# the beta feel pass (Dec 3): a press a beat after stepping off a ledge still jumps (coyote time), and a press a beat
 	# before touching down jumps on landing (the buffer) — the player's own body only; walkers and bots jump on the frame
-	var ground_jump := grounded and jump
+	var ground_jump := grounded and jump and not flying
 	if parkour:
 		_coyote = COYOTE if grounded else maxf(0.0, _coyote - dt)
 		_jump_buf = JUMP_BUFFER if jump else maxf(0.0, _jump_buf - dt)
-		ground_jump = (grounded or (_coyote > 0.0 and y_vel <= 0.0)) and (jump or (grounded and _jump_buf > 0.0))
+		ground_jump = not flying and (grounded or (_coyote > 0.0 and y_vel <= 0.0)) and (jump or (grounded and _jump_buf > 0.0))
 	if ground_jump and bullet_jump:
 		_coyote = 0.0
 		_jump_buf = 0.0
@@ -1146,7 +1172,7 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			Sound.sfx("jump", -10.0)
 	# the frame's air jump (feel.gd): the second press off the ground, then the Lift's thrust / the glide's slow fall
 	var grav_k := 1.0
-	if not jump_ability.is_empty():
+	if not jump_ability.is_empty() and not flying:
 		Feel.jump_tick(jump_ability, dt)
 		if not grounded and jump:
 			var res := Feel.jump_press(jump_ability, y_vel, flat, _air_t, want)
@@ -1163,8 +1189,32 @@ func step(dt: float, move: Vector2, look: Vector2, jump: bool, sprint: bool, cro
 			var air := Feel.jump_air(jump_ability, dt, y_vel)
 			y_vel = float(air.y_vel)
 			grav_k = float(air.gravity)
+	# the flight suit: flown where the camera looks, no gravity, spending energy
+	if flying:
+		var fly_fwd := Vector3(-sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), -cos(cam_yaw) * cos(cam_pitch))
+		var fly_right := Vector3(cos(cam_yaw), 0, -sin(cam_yaw))
+		var fly_want := (fly_fwd * move.y + fly_right * move.x) * FLY_SPEED * (FLY_BOOST if sprint else 1.0)
+		if crouch:
+			fly_want.y -= FLY_CLIMB
+		var fly_v := Vector3(flat.x, y_vel, flat.z)
+		fly_v = fly_v.lerp(fly_want, clampf(dt * 3.0, 0.0, 1.0))
+		if jump:
+			fly_v.y += FLY_CLIMB        # a jump: a climb kick
+			jump = false
+		flat = Vector3(fly_v.x, 0, fly_v.z)
+		y_vel = fly_v.y
+		if position.y - float(ground_at.call(position.x, position.z)) > FLY_CEILING:
+			y_vel = minf(y_vel, 0.0)
+		grav_k = 0.0
+		fly_energy = maxf(0.0, fly_energy - FLY_DRAIN * dt)
+		fly_time += dt
+		grounded = false
+		if fly_energy <= 0.0:
+			flying = false
+	elif grounded:
+		fly_energy = minf(100.0, fly_energy + FLY_REFILL * dt)
 	# the wall run: airborne at speed beside a tall wall, moving along it
-	if parkour and not grounded:
+	if parkour and not grounded and not flying:
 		var along_speed := 0.0
 		var wn := {}
 		if wall_run_t > 0.0 or _wall_used < WALL_RUN_T:
