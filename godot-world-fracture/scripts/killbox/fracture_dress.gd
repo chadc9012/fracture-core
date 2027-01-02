@@ -114,7 +114,7 @@ void fragment() {
 ## the Fracture Core's portal: a swirling violet membrane inside the ring
 const PORTAL := """
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 uniform vec3 glow : source_color = vec3(0.62, 0.22, 1.0);
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -351,9 +351,6 @@ static func build(view: Node) -> void:
 ## each platform as a floating island: its top in the fissured basalt, a rim of broken rock, and a jagged root of rock
 ## hanging beneath it; raised floors are solid rock masses standing on their platform
 static func _islands(arena: RefCounted, world: Node3D) -> void:
-	var noise := FastNoiseLite.new()
-	noise.seed = 18
-	noise.frequency = 0.08
 	var k := 0
 	for r in arena.def.roofs:
 		k += 1
@@ -377,40 +374,38 @@ static func _islands(arena: RefCounted, world: Node3D) -> void:
 			# a raised floor: a rock mass from the platform up
 			_part(world, _box(Vector3(w, top - 20.0, d)), _rock(top, 0.0), Vector3(c.x, (top + 20.0) * 0.5, c.z))
 			continue
-		# the root: rings of the outline shrinking downward, pushed about by noise, closing to a point
+		# the root: the Blender underside (a flat top on the platform, broken cliff faces hanging to a point), stretched
+		# to the platform; a procedural cone if the kit is missing
 		var narrow := minf(w, d)
 		var depth := narrow * 0.9 + 6.0 if narrow > 8.0 else 3.5 + narrow * 0.4
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var rings := 7
-		var segs := 28
-		var pts: Array = []
-		for i in rings:
-			var t := float(i) / (rings - 1)
-			var scale := lerpf(1.0, 0.08, pow(t, 0.8))
-			var y := top - 0.1 - depth * t
-			var row: Array = []
-			for j in segs:
-				var a := TAU * float(j) / segs
-				# a point on the rectangle's outline at angle a
-				var dx := cos(a)
-				var dz := sin(a)
-				var m := minf(w * 0.5 / maxf(absf(dx), 0.001), d * 0.5 / maxf(absf(dz), 0.001))
-				var px := dx * m * scale
-				var pz := dz * m * scale
-				var jag := noise.get_noise_3d(c.x + px, y * 0.6, c.z + pz) * (1.6 + narrow * 0.08) * (0.3 if i == 0 else 1.0)
-				row.append(Vector3(c.x + px + dx * jag, y + (0.0 if i == 0 else jag * 0.6), c.z + pz + dz * jag))
-			pts.append(row)
-		for i in rings - 1:
-			for j in segs:
-				var j2 := (j + 1) % segs
-				for v in [pts[i][j], pts[i][j2], pts[i + 1][j], pts[i][j2], pts[i + 1][j2], pts[i + 1][j]]:
-					st.add_vertex(v)
-		st.generate_normals()
+		var under := _kit("underside-a" if k % 2 == 0 else "underside-b")
+		if under == null:
+			continue
 		var rmi := MeshInstance3D.new()
-		rmi.mesh = st.commit()
+		rmi.mesh = under
 		rmi.material_override = _rock(top, 1.0)
 		world.add_child(rmi)
+		rmi.position = Vector3(c.x, top - 0.05, c.z)
+		rmi.rotation.y = PI if k % 3 == 0 else 0.0
+		rmi.scale = Vector3(w * 1.04, depth / 1.2, d * 1.04)
+
+## a piece of the rock kit (scripts/build-fracture-rocks.py, models/fracture/): its mesh, loaded once
+static var _kit_cache := {}
+static func _kit(name: String) -> Mesh:
+	if _kit_cache.has(name):
+		return _kit_cache[name]
+	var mesh: Mesh = null
+	var path := "res://models/fracture/%s.glb" % name
+	if ResourceLoader.exists(path):
+		var ps := load(path) as PackedScene
+		if ps != null:
+			var n := ps.instantiate()
+			for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+				mesh = mi.mesh
+				break
+			n.free()
+	_kit_cache[name] = mesh
+	return mesh
 
 ## the Fracture Core's ring: a great ring of dark alloy hanging over the core between its pylons, its rim lit violet, a
 ## swirling membrane inside it, light falling on the platform
@@ -473,44 +468,32 @@ static func _mist(world: Node3D) -> void:
 		mi.position = Vector3(rng.randf_range(-120.0, 120.0), rng.randf_range(2.0, 12.0), rng.randf_range(-110.0, 110.0))
 		world.add_child(mi)
 
-## basalt spires rising out of the mist all round (reference 18's twisted rock columns), some broken off and floating
+## basalt spires rising out of the mist all round (reference 18's fractured rock columns; the card's cathedral spires),
+## a nearer ring of great ones just past the platforms and a far field behind; the faceted Blender spires
 static func _spires(world: Node3D) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1818
-	var noise := FastNoiseLite.new()
-	noise.seed = 3
-	noise.frequency = 0.12
-	for i in 34:
+	var kinds := ["spire-a", "spire-b", "spire-c"]
+	var heights := [3.0, 2.2, 4.0]
+	for i in 46:
+		var near := i < 12
 		var a := rng.randf() * TAU
-		var r := rng.randf_range(95.0, 420.0)
-		var base := Vector3(cos(a) * r * 1.2, -20.0, sin(a) * r)
-		var h := rng.randf_range(50.0, 130.0) * (1.0 + r / 600.0)
-		var w := rng.randf_range(6.0, 16.0)
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var rings := 10
-		var segs := 9
-		var pts: Array = []
-		var twist := rng.randf_range(-1.2, 1.2)
-		for k in rings:
-			var t := float(k) / (rings - 1)
-			var rad := w * (1.0 - t * 0.7) * (0.8 + 0.4 * noise.get_noise_1d(t * 20.0 + i))
-			var row: Array = []
-			for j in segs:
-				var aa := TAU * float(j) / segs + twist * t
-				row.append(base + Vector3(cos(aa) * rad + sin(t * 4.0 + i) * w * 0.3, h * t, sin(aa) * rad))
-			pts.append(row)
-		for k in rings - 1:
-			for j in segs:
-				var j2 := (j + 1) % segs
-				for v in [pts[k][j], pts[k][j2], pts[k + 1][j], pts[k][j2], pts[k + 1][j2], pts[k + 1][j]]:
-					st.add_vertex(v)
-		st.generate_normals()
+		var r := rng.randf_range(70.0, 110.0) if near else rng.randf_range(120.0, 430.0)
+		var base := Vector3(cos(a) * r * 1.2, -24.0, sin(a) * r)
+		var h := (rng.randf_range(70.0, 120.0) if near else rng.randf_range(60.0, 150.0)) * (1.0 + r / 700.0)
+		var w := rng.randf_range(12.0, 24.0) if near else rng.randf_range(10.0, 28.0)
+		var v := rng.randi() % 3
+		var mesh := _kit(kinds[v])
+		if mesh == null:
+			return
 		var mi := MeshInstance3D.new()
-		mi.mesh = st.commit()
-		mi.material_override = _rock(-20.0 + h, 0.6)
+		mi.mesh = mesh
+		mi.material_override = _rock(base.y + h * 0.35, 0.7)
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		world.add_child(mi)
+		mi.position = base
+		mi.rotation = Vector3(rng.randf_range(-0.06, 0.06), rng.randf() * TAU, rng.randf_range(-0.06, 0.06))
+		mi.scale = Vector3(w, h / heights[v], w * rng.randf_range(0.8, 1.2))
 
 ## chunks of rock hanging in the sky and drifting, turning slowly (the card's floating debris)
 static func _chunks(world: Node3D) -> void:
@@ -521,17 +504,14 @@ static func _chunks(world: Node3D) -> void:
 		var r := rng.randf_range(70.0, 300.0)
 		var p := Vector3(cos(a) * r, rng.randf_range(30.0, 110.0), sin(a) * r)
 		var s := rng.randf_range(3.0, 16.0)
-		var sm := SphereMesh.new()
-		sm.radius = s
-		sm.height = s * 1.4
-		sm.radial_segments = 7
-		sm.rings = 4
 		var mi := MeshInstance3D.new()
-		mi.mesh = sm
+		mi.mesh = _kit(["chunk-a", "chunk-b", "chunk-c"][i % 3])
+		if mi.mesh == null:
+			return
 		mi.material_override = _rock(p.y + s, 0.8)
 		mi.position = p
 		mi.rotation = Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)
-		mi.scale = Vector3(1.0, rng.randf_range(0.5, 0.9), rng.randf_range(0.7, 1.2))
+		mi.scale = Vector3(1.0, rng.randf_range(0.6, 1.0), rng.randf_range(0.7, 1.2)) * s * 2.0
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		world.add_child(mi)
 		var tw := mi.create_tween().set_loops()
