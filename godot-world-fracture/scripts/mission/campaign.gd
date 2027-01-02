@@ -88,6 +88,45 @@ static func _start_of(m: Dictionary, c: Dictionary) -> String:
 func _ready() -> void:
 	super()
 	_objective.position = Vector2(16, BoardHud.view_line_y(get_viewport().get_visible_rect().size.x) + 10.0)   # under the weapon and ammo lines, not over them
+	tutor = Tutor.attach(self, controls, _tutor_sample, func() -> bool: return controls != null and bool(controls.touch_ui))
+	if not quest.is_empty():
+		_tutor_stage(String(quest.id))
+
+# --------------------------------------------------------------------------------------------- the tutorial (M02-M04)
+## the main story's missions 2-4 (aftershock.gd runs on this) teach the game's controls chapter by chapter (front/tutor_rules.gd STAGES); a chapter does not close
+## while its lesson is on screen (owner, Jan 2: "missions 1-4 should really be tutorial so player learns how to play")
+const Tutor := preload("res://scripts/front/tutor.gd")
+var tutor: Node
+var _tutor_wait := false
+var _tut_gun := -1
+
+func _tutor_stage(id: String) -> void:
+	if tutor == null:
+		return
+	tutor.skip = []
+	if operator and (operator.get("jump_ability") as Dictionary).is_empty():
+		tutor.skip.append("air_jump")    # this frame has no jump in the air
+	tutor.set_stage(id if Tutor.Rules.STAGES.has(id) else "")
+
+## what the controls and the body are doing this frame, read without taking a press
+func _tutor_sample() -> Dictionary:
+	if controls == null or operator == null or not is_instance_valid(operator):
+		return {}
+	var c = controls
+	var o = operator
+	var swapped := false
+	if gunplay and is_instance_valid(gunplay):
+		var g := int(gunplay.current)
+		swapped = _tut_gun >= 0 and g != _tut_gun
+		_tut_gun = g
+	var ja: Dictionary = o.jump_ability
+	return {
+		"move": c.move, "look": c.look_delta, "sprint": c.sprint or c._sprint_held, "jump": c._jump,
+		"crouch": bool(o.crouched), "slide": float(o.slide_t) > 0.0, "vault": String(o.traverse) != "",
+		"ads": c._ads_on, "fire": c.fire, "reload": c._reload, "swap": swapped, "cover": bool(o.cover.active),
+		"dodge": c._dodge, "air_jump": not ja.is_empty() and bool(ja.get("used", false)) and not bool(o.grounded),
+		"grenade": c._grenade, "ability": int(c._ability) >= 0,
+	}
 
 func _quests() -> Array:
 	return chapters
@@ -144,6 +183,7 @@ func _begin(id: String) -> void:
 				_complete()
 			else:
 				cutscene.finished.connect(_complete, CONNECT_ONE_SHOT)
+	_tutor_stage(id)
 	_refresh()
 
 ## a POI's spot on the ground; the operator's own spot when the map has no such POI
@@ -265,6 +305,13 @@ func controls_toast(t: String) -> void:
 
 func _complete() -> void:
 	var id := String(quest.id)
+	# the tutorial: the chapter waits for its lesson (tutor.gd lets go by itself after WAIT_MAX)
+	if tutor and tutor.holding() and _closing != id:
+		if not _tutor_wait:
+			_tutor_wait = true
+			controls_toast("Try it first: " + String(tutor.get("_label").text).split("  ·  ")[0].replace("✓  ", ""))
+		return
+	_tutor_wait = false
 	if String(quest.get("kind_real", "")) == "race" and _raced != id:
 		if race_view == null:
 			_start_story_race()
@@ -344,6 +391,8 @@ func _refresh() -> void:
 func _process(dt: float) -> void:
 	super(dt)
 	_radio_step(dt)
+	if _tutor_wait and tutor and not tutor.holding() and not quest.is_empty():
+		_complete()
 	if not quest.is_empty() and String(quest.kind) == "survive" and int(progress.stage) == 1 and not quest.has("stage2") and _closing == "":
 		_complete()
 

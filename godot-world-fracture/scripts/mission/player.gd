@@ -386,9 +386,12 @@ func _shoot() -> void:
 		_flash.light_energy = 3.0
 	fired.emit(muzzle.global_position if muzzle else global_position + Vector3(0, 1.4, 0), to, collider)
 
+## the last melee swing's time (the tutorial reads it: front/tutor.gd via mission_01.gd)
+var melee_at := -99.0
 func melee() -> void:
 	if powers < 1:
 		return
+	melee_at = Time.get_ticks_msec() / 1000.0
 	var fwd := Basis(Vector3.UP, rig.rotation.y) * Vector3.BACK
 	Sound.sfx("stagger", -4.0)
 	for e in get_tree().get_nodes_in_group("echo"):

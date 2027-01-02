@@ -1699,6 +1699,11 @@ func _on_hurt(_h: float) -> void:
 		_say([Lines.pair("COMBAT_003")])
 
 func _story_event(ev: String) -> void:
+	# the tutorial holds the phase's end (the wave cleared, the anchor down, the street clear) until its lesson is done
+	if tutor and tutor.holding() and (ev in ["wave_clear", "anchor_down"] or (ev == "tick" and story.phase == "CLEAR")):
+		if ev != "tick":
+			_held_ev = ev
+		return
 	var before := story.phase
 	var lines := story.event(ev, _now)
 	_say(lines, story.phase != before)
@@ -1919,6 +1924,8 @@ func _process(delta: float) -> void:
 		if story.phase == "DAZED" and _echoes.size() > 0 and (_echoes[0] as Node3D).global_position.distance_to(op.global_position) < 2.2:
 			_story_event("threat")
 	_read_input()
+	if hud:
+		_tutor_step()
 	_find_focus()
 	_update_hud()
 
@@ -1965,7 +1972,45 @@ func _find_focus() -> void:
 func _use() -> void:
 	if _focus.is_empty() or _busy:
 		return
+	_used = true
 	(_focus.act as Callable).call()
+
+# --------------------------------------------------------------------------------------------- the tutorial (M01)
+## Mission 01 teaches its own controls phase by phase (front/tutor_rules.gd STAGES "m01:…"): the apartment the moves and
+## USE, the street each power as it wakes; a phase does not move on while its lesson is up (owner, Jan 2: "missions 1-4
+## should really be tutorial so player learns how to play")
+const Tutor := preload("res://scripts/front/tutor.gd")
+var tutor: Node
+var _used := false
+var _held_ev := ""
+var _tut_cd := { "blast": 0.0, "dash": 0.0, "grapple": 0.0 }
+var _tut_melee := -99.0
+
+func _tutor_sample() -> Dictionary:
+	if op == null or not is_instance_valid(op):
+		return {}
+	var out := {
+		"move": op.move, "look": op.look_delta, "sprint": bool(op.run) and op.move.length() > 0.2, "use": _used,
+		"fire": bool(op.fire_held), "reload": op.reloading(), "melee": float(op.melee_at) > _tut_melee,
+	}
+	_tut_melee = float(op.melee_at)
+	_used = false
+	for k: String in ["blast", "dash", "grapple"]:
+		var cd := float(op.get(k + "_cd"))
+		out[k] = cd > float(_tut_cd[k]) + 0.05
+		_tut_cd[k] = cd
+	return out
+
+func _tutor_step() -> void:
+	if tutor == null:
+		tutor = Tutor.attach(self, hud, _tutor_sample, func() -> bool: return touch)
+	var st := "m01:" + String(story.phase)
+	tutor.set_stage(st if Tutor.Rules.STAGES.has(st) else "")
+	# a held beat goes on once the lesson is done
+	if _held_ev != "" and not tutor.holding():
+		var ev := _held_ev
+		_held_ev = ""
+		_story_event(ev)
 
 # --------------------------------------------------------------------------------------------- subtitles
 ## queue subtitle lines. A line already on screen or already waiting is not queued again (pressing an interaction over

@@ -1,4 +1,5 @@
 extends "res://tests/mission/descent_play_test.gd"
+const Tutor := preload("res://scripts/front/tutor.gd")   # the tutorial lessons are marked done: these tests drive the story, not the controls
 ## The beta run-through (owner, Nov 28: "i want my beta test to have 20 missions available … a great experience for the
 ## people testing it"). Plays, from a fresh save, the 20 beta missions of the main story — Mission 01 is m01_play's, then
 ## the Aftershock line's Missions 02–20 (over the Fracture Descent hand-over after Mission 10) — and then the original
@@ -17,6 +18,7 @@ var _line: GDScript = Campaign
 func _clean() -> void:
 	for f in ["user://campaign.json", "user://aftershock.json", "user://profile.json", "user://quests.json"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(f))
+	Tutor.mark_all_done()
 
 func _open() -> void:
 	d = _line.new()
