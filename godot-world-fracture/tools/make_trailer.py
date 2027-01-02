@@ -29,8 +29,8 @@ def capture(args):
     shots = json.loads((GAME / "tools" / "trailer_shots.json").read_text())
     only = set(args.only.split(",")) if args.only else None
     for shot in shots["sequence"]:
-        if shot.get("card") or (only and shot["name"] not in only):
-            continue
+        if "card" in shot or shot.get("clip") or (only and shot["name"] not in only):
+            continue   # a card, or a reuse of another clip at another offset
         out = Path(args.work) / "clips" / shot["name"]
         if out.exists() and any(out.iterdir()) and not only:
             print("have", shot["name"])
@@ -64,6 +64,9 @@ def card_frame(text, sub, font, path, bg=None):
     size = 96 if len(text) < 18 else 72
     f = ImageFont.truetype(font, size)
     fs = ImageFont.truetype(font.replace("700", "500"), 34) if Path(font.replace("700", "500")).exists() else ImageFont.truetype(font, 34)
+    if not text:
+        img.save(path)
+        return                               # a black beat
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
     y = H // 2 - (24 if sub else 0)
@@ -95,7 +98,7 @@ def cut(args):
         secs = float(shot["secs"])
         part = parts / f"{i:02d}.mp4"
         fade = min(0.35, secs / 4)
-        if shot.get("card"):
+        if "card" in shot:
             png = parts / f"{i:02d}.png"
             bg = str(GAME.parent / shot["bg"]) if shot.get("bg") else None
             card_frame(shot["card"], shot.get("sub", ""), args.font, png, bg)
@@ -108,7 +111,7 @@ def cut(args):
             if shot.get("hit"):
                 hits.append((t, str(GAME / shot["hit"]), float(shot.get("hit_db", -4))))
         else:
-            src = work / "clips" / shot["name"]
+            src = work / "clips" / shot.get("clip", shot["name"])
             frames = sorted(src.glob("*.png"))
             if not frames:
                 print("missing clip", shot["name"], "- skipped")
@@ -131,9 +134,12 @@ def cut(args):
     # the score: the owner's track, or two of the game's cues cross-faded at the turn; the hits on top
     music = shots["music"]
     ins = []
+    if not args.music and music.get("score"):
+        sys.exit("this shot list's music is a score: render it (tools/make_trailer_score.py) and pass --music")
     if args.music:
+        # a finished cue cut to the trailer (tools/make_trailer_score.py, or the owner's own track)
         ins = ["-i", args.music]
-        mix = f"[1:a]atrim=0:{total},afade=in:d=1,afade=out:st={total - 2.5}:d=2.5[m]"
+        mix = f"[1:a]atrim=0:{total},afade=in:d=0.2,afade=out:st={total - 1.2}:d=1.2[m0]"
         n_in = 2
     else:
         a, b = GAME / music["intro"], GAME / music["action"]
@@ -142,17 +148,42 @@ def cut(args):
         mix = (f"[1:a]atrim=0:{turn + 2},afade=in:d=1.5,volume={music.get('intro_gain', 1.0)}[a];"
                f"[2:a]atrim={music.get('action_from', 0)}:{music.get('action_from', 0) + total - turn + 2},asetpts=PTS-STARTPTS,"
                f"volume={music.get('action_gain', 1.0)}[b0];"
-               f"[a][b0]acrossfade=d=2:c1=tri:c2=tri,atrim=0:{total},afade=out:st={total - 3}:d=3[m]")
+               f"[a][b0]acrossfade=d=2:c1=tri:c2=tri,atrim=0:{total},afade=out:st={total - 3}:d=3[m0]")
         n_in = 3
-    labels = ["[m]"]
+    # NOVA (tools/make_trailer_voice.py): each line at its `at`, the music ducked under her
+    vo = [] if not args.vo else [(float(l["at"]), str(Path(args.vo) / ("%02d.wav" % i))) for i, l in enumerate(shots.get("vo", []))]
+    vo = [x for x in vo if Path(x[1]).exists()]
     for k, (at, path, db) in enumerate(hits):
         ins += ["-i", path]
         idx = n_in + k
         mix += f";[{idx}:a]volume={db}dB,adelay={int(at * 1000)}|{int(at * 1000)}[h{k}]"
-        labels.append(f"[h{k}]")
+    n_in += len(hits)
+    if vo:
+        vl = []
+        for k, (at, path) in enumerate(vo):
+            ins += ["-i", path]
+            mix += f";[{n_in + k}:a]aformat=channel_layouts=stereo,adelay={int(at * 1000)}|{int(at * 1000)},volume=1.6[v{k}]"
+            vl.append(f"[v{k}]")
+        mix += f";{''.join(vl)}amix=inputs={len(vl)}:normalize=0,apad=whole_dur={total}[vo];[vo]asplit=2[vo1][vo2]"
+        mix += ";[m0][vo1]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[m]"
+        labels = ["[m]", "[vo2]"]
+    else:
+        mix += ";[m0]anull[m]"
+        labels = ["[m]"]
+    labels += [f"[h{k}]" for k in range(len(hits))]
     mix += f";{''.join(labels)}amix=inputs={len(labels)}:normalize=0,alimiter=limit=0.9,aresample=48000[out]"
-    run(["ffmpeg", "-y", "-i", str(video)] + ins + ["-filter_complex", mix, "-map", "0:v", "-map", "[out]",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", args.out])
+    # the finish (--cinematic): a film grade (a touch of contrast, teal shadows, warm highlights), a vignette and
+    # 2.39:1 letterbox bars, as trailers are finished; otherwise the video goes through untouched
+    vcodec = ["-c:v", "copy"]
+    vmap = "0:v"
+    if args.cinematic:
+        bar = int((H - W / 2.39) / 2)
+        mix += (f";[0:v]eq=contrast=1.08:saturation=1.1:gamma=0.97,colorbalance=rs=-0.03:bs=0.04:rh=0.04:bh=-0.03,"
+                f"vignette=PI/5,drawbox=x=0:y=0:w={W}:h={bar}:color=black:t=fill,drawbox=x=0:y={H - bar}:w={W}:h={bar}:color=black:t=fill[vid]")
+        vmap = "[vid]"
+        vcodec = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p"]
+    run(["ffmpeg", "-y", "-i", str(video)] + ins + ["-filter_complex", mix, "-map", vmap, "-map", "[out]"] + vcodec +
+        ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", args.out])
     print("wrote", args.out, f"{total:.1f} s")
 
 
@@ -164,6 +195,8 @@ def main():
     p.add_argument("--godot", default=os.environ.get("GODOT", "/root/godot/Godot_v4.6.2-stable_linux.x86_64"))
     p.add_argument("--font", default="Rajdhani-700.ttf")
     p.add_argument("--music", default="")
+    p.add_argument("--vo", default="", help="NOVA's lines (tools/make_trailer_voice.py --out)")
+    p.add_argument("--cinematic", action="store_true", help="film grade, vignette and 2.39:1 letterbox")
     p.add_argument("--out", default="trailer.mp4")
     args = p.parse_args()
     capture(args) if args.step == "capture" else cut(args)

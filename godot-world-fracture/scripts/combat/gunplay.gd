@@ -2,7 +2,11 @@ extends Node3D
 const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Collections := preload("res://scripts/progress/collections.gd")   # ammo synthesis (Jan 2)
 const Strikes := preload("res://scripts/combat/strikes.gd")   # call-down strikes (Jan 2)
-const Companion := preload("res://scripts/combat/companion.gd")   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
+const Companion := preload("res://scripts/combat/companion.gd")
+const Mastery := preload("res://scripts/gear/mastery.gd")      # weapon ranks 0-30, reforges, Mastery Rank (Jan 2)
+const Foundry := preload("res://scripts/gear/foundry.gd")      # the parts a kill drops (Jan 2)
+const Rivens := preload("res://scripts/gear/rivens.gd")        # Fault Mods: veiled challenges, rolls on the gun (Jan 2)
+const Skywing := preload("res://scripts/combat/skywing.gd")    # the flight suit (Jan 2)   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -131,6 +135,8 @@ var grenades: Node3D
 var strikes: Node3D
 ## the companion (companion.gd) that fights beside the operator
 var companion: Node3D
+## the flight suit (skywing.gd), once it's built
+var skywing: Node3D
 ## melee, dodge, block and parry (close_combat.gd), stepped here so every combat view has them with no wiring
 var close: Node3D
 ## the worn hidden class and the known techniques (feats.gd mods), read once at setup
@@ -328,6 +334,7 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	feats = Feats.mods(Feats.profile())
 	Gear.apply_mods(feats, Gear.load_save())     # the worn armour's mods (gear_store.gd MODS)
 	Artifact.apply(feats, Feats.profile())       # the season's artifact perks (progress/artifact.gd)
+	feats.melee_rank = _melee_mult(Gear.load_save())     # the worn blade's ranks (mastery.gd) and Fault Mod (rivens.gd)
 	if "speed_mult" in p:
 		p.speed_mult = float(feats.get("speed", 1.0))
 	if "slide_mult" in p:
@@ -342,6 +349,9 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	companion = Companion.new()
 	add_child(companion)
 	companion.setup(self, Feats.profile())
+	skywing = Skywing.new()
+	add_child(skywing)
+	skywing.setup(self, Feats.profile())
 	close = CloseCombat.new()
 	add_child(close)
 	close.setup(self)
@@ -375,6 +385,7 @@ func reload_gear() -> void:
 	var f := Feats.mods(Feats.profile())
 	Gear.apply_mods(f, Gear.load_save())
 	Artifact.apply(f, Feats.profile())
+	f.melee_rank = _melee_mult(Gear.load_save())
 	feats.clear()
 	feats.merge(f)
 	if player and "speed_mult" in player:
@@ -854,6 +865,17 @@ func set_loadout(list: Array) -> void:
 		g.reload_bonus *= float((feats.get("frame_reload", {}) as Dictionary).get(f, 1.0))     # the artifact's reload perks
 		# a relic gun's finished catalyst: its second relic perk, masterworked (gear_store.gd catalysts)
 		var full := Gear.find_any(Gear.load_save(), g.item_id) if g.item_id != "" and g.rarity == "exotic" else {}
+		# the gun's ranks and reforges (mastery.gd)
+		var ranked := Gear.find_any(Gear.load_save(), g.item_id) if g.item_id != "" else {}
+		if not ranked.is_empty():
+			g.damage_bonus *= Mastery.damage_mult(ranked.item)
+			g.set_meta("rank_mult", Mastery.damage_mult(ranked.item))
+			# its Fault Mod's rolls (rivens.gd)
+			var fb := Rivens.bonus(Gear.load_save(), ranked.item)
+			g.damage_bonus *= float(fb.damage)
+			g.mag_bonus *= float(fb.mag)
+			g.reload_bonus /= maxf(0.2, float(fb.reload))
+			g.handling_bonus += float(fb.handling)
 		if not full.is_empty() and Gear.catalyzed(full.item):
 			var cp := Gear.catalyst_perk(full.item)
 			if cp != "" and cp not in g.perks:
@@ -871,6 +893,7 @@ func set_loadout(list: Array) -> void:
 	var mw := Gear.worn(Gear.load_save(), "melee")
 	melee_model = Gear.model_for(mw)
 	_cat_melee = String(mw.id) if Gear.has_catalyst(mw) else ""
+	_rank_melee = String(mw.get("id", ""))
 	_mount_melee()
 	current = 0
 	for i in guns.size():
@@ -1586,6 +1609,8 @@ func _step_grenades(dt: float, cam: Camera3D) -> void:
 		strikes.step(dt)
 	if companion:
 		companion.step(dt)
+	if skywing:
+		skywing.step(dt)
 	if c:
 		c.show_grenade(grenades.hud() if grenades_on and not holstered else {})
 
@@ -1741,40 +1766,104 @@ var _cat_kills := {}
 var _cat_melee := ""     # the worn relic blade's id, when it has a catalyst
 var _cat_unsaved := 0
 
+func _melee_mult(d: Dictionary) -> float:
+	var mw := Gear.worn(d, "melee")
+	return Mastery.damage_mult(mw) * float(Rivens.bonus(d, mw).damage)
+
+## a kill ranks the weapon that made it (mastery.gd); written with the catalysts' kills
+var _rank_kills := {}
+var _parts := {}           # foundry parts picked up, not yet in the save
+var _fault_kills: Array = []     # [frame, head] kills not yet counted on the Fault Mods
+var unveiled := 0          # (tests)
+var _rank_melee := ""
+var rank_ups := 0          # (tests)
+func _rank_kill(kind: String) -> void:
+	var id := ""
+	if kind == "GUN" and not guns.is_empty():
+		id = gun().item_id
+	elif kind in ["MELEE", "FINISHER"]:
+		id = _rank_melee
+	if id == "":
+		return
+	_rank_kills[id] = int(_rank_kills.get(id, 0)) + 1
+	_cat_unsaved += 1
+
 func _catalyst_kill(kind: String) -> void:
+	_rank_kill(kind)
 	var id := ""
 	if kind == "GUN" and not guns.is_empty() and gun().rarity == "exotic":
 		id = gun().item_id
 	elif kind in ["MELEE", "FINISHER"]:
 		id = _cat_melee
-	if id == "":
-		return
-	_cat_kills[id] = int(_cat_kills.get(id, 0)) + 1
-	_cat_unsaved += 1
+	if id != "":
+		_cat_kills[id] = int(_cat_kills.get(id, 0)) + 1
+		_cat_unsaved += 1
 	if _cat_unsaved >= 10:
 		flush_catalysts()
 
 ## writes the pending catalyst kills to the gear save; a catalyst finished shows a toast and the gun reloads with it
 func flush_catalysts() -> void:
-	if _cat_kills.is_empty():
+	if _cat_kills.is_empty() and _rank_kills.is_empty() and _parts.is_empty() and _fault_kills.is_empty():
 		return
 	var d := Gear.load_save()
+	var fault_done: Array = []
+	for fk in _fault_kills:
+		for fid in Rivens.note_kill(d, String(fk[0]), bool(fk[1])):
+			fault_done.append(Rivens.text(Rivens.find(d, fid)))
+	_fault_kills.clear()
+	unveiled += fault_done.size()
+	for k in _parts:
+		Foundry.add_part(d, String(k), int(_parts[k]))
+	_parts.clear()
 	var done: Array = []
 	for id in _cat_kills:
 		if Gear.add_catalyst_kills(d, String(id), int(_cat_kills[id])):
 			done.append(String(Gear.find_any(d, String(id)).item.name))
+	# the ranks: a rank gained shows, rank 30 says it can be reforged
+	var ups: Array = []
+	if not _rank_kills.is_empty():
+		var pr := Gear.profile_load()
+		for id in _rank_kills:
+			var r := Mastery.add_kills(d, pr, String(id), int(_rank_kills[id]))
+			if not r.is_empty() and int(r.rank) > int(r.rank_before):
+				rank_ups += 1
+				ups.append("%s · RANK %d%s" % [String(r.name).to_upper(), int(r.rank), "  —  MAX: it can be reforged" if r.maxed else ""])
+		Gear.profile_save(pr)
 	Gear.save(d)
 	_cat_kills.clear()
+	_rank_kills.clear()
 	_cat_unsaved = 0
 	var cc := _controls()
+	for n in ups:
+		if cc and cc.has_method("toast"):
+			cc.toast(n)
+	for n in fault_done:
+		if cc and cc.has_method("toast"):
+			cc.toast("UNVEILED · " + n)
 	for n in done:
 		if cc and cc.has_method("toast"):
 			cc.toast("CATALYST COMPLETE · %s" % n)
+	# a ranked gun's damage in hand at once (not a reload of the gear: the magazines stay as they are)
+	if not ups.is_empty():
+		for g in guns:
+			var f := Gear.find_any(d, g.item_id) if g.item_id != "" else {}
+			if not f.is_empty():
+				var m := Mastery.damage_mult(f.item)
+				var was: float = float(g.get_meta("rank_mult", 1.0))
+				g.damage_bonus *= m / was
+				g.set_meta("rank_mult", m)
+		if close:
+			close.feats.melee_rank = _melee_mult(d)
 	if not done.is_empty() and has_method("reload_gear"):
 		call_deferred("reload_gear")
 
 func _feat_kill(t: Target, kind: String, head: bool) -> void:
 	if t.has_meta("enemy") or t.has_meta("boss"):
+		# the foundry's parts off the kill (foundry.gd), written with the ranks
+		for k in Foundry.kill_parts([randf(), randf()], t.has_meta("boss")).keys():
+			_parts[k] = int(_parts.get(k, 0)) + 1
+		# toward a veiled Fault Mod's challenge: the weapon type and whether it was a headshot
+		_fault_kills.append(["MELEE" if kind in ["MELEE", "FINISHER"] else (gun().frame if not guns.is_empty() else ""), head])
 		_catalyst_kill(kind)
 		Feats.note_kill(kind, head, Feats.now_s(), randf())
 		# the kill confirmed (feel.gd, CoD): ELIMINATED <who> · HEADSHOT under the crosshair

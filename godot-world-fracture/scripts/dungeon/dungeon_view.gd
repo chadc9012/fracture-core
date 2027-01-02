@@ -8,6 +8,7 @@ signal closed
 
 const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
 const LostSectors := preload("res://scripts/dungeon/lost_sectors.gd")     # the lands' lost sectors (Jan 2)
+const Foundry := preload("res://scripts/gear/foundry.gd")     # a boss's Neural Core, a clear's Fracture Shards (Jan 2)
 const Sets := preload("res://scripts/dungeon/dungeon_sets.gd")
 const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
@@ -155,6 +156,7 @@ var falls := 0
 var checkpoint := Vector3.ZERO
 var loot_found := 0
 var relics := 0                  # (tests) relics a lost sector's keeper paid
+var faults_found := 0            # (tests) Fault Mods a boss dropped
 ## the course's fights (owner, Dec 1: "Dungeon fights on courses"): a squad on each checkpoint landing, woken as you reach
 ## the one before and firing across the gap while you climb; the gate landing held by a heavier guard that must fall
 ## before the gate opens. Each squad holds its landing (kept inside its rect, the edge never walked off).
@@ -1397,6 +1399,18 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 			controls.toast("RELIC · %s" % Gear.drop_text(rel))
 	_learn()
 	_offer_bind(String(_st().title), "elite")
+	# the foundry's parts: the boss's Neural Core; the last boss's clear, Fracture Shards
+	var gp := Gear.load_save()
+	Foundry.add_part(gp, "neural_core", 1)
+	# a veiled Fault Mod, now and then (rivens.gd)
+	var Rv := load("res://scripts/gear/rivens.gd")
+	if randf() < (Rv.DROP_KEEPER if LostSectors.is_sector(dungeon_id) else Rv.DROP_BOSS):
+		Rv.grant(gp, randi())
+		faults_found += 1
+		controls.toast("VEILED FAULT MOD — unveil it with kills")
+	if stage + 1 >= _stages().size():
+		Foundry.add_part(gp, "fracture_shard", 1 if LostSectors.is_sector(dungeon_id) else 3)
+	Gear.save(gp)
 	if stage + 1 >= _stages().size():
 		Entrances.cleared(dungeon_id)
 	p = Gear.profile_load()

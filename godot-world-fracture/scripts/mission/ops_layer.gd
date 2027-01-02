@@ -63,7 +63,8 @@ var _hooked: Node3D              # the gunplay whose signals are connected
 ## Destiny's read (owner, Nov 29: "make this more like destiny"): ops_hud.gd draws the bars, numbers, boss bar, banners
 var hud: Control
 var engrams: Array = []          # on the ground: { at, node, rarity }
-var mechanic := ""               # the boss ward's: "plates" or "motes"
+var mechanic := ""               # the boss ward's: "plates", "motes" or "crystals"
+var crystals: Array = []         # CRYSTALS: { t: Gunplay.Target, node }
 var motes: Array = []            # MOTES: Light on the ground { at, node }
 var carried := 0
 var banked := 0
@@ -612,13 +613,13 @@ func _boss_ward(dt: float, op: Node3D) -> void:
 			_toast("FINAL STAND · the ward fails — finish it")
 			hud.banner("FINAL STAND", String(b.rules.def.name), Color(1.0, 0.5, 0.2), 2.5)
 		return
-	if plates.is_empty() and _well == null and phase_t <= 0.0:
+	if plates.is_empty() and _well == null and crystals.is_empty() and phase_t <= 0.0:
 		_lay_mechanic(b)
 	if phase_t > 0.0:
 		phase_t -= dt
 		b.rules.warded = false
 		if phase_t <= 0.0:
-			_toast("THE WARD RETURNS · " + ("back to the plates" if mechanic == "plates" else "gather the Spark again"))
+			_toast("THE WARD RETURNS · " + {"plates": "back to the plates", "motes": "gather the Spark again", "crystals": "new crystals — shoot them out"}.get(mechanic, ""))
 			_lay_mechanic(b)
 		_ward_visible(b, false)
 		return
@@ -626,6 +627,9 @@ func _boss_ward(dt: float, op: Node3D) -> void:
 	_ward_visible(b, true)
 	if mechanic == "motes":
 		_motes_step(dt, op, b)
+		return
+	if mechanic == "crystals":
+		_crystals_step(b)
 		return
 	if plate_i < plates.size():
 		var p: Dictionary = plates[plate_i]
@@ -661,8 +665,65 @@ func _lay_mechanic(b: Node3D) -> void:
 		banked = 0
 		_add_t = 0.0
 		_toast("WARDED · its adds carry Spark — bank %d at the well" % Ops.MOTES)
+	elif mechanic == "crystals":
+		_lay_crystals(b)
 	else:
 		_lay_plates(b)
+
+## CRYSTALS: three crystals float round the arena and feed the ward; shoot all three out for the damage phase
+func _lay_crystals(b: Node3D) -> void:
+	_clear_crystals()
+	var gp: Node = host.get("gunplay")
+	if gp == null:
+		mechanic = "plates"
+		_lay_plates(b)
+		return
+	var a0 := _rng.randf() * TAU
+	for k in Ops.CRYSTALS:
+		var a := a0 + TAU * float(k) / float(Ops.CRYSTALS)
+		var at := _gnd(b.position + Vector3(cos(a), 0, sin(a)) * Ops.CRYSTAL_RING) + Vector3(0, 2.4, 0)
+		var n := Node3D.new()
+		n.position = at
+		var mi := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(0.9, 1.8, 0.9)
+		mi.mesh = pm
+		mi.material_override = _glow(Color(0.55, 0.35, 1.0), 5.0)
+		n.add_child(mi)
+		var l := OmniLight3D.new()
+		l.light_color = Color(0.6, 0.4, 1.0)
+		l.light_energy = 3.0
+		l.omni_range = 7.0
+		n.add_child(l)
+		_world().add_child(n)
+		var t := Gunplay.Target.new(AABB(at - Vector3(0.5, 0.9, 0.5), Vector3(1.0, 1.8, 1.0)), Ops.CRYSTAL_HP, n)
+		gp.targets.append(t)
+		crystals.append({ "t": t, "node": n })
+	_toast("WARDED · %d crystals feed its ward — shoot them out" % Ops.CRYSTALS)
+
+func _crystals_step(b: Node3D) -> void:
+	for c in crystals.duplicate():
+		var t: Gunplay.Target = c.t
+		if t.hp <= 0.0 or t.down > 0.0:
+			_drop_crystal(c)
+			Sound.sfx("capture", -5.0)
+			if not crystals.is_empty():
+				_toast("CRYSTAL DOWN · %d left" % crystals.size())
+	if crystals.is_empty():
+		_damage_phase(b)
+
+func _drop_crystal(c: Dictionary) -> void:
+	var gp: Node = host.get("gunplay")
+	if gp:
+		gp.targets.erase(c.t)
+	if is_instance_valid(c.node):
+		(c.node as Node3D).queue_free()
+	crystals.erase(c)
+
+func _clear_crystals() -> void:
+	for c in crystals.duplicate():
+		_drop_crystal(c)
+	crystals.clear()
 
 ## MOTES: adds drop Light, you carry it to the well; three banked break the ward. Adds come while it's warded.
 func _motes_step(dt: float, op: Node3D, b: Node3D) -> void:
@@ -799,6 +860,7 @@ func _lay_plates(b: Node3D) -> void:
 	_toast("WARDED · stand on the lit plates in order to break it")
 
 func _clear_plates() -> void:
+	_clear_crystals()      # the crystals go with the plates wherever the ward's props are cleared
 	for p in plates:
 		if is_instance_valid(p.node):
 			(p.node as Node3D).queue_free()

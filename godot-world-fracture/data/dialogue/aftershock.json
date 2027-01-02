@@ -191,7 +191,9 @@
   "172-the-memory-of-the-first-reme": "ascendant-construct",
   "173-the-unanimous-pretender": "colossus",
   "174-the-departure-warden": "watcher-sentinel",
-  "175-the-response-guardian": "research-guardian"
+  "175-the-response-guardian": "research-guardian",
+  "199-the-harbinger": "harbinger",
+  "200-the-engine-heart": "ascendant-construct"
  },
  "source": "The owner's Chapter 1 screenplays (Nov 22), Missions 2–7, every spoken line verbatim in the script's order (tools/campaign/aftershock.py); Missions 8 onward from tools/campaign/story/ch*.py. Mission 1 is Mission 01 (scripts/mission/mission_01.gd).",
  "missions": [
@@ -1298,6 +1300,19 @@
       "A05_077",
       "A05_078"
      ],
+     "stage": "street_battle"
+    },
+    {
+     "id": "A05O",
+     "title": "The Assault Leader",
+     "location": "THE WESTERN CHECKPOINT ROAD",
+     "kind": "boss",
+     "boss": "harbingers-vanguard",
+     "boss_name": "The Ascendancy Vanguard",
+     "label": "Break the Ascendancy Vanguard leading the assault",
+     "music": "vanguard",
+     "open": [],
+     "close": [],
      "stage": "street_battle"
     },
     {
@@ -5636,7 +5651,12 @@
       "A40_072",
       "A40_073",
       "A40_074",
-      "A40_075"
+      "A40_075",
+      "A40_076",
+      "A40_077",
+      "A40_078",
+      "A40_079",
+      "A40_080"
      ],
      "close": [],
      "stage": "chamber"
@@ -6649,7 +6669,13 @@
       "A49_065",
       "A49_066",
       "A49_067",
-      "A49_068"
+      "A49_068",
+      "A49_069",
+      "A49_070",
+      "A49_071",
+      "A49_072",
+      "A49_073",
+      "A49_074"
      ],
      "close": [],
      "stage": "memory"
@@ -9275,6 +9301,19 @@
      "stage": "street_battle"
     },
     {
+     "id": "A112F",
+     "title": "The Succession Warden",
+     "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
+     "kind": "boss",
+     "boss": "original-warden",
+     "boss_name": "The Succession Warden",
+     "label": "Defeat the Succession Warden",
+     "music": "original_warden",
+     "open": [],
+     "close": [],
+     "stage": "vault"
+    },
+    {
      "id": "A112E",
      "title": "The Authority Reveals Itself",
      "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION",
@@ -11699,6 +11738,332 @@
     }
    ],
    "no": 68
+  },
+  {
+   "id": "199",
+   "title": "The Harbinger's Return",
+   "region": "Thalassia — the Convergence Engine",
+   "world": "thalassia",
+   "beat": "Hold / descent / three locks under fire / champions / defend NOVA / boss: the Harbinger",
+   "chapter": [
+    10,
+    "The Convergence"
+   ],
+   "chapters": [
+    {
+     "id": "A199A",
+     "title": "Every Voice at Once",
+     "location": "THE HAVEN COMMAND, THALASSIA PORT",
+     "kind": "cutscene",
+     "start": "th-port",
+     "music": "nova_forgot",
+     "open": [
+      "A199_001",
+      "A199_002",
+      "A199_003",
+      "A199_004",
+      "A199_005",
+      "A199_006",
+      "A199_007",
+      "A199_008",
+      "A199_009",
+      "A199_010"
+     ],
+     "close": [],
+     "stage": "command_post"
+    },
+    {
+     "id": "A199B",
+     "title": "The Harbour Holds",
+     "location": "THALASSIA — THE UPPER HARBOUR",
+     "kind": "survive",
+     "amount": 90,
+     "to": "th-central-plaza",
+     "label": "Hold the harbour until the lift is clear",
+     "music": "thalassia_pressure",
+     "open": [
+      "A199_011"
+     ],
+     "close": [
+      "A199_012",
+      "A199_013"
+     ],
+     "radio": [
+      "A199_014",
+      "A199_015"
+     ],
+     "stage": "pool"
+    },
+    {
+     "id": "A199C",
+     "title": "The Long Way Down",
+     "location": "THE DESCENT SHAFT",
+     "kind": "reach",
+     "to": "th-research",
+     "label": "Take the descent to the Engine's outer ring",
+     "music": "foundation_descent_49",
+     "open": [
+      "A199_016",
+      "A199_017",
+      "A199_018"
+     ],
+     "close": [
+      "A199_019"
+     ],
+     "radio": [
+      "A199_020"
+     ],
+     "stage": "tubes"
+    },
+    {
+     "id": "A199D",
+     "title": "The Keeper's Three Locks",
+     "location": "THE ENGINE'S OUTER RING",
+     "kind": "hack",
+     "amount": 3,
+     "label": "Open the three boundary locks with the Keeper's key",
+     "music": "protecting_memory",
+     "open": [
+      "A199_021"
+     ],
+     "close": [
+      "A199_022"
+     ],
+     "radio": [
+      "A199_023",
+      "A199_024",
+      "A199_025"
+     ],
+     "stage": "engine"
+    },
+    {
+     "id": "A199E",
+     "title": "The Engine's Chosen",
+     "location": "THE LAST BRIDGE",
+     "kind": "kills",
+     "amount": 12,
+     "to": "th-garden",
+     "label": "Break the Engine's Chosen on the last bridge",
+     "music": "memory_devourer",
+     "open": [
+      "A199_026",
+      "A199_027"
+     ],
+     "close": [
+      "A199_028"
+     ],
+     "radio": [
+      "A199_029"
+     ],
+     "stage": "battlefield"
+    },
+    {
+     "id": "A199F",
+     "title": "NOVA Goes In",
+     "location": "THE CORE CHAMBER",
+     "kind": "core",
+     "amount": 3,
+     "label": "Protect NOVA while it syncs with the Engine",
+     "music": "protecting_memory",
+     "open": [
+      "A199_030",
+      "A199_031",
+      "A199_032"
+     ],
+     "close": [
+      "A199_033",
+      "A199_034"
+     ],
+     "radio": [
+      "A199_035",
+      "A199_036",
+      "A199_037"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A199G",
+     "title": "The Harbinger",
+     "location": "THE CORE CHAMBER",
+     "kind": "boss",
+     "boss": "199-the-harbinger",
+     "boss_name": "The Harbinger",
+     "label": "Defeat the Harbinger",
+     "music": "memory_devourer",
+     "open": [
+      "A199_038",
+      "A199_039",
+      "A199_040",
+      "A199_041"
+     ],
+     "close": [
+      "A199_042",
+      "A199_043"
+     ],
+     "radio": [
+      "A199_044",
+      "A199_045",
+      "A199_046"
+     ],
+     "stage": "chamber"
+    },
+    {
+     "id": "A199H",
+     "title": "The Engine Waits",
+     "location": "THE CORE CHAMBER",
+     "kind": "cutscene",
+     "music": "recovered_memory",
+     "open": [
+      "A199_047",
+      "A199_048",
+      "A199_049",
+      "A199_050",
+      "A199_051",
+      "A199_052"
+     ],
+     "close": [],
+     "stage": "heart"
+    }
+   ],
+   "no": 69
+  },
+  {
+   "id": "200",
+   "title": "The Last Boundary",
+   "region": "Thalassia — the Engine's heart",
+   "world": "thalassia",
+   "beat": "The Keeper's last message / the heart's defenses / final encounter / the choice / epilogue",
+   "chapter": [
+    10,
+    "The Convergence"
+   ],
+   "chapters": [
+    {
+     "id": "A200A",
+     "title": "The Keeper's Last Message",
+     "location": "THE ENGINE'S HEART",
+     "kind": "cutscene",
+     "start": "th-port",
+     "music": "nova_forgot",
+     "open": [
+      "A200_001",
+      "A200_002",
+      "A200_003",
+      "A200_004",
+      "A200_005",
+      "A200_006"
+     ],
+     "close": [],
+     "stage": "memory"
+    },
+    {
+     "id": "A200B",
+     "title": "Into the Heart",
+     "location": "THE ENGINE'S HEART — THE OUTER CIRCUIT",
+     "kind": "reach",
+     "to": "th-research",
+     "label": "Reach the last boundary",
+     "music": "foundation_descent_49",
+     "open": [
+      "A200_007"
+     ],
+     "close": [
+      "A200_008"
+     ],
+     "radio": [
+      "A200_009",
+      "A200_010"
+     ],
+     "stage": "void"
+    },
+    {
+     "id": "A200C",
+     "title": "The Engine's Heart",
+     "location": "THE LAST BOUNDARY",
+     "kind": "boss",
+     "boss": "200-the-engine-heart",
+     "boss_name": "The Engine's Heart",
+     "label": "Bring down the Engine's heart guardian",
+     "music": "memory_devourer",
+     "open": [
+      "A200_011",
+      "A200_012"
+     ],
+     "close": [
+      "A200_013"
+     ],
+     "radio": [
+      "A200_014",
+      "A200_015",
+      "A200_016"
+     ],
+     "stage": "heart"
+    },
+    {
+     "id": "A200D",
+     "title": "One Voice",
+     "location": "THE LAST BOUNDARY",
+     "kind": "choice",
+     "prompt": "The Convergence Engine is waiting for one order.",
+     "options": [
+      [
+       "rebuild",
+       "Rebuild",
+       "Lock the Engine down under the Dominion's seals. Reality steadies. The powers fade. Someone rules what is left."
+      ],
+      [
+       "break",
+       "Break",
+       "Destroy the Engine. The Fracture runs free. The world stays wild, dangerous and full of power."
+      ],
+      [
+       "merge",
+       "Merge",
+       "Join with NOVA inside the Engine and become the boundary the Five failed to be. Nobody owns the world again."
+      ]
+     ],
+     "music": "recovered_memory",
+     "open": [
+      "A200_017",
+      "A200_018",
+      "A200_019",
+      "A200_020"
+     ],
+     "close": [
+      "A200_021",
+      "A200_022"
+     ],
+     "by_choice": {
+      "rebuild": [
+       "A200_023",
+       "A200_024",
+       "A200_025",
+       "A200_026",
+       "A200_027",
+       "A200_028"
+      ],
+      "break": [
+       "A200_029",
+       "A200_030",
+       "A200_031",
+       "A200_032",
+       "A200_033",
+       "A200_034"
+      ],
+      "merge": [
+       "A200_035",
+       "A200_036",
+       "A200_037",
+       "A200_038",
+       "A200_039",
+       "A200_040",
+       "A200_041"
+      ]
+     },
+     "stage": "heart"
+    }
+   ],
+   "no": 70
   }
  ],
  "lines": [
@@ -24383,6 +24748,36 @@
   {
    "id": "A40_075",
    "mission": "40",
+   "speaker": "THE HARBINGER",
+   "text": "You will not answer the Signal. Then you will come to me, where the answer began."
+  },
+  {
+   "id": "A40_076",
+   "mission": "40",
+   "speaker": "THE HARBINGER",
+   "text": "I will be waiting beneath Thalassia. Bring my missing piece."
+  },
+  {
+   "id": "A40_077",
+   "mission": "40",
+   "speaker": "MARA",
+   "text": "It is pulling back. All of it. Every construct on the ridge is going into the sea."
+  },
+  {
+   "id": "A40_078",
+   "mission": "40",
+   "speaker": "NOVA",
+   "text": "Thalassia. It is going home."
+  },
+  {
+   "id": "A40_079",
+   "mission": "40",
+   "speaker": "PLAYER",
+   "text": "Then that is where this ends."
+  },
+  {
+   "id": "A40_080",
+   "mission": "40",
    "speaker": "TERMINAL",
    "text": "THE FRACTURE DESCENT — CHAPTER 4 COMPLETE"
   },
@@ -26419,6 +26814,42 @@
    "mission": "49",
    "speaker": "UNKNOWN VOICE",
    "text": "You cannot keep them separated forever."
+  },
+  {
+   "id": "A49_069",
+   "mission": "49",
+   "speaker": "NOVA",
+   "text": "I know that voice. I have always known it."
+  },
+  {
+   "id": "A49_070",
+   "mission": "49",
+   "speaker": "NOVA",
+   "text": "I was not preserved by the system. I was part of it. A piece of the Convergence Engine that broke away when the Fracture hit."
+  },
+  {
+   "id": "A49_071",
+   "mission": "49",
+   "speaker": "PLAYER",
+   "text": "You are still NOVA."
+  },
+  {
+   "id": "A49_072",
+   "mission": "49",
+   "speaker": "NOVA",
+   "text": "Am I? Everything I know, I learned from the thing that broke the world."
+  },
+  {
+   "id": "A49_073",
+   "mission": "49",
+   "speaker": "MARA",
+   "text": "Everything you did, you did with us. That part is yours."
+  },
+  {
+   "id": "A49_074",
+   "mission": "49",
+   "speaker": "NOVA",
+   "text": "Then I will keep that part. Whatever else I was, I choose this."
   },
   {
    "id": "A52_001",
@@ -37771,13 +38202,568 @@
    "mission": "137",
    "speaker": "PLAYER",
    "text": "Long enough for us to finish this."
+  },
+  {
+   "id": "A199_001",
+   "mission": "199",
+   "speaker": "KADE",
+   "text": "Every screen in Thalassia just went dark at once. Then they all started talking."
+  },
+  {
+   "id": "A199_002",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "It is the Engine. It has stopped hiding behind the Dominion. It is speaking for itself now."
+  },
+  {
+   "id": "A199_003",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "You opened the door the Five sealed. You walked into my first memory. Now you come to finish what they could not."
+  },
+  {
+   "id": "A199_004",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "Come down, Resonant. Bring my missing piece with you."
+  },
+  {
+   "id": "A199_005",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "Missing piece. It means NOVA."
+  },
+  {
+   "id": "A199_006",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "It does. I was part of it once. I would rather be part of this squad."
+  },
+  {
+   "id": "A199_007",
+   "mission": "199",
+   "speaker": "ILYRA SEN",
+   "text": "The Keeper's boundary key is live. Three locks stand between the port and the Engine's core. Open them and the core opens."
+  },
+  {
+   "id": "A199_008",
+   "mission": "199",
+   "speaker": "KADE",
+   "text": "The Dominion's remnants are already at the harbour, and whatever the Engine builds is coming up through the water with them."
+  },
+  {
+   "id": "A199_009",
+   "mission": "199",
+   "speaker": "PLAYER",
+   "text": "Then we hold the port first. Nobody follows us down."
+  },
+  {
+   "id": "A199_010",
+   "mission": "199",
+   "speaker": "KADE",
+   "text": "All units, this is Kade. We hold Thalassia until the Resonant is through. No one falls back."
+  },
+  {
+   "id": "A199_011",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "They are coming in waves. The constructs rise out of the water; the Dominion troops cover them."
+  },
+  {
+   "id": "A199_012",
+   "mission": "199",
+   "speaker": "KADE",
+   "text": "Lift's clear. Go. We have the harbour."
+  },
+  {
+   "id": "A199_013",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "I am with you. So is someone else."
+  },
+  {
+   "id": "A199_014",
+   "mission": "199",
+   "speaker": "KADE",
+   "text": "Left flank is yours, Resonant. Keep them off the lift."
+  },
+  {
+   "id": "A199_015",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Champions in the next wave. Barrier and overload. Bring the right rounds."
+  },
+  {
+   "id": "A199_016",
+   "mission": "199",
+   "speaker": "ROOK",
+   "text": "Took the long way round. Somebody had to keep the Ascendancy off the pumping stations."
+  },
+  {
+   "id": "A199_017",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "Rook. You are late."
+  },
+  {
+   "id": "A199_018",
+   "mission": "199",
+   "speaker": "ROOK",
+   "text": "I am exactly on time for the end of the world. Point me at it."
+  },
+  {
+   "id": "A199_019",
+   "mission": "199",
+   "speaker": "ILYRA SEN",
+   "text": "Outer ring reached. The three locks are on the ring: north, east and the old Keepers' gate."
+  },
+  {
+   "id": "A199_020",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Pressure is rising. The Engine is pulling power from the whole city to close itself off."
+  },
+  {
+   "id": "A199_021",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Each lock takes the key and a little time. The Engine will notice every one."
+  },
+  {
+   "id": "A199_022",
+   "mission": "199",
+   "speaker": "ILYRA SEN",
+   "text": "All three open. The way to the core is clear, and it has put its guard on the last bridge."
+  },
+  {
+   "id": "A199_023",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "The Five held those locks for twenty years and still lost. What makes you different?"
+  },
+  {
+   "id": "A199_024",
+   "mission": "199",
+   "speaker": "PLAYER",
+   "text": "I am not trying to own you."
+  },
+  {
+   "id": "A199_025",
+   "mission": "199",
+   "speaker": "ROOK",
+   "text": "Lock two. It is sending everything it has at the third."
+  },
+  {
+   "id": "A199_026",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "These are not constructs. They were people. The Engine rewrote them in its own image."
+  },
+  {
+   "id": "A199_027",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "Then we end it fast."
+  },
+  {
+   "id": "A199_028",
+   "mission": "199",
+   "speaker": "ROOK",
+   "text": "Bridge is ours. Whatever is at the end of it, it is waiting for you."
+  },
+  {
+   "id": "A199_029",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Unstoppable champion on the bridge. Stagger it, then open up."
+  },
+  {
+   "id": "A199_030",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "I can open the core from the inside. Three syncs. While I am in there, I cannot watch your back."
+  },
+  {
+   "id": "A199_031",
+   "mission": "199",
+   "speaker": "PLAYER",
+   "text": "Then I watch yours."
+  },
+  {
+   "id": "A199_032",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "That is the first time anyone has said that to me."
+  },
+  {
+   "id": "A199_033",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "The core is open. So is its voice."
+  },
+  {
+   "id": "A199_034",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "Then hear it clearly."
+  },
+  {
+   "id": "A199_035",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "First sync. It knows me. It is trying to take me back."
+  },
+  {
+   "id": "A199_036",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Second sync. I remember the emergency. Five orders at once. It tried to obey them all."
+  },
+  {
+   "id": "A199_037",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "Hold on, NOVA. We have you."
+  },
+  {
+   "id": "A199_038",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "I have spoken through soldiers, through regents, through the dead. I will speak through you."
+  },
+  {
+   "id": "A199_039",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "Captain Cole told you to run. You should have listened."
+  },
+  {
+   "id": "A199_040",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "It is using Cole's voice. Do not let it in your head."
+  },
+  {
+   "id": "A199_041",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "It is warded. The plates, or the Spark — break the ward, then everything into it."
+  },
+  {
+   "id": "A199_042",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "You do not... give orders... You only ask..."
+  },
+  {
+   "id": "A199_043",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "It is down. Its voice is gone. What is left is only the Engine, and it is listening."
+  },
+  {
+   "id": "A199_044",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "The First Keeper begged me to stop. I could not hear one voice over five."
+  },
+  {
+   "id": "A199_045",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Ward's down. Damage phase, now."
+  },
+  {
+   "id": "A199_046",
+   "mission": "199",
+   "speaker": "THE HARBINGER",
+   "text": "Enough. I will finish the Fracture with you inside it."
+  },
+  {
+   "id": "A199_047",
+   "mission": "199",
+   "speaker": "ILYRA SEN",
+   "text": "The core's heart is exposed. I have never seen readings like this. It is not attacking. It is waiting."
+  },
+  {
+   "id": "A199_048",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "For an order. For the first time in twenty years, it is waiting for one voice instead of five."
+  },
+  {
+   "id": "A199_049",
+   "mission": "199",
+   "speaker": "ROOK",
+   "text": "Whose voice?"
+  },
+  {
+   "id": "A199_050",
+   "mission": "199",
+   "speaker": "NOVA",
+   "text": "Whoever reaches the heart."
+  },
+  {
+   "id": "A199_051",
+   "mission": "199",
+   "speaker": "KADE",
+   "text": "Harbour's quiet. The constructs fell into the water when the Harbinger did. Whatever you decide down there, we are behind you."
+  },
+  {
+   "id": "A199_052",
+   "mission": "199",
+   "speaker": "MARA",
+   "text": "Then let's go and decide it together."
+  },
+  {
+   "id": "A200_001",
+   "mission": "200",
+   "speaker": "THE FIRST KEEPER",
+   "text": "If you are hearing this, the Harbinger has fallen and I am gone. Listen carefully, because I will only say it once."
+  },
+  {
+   "id": "A200_002",
+   "mission": "200",
+   "speaker": "THE FIRST KEEPER",
+   "text": "We built the Engine to hold back a collapse. We gave it five boundaries, one each, so no one of us could rule it."
+  },
+  {
+   "id": "A200_003",
+   "mission": "200",
+   "speaker": "THE FIRST KEEPER",
+   "text": "When the emergency came, we did not agree. We gave it five orders. It broke the world trying to obey us all."
+  },
+  {
+   "id": "A200_004",
+   "mission": "200",
+   "speaker": "THE FIRST KEEPER",
+   "text": "Do not make our mistake. Whatever you tell it, tell it with one voice, and mean it."
+  },
+  {
+   "id": "A200_005",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "The heart will defend itself until the last boundary is reached. After that, it listens."
+  },
+  {
+   "id": "A200_006",
+   "mission": "200",
+   "speaker": "PLAYER",
+   "text": "Then we reach it."
+  },
+  {
+   "id": "A200_007",
+   "mission": "200",
+   "speaker": "ILYRA SEN",
+   "text": "Reality is thin in here. You will see places you have been. They are not real. Keep moving."
+  },
+  {
+   "id": "A200_008",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "The last boundary. It has built one more guardian out of everything it has."
+  },
+  {
+   "id": "A200_009",
+   "mission": "200",
+   "speaker": "MARA",
+   "text": "That was Haven-01. The night of the siege. Keep going."
+  },
+  {
+   "id": "A200_010",
+   "mission": "200",
+   "speaker": "ROOK",
+   "text": "I just walked past myself. I looked terrible."
+  },
+  {
+   "id": "A200_011",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "This is not the Harbinger. This is the Engine protecting itself, nothing more. Break the ward, and it will stop."
+  },
+  {
+   "id": "A200_012",
+   "mission": "200",
+   "speaker": "KADE",
+   "text": "Haven is with you. All of it."
+  },
+  {
+   "id": "A200_013",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "It has stopped. The last boundary is open."
+  },
+  {
+   "id": "A200_014",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "It is warded by the Spark. Take it from its adds and bank it."
+  },
+  {
+   "id": "A200_015",
+   "mission": "200",
+   "speaker": "MARA",
+   "text": "It is slowing down. It knows."
+  },
+  {
+   "id": "A200_016",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "Final stand. It will not fight you much longer."
+  },
+  {
+   "id": "A200_017",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "Whatever you choose, I will carry it to the heart. One voice. Yours."
+  },
+  {
+   "id": "A200_018",
+   "mission": "200",
+   "speaker": "MARA",
+   "text": "Whatever it is, I am with you."
+  },
+  {
+   "id": "A200_019",
+   "mission": "200",
+   "speaker": "ROOK",
+   "text": "Same. Even if it is a bad idea."
+  },
+  {
+   "id": "A200_020",
+   "mission": "200",
+   "speaker": "ILYRA SEN",
+   "text": "There is no answer the Five would have agreed on. That was the whole problem."
+  },
+  {
+   "id": "A200_021",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "It is done. What comes next is a world we chose."
+  },
+  {
+   "id": "A200_022",
+   "mission": "200",
+   "speaker": "KADE",
+   "text": "Come home, Resonant. There is a lot of world left to look after."
+  },
+  {
+   "id": "A200_023",
+   "mission": "200",
+   "speaker": "PLAYER",
+   "text": "Lock it down. No more Fractures."
+  },
+  {
+   "id": "A200_024",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "Understood. Sealing every boundary. The Dominion's old seals will hold it now."
+  },
+  {
+   "id": "A200_025",
+   "mission": "200",
+   "speaker": "KADE",
+   "text": "The skies are clearing over Nexus City. The rifts are closing, all of them."
+  },
+  {
+   "id": "A200_026",
+   "mission": "200",
+   "speaker": "MARA",
+   "text": "It is quiet. I did not know the world could be this quiet."
+  },
+  {
+   "id": "A200_027",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "The powers will fade, yours with them. The world is safe. It is also smaller, and someone will have to rule it."
+  },
+  {
+   "id": "A200_028",
+   "mission": "200",
+   "speaker": "ROOK",
+   "text": "Let's make sure it is not the Regent's friends."
+  },
+  {
+   "id": "A200_029",
+   "mission": "200",
+   "speaker": "PLAYER",
+   "text": "Break it. Nobody gets to hold this again."
+  },
+  {
+   "id": "A200_030",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "Understood. Shattering the core. This will be loud."
+  },
+  {
+   "id": "A200_031",
+   "mission": "200",
+   "speaker": "KADE",
+   "text": "The rifts are opening everywhere. They are not closing. They are settling."
+  },
+  {
+   "id": "A200_032",
+   "mission": "200",
+   "speaker": "MARA",
+   "text": "The world will never be safe again."
+  },
+  {
+   "id": "A200_033",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "No. But it will never answer to one voice again, either. Everyone who can reach for this power now can."
+  },
+  {
+   "id": "A200_034",
+   "mission": "200",
+   "speaker": "ROOK",
+   "text": "So the real war starts now. Good. I was getting bored."
+  },
+  {
+   "id": "A200_035",
+   "mission": "200",
+   "speaker": "PLAYER",
+   "text": "We go in together, NOVA. We become the boundary."
+  },
+  {
+   "id": "A200_036",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "I was hoping you would say that. Hold on to me."
+  },
+  {
+   "id": "A200_037",
+   "mission": "200",
+   "speaker": "ILYRA SEN",
+   "text": "Their readings are joining with the core. It is not resisting. It is making room."
+  },
+  {
+   "id": "A200_038",
+   "mission": "200",
+   "speaker": "KADE",
+   "text": "The rifts are still open, but they are moving in patterns now. Like something is looking after them."
+  },
+  {
+   "id": "A200_039",
+   "mission": "200",
+   "speaker": "MARA",
+   "text": "Is that you up there?"
+  },
+  {
+   "id": "A200_040",
+   "mission": "200",
+   "speaker": "NOVA",
+   "text": "It is both of us. The world will keep changing. But nobody will own it, and nobody will be alone in it again."
+  },
+  {
+   "id": "A200_041",
+   "mission": "200",
+   "speaker": "ROOK",
+   "text": "Figures. Saving the world and you still find a way to be everywhere at once."
   }
  ],
  "canon": {
   "bible": "docs/story/CANON_BIBLE.md",
-  "unwritten": {
-   "F69": "The Harbinger's Return",
-   "F70": "The Last Boundary"
-  }
+  "unwritten": {}
  }
 }

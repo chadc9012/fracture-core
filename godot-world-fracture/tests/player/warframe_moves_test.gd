@@ -126,6 +126,40 @@ func _initialize() -> void:
 		g2.ads_blend = 1.0
 		g2.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
 	ok(g2.aim_glide_t >= Player.AIM_GLIDE_T - 0.02 or g2.grounded, "the glide runs out after %.1f s" % Player.AIM_GLIDE_T)
+	# the flight suit (skywing.gd): on, it flies where you look, climbs on a jump, spends energy, drops when it's gone
+	var f := _body(Vector3(0, 0, -200), none)
+	for i in 10:
+		f.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(f.toggle_fly() and f.flying, "the suit goes on")
+	f.cam_pitch = 0.4
+	var f0: Vector3 = f.position
+	for i in 120:
+		f.step(DT, Vector2(0, 1), Vector2.ZERO, false, false)
+	ok(f.position.y > f0.y + 8.0 and Vector2(f.position.x - f0.x, f.position.z - f0.z).length() > 20.0, "two seconds looking up and forward: %.1f m up, %.1f m out" % [f.position.y - f0.y, Vector2(f.position.x - f0.x, f.position.z - f0.z).length()])
+	f.cam_pitch = 0.0
+	var y1: float = f.position.y
+	for i in 60:
+		f.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(absf(f.position.y - y1) < 3.5, "hands off, it slows to a hover (%.2f m drift)" % (f.position.y - y1))
+	var y2: float = f.position.y
+	f.step(DT, Vector2.ZERO, Vector2.ZERO, true, false)
+	for i in 30:
+		f.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(f.position.y > y2 + 0.5 and f.bullet_jumps == 0, "a jump climbs (not a bullet jump)")
+	ok(f.fly_energy < 100.0 - Player.FLY_DRAIN * 3.0, "it spends energy (%.0f left)" % f.fly_energy)
+	f.fly_energy = 0.5
+	for i in 10:
+		f.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(not f.flying, "out of energy it drops")
+	var fall_t := 0
+	while not f.grounded and fall_t < 900:
+		f.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+		fall_t += 1
+	for i in 120:
+		f.step(DT, Vector2.ZERO, Vector2.ZERO, false, false)
+	ok(f.grounded and f.fly_energy > 30.0 and f.toggle_fly(), "landed, the energy refills (%.0f) and it can go again" % f.fly_energy)
+	var bf := _body(Vector3(210, 0, 0), none, false)
+	ok(not bf.toggle_fly(), "a bot's body can't fly")
 	# a bot's body (not the player's) does none of it
 	var bot := _body(Vector3(200, 0, 0), none, false)
 	_run_up(bot, 1.0)

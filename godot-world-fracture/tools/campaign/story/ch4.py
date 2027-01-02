@@ -294,3 +294,19 @@ STAGES = {
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
 BOSSES = {'mirebound-listener': 'astravore', 'nameless-regent': 'watcher-sentinel', 'extraction-commander': 'ascendant-construct', 'lightwell-guardian': 'outer-seal-guardian', 'last-address-warden': 'lockdown-warden', 'resonance-collector': 'relay-guardian', 'anchor-colossus': 'colossus', 'abyssal-guardian': 'research-guardian', 'memory-breaker': 'subject-zero', 'original-warden': 'archive-warden', 'arrival-sentinel': 'fracture-guardian', 'protocol-enforcer': 'fracture-commander', 'convergence-keeper': 'outer-seal-guardian', 'unwritten-archivist': 'archive-warden', 'authority-arbiter': 'ascendant-construct', 'reliquary-warden': 'research-guardian'}
+
+# ------------------------------------------------------------------------------------------------ the Canon Bible's edits
+# (docs/story/CANON_BIBLE.md, Jan 2 2027; written by Claude on the owner's word): Chapter 4 ends with the Harbinger's
+# offer refused and the Harbinger withdrawing into Thalassia, so it can return for the finale (Mission 199). The lines go
+# at the end of Mission 40's last scene, before its CHAPTER 4 COMPLETE card, so no earlier line's id moves.
+_CANON_40 = (L(HARB, "You will not answer the Signal. Then you will come to me, where the answer began.",
+               "I will be waiting beneath Thalassia. Bring my missing piece.")
+             + L("MARA", "It is pulling back. All of it. Every construct on the ridge is going into the sea.")
+             + L(N, "Thalassia. It is going home.")
+             + L(O, "Then that is where this ends."))
+for _m in MISSIONS:
+    if _m["id"] == "40":
+        _last = _m["chapters"][-1]
+        _seq = _last["close"] if _last["close"] else _last["open"]
+        _cut = len(_seq) - 1 if _seq and _seq[-1][0] == "TERMINAL" else len(_seq)
+        _seq[_cut:_cut] = _CANON_40

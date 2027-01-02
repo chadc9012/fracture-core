@@ -247,3 +247,18 @@ BOSSES = {"district-anchor": "fracture-guardian", "rootbound-custodian": "outer-
           "foundation-warden": "colossus", "silent-deep-guardian": "astravore", "first-listener-guardian": "watcher-sentinel",
           "redacted-warden": "archive-warden", "passage-sentinel": "fracture-guardian", "memory-devourer": "subject-zero",
           "mnemonic-colossus": "colossus", "accord-keeper": "outer-seal-guardian", "accord-breaker": "ascendant-construct"}
+
+# ------------------------------------------------------------------------------------------------ the Canon Bible's edits
+# (docs/story/CANON_BIBLE.md, Jan 2 2027; written by Claude on the owner's word): Mission 49 is where NOVA learns what it
+# is — a piece of the Convergence Engine that broke away when the Fracture hit (Truth 6). The voice that closes the scene
+# ("You cannot keep them separated forever") is the Engine; these lines follow it, at the end of the mission.
+_CANON_49 = (L(N, "I know that voice. I have always known it.",
+               "I was not preserved by the system. I was part of it. A piece of the Convergence Engine that broke away when the Fracture hit.")
+             + L(O, "You are still NOVA.")
+             + L(N, "Am I? Everything I know, I learned from the thing that broke the world.")
+             + L("MARA", "Everything you did, you did with us. That part is yours.")
+             + L(N, "Then I will keep that part. Whatever else I was, I choose this."))
+for _m in MISSIONS:
+    if _m["id"] == "49":
+        _last = _m["chapters"][-1]
+        (_last["close"] if _last["close"] else _last["open"]).extend(_CANON_49)

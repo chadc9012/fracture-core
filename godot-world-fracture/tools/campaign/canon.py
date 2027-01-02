@@ -26,10 +26,10 @@ CHAPTERS = [
     ("The Unwritten Beginning", ["71", "74", "75", "79", "86", "88"]),
     ("The First Keeper", ["101", "103", "109", "111", "112"]),
     ("The Dominion of the Unnamed", ["113", "116", "119", "120", "123", "124"]),
-    ("The Convergence", ["128", "129", "130", "137", "F69", "F70"]),
+    ("The Convergence", ["128", "129", "130", "137", "199", "200"]),
 ]
-# the finale's two missions are still to be written (the bible: The Harbinger's Return, The Last Boundary)
-UNWRITTEN = {"F69": "The Harbinger's Return", "F70": "The Last Boundary"}
+# the finale's two missions, written Jan 2 2027 (tools/campaign/story/ch16.py): ids 199 and 200, the canon's 69 and 70
+UNWRITTEN = {}
 
 TRACK_OF = {}
 for _ids, _track in (
@@ -77,3 +77,14 @@ def check(written_ids):
     assert not missing, "main missions not written: %s" % missing
     unplaced = [i for i in written if i not in main and i not in TRACK_OF]
     assert not unplaced, "written missions with no place: %s" % unplaced
+
+# the space DLC, "Beyond the Mandate" (the bible; owner Jan 2 2027: "make the DLC in space some planet sees that we are
+# becoming to advanced and wants us to stop or war with the galaxy is possible"): the Meridian Compact of Aurelis and its
+# Mandate. Four acts of the DLC missions kept in story_dlc.json, in play order; "NEW:" ones are still to be written.
+DLC_TITLE = "Beyond the Mandate"
+DLC_ACTS = [
+    ("The Signal That Answered Back", ["89", "143", "144", "131", "132", "NEW:The Ultimatum"]),
+    ("The Road to Aurelis", ["157", "142", "96", "154", "168", "155"]),
+    ("The World Council", ["169", "149", "150", "180", "181", "NEW:Vaelor's Gambit"]),
+    ("The Quarantine War", ["184", "185", "93", "198", "NEW:The Mandate Ark", "NEW:Beyond the Mandate"]),
+]

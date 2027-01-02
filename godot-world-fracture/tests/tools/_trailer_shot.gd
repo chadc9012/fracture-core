@@ -37,7 +37,7 @@ func _ready() -> void:
 	var parts := spot.split(":")
 	var kind := parts[0]
 	# a land or a boss is opened on its own, as the look-dev tools do (not inside the main scene)
-	if kind in ["land", "boss"]:
+	if kind in ["land", "boss", "fly", "arena"]:
 		_main = Node.new()
 		add_child(_main)
 	else:
@@ -69,6 +69,35 @@ func _ready() -> void:
 			ba.boss_id = parts[1] if parts.size() > 1 else "rift-hound"
 			_main.add_child(ba)
 			_scene = ba
+		"fly":
+			# in the air over Nexus City (flying/skyways_view.gd): off the runway and climbing before the filming starts
+			var sv: Control = load("res://scripts/flying/skyways_view.gd").new()
+			sv.craft_id = parts[1] if parts.size() > 1 else "vanguard-jet"
+			_main.add_child(sv)
+			await _settle(10, 1.0)
+			sv.controls.scripted = true
+			sv.controls.move = Vector2(0.0, 1.0)
+			sv.controls._brake_held = true
+			var tt := 0.0
+			while not sv.state.airborne and tt < 40.0:
+				sv._process(0.05)
+				tt += 0.05
+			for i in int(_env("HOLD", "160")):
+				sv._process(0.05)
+			sv.controls._brake_held = false
+			for i in int(_env("CLIMB", "160")):
+				sv._process(0.05)
+			sv.controls.move = Vector2(float(_env("BANK", "0.15")), 1.0)
+			_scene = sv
+		"arena":
+			# a Killbox match with bots (killbox/arena_view.gd): arena and mode straight in, no picker
+			var av: Control = load("res://scripts/killbox/arena_view.gd").new()
+			av.arena_id = parts[1] if parts.size() > 1 else "neon-yard"
+			if parts.size() > 2:
+				av.mode_id = parts[2]
+			_main.add_child(av)
+			await _settle(10, 1.0)
+			_scene = av
 		"land":
 			# a land on foot at one of its town streets (as tests/tools/_city_shot.gd), else where it sets you down
 			var v: Control = load("res://scripts/airport/arrival_view.gd").new()
@@ -319,10 +348,20 @@ func _ally_cast(st: Node, k: int, col: Color) -> void:
 
 func _team_beat(st: Node, i: int) -> void:
 	var act := _env("ACT", "")
-	if st == null or not act in ["squad", "boss"]:
+	if st == null or not act in ["squad", "boss", "pvp"]:
 		return
 	st.controls.scripted = true
 	st.controls.fire = i % 36 < 24
+	if act == "pvp":
+		# a Killbox firefight: you fire in bursts at the other team, throw your grenade, then your super
+		var gp0: Variant = st.get("gunplay")
+		var ab0: Variant = gp0.close.abilities if gp0 and gp0.get("close") and gp0.close.get("abilities") else null
+		if ab0 and i == 40:
+			ab0.cast(0)
+		if ab0 and i == 85:
+			ab0.energy = 999.0
+			ab0.cast(2)
+		return
 	if i == 18:
 		_ally_cast(st, 0, Color(1.0, 0.56, 0.16))      # the Heavy (Goliath): Solar
 	if i == 50:

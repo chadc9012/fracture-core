@@ -21,9 +21,9 @@ const CHAPTERS := [
 	[1, "The Awakening", "10"], [2, "The War Beyond the Seal", "16"], [3, "Echoes of the Fallen", "25"],
 	[4, "The Origin of the Signal", "40"], [5, "The World That Answers", "52"], [6, "The World Responds", "70"],
 	[7, "The Unwritten Beginning", "88"], [8, "The First Keeper", "112"], [9, "The Dominion of the Unnamed", "124"],
-	[10, "The Convergence", "137"],
+	[10, "The Convergence", "200"],
 ]
-const STORY_LAST := "137"
+const STORY_LAST := "200"
 
 ## [id, name, description, grade, hidden, rule, arg, title]
 ##   rule: chapter (arg: chapter number) · story_all · enc (arg: encounter id) · enc_count (arg: n) · title_claim · level (arg)
