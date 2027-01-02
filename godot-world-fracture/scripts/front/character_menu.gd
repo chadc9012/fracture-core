@@ -1063,7 +1063,16 @@ func _collections_panel(body: VBoxContainer) -> void:
 	var ccol := Color(0.7, 0.7, 0.75)
 	if cid != "none":
 		var cd: Dictionary = Companion.COMPANIONS[cid]
-		ctext = "%s   ·   RANK %d / %d\n%s" % [String(cd.name).to_upper(), Companion.rank(profile, cid), Companion.RANK_MAX, cd.text]
+		var cr := Companion.rank(profile, cid)
+		var cst := Companion.stage_of(cr)
+		var nxt := ""
+		if cst + 1 < Companion.STAGES.size():
+			var ns: Dictionary = Companion.STAGES[cst + 1]
+			nxt = "   ·   EVOLVES AT RANK %d (%s)" % [int(ns.rank), String(ns.ability)]
+		var cxp := int((profile.get("companion_xp", {}) as Dictionary).get(cid, 0))
+		ctext = "%s   ·   RANK %d / %d   ·   %d / %d XP%s\n%s%s" % [Companion.stage_name(cid, cr).to_upper(), cr, Companion.RANK_MAX, cxp,
+			Companion.xp_for(mini(cr + 1, Companion.RANK_MAX)), nxt, cd.text,
+			("  Has: " + ", ".join(Companion.abilities(cr))) if not Companion.abilities(cr).is_empty() else ""]
 		ccol = Color(0.55, 0.85, 1.0)
 	var locked: Array = []
 	for k in Companion.COMPANIONS:

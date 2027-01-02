@@ -23,7 +23,26 @@ const COMPANIONS := {
 		"text": "Quick and small; gets you up twice as often." },
 }
 const RANK_MAX := 30
-const XP_PER_KILL := 10
+const XP_PER_KILL := 15        # a foe it finishes
+const XP_PER_ASSIST := 5       # a foe you finish while it's out with you
+## evolution (owner Jan 2 06:17: "Your companion should be able to level up and evolve"): four stages by rank, each
+## bigger, with its own look and one more ability; reaching one mid-fight is the evolve moment (a burst, it grows)
+##   PACK       rank 0   —
+##   POUNCE     rank 10  a ground companion leaps onto a foe up to 9 m off, staggering it; the drone fires twin bolts
+##   RALLY      rank 20  when you're hurt it howls (the drone pulses): a quarter of your hull back, every 30 s
+##   APEX       rank 30  its hits burn: the foes round its target take a share, and it glows
+const STAGES := [
+	{ "rank": 0, "prefix": "Young", "scale": 0.8, "ability": "", "text": "" },
+	{ "rank": 10, "prefix": "", "scale": 1.0, "ability": "POUNCE", "text": "Leaps onto foes up to 9 m off and staggers them (the drone: twin bolts)." },
+	{ "rank": 20, "prefix": "Elder", "scale": 1.15, "ability": "RALLY", "text": "When you're hurt it gives you a quarter of your hull back, every 30 s." },
+	{ "rank": 30, "prefix": "Apex", "scale": 1.3, "ability": "APEX", "text": "Its hits burn the foes round its target, and it glows." },
+]
+const POUNCE_RANGE := 9.0
+const POUNCE_COOLDOWN := 6.0
+const RALLY_COOLDOWN := 30.0
+const RALLY_BELOW := 0.45      # your hull's share under which it rallies
+const APEX_SPLASH := 0.4       # of its hit, to each foe within APEX_RADIUS of its target
+const APEX_RADIUS := 3.0
 const REVIVE_COOLDOWN := 90.0
 const HEEL := 2.2              # how far behind and beside you it keeps
 
@@ -41,6 +60,17 @@ var kills := 0
 var xp := 0
 var _saved_xp := 0
 var _bob := 0.0
+var pounce_cd := 0.0
+var rally_cd := 0.0
+var pounces := 0               # (tests)
+var splashed := 0              # (tests) apex burns
+var rallies := 0               # (tests)
+var evolved := 0               # (tests) stages reached this fight
+var _stage := 0
+var _model: Node3D = null
+var _base_scale := Vector3.ONE
+var _glow: OmniLight3D = null
+var _op_kills := -1
 
 static func unlocked(p: Dictionary, cid: String) -> bool:
 	return COMPANIONS.has(cid) and Progression.level_for(int(p.get("xp", 0))) >= int(COMPANIONS[cid].level)
@@ -51,12 +81,36 @@ static func worn(p: Dictionary) -> String:
 		return "none"
 	return cid if unlocked(p, cid) else "hound"
 
+static func xp_for(r: int) -> int:
+	return 10 * r * (r + 1)      # rank 10 at 1,100 XP, rank 20 at 4,200, rank 30 (apex) at 9,300
+
 static func rank_of(xp_total: int) -> int:
-	# a rank every 100 XP more than the one before (rank 30 at 46,500)
 	var r := 0
-	while r < RANK_MAX and xp_total >= 50 * (r + 1) * (r + 2):
+	while r < RANK_MAX and xp_total >= xp_for(r + 1):
 		r += 1
 	return r
+
+static func stage_of(r: int) -> int:
+	var st := 0
+	for i in STAGES.size():
+		if r >= int(STAGES[i].rank):
+			st = i
+	return st
+
+## "Elder Ashwolf", "Kestrel Drone" (the grown stage has no prefix)
+static func stage_name(cid: String, r: int) -> String:
+	var pre := String(STAGES[stage_of(r)].prefix)
+	return (pre + " " if pre != "" else "") + String(COMPANIONS[cid].name)
+
+## the abilities it has at rank r
+static func abilities(r: int) -> Array:
+	var out: Array = []
+	for i in range(1, stage_of(r) + 1):
+		out.append(String(STAGES[i].ability))
+	return out
+
+func has(ability: String) -> bool:
+	return ability in abilities(rank_of(xp))
 
 static func rank(p: Dictionary, cid: String) -> int:
 	return rank_of(int((p.get("companion_xp", {}) as Dictionary).get(cid, 0)))
@@ -98,6 +152,7 @@ func _build() -> void:
 	if ResourceLoader.exists(String(d.model)):
 		var m := (load(String(d.model)) as PackedScene).instantiate() as Node3D
 		body.add_child(m)
+		_model = m
 		if id == "fox":
 			m.scale = Vector3.ONE * 0.011 * (float(d.height) / 0.6)    # the sample fox is in centimetres, faces -z
 			m.rotation.y = PI
@@ -122,6 +177,64 @@ func _build() -> void:
 		l.omni_range = 3.0
 		body.add_child(l)
 	body.global_position = pos
+	_stage = stage_of(rank_of(xp))
+	_look(false)
+
+## the stage's size and look: bigger each stage (the model's fitted scale and offset, both times the stage's), the apex
+## glowing in embers
+func _look(grow: bool) -> void:
+	if _model == null:
+		return
+	if _pos0 == Vector3.INF:
+		_pos0 = _model.position
+		_base_scale = _model.scale
+	var k := float(STAGES[_stage].scale)
+	var want := _base_scale * k
+	_model.position = _pos0 * k
+	if grow and is_inside_tree():
+		var tw := _model.create_tween()
+		tw.tween_property(_model, "scale", want * 1.15, 0.25)
+		tw.tween_property(_model, "scale", want, 0.2)
+	else:
+		_model.scale = want
+	if _stage >= 3 and _glow == null:
+		_glow = OmniLight3D.new()
+		_glow.light_color = Color(1.0, 0.55, 0.2)
+		_glow.light_energy = 2.0
+		_glow.omni_range = 3.5
+		_glow.position = Vector3(0, 0.6, 0)
+		body.add_child(_glow)
+		var ov := StandardMaterial3D.new()
+		ov.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		ov.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		ov.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		ov.albedo_color = Color(1.0, 0.45, 0.15, 0.18)
+		for mi in _model.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).material_overlay = ov
+
+var _pos0 := Vector3.INF
+
+## the rank crossed into a new stage: the evolve moment
+func _check_evolve() -> void:
+	var st := stage_of(rank_of(xp))
+	if st <= _stage:
+		return
+	_stage = st
+	evolved += 1
+	_look(true)
+	var d := def()
+	var c := _controls()
+	if c and c.has_method("toast"):
+		c.toast("%s EVOLVED — %s: %s" % [String(d.name).to_upper(), stage_name(id, rank_of(xp)), String(STAGES[st].text)])
+	Sound.sfx("level_up" if ResourceLoader.exists("res://audio/sfx/level_up.wav") else "confirm", -3.0)
+	if is_inside_tree():
+		load("res://scripts/vfx/ability_fx.gd").burst(self, pos + Vector3(0, 0.5, 0), 2.5, Color(1.0, 0.75, 0.3))
+
+func _controls() -> Node:
+	var c: Node = gunplay.controls
+	if c == null and gunplay.is_inside_tree():
+		c = gunplay.get_tree().get_first_node_in_group("touch_controls")
+	return c
 
 func _aabb(n: Node3D) -> AABB:
 	var box := AABB()
@@ -155,9 +268,7 @@ func step(dt: float) -> void:
 		return
 	var d := def()
 	# out of a fight on foot (in a car, a jet, a menu): it waits out of sight and comes back at your side
-	var c: Node = gunplay.controls
-	if c == null and gunplay.is_inside_tree():
-		c = gunplay.get_tree().get_first_node_in_group("touch_controls")
+	var c: Node = _controls()
 	if c and c.get("mode") != null and String(c.mode) != "foot":
 		body.visible = false
 		pos = p.position + Vector3(1.5, 0, 1.5)
@@ -165,6 +276,24 @@ func step(dt: float) -> void:
 	body.visible = true
 	attack_cd = maxf(0.0, attack_cd - dt)
 	revive_cd = maxf(0.0, revive_cd - dt)
+	pounce_cd = maxf(0.0, pounce_cd - dt)
+	rally_cd = maxf(0.0, rally_cd - dt)
+	# your kills while it's out with you count toward its rank too
+	var ok_now := int(gunplay.get("kills")) if gunplay.get("kills") != null else 0
+	if _op_kills < 0:
+		_op_kills = ok_now
+	elif ok_now > _op_kills:
+		xp += XP_PER_ASSIST * (ok_now - _op_kills)
+		_op_kills = ok_now
+		_check_evolve()
+	# RALLY: you're hurt — it gives you a quarter of your hull back
+	var ro0: Node = gunplay.roster
+	if has("RALLY") and rally_cd <= 0.0 and ro0 and float(ro0.get("down")) <= 0.0 and float(ro0.hull) < float(ro0.hull_max) * RALLY_BELOW:
+		ro0.hull = minf(float(ro0.hull_max), float(ro0.hull) + float(ro0.hull_max) * 0.25)
+		rally_cd = RALLY_COOLDOWN
+		rallies += 1
+		Sound.sfx("shield_up" if ResourceLoader.exists("res://audio/sfx/shield_up.wav") else "confirm", -6.0)
+		load("res://scripts/vfx/ability_fx.gd").burst(self, p.position + Vector3(0, 0.8, 0), 1.6, Color(0.5, 1.0, 0.6))
 	# the revive: you went down — it gets you up early, at half hull
 	var ro: Node = gunplay.roster
 	if ro and float(ro.get("down")) > 1.5 and revive_cd <= 0.0:
@@ -197,6 +326,8 @@ func step(dt: float) -> void:
 			gunplay.bullet(pos, aim, "TRACE", pos.y - 2.0, 0.35)
 			gunplay.spark(aim, true)
 			_hit(target, aim)
+			if has("POUNCE") and target and target.alive():       # the drone's second stage: twin bolts
+				_hit(target, aim)
 			Sound.sfx_at("smg", pos, p.position, -12.0)
 		var look: Vector3 = (target.box.get_center() if target else pos - p.global_transform.basis.z)
 		if Vector2(look.x - pos.x, look.z - pos.z).length() > 0.1:
@@ -212,6 +343,19 @@ func step(dt: float) -> void:
 			speed = float(d.speed) if _flat(want, pos) > 4.0 else 3.0
 		var to := Vector3(want.x - pos.x, 0, want.z - pos.z)
 		var dist := to.length()
+		# POUNCE: a leap onto a foe a few metres off, staggering it
+		if target and has("POUNCE") and pounce_cd <= 0.0 and dist > 2.5 and dist < POUNCE_RANGE:
+			pounce_cd = POUNCE_COOLDOWN
+			pounces += 1
+			pos += to.normalized() * (dist - 1.0)
+			to = Vector3(want.x - pos.x, 0, want.z - pos.z)
+			dist = to.length()
+			target.stun = maxf(target.stun, 0.8)
+			attack_cd = 0.0
+			if _model and is_inside_tree():
+				var tw := _model.create_tween()
+				tw.tween_property(_model, "position:y", _model.position.y + 0.8, 0.12)
+				tw.tween_property(_model, "position:y", _model.position.y, 0.15)
 		var stop := 1.2 if target else 0.6
 		moving = dist > stop
 		if moving:
@@ -250,6 +394,17 @@ func _hit(t, at: Vector3) -> void:
 	if was and not t.alive():
 		kills += 1
 		xp += XP_PER_KILL
+	# APEX: the hit burns the foes round it
+	if has("APEX") and gunplay.grenades:
+		for o in gunplay.grenades._near(at, APEX_RADIUS):
+			if o != t and o.alive():
+				var ow: bool = o.alive()
+				gunplay.grenade_hit(o, damage() * APEX_SPLASH, at)
+				splashed += 1
+				if ow and not o.alive():
+					kills += 1
+					xp += XP_PER_KILL
+	_check_evolve()
 
 ## the ranks earned this fight into the profile (gunplay's _exit_tree and the tests)
 func save_xp(p: Dictionary) -> bool:

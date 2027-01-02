@@ -388,7 +388,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	check("a Field Ration bought and used: %s" % m._col_said, int((Gear.profile_load().get("boosts", {}) as Dictionary).get("xp", 0)) > int(Time.get_unix_time_from_system()))
 	var crow := m._picker.find_child("CompanionRow", true, false) as Button
-	check("the sheet shows the companion (%s)" % (crow.text.get_slice("\n", 0) if crow else "none"), crow != null and crow.text.begins_with("VANGUARD HOUND"))
+	check("the sheet shows the companion (%s)" % (crow.text.get_slice("\n", 0) if crow else "none"), crow != null and crow.text.begins_with("YOUNG VANGUARD HOUND") and crow.text.find("EVOLVES AT RANK 10") >= 0)
 	if crow:
 		crow.pressed.emit()
 		await get_tree().process_frame

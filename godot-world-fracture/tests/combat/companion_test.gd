@@ -35,7 +35,10 @@ func _rules() -> void:
 	ok(Companion.cycle(p) == "hound", "and back")
 	p.xp = Progression.total_for_level(15)
 	ok(Companion.cycle(p) == "drone" and Companion.cycle(p) == "wolf" and Companion.cycle(p) == "fox", "at level 15 all four open, in turn")
-	ok(Companion.rank_of(0) == 0 and Companion.rank_of(100) == 1 and Companion.rank_of(10_000_000) == Companion.RANK_MAX, "ranks 0 → 30")
+	ok(Companion.rank_of(0) == 0 and Companion.rank_of(20) == 1 and Companion.rank_of(1100) == 10 and Companion.rank_of(10_000_000) == Companion.RANK_MAX, "ranks 0 → 30 (rank 10 at 1,100 XP)")
+	ok(Companion.stage_of(0) == 0 and Companion.stage_of(9) == 0 and Companion.stage_of(10) == 1 and Companion.stage_of(20) == 2 and Companion.stage_of(30) == 3, "four stages: 0, 10, 20, 30")
+	ok(Companion.stage_name("wolf", 0) == "Young Ashwolf" and Companion.stage_name("wolf", 12) == "Ashwolf" and Companion.stage_name("wolf", 30) == "Apex Ashwolf", "the stage in the name")
+	ok(Companion.abilities(25) == ["POUNCE", "RALLY"] and Companion.abilities(30).has("APEX"), "each stage adds its ability")
 	for cid in Companion.COMPANIONS:
 		ok(ResourceLoader.exists(String(Companion.COMPANIONS[cid].model)), "%s's model is in the game" % cid)
 
@@ -100,6 +103,47 @@ func _stack() -> void:
 		co.revive_cd = 0.0
 		co.step(0.05)
 		ok(co.revived == 1 and en.down <= 1.2, "%s gets you up early" % cid)
+		# evolving: one kill short of rank 10 → the kill is the evolve moment; then POUNCE
+		if cid == "hound" or cid == "drone":
+			co.xp = Companion.xp_for(10) - 1
+			co._stage = Companion.stage_of(Companion.rank_of(co.xp))
+			var scale0: float = co._model.scale.x if co._model else 0.0
+			var t2 = null
+			for e in en.enemies:
+				if e.target.alive():
+					t2 = e
+					break
+			if t2:
+				t2.target.hp = 1.0
+				t2.target.shield = 0.0
+				co._hit(t2.target, t2.target.box.get_center())
+			for i in 20:
+				await process_frame
+			ok(co.evolved == 1 and co.has("POUNCE") and co._model.scale.x > scale0, "%s evolves at rank 10 and grows (%.3f → %.3f, rank %d)" % [cid, scale0, co._model.scale.x, Companion.rank_of(co.xp)])
+			if cid == "hound":
+				var t3 = null
+				for e in en.enemies:
+					if e.target.alive():
+						t3 = e
+						break
+				if t3:
+					t3.target.hp = t3.target.max_hp * 40.0
+					co.pos = st.operator.position
+					t3.mover.position = st.operator.position + Vector3(6, 0, 0)
+					en.step(0.016)
+					co.target = t3.target
+					co.pounce_cd = 0.0
+					co.step(0.05)
+					ok(co.pounces == 1 and t3.target.stun > 0.0, "the grown hound pounces onto a foe 6 m off")
+			# RALLY and APEX
+			co.xp = Companion.xp_for(30)
+			co._check_evolve()
+			ok(co.has("RALLY") and co.has("APEX") and co._glow != null, "%s at rank 30: the apex, glowing" % cid)
+			en.down = 0.0
+			en.hull = en.hull_max * 0.2
+			co.rally_cd = 0.0
+			co.step(0.05)
+			ok(co.rallies == 1 and en.hull > en.hull_max * 0.4, "hurt: it rallies you (%.0f%% hull)" % (en.hull / en.hull_max * 100.0))
 		# off foot
 		st.controls.mode = "car"
 		co.step(0.05)
