@@ -2633,7 +2633,8 @@ func material_hit(mname: String, at: Vector3, normal: Vector3, col: Color, big :
 	var bit_col: Color = md.bit_col if md.bit_col != null else col
 	var bits := int(round(float(md.bits) * big))
 	for i in bits:
-		if _debris_n >= DEBRIS_MAX:
+		# the bits are short-lived sparks of material, not chunks: they don't count against (or as) the debris chunks
+		if _tracers.size() >= 260:
 			break
 		var mi := MeshInstance3D.new()
 		var bx := BoxMesh.new()
@@ -2653,8 +2654,7 @@ func material_hit(mname: String, at: Vector3, normal: Vector3, col: Color, big :
 		var fy: float = at.y - 2.0
 		if player and player.ground_at.is_valid():
 			fy = float(player.ground_at.call(at.x, at.z))
-		_debris_n += 1
-		_tracers.append({ "node": mi, "t": 1.6, "vel": v, "life": 1.6, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 20.0, "floor": fy, "debris": true })
+		_tracers.append({ "node": mi, "t": 1.6, "vel": v, "life": 1.6, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 20.0, "floor": fy })
 	var dust: float = float(md.dust) * minf(big, 2.0)
 	if dust > 0.0:
 		var dc: Color = md.dust_col
