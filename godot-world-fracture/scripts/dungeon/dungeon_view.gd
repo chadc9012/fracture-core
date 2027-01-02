@@ -7,6 +7,7 @@ extends Control
 signal closed
 
 const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
+const LostSectors := preload("res://scripts/dungeon/lost_sectors.gd")     # the lands' lost sectors (Jan 2)
 const Sets := preload("res://scripts/dungeon/dungeon_sets.gd")
 const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
@@ -153,6 +154,7 @@ var caches: Array = []
 var falls := 0
 var checkpoint := Vector3.ZERO
 var loot_found := 0
+var relics := 0                  # (tests) relics a lost sector's keeper paid
 ## the course's fights (owner, Dec 1: "Dungeon fights on courses"): a squad on each checkpoint landing, woken as you reach
 ## the one before and firing across the gap while you climb; the gate landing held by a heavier guard that must fall
 ## before the gate opens. Each squad holds its landing (kept inside its rect, the edge never walked off).
@@ -415,7 +417,11 @@ func _start() -> void:
 	_call_shades()
 
 static func dungeon(id: String) -> Dictionary:
-	return DUNGEONS[id] if DUNGEONS.has(id) else MORE.get(id, {})
+	if DUNGEONS.has(id):
+		return DUNGEONS[id]
+	if MORE.has(id):
+		return MORE[id]
+	return LostSectors.dungeon(id)
 
 func _d() -> Dictionary:
 	return dungeon(dungeon_id)
@@ -1379,6 +1385,16 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 			controls.toast("CRIMSON LOOT · %s" % Gear.drop_text(it3))
 		if _leave:
 			_leave.visible = true
+	# a lost sector's keeper: the relic (today's first clear always, else a chance)
+	if LostSectors.is_sector(dungeon_id):
+		var g2 := Gear.load_save()
+		var p2 := Gear.profile_load()
+		var rel := LostSectors.relic_drop(g2, p2, dungeon_id, randf(), randi())
+		if not rel.is_empty():
+			Gear.save(g2)
+			Gear.profile_save(p2)
+			relics += 1
+			controls.toast("RELIC · %s" % Gear.drop_text(rel))
 	_learn()
 	_offer_bind(String(_st().title), "elite")
 	if stage + 1 >= _stages().size():
