@@ -1,4 +1,5 @@
 extends Node3D
+const AbilityFx := preload("res://scripts/vfx/ability_fx.gd")
 const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const SmokeField := preload("res://scripts/combat/smoke_field.gd")
@@ -606,19 +607,11 @@ func _place(gr: Dictionary, dt: float) -> void:
 	n.visible = float(gr.life) > 0.0
 
 ## an expanding shell of the grenade's colour for half a second
+## a grenade going off, in its element (owner, Jan 1: "Abilities need to look more like destiny"): vfx/ability_fx.gd
+## `burst` — solar's fireball and embers, void's implosion, arc's forking lightning, frost's crystals — in place of the
+## translucent ball of colour it was
 func _burst(at: Vector3, r: float, c: Color) -> void:
-	CombatFx.blast(self, at, r * 0.6)
-	var m := MeshInstance3D.new()
-	var s := SphereMesh.new()
-	s.radius = 1.0
-	s.height = 2.0
-	m.mesh = s
-	var mat := _glow(c, 0.5).duplicate()
-	m.material_override = mat
-	m.position = at + Vector3(0, 0.3, 0)
-	m.scale = Vector3.ONE * 0.2
-	add_child(m)
-	_fx.append({ "node": m, "t": 0.0, "life": 0.5, "r": r, "mat": mat })
+	AbilityFx.burst(self, at, r, c)
 	if gunplay.player:
 		Sound.sfx_at("explosion", at, gunplay.player.position, -3.0)
 

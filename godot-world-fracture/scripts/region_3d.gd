@@ -217,6 +217,8 @@ func _build_civic_roofs() -> void:
 	var stone := Color("#d8cfbb")
 	var clocks: Array[Transform3D] = []
 	for bd in m.buildings:
+		if _is_modeled(bd):
+			continue
 		if String(bd[5]) != "civic" or _bh(bd) > 25.0:
 			continue
 		var p := _loc(bd[0], bd[1])
@@ -1146,7 +1148,17 @@ func _build_water() -> void:
 		refl.add_material(mat)
 		refl.add_surface(mi)
 
+## the footprints a real building model stands on (_city_building): sized to fit inside the footprint, so often shorter
+## than the map's height — the passes that put roofs, penthouses, parapets, fins and doors on the map's box at the map's
+## height skip them, or those hang in the air over the model (owner, Jan 1: "some roofs don't even touch the buildings")
+var _modeled := {}
+static func _bd_key(bd: Array) -> String:
+	return "%.2f,%.2f" % [float(bd[0]), float(bd[1])]
+func _is_modeled(bd: Array) -> bool:
+	return _modeled.has(_bd_key(bd))
+
 func _build_buildings() -> void:
+	_modeled.clear()
 	if m.buildings.is_empty():
 		return
 	var st := SurfaceTool.new()
@@ -1160,6 +1172,7 @@ func _build_buildings() -> void:
 		var use: String = bd[5]
 		var hgt := _bh(bd)
 		if _city_building(p, hx, hz, yaw, use, hgt):
+			_modeled[_bd_key(bd)] = true
 			continue   # a real building stands on the footprint (the realistic modern city, Nov 29)
 		var c := cos(yaw)
 		var s := sin(yaw)
@@ -3782,6 +3795,8 @@ func _build_tower_rooftops_pass_17() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var count := 0
 	for bd in m.buildings:
+		if _is_modeled(bd):
+			continue
 		var hgt := _bh(bd)
 		if hgt < 75.0:
 			continue
@@ -3879,6 +3894,8 @@ func _build_entrances_pass_18() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var count := 0
 	for bd in m.buildings:
+		if _is_modeled(bd):
+			continue
 		var hgt := _bh(bd)
 		if hgt < 16.0:
 			continue
@@ -3948,6 +3965,8 @@ func _build_architecture_batch_19_43() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var count := 0
 	for bd in m.buildings:
+		if _is_modeled(bd):
+			continue
 		var hgt := _bh(bd)
 		var hx: float = bd[2]
 		var hz: float = bd[3]
@@ -4121,6 +4140,8 @@ func _build_facade_fins_batch_19_43() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var count := 0
 	for bd in m.buildings:
+		if _is_modeled(bd):
+			continue
 		var hgt := _bh(bd)
 		var hx: float = bd[2]
 		var hz: float = bd[3]

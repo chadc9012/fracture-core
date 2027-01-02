@@ -1,38 +1,93 @@
 extends RefCounted
-## Ability visuals (owner, Nov 15: "the abilities look like shit — think Destiny, Ready Player One with a splash of
-## anime"). Three looks in one: a Destiny super — the body lights up in its element while the charge gathers, then a
-## shockwave with a hard rim, a pillar of light and a scorched glyph on the ground; Ready Player One's holographic
-## grid — the pillar and the ring carry scanlines and the debris is neon voxels; anime's impact — a two-frame flash,
-## radial speed lines, an impact star, a hit-stop. Everything is unshaded additive geometry, a shader or a
-## GPUParticles3D, so the mobile renderer draws it in a handful of calls.
-##   charge(rig, seconds, col)                    the wind-up: a rim-lit body shell and an orb gathering at the chest
-##   blast(parent, at, radius, col, col2, ui, shake)   the release
+## Ability visuals. Nov 15 (owner: "the abilities look like shit — think Destiny, Ready Player One with a splash of
+## anime") gave them a holo look — scanlined rings, a gridded pillar, neon voxel debris. Jan 1 (owner, on the trailer:
+## "Abilities need to look more like destiny right now they look cheap"): every burst is now drawn by its ELEMENT, as
+## Destiny's read at a glance —
+##   solar   a white-hot core, a fireball that burns away into its noise, embers rising, a scorch with glowing flecks
+##   void    an implosion (the energy drawn in) then the purple shell bursting out with a dark heart, wisps drawn inward
+##   arc     a blue-white flash, lightning forking out along the ground, a spray of fast sparks, a crackle that flickers
+##   frost   an icy burst, crystals jutting from the ground that hold a moment and break, frost on the ground, ice chips
+## with a soft shockwave on the ground and the element's light. `element_of(col)` reads the element from a kit's colour,
+## so every caller keeps its call. Everything is unshaded additive geometry, a shader or a GPUParticles3D.
+##   charge(rig, seconds, col)                         the wind-up: the body lit in its element, an orb gathering
+##   blast(parent, at, radius, col, col2, ui, shake)   a super's / a melee ability's release (big)
+##   burst(parent, at, radius, col)                    a grenade's or a bolt's hit (smaller, no hit-stop)
+##   bolt(parent, from, to, col)                       a thrown ability: arc lightning, or a glowing projectile
 ##   dash(parent, rig, dir, col, ui)                   afterimages, a streak, speed lines
 ## `ui` is a Control to draw the flash and speed lines on (null skips them); `shake` a Callable(strength).
 
 const RIM := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 uniform vec4 col : source_color = vec4(0.4, 0.9, 1.0, 1.0); uniform float power = 1.0; uniform float width = 2.0;
 void fragment() { float f = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), width);
-	float scan = 0.75 + 0.25 * sin(VERTEX.y * 60.0 + TIME * 24.0); float m = (0.3 + f) * power * scan; ALBEDO = col.rgb * m * 2.0; ALPHA = clamp(m, 0.0, 1.0); }"
+	float m = (0.25 + f) * power; ALBEDO = col.rgb * m * 2.0; ALPHA = clamp(m, 0.0, 1.0); }"
 
-const RING := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
-uniform vec4 col : source_color; uniform vec4 col2 : source_color; uniform float k = 0.0;
-void fragment() { float r = length(UV - vec2(0.5)) * 2.0; float rim = smoothstep(0.78, 0.97, r) * (1.0 - smoothstep(0.97, 1.0, r));
-	float body = smoothstep(0.55, 0.95, r) * 0.12; float scan = 0.6 + 0.4 * step(0.5, fract(r * 26.0 - TIME * 6.0));
-	vec3 c = mix(col2.rgb, col.rgb, rim); float a = (rim * 3.0 + body * scan) * (1.0 - k); ALBEDO = c * a; ALPHA = clamp(a, 0.0, 1.0); }"
+## the energy volume: a sphere whose body (solar: bright at the heart; void: bright at the rim over a dark heart) burns
+## away into moving noise as k goes 0 → 1
+const ENERGY := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+uniform vec4 col : source_color; uniform vec4 hot : source_color; uniform float k = 0.0; uniform float rim_only = 0.0;
+uniform float seed = 0.0; uniform float gain = 2.2;
+varying vec3 lp;
+float h3(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+float n3(vec3 p) { vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y),
+		mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
+void vertex() { lp = VERTEX; }
+void fragment() {
+	float f = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	// the rim band peaks just inside the silhouette and fades to nothing at it: no hard glass-bubble edge
+	float rim = pow(1.0 - f, 2.2) * smoothstep(0.0, 0.35, f) * 2.2;
+	float body = mix(pow(f, 1.5), rim, rim_only);
+	float n = n3(lp * 3.0 + vec3(0.0, -TIME * 2.6, seed)) * 0.6 + n3(lp * 7.5 + vec3(seed, TIME * 1.7, 0.0)) * 0.4;
+	float burn = smoothstep(k - 0.18, k + 0.18, n * 0.85 + 0.15);
+	// the noise breaks the surface into wisps and tongues rather than a smooth shell
+	float a = body * burn * (0.35 + 1.1 * n) * (1.0 - k * 0.5);
+	vec3 c = mix(col.rgb, hot.rgb, clamp(pow(body, 2.0) * (1.2 - k), 0.0, 1.0));
+	ALBEDO = c * a * gain; ALPHA = clamp(a, 0.0, 1.0); }"
 
-const PILLAR := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
-uniform vec4 col : source_color; uniform float k = 0.0;
-void fragment() { float scan = 0.55 + 0.45 * step(0.5, fract(UV.y * 40.0 - TIME * 9.0)); float grid = 0.7 + 0.3 * step(0.92, fract(UV.x * 24.0));
-	float fade = (1.0 - UV.y) * (1.0 - k); ALBEDO = col.rgb * scan * grid * fade * 1.2; ALPHA = fade * 0.7; }"
+## the shockwave on the ground: a soft bright band running out with a faint wash inside it
+const SHOCK := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+uniform vec4 col : source_color; uniform vec4 hot : source_color; uniform float k = 0.0;
+void fragment() { float r = length(UV - vec2(0.5)) * 2.0;
+	float band = exp(-pow((r - 0.86) / 0.07, 2.0)); float wash = exp(-pow((r - 0.65) / 0.25, 2.0)) * 0.18;
+	float a = (band * 1.6 + wash) * (1.0 - k) * step(r, 1.0); ALBEDO = mix(hot.rgb, col.rgb, r) * a; ALPHA = clamp(a, 0.0, 1.0); }"
 
-const GLYPH := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled;
-uniform vec4 col : source_color; uniform float k = 0.0;
-void fragment() { vec2 p = UV - vec2(0.5); float r = length(p) * 2.0; float a = atan(p.y, p.x);
-	float spokes = step(0.86, abs(sin(a * 6.0))) * step(0.25, r) * step(r, 0.92);
-	float rings = step(0.93, abs(sin(r * 18.0))) * step(r, 0.95);
-	float cracks = step(0.9, fract(sin(floor(a * 24.0) * 12.9898 + floor(r * 9.0) * 78.233) * 43758.5453)) * step(r, 0.9);
-	float m = max(max(spokes, rings), cracks) * (1.0 - k) * (0.55 + 0.3 * sin(TIME * 9.0)); ALBEDO = col.rgb * m * 0.9; ALPHA = m * 0.8; }"
+## what a burst leaves on the ground (drawn over it, not added): solar's scorch with glowing flecks, void's bruise, arc's
+## burn with bright cracks, frost's rime — a noisy edge, faded out as k goes 0 → 1
+const MARK := "shader_type spatial; render_mode unshaded, blend_mix, cull_disabled, depth_draw_never;
+uniform vec4 col : source_color; uniform vec4 base : source_color; uniform float fleck = 0.0; uniform float k = 0.0;
+uniform float seed = 0.0; uniform float opacity = 0.78;
+float h2(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453); }
+float n2(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+void fragment() { vec2 p = UV - vec2(0.5); float r = length(p) * 2.0;
+	float n = n2(UV * 9.0) * 0.6 + n2(UV * 23.0) * 0.4;
+	float mask = smoothstep(1.0, 0.55, r + (n - 0.5) * 0.5);
+	float fl = step(0.8, n2(UV * 40.0 + vec2(seed))) * smoothstep(0.9, 0.1, r) * fleck;
+	vec3 c = mix(base.rgb, col.rgb * 2.5, fl * (1.0 - k));
+	ALBEDO = c; ALPHA = clamp(mask * opacity * (1.0 - k) + fl * (1.0 - k), 0.0, 1.0); }"
+
+## per element: [main colour, hot core, shockwave, ground mark base, fleck, particle colour]
+const ELEMENTS := {
+	"solar": { "col": Color(1.0, 0.45, 0.08), "hot": Color(1.0, 0.92, 0.6), "mark": Color(0.05, 0.03, 0.02), "fleck": 1.0, "spark": Color(1.0, 0.62, 0.2), "rim": 0.0 },
+	"void": { "col": Color(0.62, 0.24, 1.0), "hot": Color(0.95, 0.75, 1.0), "mark": Color(0.08, 0.02, 0.12), "fleck": 0.35, "spark": Color(0.78, 0.5, 1.0), "rim": 1.0 },
+	"arc": { "col": Color(0.35, 0.85, 1.0), "hot": Color(0.92, 0.98, 1.0), "mark": Color(0.03, 0.05, 0.08), "fleck": 0.8, "spark": Color(0.7, 0.95, 1.0), "rim": 0.55 },
+	"frost": { "col": Color(0.5, 0.72, 1.0), "hot": Color(0.9, 0.97, 1.0), "mark": Color(0.55, 0.68, 0.82), "fleck": 0.2, "spark": Color(0.85, 0.95, 1.0), "rim": 0.75, "opacity": 0.42 },
+}
+
+## the element a colour belongs to (the kits carry colours: solar orange, void purple, arc cyan, frost blue)
+static func element_of(c: Color) -> String:
+	var best := "arc"
+	var d := INF
+	for e: String in ["solar", "void", "arc", "frost"]:
+		var h := c.h - (ELEMENTS[e].col as Color).h
+		h = absf(h - roundf(h))
+		if h < d:
+			d = h
+			best = e
+	# frost and arc sit close: the paler, less saturated blue is frost
+	if best in ["arc", "frost"]:
+		best = "frost" if c.h > 0.585 else "arc"
+	return best
 
 static var _shaders: Dictionary = {}
 
@@ -136,113 +191,333 @@ static func charge(rig: Node3D, seconds: float, col: Color) -> Node3D:
 	_free_later(root, seconds + 0.1)
 	return root
 
-# ---------------------------------------------------------------------------------------------- the blast
-## the release: the shockwave (a flat ring with a hard rim and scanlines), the pillar, the glyph on the ground, neon
-## voxel debris, a two-frame flash with speed lines and an impact star on the screen, a hit-stop and a kick
+# ---------------------------------------------------------------------------------------------- the bursts
+## a super's or a melee ability's release: the element's burst at full size, the screen's impact frame, a hit-stop, a kick
 static func blast(parent: Node3D, at: Vector3, radius: float, col: Color, col2: Color, ui: Control, shake: Callable) -> void:
-	var ground := at - Vector3(0, 0.95, 0)
-	# the shockwave
-	var ring := MeshInstance3D.new()
-	var pm := PlaneMesh.new()
-	pm.size = Vector2(2, 2)
-	ring.mesh = pm
-	var rm := _mat(RING, { "col": col, "col2": col2, "k": 0.0 })
-	ring.material_override = rm
-	parent.add_child(ring)
-	ring.global_position = ground + Vector3(0, 0.08, 0)
-	ring.scale = Vector3.ONE * 0.3
-	var tw := ring.create_tween()
-	tw.tween_property(ring, "scale", Vector3.ONE * radius * 1.35, 0.42).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_method(func(v: float) -> void: rm.set_shader_parameter("k", v), 0.0, 1.0, 0.5)
-	_free_later(ring, 0.6)
-	# a second, taller wave a beat later (anime's double hit)
-	var ring2 := MeshInstance3D.new()
-	ring2.mesh = pm
-	var rm2 := _mat(RING, { "col": col2, "col2": col, "k": 0.0 })
-	ring2.material_override = rm2
-	parent.add_child(ring2)
-	ring2.global_position = ground + Vector3(0, 0.9, 0)
-	ring2.scale = Vector3.ONE * 0.2
-	var tw2 := ring2.create_tween()
-	tw2.tween_interval(0.08)
-	tw2.tween_property(ring2, "scale", Vector3.ONE * radius * 0.9, 0.36).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
-	tw2.parallel().tween_method(func(v: float) -> void: rm2.set_shader_parameter("k", v), 0.0, 1.0, 0.4)
-	_free_later(ring2, 0.6)
-	# the pillar
-	var pillar := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = 1.0
-	cm.bottom_radius = 1.0
-	cm.height = 1.0
-	cm.radial_segments = 20
-	cm.rings = 1
-	cm.cap_top = false
-	cm.cap_bottom = false
-	pillar.mesh = cm
-	var plm := _mat(PILLAR, { "col": col, "k": 0.0 })
-	pillar.material_override = plm
-	parent.add_child(pillar)
-	pillar.global_position = ground + Vector3(0, 7.0, 0)
-	pillar.scale = Vector3(0.2, 14.0, 0.2)
-	var tw3 := pillar.create_tween()
-	tw3.tween_property(pillar, "scale", Vector3(radius * 0.22, 14.0, radius * 0.22), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw3.tween_method(func(v: float) -> void: plm.set_shader_parameter("k", v), 0.0, 1.0, 0.55)
-	_free_later(pillar, 0.8)
-	# the glyph scorched into the ground, lingering
-	var glyph := MeshInstance3D.new()
-	glyph.mesh = pm
-	var gm := _mat(GLYPH, { "col": col2.lerp(col, 0.5), "k": 0.0 })
-	glyph.material_override = gm
-	parent.add_child(glyph)
-	glyph.global_position = ground + Vector3(0, 0.04, 0)
-	glyph.scale = Vector3.ONE * radius * 0.9
-	var tw4 := glyph.create_tween()
-	tw4.tween_interval(1.6)
-	tw4.tween_method(func(v: float) -> void: gm.set_shader_parameter("k", v), 0.0, 1.0, 1.2)
-	_free_later(glyph, 3.0)
-	# neon voxels out of the centre, falling
-	var vox := GPUParticles3D.new()
-	var ppm := ParticleProcessMaterial.new()
-	ppm.direction = Vector3(0, 1, 0)
-	ppm.spread = 70.0
-	ppm.initial_velocity_min = 7.0
-	ppm.initial_velocity_max = 14.0
-	ppm.gravity = Vector3(0, -18.0, 0)
-	ppm.angular_velocity_min = -360.0
-	ppm.angular_velocity_max = 360.0
-	ppm.scale_min = 0.6
-	ppm.scale_max = 1.4
-	ppm.color = col.lerp(Color.WHITE, 0.3)
-	vox.process_material = ppm
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.07, 0.07, 0.07)
-	vox.draw_pass_1 = bm
-	vox.material_override = _add(col)
-	vox.amount = 60
-	vox.lifetime = 0.9
-	vox.one_shot = true
-	vox.explosiveness = 1.0
-	parent.add_child(vox)
-	vox.global_position = ground + Vector3(0, 0.3, 0)
-	vox.emitting = true
-	_free_later(vox, 1.2)
-	# the light
-	var fl := OmniLight3D.new()
-	fl.light_color = col
-	fl.omni_range = radius * 2.5
-	fl.light_energy = 14.0
-	parent.add_child(fl)
-	fl.global_position = at
-	fl.create_tween().tween_property(fl, "light_energy", 0.0, 0.5)
-	_free_later(fl, 0.6)
-	# the screen: flash, speed lines, impact star; the hit-stop; the kick
+	var el := element_of(col)
+	_elemental(parent, at - Vector3(0, 0.95, 0), radius, el, true)
 	if ui:
-		_impact_frame(ui, col, col2)
+		_impact_frame(ui, ELEMENTS[el].col, col2)
 	hit_stop(parent, 0.11, 0.25)
 	if shake.is_valid():
 		shake.call(1.0)
 
-## anime's impact frame on the screen: white then the element for a frame each, radial speed lines from the centre
+## a grenade's or a thrown ability's hit: the element's burst, smaller, no hit-stop
+static func burst(parent: Node3D, at: Vector3, radius: float, col: Color) -> void:
+	_elemental(parent, at, radius, element_of(col), false)
+
+static var _soft_tex: Texture2D
+## a soft round dot for the particles (bright centre, no edge)
+static func _soft() -> Texture2D:
+	if _soft_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.25, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 0.55), Color(1, 1, 1, 0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 64
+		t.height = 64
+		_soft_tex = t
+	return _soft_tex
+
+static func _dot_mat(c: Color) -> StandardMaterial3D:
+	var m := _add(c)
+	m.albedo_texture = _soft()
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.vertex_color_use_as_albedo = true
+	return m
+
+## particles thrown from `at`: `n` of them for `life` s, `vel` m/s out in a `spread` cone round `dir`, `grav` pull, `size` m
+static func _spray(parent: Node3D, at: Vector3, n: int, life: float, dir: Vector3, spread: float, vel: Vector2, grav: Vector3, size: float, c: Color, radial := 0.0, shell := 0.0) -> void:
+	var ps := GPUParticles3D.new()
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = dir
+	pm.spread = spread
+	pm.initial_velocity_min = vel.x
+	pm.initial_velocity_max = vel.y
+	pm.gravity = grav
+	pm.damping_min = 1.0
+	pm.damping_max = 3.0
+	pm.radial_velocity_min = radial
+	pm.radial_velocity_max = radial * 0.6
+	if shell > 0.0:
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE_SURFACE
+		pm.emission_sphere_radius = shell
+	pm.scale_min = 0.6
+	pm.scale_max = 1.3
+	var sc := Curve.new()
+	sc.add_point(Vector2(0.0, 1.0))
+	sc.add_point(Vector2(1.0, 0.0))
+	var sct := CurveTexture.new()
+	sct.curve = sc
+	pm.scale_curve = sct
+	pm.color = c
+	ps.process_material = pm
+	var qm := QuadMesh.new()
+	qm.size = Vector2(size, size)
+	ps.draw_pass_1 = qm
+	ps.material_override = _dot_mat(c)
+	ps.amount = n
+	ps.lifetime = life
+	ps.one_shot = true
+	ps.explosiveness = 0.95
+	parent.add_child(ps)
+	ps.global_position = at
+	ps.emitting = true
+	_free_later(ps, life + 0.3)
+
+static func _sphere_fx(parent: Node3D, at: Vector3, mat: ShaderMaterial) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 1.0
+	sm.height = 2.0
+	sm.radial_segments = 24
+	sm.rings = 12
+	mi.mesh = sm
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	mi.global_position = at
+	return mi
+
+static func _plane_fx(parent: Node3D, at: Vector3, size: float, mat: Material) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(2, 2)
+	mi.mesh = pm
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	mi.global_position = at
+	mi.scale = Vector3.ONE * size
+	return mi
+
+## the burst itself, by element, on the ground point `ground` (`big`: a super's size, with a second wave and more of it)
+static func _elemental(parent: Node3D, ground: Vector3, radius: float, el: String, big: bool) -> void:
+	var E: Dictionary = ELEMENTS[el]
+	var col: Color = E.col
+	var hot: Color = E.hot
+	var centre := ground + Vector3(0, minf(1.0, radius * 0.25), 0)
+	var seed := randf() * 50.0
+	# the core: a white-hot flash that swells for a blink and is gone
+	var cm := _mat(ENERGY, { "col": hot, "hot": Color(1, 1, 1), "k": 0.0, "rim_only": 0.0, "seed": seed, "gain": 3.0 })
+	var core := _sphere_fx(parent, centre, cm)
+	core.scale = Vector3.ONE * 0.15
+	var tc := core.create_tween()
+	tc.tween_property(core, "scale", Vector3.ONE * radius * 0.32, 0.07).set_ease(Tween.EASE_OUT)
+	tc.tween_method(func(v: float) -> void: cm.set_shader_parameter("k", v), 0.0, 1.0, 0.16)
+	_free_later(core, 0.3)
+	# the volume: the element's energy swelling out and burning away (void is drawn in first, then bursts)
+	var vm := _mat(ENERGY, { "col": col, "hot": hot, "k": 0.0, "rim_only": float(E.rim), "seed": seed + 7.0, "gain": 2.4 if big else 2.0 })
+	var vol := _sphere_fx(parent, centre, vm)
+	var tv := vol.create_tween()
+	var out_r := radius * (0.85 if big else 0.7)
+	if el == "void":
+		vol.scale = Vector3.ONE * radius * 0.7
+		tv.tween_property(vol, "scale", Vector3.ONE * radius * 0.22, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tv.tween_property(vol, "scale", Vector3.ONE * out_r, 0.3).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tv.parallel().tween_method(func(v: float) -> void: vm.set_shader_parameter("k", v), 0.0, 1.0, 0.38)
+	else:
+		vol.scale = Vector3.ONE * radius * 0.2
+		tv.tween_property(vol, "scale", Vector3.ONE * out_r, 0.42).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		tv.parallel().tween_method(func(v: float) -> void: vm.set_shader_parameter("k", v), 0.0, 1.0, 0.7 if el == "solar" else 0.5)
+	_free_later(vol, 0.9)
+	# the shockwave (and a super's second, a beat later)
+	for w in (2 if big else 1):
+		var sm := _mat(SHOCK, { "col": col, "hot": hot, "k": 0.0 })
+		var sh := _plane_fx(parent, ground + Vector3(0, 0.06 + w * 0.02, 0), 0.3, sm)
+		var ts := sh.create_tween()
+		if w > 0 or el == "void":
+			ts.tween_interval(0.1 if w > 0 else 0.15)
+		ts.tween_property(sh, "scale", Vector3.ONE * radius * (1.25 - 0.3 * w), 0.38).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		ts.parallel().tween_method(func(v: float) -> void: sm.set_shader_parameter("k", v), 0.0, 1.0, 0.45)
+		_free_later(sh, 0.7)
+	# what it leaves on the ground
+	var mk := _mat(MARK, { "col": E.spark, "base": E.mark, "fleck": float(E.fleck), "k": 0.0, "seed": seed, "opacity": float(E.get("opacity", 0.78)) })
+	var mark := _plane_fx(parent, ground + Vector3(0, 0.035, 0), radius * (0.75 if big else 0.6), mk)
+	var tm := mark.create_tween()
+	tm.tween_interval(1.4 if big else 0.9)
+	tm.tween_method(func(v: float) -> void: mk.set_shader_parameter("k", v), 0.0, 1.0, 1.4)
+	_free_later(mark, 3.2)
+	# the element's own pieces
+	var n := 70 if big else 36
+	match el:
+		"solar":
+			_spray(parent, centre, n, 1.1, Vector3.UP, 75.0, Vector2(4.0, 10.0) * (1.0 + radius * 0.08), Vector3(0, 1.5, 0), 0.16, E.spark)
+			_spray(parent, centre, int(n / 3.0), 1.6, Vector3.UP, 30.0, Vector2(1.0, 3.0), Vector3(0, 2.5, 0), 0.45, Color(1.0, 0.5, 0.15, 0.5))
+		"void":
+			# wisps drawn in from a shell round it, then a spray out
+			_spray(parent, centre, n, 0.45, Vector3.UP, 180.0, Vector2(0.0, 0.5), Vector3.ZERO, 0.2, E.spark, -radius * 3.0, radius * 0.9)
+			_spray(parent, centre, int(n / 2.0), 0.8, Vector3.UP, 90.0, Vector2(5.0, 11.0), Vector3(0, -2.0, 0), 0.14, E.hot)
+		"arc":
+			_spray(parent, centre, n, 0.35, Vector3.UP, 85.0, Vector2(9.0, 20.0), Vector3(0, -14.0, 0), 0.07, E.spark)
+			for i in (8 if big else 5):
+				var a := TAU * (float(i) + randf() * 0.6) / float(8 if big else 5)
+				var end := ground + Vector3(cos(a), 0.0, sin(a)) * radius * randf_range(0.7, 1.1) + Vector3(0, 0.1, 0)
+				_lightning(parent, centre, end, col, hot, 0.22 + randf() * 0.1, 0.35)
+		"frost":
+			_spray(parent, centre, n, 0.9, Vector3.UP, 70.0, Vector2(3.0, 8.0), Vector3(0, -9.8, 0), 0.1, E.spark)
+			_crystals(parent, ground, radius * (0.85 if big else 0.6), 22 if big else 10, col, hot)
+	# the element's light, gone with the flash
+	var fl := OmniLight3D.new()
+	fl.light_color = col.lerp(hot, 0.3)
+	fl.omni_range = radius * 2.6
+	fl.light_energy = 12.0 if big else 7.0
+	parent.add_child(fl)
+	fl.global_position = centre
+	fl.create_tween().tween_property(fl, "light_energy", 0.0, 0.55).set_ease(Tween.EASE_OUT)
+	_free_later(fl, 0.65)
+
+## a lightning bolt from `a` to `b`: a jagged line of bright segments (a cross of two ribbons each, so it reads from any
+## side) re-drawn every flicker with new kinks for `life` seconds; `jag` is how far it kinks as a share of its length
+static func _lightning(parent: Node3D, a: Vector3, b: Vector3, col: Color, hot: Color, life: float, jag: float) -> void:
+	var im := ImmediateMesh.new()
+	var mi := MeshInstance3D.new()
+	mi.mesh = im
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := _add(Color(hot.r, hot.g, hot.b, 1.0))
+	mat.vertex_color_use_as_albedo = true
+	mi.material_override = mat
+	parent.add_child(mi)
+	mi.global_position = Vector3.ZERO
+	mi.top_level = true
+	var draw := func(_v: float) -> void:
+		im.clear_surfaces()
+		var len := a.distance_to(b)
+		var segs := clampi(int(len / 0.45), 4, 18)
+		var dirv := (b - a).normalized()
+		var side := dirv.cross(Vector3.UP)
+		if side.length() < 0.1:
+			side = dirv.cross(Vector3.RIGHT)
+		side = side.normalized()
+		var up := side.cross(dirv).normalized()
+		var pts: Array[Vector3] = [a]
+		for i in range(1, segs):
+			var t := float(i) / segs
+			var off := (side * randf_range(-1.0, 1.0) + up * randf_range(-1.0, 1.0)) * len * jag * 0.18 * sin(t * PI)
+			pts.append(a.lerp(b, t) + off)
+		pts.append(b)
+		im.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+		for i in pts.size() - 1:
+			var p0: Vector3 = pts[i]
+			var p1: Vector3 = pts[i + 1]
+			for w: Array in [[side, 0.035, hot], [up, 0.035, hot], [side, 0.12, Color(col.r, col.g, col.b, 0.35)], [up, 0.12, Color(col.r, col.g, col.b, 0.35)]]:
+				var o: Vector3 = (w[0] as Vector3) * float(w[1])
+				im.surface_set_color(w[2])
+				for v in [p0 - o, p0 + o, p1 + o, p0 - o, p1 + o, p1 - o]:
+					im.surface_add_vertex(v)
+		im.surface_end()
+	draw.call(0.0)
+	var tw := mi.create_tween()
+	var flickers := 4
+	for i in flickers:
+		tw.tween_interval(life / flickers)
+		tw.tween_callback(func() -> void: draw.call(0.0))
+	tw.tween_callback(mi.queue_free)
+
+## frost: ice crystals jutting out of the ground round `at`, pointed prisms leaning outward, grown in a blink, held, broken
+static func _crystals(parent: Node3D, at: Vector3, radius: float, n: int, col: Color, hot: Color) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.72, 0.86, 1.0, 0.55)
+	mat.emission_enabled = true
+	mat.emission = col.lerp(hot, 0.4)
+	mat.emission_energy_multiplier = 1.4
+	mat.roughness = 0.08
+	mat.metallic_specular = 1.0
+	mat.rim_enabled = true
+	mat.rim = 1.0
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i in n:
+		var a := TAU * (float(i) + randf() * 0.7) / float(n)
+		var d := radius * sqrt(randf_range(0.15, 1.0))
+		var h := randf_range(0.8, 2.2) * (1.0 - 0.4 * d / maxf(radius, 0.01)) * clampf(radius * 0.4, 0.7, 2.6)
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.0
+		cm.bottom_radius = h * 0.2
+		cm.height = h
+		cm.radial_segments = 5
+		cm.rings = 1
+		var sh := MeshInstance3D.new()
+		sh.mesh = cm
+		sh.material_override = mat
+		parent.add_child(sh)
+		var out := Vector3(cos(a), 0, sin(a))
+		sh.global_position = at + out * d
+		sh.look_at(sh.global_position + out, Vector3.UP)
+		sh.rotate_object_local(Vector3.RIGHT, deg_to_rad(randf_range(-55.0, -25.0)))
+		sh.translate_object_local(Vector3(0, h * 0.4, 0))
+		sh.scale = Vector3(1, 0.05, 1)
+		var tw := sh.create_tween()
+		tw.tween_interval(randf() * 0.06)
+		tw.tween_property(sh, "scale", Vector3.ONE, 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_interval(0.9 + randf() * 0.4)
+		tw.tween_property(sh, "scale", Vector3(0.2, 0.2, 0.2), 0.18).set_ease(Tween.EASE_IN)
+		tw.tween_callback(sh.queue_free)
+
+## a thrown ability: arc — a bolt of lightning to the target and a crackle on it; solar / void / frost — a glowing round
+## of the element's colour with a trail flying from `a` to `b` at 70 m/s, bursting small on arrival
+static func bolt(parent: Node3D, a: Vector3, b: Vector3, col: Color) -> void:
+	var el := element_of(col)
+	var E: Dictionary = ELEMENTS[el]
+	if el == "arc":
+		_lightning(parent, a, b, E.col, E.hot, 0.2, 0.5)
+		_spray(parent, b, 18, 0.3, Vector3.UP, 90.0, Vector2(4.0, 10.0), Vector3(0, -12.0, 0), 0.06, E.spark)
+		return
+	var head := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.09
+	sm.height = 0.18
+	head.mesh = sm
+	head.material_override = _add(Color(E.hot.r, E.hot.g, E.hot.b, 1.0))
+	head.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(head)
+	head.global_position = a
+	var halo := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.7, 0.7)
+	halo.mesh = qm
+	var hm := _add(Color(E.col.r, E.col.g, E.col.b, 0.8))
+	hm.albedo_texture = _soft()
+	hm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	halo.material_override = hm
+	head.add_child(halo)
+	# the trail: particles left where it has been
+	var tr := GPUParticles3D.new()
+	var pm := ParticleProcessMaterial.new()
+	pm.gravity = Vector3.ZERO
+	pm.spread = 180.0
+	pm.initial_velocity_min = 0.0
+	pm.initial_velocity_max = 0.3
+	pm.color = E.col
+	var sc := Curve.new()
+	sc.add_point(Vector2(0.0, 1.0))
+	sc.add_point(Vector2(1.0, 0.0))
+	var sct := CurveTexture.new()
+	sct.curve = sc
+	pm.scale_curve = sct
+	tr.process_material = pm
+	var tq := QuadMesh.new()
+	tq.size = Vector2(0.22, 0.22)
+	tr.draw_pass_1 = tq
+	tr.material_override = _dot_mat(E.col)
+	tr.amount = 40
+	tr.lifetime = 0.25
+	tr.local_coords = false
+	head.add_child(tr)
+	tr.emitting = true
+	var secs := clampf(a.distance_to(b) / 70.0, 0.04, 0.5)
+	var tw := head.create_tween()
+	tw.tween_property(head, "global_position", b, secs)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(parent):
+			_elemental(parent, b, 1.4, el, false)
+		head.queue_free())
+
+## the screen's impact frame for a super: white then the element for a frame each, radial speed lines from the centre
 ## for a quarter second, a jagged impact star that pops and goes
 static func _impact_frame(ui: Control, col: Color, col2: Color) -> void:
 	var flash := ColorRect.new()

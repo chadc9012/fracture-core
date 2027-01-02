@@ -1073,7 +1073,7 @@ func _shoot(e: Enemy) -> void:
 			var p: Variant = b.intersects_ray(from, dir)
 			if p != null and from.distance_to(p) < from.distance_to(end):
 				end = p
-	gunplay.tracer(from, end, Color(0.4, 0.9, 1.0) if e.team == 0 else Color(1.0, 0.75, 0.3))
+	gunplay.tracer(from, end, Color(0.4, 0.9, 1.0) if e.team == 0 else Color(1.0, 0.42, 0.26))
 	gunplay.spark(end, hit)
 	shot.emit(from, end, e.team)
 	Sound.sfx_at("smg" if String(e.def.get("weapon", "")) in ["smg", "pistol"] else "rifle", from, player.position, -8.0)

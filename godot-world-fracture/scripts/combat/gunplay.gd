@@ -1691,30 +1691,17 @@ func _set_perk_kill(kind: String, head: bool) -> void:
 	if has_set_perk("chain_reload") and kind == "GUN":
 		_top_up(gun(), 1.0 / 3.0)
 
-func tracer(from: Vector3, to: Vector3, col := Color(1.0, 0.85, 0.55)) -> void:
-	var mi := MeshInstance3D.new()
-	var box := BoxMesh.new()
+## a shot's trace, as Destiny draws it (owner, Jan 1: "i dont like the yellow bullet line"): no line from the muzzle to
+## the hit any more — only the round itself, a short thin bolt with a hot core running down the line at bullet speed and
+## gone at the hit. Your kinetic rounds are a pale near-white, a hostile's red-orange (enemies.gd), allies' cyan.
+const BOLT_LEN := 1.3           # m of bolt at most
+const BOLT_W := 0.016           # m across
+func tracer(from: Vector3, to: Vector3, col := Color(1.0, 0.93, 0.8)) -> void:
 	var len := from.distance_to(to)
-	box.size = Vector3(0.02, 0.02, maxf(len - 0.3, 0.05))
-	mi.mesh = box
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = col
-	m.emission_enabled = true
-	m.emission = col
-	m.emission_energy_multiplier = 3.0
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mi.material_override = m
-	add_child(mi)
-	mi.global_position = (from + to) * 0.5
-	if len > 0.05:
-		mi.look_at(to, Vector3.UP if absf((to - from).normalized().dot(Vector3.UP)) < 0.99 else Vector3.RIGHT)
-	_tracers.append({ "node": mi, "t": 0.09 })
-	# the round itself, a bright streak running down the line at bullet speed (what reads as a shot in CoD / Fortnite)
-	if len > 2.0:
+	if len > 1.5:
 		var st := MeshInstance3D.new()
 		var sb := BoxMesh.new()
-		sb.size = Vector3(0.045, 0.045, minf(3.2, len * 0.4))
+		sb.size = Vector3(BOLT_W, BOLT_W, minf(BOLT_LEN, len * 0.25))
 		st.mesh = sb
 		st.material_override = _streak_mat(col)
 		st.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -1722,6 +1709,7 @@ func tracer(from: Vector3, to: Vector3, col := Color(1.0, 0.85, 0.55)) -> void:
 		st.global_position = from
 		st.look_at(to, Vector3.UP if absf((to - from).normalized().dot(Vector3.UP)) < 0.99 else Vector3.RIGHT)
 		_streaks.append({ "node": st, "from": from, "to": to, "d": 0.0, "len": len })
+		bolts += 1
 	if not _flash:
 		_flash = OmniLight3D.new()
 		_flash.light_color = Color(1.0, 0.8, 0.5)
@@ -2050,6 +2038,7 @@ func _debris(at: Vector3, n: int, col: Color, size := 0.08) -> void:
 ## counts through grenade_hit and shows its number).
 const STREAK_SPEED := 420.0
 var _streaks: Array = []
+var bolts := 0                  # shots traced (the tests)
 var _numbers: Array = []
 var _streak_mats := {}
 var _flash_mat: StandardMaterial3D
@@ -2060,10 +2049,11 @@ func _streak_mat(col: Color) -> StandardMaterial3D:
 	if not _streak_mats.has(key):
 		var m := StandardMaterial3D.new()
 		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		m.albedo_color = Color(1.0, 0.97, 0.85).lerp(col, 0.4)
+		# the hot core: near white, tinted by the round's colour; added on, so it glows without a solid edge
+		m.albedo_color = Color(1.0, 0.98, 0.94).lerp(col, 0.55)
 		m.emission_enabled = true
 		m.emission = col
-		m.emission_energy_multiplier = 8.0
+		m.emission_energy_multiplier = 4.0
 		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		_streak_mats[key] = m
 	return _streak_mats[key]

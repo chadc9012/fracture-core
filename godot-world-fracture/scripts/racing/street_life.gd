@@ -157,34 +157,91 @@ func _glow(c: Color, alpha := 1.0) -> StandardMaterial3D:
 		m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return m
 
+## the meet marker's size: the disc on the road and the beam over it
+const MARK_R := 3.0
+const BEAM_H := 18.0
+static var _disc_tex: Texture2D
+static var _beam_tex: Texture2D
+
+## the disc: a ring of light at its rim fading to a faint wash inside, added onto the road
+func _disc_mat(c: Color) -> StandardMaterial3D:
+	if _disc_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.6, 0.86, 0.93, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 0.08), Color(1, 1, 1, 0.12), Color(1, 1, 1, 0.75), Color(1, 1, 1, 0.5), Color(1, 1, 1, 0.0)])
+		var gt := GradientTexture2D.new()
+		gt.gradient = g
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.5, 0.5)
+		gt.fill_to = Vector2(1.0, 0.5)
+		gt.width = 128
+		gt.height = 128
+		_disc_tex = gt
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.albedo_texture = _disc_tex
+	m.albedo_color = c
+	return m
+
+## the beam: thin, its light falling off as it rises (the cylinder's v runs top 0 → bottom 1)
+func _beam_mat(c: Color) -> StandardMaterial3D:
+	if _beam_tex == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.18), Color(1, 1, 1, 0.42)])
+		var gt := GradientTexture2D.new()
+		gt.gradient = g
+		gt.fill_from = Vector2(0.5, 0.0)
+		gt.fill_to = Vector2(0.5, 1.0)
+		gt.width = 4
+		gt.height = 64
+		_beam_tex = gt
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.albedo_texture = _beam_tex
+	m.albedo_color = c
+	return m
+
 func _markers() -> void:
 	for id in Career.events_for(String(slice.style)):
 		var e := Career.event(id)
 		var root := Node3D.new()
 		root.position = Vector3(0, 0.04, float(e.at))
 		slice.world.add_child(root)
+		# the meet's marker, as GTA's race starts read (owner, Jan 1: "what is that light with a circle in the middle of
+		# the street"): it was a 14 m white ring painted across both lanes under a solid 28 m column of light. Now a soft
+		# disc of the meet's colour, brightest at its rim, on the road where the start is, and a thin beam that fades as it
+		# rises and is gone once you are close (so it marks the meet from down the street and never fills the screen).
+		# The pull-up radius (MEET_R) is unchanged.
 		var ring := MeshInstance3D.new()
-		var tm := TorusMesh.new()
-		tm.inner_radius = MEET_R - 0.4
-		tm.outer_radius = MEET_R
-		tm.rings = 48
-		tm.ring_segments = 4
-		ring.mesh = tm
-		ring.scale = Vector3(1, 0.1, 1)
-		var mat := _glow(Color.WHITE)
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(MARK_R * 2.0, MARK_R * 2.0)
+		ring.mesh = pm
+		ring.position.y = 0.04     # over the road's top, under a car's tyres
+		var mat := _disc_mat(Color.WHITE)
 		ring.material_override = mat
 		ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(ring)
 		var beam := MeshInstance3D.new()
 		var cm := CylinderMesh.new()
-		cm.top_radius = 0.5
-		cm.bottom_radius = 0.9
-		cm.height = 28.0
+		cm.top_radius = 0.12
+		cm.bottom_radius = 0.32
+		cm.height = BEAM_H
 		cm.radial_segments = 10
 		cm.rings = 1
+		cm.cap_top = false
+		cm.cap_bottom = false
 		beam.mesh = cm
-		beam.position.y = 14.0
+		beam.position.y = BEAM_H * 0.5
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		beam.visibility_range_begin = 22.0
+		beam.visibility_range_begin_margin = 6.0
+		beam.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 		root.add_child(beam)
 		var label := Label3D.new()
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -226,7 +283,7 @@ func refresh_markers() -> void:
 		var open: bool = career.unlocked(String(mk.id))
 		var c := (Color(1.0, 0.2, 0.62) if not bool(e.legal) else Color(0.2, 0.85, 1.0)) if open else Color(0.45, 0.47, 0.5)
 		(mk.mat as StandardMaterial3D).albedo_color = c
-		(mk.beam as MeshInstance3D).material_override = _glow(c, 0.22)
+		(mk.beam as MeshInstance3D).material_override = _beam_mat(c)
 		var what := ""
 		match String(e.kind):
 			"sprint": what = "%.1f km sprint" % (float(mk.length) / 1000.0)

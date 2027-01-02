@@ -296,8 +296,9 @@ func _seek(k: Dictionary, n: int, dmg: float, reach: float, chain: bool) -> Arra
 		picks.append(t)
 	for t in picks:
 		var c: Vector3 = t.box.get_center()
-		g.tracer(from, c, k.color)
-		g.tracer(from + Vector3(0, 0.05, 0), c + Vector3(0, 0.05, 0), Color(1, 1, 1))
+		# the thrown ability in its element (vfx/ability_fx.gd): arc's lightning hops foe to foe, void's and solar's
+		# blades and frost's shards fly as glowing rounds and burst on the hit
+		AbilityFx.bolt(g, from, c, k.color)
 		g.melee_hit(t, dmg, c, (c - from).normalized() * 1.5, 40.0, false, chain)
 		if chain:
 			t.stun = maxf(float(t.stun), 1.0)
