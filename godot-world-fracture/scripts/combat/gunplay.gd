@@ -19,6 +19,7 @@ const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
 const VehicleDamage := preload("res://scripts/driving/vehicle_damage.gd")
 const Feats := preload("res://scripts/progress/feats.gd")
+const Artifact := preload("res://scripts/progress/artifact.gd")
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const Gunsmith := preload("res://scripts/gear/gunsmith.gd")
 const Feel := preload("res://scripts/combat/feel.gd")
@@ -290,6 +291,7 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	_rng.seed = 7
 	feats = Feats.mods(Feats.profile())
 	Gear.apply_mods(feats, Gear.load_save())     # the worn armour's mods (gear_store.gd MODS)
+	Artifact.apply(feats, Feats.profile())       # the season's artifact perks (progress/artifact.gd)
 	if "speed_mult" in p:
 		p.speed_mult = float(feats.get("speed", 1.0))
 	if "slide_mult" in p:
@@ -330,6 +332,7 @@ func reload_gear() -> void:
 	# the armour's mods may have changed: the feats again, in place (close_combat / grenades hold this dictionary)
 	var f := Feats.mods(Feats.profile())
 	Gear.apply_mods(f, Gear.load_save())
+	Artifact.apply(f, Feats.profile())
 	feats.clear()
 	feats.merge(f)
 	if player and "speed_mult" in player:
@@ -798,6 +801,7 @@ func set_loadout(list: Array) -> void:
 		g.reload_bonus = float(md.get("reload", 1.0))
 		g.damage_bonus = float(md.get("damage", 1.0))
 		g.handling_bonus = float(md.get("handling", 0.0)) + float(feats.get("handling", 0.0))
+		g.reload_bonus *= float((feats.get("frame_reload", {}) as Dictionary).get(f, 1.0))     # the artifact's reload perks
 		# a relic gun's finished catalyst: its second relic perk, masterworked (gear_store.gd catalysts)
 		var full := Gear.find_any(Gear.load_save(), g.item_id) if g.item_id != "" and g.rarity == "exotic" else {}
 		if not full.is_empty() and Gear.catalyzed(full.item):
@@ -1263,6 +1267,7 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			if head:
 				dmg *= float(feats.get("head", 1.0))
 			dmg *= feat_out() * float(feats.get("weapon_damage", 1.0))     # the armour sets' bonus (gear_store.gd apply_sets)
+			dmg *= float((feats.get("frame_damage", {}) as Dictionary).get(gun().frame, 1.0))     # the artifact's weapon perks
 			if _momentum_t > 0.0:
 				dmg *= 1.15     # Momentum (a set's 4-piece perk): a kill's damage surge
 		var energy: bool = g.frame == "FUSION" or g.element != "BALLISTIC"
