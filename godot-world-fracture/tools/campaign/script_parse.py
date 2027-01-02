@@ -87,6 +87,21 @@ def mission_text(path, mid):
     return text[start:end]
 
 
+# from Mission 159 the owner's scripts give most lines unquoted after a name ("**Serin:** I stayed."): any bold label that
+# reads as a speaker — one to five words, capitalised, not one of the scripts' field labels — opens a line there
+_FIELDS = {"location", "chapter", "mission", "mission type", "objective", "objectives", "music", "camera", "enemies", "enemy",
+           "reward", "rewards", "gameplay", "phase", "note", "notes", "mechanic", "mechanics", "setting", "time", "duration",
+           "weakness", "weak point", "attacks", "attack", "ability", "abilities", "boss", "result", "outcome", "choice", "hint",
+           "tone", "theme", "goal", "purpose", "type", "status", "level", "difficulty", "unlock", "unlocks", "next mission",
+           "consequence", "consequences", "discovery", "record", "environment", "visual", "audio", "sound", "action",
+           "player action", "ui", "hud", "prompt", "title", "estimated playtime", "primary characters", "characters",
+           "classification", "designation", "threat level", "origin", "appearance", "boss mechanic"}
+def _speakerish(label):
+    l = label.strip()
+    if not l or l.lower() in _FIELDS or len(l.split()) > 5 or not l[0].isupper():
+        return False
+    return all(w[:1].isupper() or w.lower() in ("of", "the", "a", "an", "to", "from", "in", "on", "—", "-") or w[:1].isdigit() for w in l.replace("—", " ").split())
+
 def sections(path, mid):
     key = (path, mid)
     if key in _cache:
@@ -109,16 +124,24 @@ def sections(path, mid):
             rest = m.group(2).strip()
             if rest and rest[0] in "\"“":
                 out[-1]["lines"].append((who, _clean(rest)))
-            elif rest and (m.group(1).strip().lower() in NAMES or who in KNOWN):
+            elif rest and (m.group(1).strip().lower() in NAMES or who in KNOWN or (int(mid) >= 159 and _speakerish(m.group(1)))):
                 out[-1]["lines"].append((who, _clean(rest)))    # "**Maelin:** I recognize…" (unquoted, conv-9 from Mission 133)
             elif rest:
                 who = None      # "**Objective:** …": not a speaker
+            elif int(mid) >= 188 and not (m.group(1).strip().lower() in NAMES or who in KNOWN or _speakerish(m.group(1))):
+                who = None
             continue
         if who and line[0] in "\"“":
             out[-1]["lines"].append((who, _clean(line)))
             continue
+        if who and int(mid) >= 188 and line[0] not in "*-<|>#":
+            out[-1]["lines"].append((who, _clean(line)))    # from Mission 188 the name stands alone and the line follows unquoted
+            continue
         who = None
     out = [s for s in out if s["title"] != "(top)" or s["lines"]]
+    if int(mid) >= 159:     # "My name is **Tavian Rell**.": bold inside a spoken line is emphasis, not text
+        for s in out:
+            s["lines"] = [(w, re.sub(r"\*\*([^*]+)\*\*", r"\1", t)) for w, t in s["lines"]]
     _cache[key] = out
     return out
 

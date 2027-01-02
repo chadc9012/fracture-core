@@ -41,9 +41,12 @@ Owner decisions (Dec 6):
 | conv-9b-mission-137-full.txt | conversation (9)'s dialogue-complete Mission 137 (the owner asked for full dialogue; the first draft is not used) | 137 in ch11.py |
 | conv-10-chapter-11.txt | conversation (10): Missions 138–146 (138 repeats conv-9's last answer) | 138–145 in ch11.py |
 | conv-11-chapter-11.txt | conversation (11): Missions 146–156; the owner's numbering skips 151 | 146–150, 152–156 in ch11.py |
-| conv-12-chapter-11.txt | conversation (12): Missions 157–158 (156 repeated) | 157–158 in ch11.py |
+| conv-12-chapter-11.txt | conversation (12): Missions 157–165 (156 repeated) | 157–167 in ch11.py, 168 on in ch15.py |
+| conv-13.txt | conversation (13): Missions 165–175 | 165–167 in ch11.py; 168–172, 174–175 in ch15.py |
+| conv-14.txt | conversation (14): Mission 175 again, the owner's rewrite of 173 ("go back and write 173"), 176–184 | 173, 176–184 in ch15.py |
+| conv-15.txt | conversation (15), continued from (14) when it filled up: Mission 184 again, 185–190 | 185–190 in ch15.py |
 
-Built through Mission 158 (there is no Mission 151 in the owner's scripts) (Dec 6, from the owner's ChatGPT conversations). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71–88, Chapter 8 is 89 on.
+Built through Mission 190 (there is no Mission 151 in the owner's scripts) (Dec 6 – Jan 1, from the owner's ChatGPT conversations). The scripts number 159–167 "Chapter 11", 168–172 "Chapter 15", 173–187 "Chapter 13" and 188 on "Chapter 13 — The Terms of Continuance": 168 on are kept as one chapter, "The Unfinished World" (ch15.py). Chapter 2 is 11–16, Chapter 3 is 17–25, Chapter 4 is 26–40, Chapter 5 is 41–52, Chapter 6 is 53–70, Chapter 7 is 71–88, Chapter 8 is 89 on.
 Note: in the new story Dr. Ilyra Sen is a researcher (Missions 16, 19); the old Missions 11–12 made Ilyra Sen a singing keeper.
 The older story is now fully replaced (Dec 6: the owner's 65+ come from conversation (5)). Owner Dec 6: Overseer Vey (43–45) and Ilyan (49–53) are two different people of Thalassia until scripts for them come. Chapter files read the conversations' lines by place:
 `python3 godot-world-fracture/tools/campaign/script_parse.py conv-3-missions-08-onward.txt <mission>` prints the numbering.

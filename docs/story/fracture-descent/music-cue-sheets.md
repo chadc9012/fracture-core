@@ -6110,3 +6110,1532 @@ Recurring themes live in `audio/score/themes/` and play in every mission that us
 - **Direction (your script):** | Scene | Music direction | ||| | Gallery entrance | Delicate strings, atmospheric piano and distant choir | | Witness chamber activation | Fivenote ancient motif, subtly altered for each witness | | Altered memory discovery | Suspenseful low strings and restrained electronic pulses | | Gallery combat | Fast orchestral percussion and sharp string accents | | Memory Tribunal introduction | Layered 
 - **Prompt:** Mysterious cinematic exploration music, the disagreement was never resolved in The Farther Reach — Witness Gallery, glassy synth textures, low strings, slow, curious, loopable
 
+## Mission 159 — The Seventh Horizon
+
+### the_seventh_horizon_159 — The Seventh Horizon
+- **File:** `godot-world-fracture/audio/score/m159/the_seventh_horizon_159.ogg`
+- **Direction (your script):** The Seventh Horizon
+- **Prompt:** Mysterious cinematic exploration music, the seventh horizon in The Seventh Horizon, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_seventh_horizon_159 — Enter the Seventh Horizon
+- **File:** `godot-world-fracture/audio/score/m159/enter_the_seventh_horizon_159.ogg`
+- **Direction (your script):** Enter the Seventh Horizon
+- **Prompt:** Cinematic tension, enter the seventh horizon in The Seventh Horizon, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_seventh_horizon_co_159 — Enter the Seventh Horizon — Combat
+- **File:** `godot-world-fracture/audio/score/m159/enter_the_seventh_horizon_co_159.ogg`
+- **Direction (your script):** Enter the Seventh Horizon — Combat
+- **Prompt:** Driving hybrid orchestral combat music, enter the seventh horizon — combat in The Seventh Horizon, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### recover_the_original_observa_159 — Recover the original observation records
+- **File:** `godot-world-fracture/audio/score/m159/recover_the_original_observa_159.ogg`
+- **Direction (your script):** Recover the original observation records
+- **Prompt:** Mysterious cinematic exploration music, recover the original observation records in The Seventh Horizon, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_seventh_observat_159 — Recover the Seventh Observation Record
+- **File:** `godot-world-fracture/audio/score/m159/recover_the_seventh_observat_159.ogg`
+- **Direction (your script):** Recover the Seventh Observation Record
+- **Prompt:** Mysterious cinematic exploration music, recover the seventh observation record in The Seventh Horizon, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_seventh_archive_159 — Defend the Seventh Archive
+- **File:** `godot-world-fracture/audio/score/m159/defend_the_seventh_archive_159.ogg`
+- **Direction (your script):** Defend the Seventh Archive
+- **Prompt:** Driving hybrid orchestral combat music, defend the seventh archive in The Seventh Horizon, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_horizon_interpreter_159 — The Horizon Interpreter
+- **File:** `godot-world-fracture/audio/score/m159/the_horizon_interpreter_159.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Horizon Interpreter
+- **Prompt:** Epic cinematic boss battle music, the horizon interpreter in The Seventh Horizon, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_original_seventh_ob_159 — Hear the Original Seventh Observer
+- **File:** `godot-world-fracture/audio/score/m159/hear_the_original_seventh_ob_159.ogg`
+- **Direction (your script):** Hear the Original Seventh Observer
+- **Prompt:** Mysterious cinematic exploration music, hear the original seventh observer in The Seventh Horizon, glassy synth textures, low strings, slow, curious, loopable
+
+### the_seventh_horizon_aftermat_159 — The Seventh Horizon: Aftermath
+- **File:** `godot-world-fracture/audio/score/m159/the_seventh_horizon_aftermat_159.ogg`
+- **Direction (your script):** The Seventh Horizon: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the seventh horizon: aftermath in The Seventh Horizon, soft strings and piano, slow, loopable
+
+## Mission 160 — Beneath the Boundary
+
+### beneath_the_boundary_160 — Beneath the Boundary
+- **File:** `godot-world-fracture/audio/score/m160/beneath_the_boundary_160.ogg`
+- **Direction (your script):** Beneath the Boundary
+- **Prompt:** Mysterious cinematic exploration music, beneath the boundary in Beneath the Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### descend_into_the_foundation_160 — Descend into the Foundation
+- **File:** `godot-world-fracture/audio/score/m160/descend_into_the_foundation_160.ogg`
+- **Direction (your script):** Descend into the Foundation
+- **Prompt:** Cinematic tension, descend into the foundation in Beneath the Boundary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### investigate_the_forgotten_di_160 — Investigate the Forgotten District
+- **File:** `godot-world-fracture/audio/score/m160/investigate_the_forgotten_di_160.ogg`
+- **Direction (your script):** Investigate the Forgotten District
+- **Prompt:** Mysterious cinematic exploration music, investigate the forgotten district in Beneath the Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_personnel_archiv_160 — Restore the Personnel Archive
+- **File:** `godot-world-fracture/audio/score/m160/restore_the_personnel_archiv_160.ogg`
+- **Direction (your script):** Restore the Personnel Archive
+- **Prompt:** Mysterious cinematic exploration music, restore the personnel archive in Beneath the Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_personnel_archiv_b_160 — Restore the Personnel Archive — Combat
+- **File:** `godot-world-fracture/audio/score/m160/restore_the_personnel_archiv_b_160.ogg`
+- **Direction (your script):** Restore the Personnel Archive — Combat
+- **Prompt:** Driving hybrid orchestral combat music, restore the personnel archive — combat in Beneath the Boundary, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### rescue_the_foundation_surviv_160 — Rescue the Foundation Survivors
+- **File:** `godot-world-fracture/audio/score/m160/rescue_the_foundation_surviv_160.ogg`
+- **Direction (your script):** Rescue the Foundation Survivors
+- **Prompt:** Mysterious cinematic exploration music, rescue the foundation survivors in Beneath the Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_foundation_s_160 — Investigate the Foundation's Core
+- **File:** `godot-world-fracture/audio/score/m160/investigate_the_foundation_s_160.ogg`
+- **Direction (your script):** Investigate the Foundation's Core
+- **Prompt:** Mysterious cinematic exploration music, investigate the foundation's core in Beneath the Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### the_foundation_sovereign_160 — The Foundation Sovereign
+- **File:** `godot-world-fracture/audio/score/m160/the_foundation_sovereign_160.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Foundation Sovereign
+- **Prompt:** Epic cinematic boss battle music, the foundation sovereign in Beneath the Boundary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### enter_the_original_connectio_160 — Enter the Original Connection Chamber
+- **File:** `godot-world-fracture/audio/score/m160/enter_the_original_connectio_160.ogg`
+- **Direction (your script):** Enter the Original Connection Chamber
+- **Prompt:** Cinematic tension, enter the original connection chamber in Beneath the Boundary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### beneath_the_boundary_afterma_160 — Beneath the Boundary: Aftermath
+- **File:** `godot-world-fracture/audio/score/m160/beneath_the_boundary_afterma_160.ogg`
+- **Direction (your script):** Beneath the Boundary: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, beneath the boundary: aftermath in Beneath the Boundary, soft strings and piano, slow, loopable
+
+## Mission 161 — The First Custody
+
+### the_first_custody_161 — The First Custody
+- **File:** `godot-world-fracture/audio/score/m161/the_first_custody_161.ogg`
+- **Direction (your script):** The First Custody
+- **Prompt:** Mysterious cinematic exploration music, the first custody in The First Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_first_custody_161 — Enter the First Custody
+- **File:** `godot-world-fracture/audio/score/m161/enter_the_first_custody_161.ogg`
+- **Direction (your script):** Enter the First Custody
+- **Prompt:** Cinematic tension, enter the first custody in The First Custody, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_first_six_testim_161 — Recover the First Six Testimonies
+- **File:** `godot-world-fracture/audio/score/m161/recover_the_first_six_testim_161.ogg`
+- **Direction (your script):** Recover the First Six Testimonies
+- **Prompt:** Mysterious cinematic exploration music, recover the first six testimonies in The First Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### reconstruct_the_original_dec_161 — Reconstruct the Original Decision
+- **File:** `godot-world-fracture/audio/score/m161/reconstruct_the_original_dec_161.ogg`
+- **Direction (your script):** Reconstruct the Original Decision
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the original decision in The First Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_the_first_custodian_161 — Discover the First Custodian's Last Order
+- **File:** `godot-world-fracture/audio/score/m161/discover_the_first_custodian_161.ogg`
+- **Direction (your script):** Discover the First Custodian's Last Order
+- **Prompt:** Mysterious cinematic exploration music, discover the first custodian's last order in The First Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_original_archive_161 — Defend the Original Archive
+- **File:** `godot-world-fracture/audio/score/m161/defend_the_original_archive_161.ogg`
+- **Direction (your script):** Defend the Original Archive
+- **Prompt:** Driving hybrid orchestral combat music, defend the original archive in The First Custody, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_first_custodian_161 — The First Custodian
+- **File:** `godot-world-fracture/audio/score/m161/the_first_custodian_161.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The First Custodian
+- **Prompt:** Epic cinematic boss battle music, the first custodian in The First Custody, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### open_the_seventh_record_161 — Open the Seventh Record
+- **File:** `godot-world-fracture/audio/score/m161/open_the_seventh_record_161.ogg`
+- **Direction (your script):** Open the Seventh Record
+- **Prompt:** Mysterious cinematic exploration music, open the seventh record in The First Custody, glassy synth textures, low strings, slow, curious, loopable
+
+### the_first_custody_aftermath_161 — The First Custody: Aftermath
+- **File:** `godot-world-fracture/audio/score/m161/the_first_custody_aftermath_161.ogg`
+- **Direction (your script):** The First Custody: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the first custody: aftermath in The First Custody, soft strings and piano, slow, loopable
+
+## Mission 162 — The One Who Remained
+
+### the_one_who_remained_162 — The One Who Remained
+- **File:** `godot-world-fracture/audio/score/m162/the_one_who_remained_162.ogg`
+- **Direction (your script):** The One Who Remained
+- **Prompt:** Mysterious cinematic exploration music, the one who remained in The One Who Remained, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_lower_connection_c_162 — Reach the Lower Connection Chamber
+- **File:** `godot-world-fracture/audio/score/m162/reach_the_lower_connection_c_162.ogg`
+- **Direction (your script):** Reach the Lower Connection Chamber
+- **Prompt:** Cinematic tension, reach the lower connection chamber in The One Who Remained, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_lower_preservati_162 — Restore the Lower Preservation System
+- **File:** `godot-world-fracture/audio/score/m162/restore_the_lower_preservati_162.ogg`
+- **Direction (your script):** Restore the Lower Preservation System
+- **Prompt:** Mysterious cinematic exploration music, restore the lower preservation system in The One Who Remained, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_unregistered_162 — Investigate the Unregistered Survivor
+- **File:** `godot-world-fracture/audio/score/m162/investigate_the_unregistered_162.ogg`
+- **Direction (your script):** Investigate the Unregistered Survivor
+- **Prompt:** Mysterious cinematic exploration music, investigate the unregistered survivor in The One Who Remained, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_missing_custodia_162 — Recover the Missing Custodian's Route
+- **File:** `godot-world-fracture/audio/score/m162/recover_the_missing_custodia_162.ogg`
+- **Direction (your script):** Recover the Missing Custodian's Route
+- **Prompt:** Mysterious cinematic exploration music, recover the missing custodian's route in The One Who Remained, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_null_passage_162 — Cross the Null Passage
+- **File:** `godot-world-fracture/audio/score/m162/cross_the_null_passage_162.ogg`
+- **Direction (your script):** Cross the Null Passage
+- **Prompt:** Cinematic tension, cross the null passage in The One Who Remained, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### confront_the_preservation_gu_162 — Confront the Preservation Guardian
+- **File:** `godot-world-fracture/audio/score/m162/confront_the_preservation_gu_162.ogg`
+- **Direction (your script):** Confront the Preservation Guardian
+- **Prompt:** Driving hybrid orchestral combat music, confront the preservation guardian in The One Who Remained, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### preservation_guardian_162 — Preservation Guardian
+- **File:** `godot-world-fracture/audio/score/m162/preservation_guardian_162.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Preservation Guardian
+- **Prompt:** Epic cinematic boss battle music, preservation guardian in The One Who Remained, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### meet_the_last_custodian_162 — Meet the Last Custodian
+- **File:** `godot-world-fracture/audio/score/m162/meet_the_last_custodian_162.ogg`
+- **Direction (your script):** Meet the Last Custodian
+- **Prompt:** Mysterious cinematic exploration music, meet the last custodian in The One Who Remained, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_serin_s_final_testim_162 — Recover Serin's Final Testimony
+- **File:** `godot-world-fracture/audio/score/m162/recover_serin_s_final_testim_162.ogg`
+- **Direction (your script):** Recover Serin's Final Testimony
+- **Prompt:** Mysterious cinematic exploration music, recover serin's final testimony in The One Who Remained, glassy synth textures, low strings, slow, curious, loopable
+
+### the_one_who_remained_afterma_162 — The One Who Remained: Aftermath
+- **File:** `godot-world-fracture/audio/score/m162/the_one_who_remained_afterma_162.ogg`
+- **Direction (your script):** The One Who Remained: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the one who remained: aftermath in The One Who Remained, soft strings and piano, slow, loopable
+
+## Mission 163 — The Archive of the Living
+
+### the_archive_of_the_living_163 — The Archive of the Living
+- **File:** `godot-world-fracture/audio/score/m163/the_archive_of_the_living_163.ogg`
+- **Direction (your script):** The Archive of the Living
+- **Prompt:** Mysterious cinematic exploration music, the archive of the living in The Archive of the Living, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_archive_163 — Enter the Archive
+- **File:** `godot-world-fracture/audio/score/m163/enter_the_archive_163.ogg`
+- **Direction (your script):** Enter the Archive
+- **Prompt:** Cinematic tension, enter the archive in The Archive of the Living, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_archive_combat_163 — Enter the Archive — Combat
+- **File:** `godot-world-fracture/audio/score/m163/enter_the_archive_combat_163.ogg`
+- **Direction (your script):** Enter the Archive — Combat
+- **Prompt:** Driving hybrid orchestral combat music, enter the archive — combat in The Archive of the Living, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### meet_the_archive_representat_163 — Meet the Archive Representative
+- **File:** `godot-world-fracture/audio/score/m163/meet_the_archive_representat_163.ogg`
+- **Direction (your script):** Meet the Archive Representative
+- **Prompt:** Mysterious cinematic exploration music, meet the archive representative in The Archive of the Living, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_living_registry_163 — Restore the Living Registry
+- **File:** `godot-world-fracture/audio/score/m163/restore_the_living_registry_163.ogg`
+- **Direction (your script):** Restore the Living Registry
+- **Prompt:** Mysterious cinematic exploration music, restore the living registry in The Archive of the Living, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_first_city_163 — Investigate the First City
+- **File:** `godot-world-fracture/audio/score/m163/investigate_the_first_city_163.ogg`
+- **Direction (your script):** Investigate the First City
+- **Prompt:** Mysterious cinematic exploration music, investigate the first city in The Archive of the Living, glassy synth textures, low strings, slow, curious, loopable
+
+### stop_the_archive_suppression_163 — Stop the Archive Suppression
+- **File:** `godot-world-fracture/audio/score/m163/stop_the_archive_suppression_163.ogg`
+- **Direction (your script):** Stop the Archive Suppression
+- **Prompt:** Driving hybrid orchestral combat music, stop the archive suppression in The Archive of the Living, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_living_archivist_163 — The Living Archivist
+- **File:** `godot-world-fracture/audio/score/m163/the_living_archivist_163.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Living Archivist
+- **Prompt:** Epic cinematic boss battle music, the living archivist in The Archive of the Living, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### speak_with_the_awakened_cust_163 — Speak with the Awakened Custodian
+- **File:** `godot-world-fracture/audio/score/m163/speak_with_the_awakened_cust_163.ogg`
+- **Direction (your script):** Speak with the Awakened Custodian
+- **Prompt:** Mysterious cinematic exploration music, speak with the awakened custodian in The Archive of the Living, glassy synth textures, low strings, slow, curious, loopable
+
+### receive_the_first_city_s_mes_163 — Receive the First City's Message
+- **File:** `godot-world-fracture/audio/score/m163/receive_the_first_city_s_mes_163.ogg`
+- **Direction (your script):** Receive the First City's Message
+- **Prompt:** Mysterious cinematic exploration music, receive the first city's message in The Archive of the Living, glassy synth textures, low strings, slow, curious, loopable
+
+### the_archive_of_the_living_af_163 — The Archive of the Living: Aftermath
+- **File:** `godot-world-fracture/audio/score/m163/the_archive_of_the_living_af_163.ogg`
+- **Direction (your script):** The Archive of the Living: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the archive of the living: aftermath in The Archive of the Living, soft strings and piano, slow, loopable
+
+## Mission 164 — The Cities in Motion
+
+### the_cities_in_motion_164 — The Cities in Motion
+- **File:** `godot-world-fracture/audio/score/m164/the_cities_in_motion_164.ogg`
+- **Direction (your script):** The Cities in Motion
+- **Prompt:** Mysterious cinematic exploration music, the cities in motion in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_first_city_164 — Reach the First City
+- **File:** `godot-world-fracture/audio/score/m164/reach_the_first_city_164.ogg`
+- **Direction (your script):** Reach the First City
+- **Prompt:** Cinematic tension, reach the first city in The Cities in Motion, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### investigate_the_first_city_s_164 — Investigate the First City's Anchors
+- **File:** `godot-world-fracture/audio/score/m164/investigate_the_first_city_s_164.ogg`
+- **Direction (your script):** Investigate the First City's Anchors
+- **Prompt:** Mysterious cinematic exploration music, investigate the first city's anchors in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### visit_the_second_city_asterf_164 — Visit the Second City: Asterfall
+- **File:** `godot-world-fracture/audio/score/m164/visit_the_second_city_asterf_164.ogg`
+- **Direction (your script):** Visit the Second City: Asterfall
+- **Prompt:** Mysterious cinematic exploration music, visit the second city: asterfall in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### objective_3a_restore_the_mou_164 — Objective 3A — Restore the mountain stabilizers
+- **File:** `godot-world-fracture/audio/score/m164/objective_3a_restore_the_mou_164.ogg`
+- **Direction (your script):** Objective 3A — Restore the mountain stabilizers
+- **Prompt:** Mysterious cinematic exploration music, objective 3a — restore the mountain stabilizers in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### objective_3b_defeat_the_ridg_164 — Objective 3B — Defeat the Ridge Breaker
+- **File:** `godot-world-fracture/audio/score/m164/objective_3b_defeat_the_ridg_164.ogg`
+- **Direction (your script):** Objective 3B — Defeat the Ridge Breaker
+- **Prompt:** Mysterious cinematic exploration music, objective 3b — defeat the ridge breaker in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### visit_the_third_city_pelagor_164 — Visit the Third City: Pelagor
+- **File:** `godot-world-fracture/audio/score/m164/visit_the_third_city_pelagor_164.ogg`
+- **Direction (your script):** Visit the Third City: Pelagor
+- **Prompt:** Mysterious cinematic exploration music, visit the third city: pelagor in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### objective_4a_recover_the_sur_164 — Objective 4A — Recover the survey vessel's black box
+- **File:** `godot-world-fracture/audio/score/m164/objective_4a_recover_the_sur_164.ogg`
+- **Direction (your script):** Objective 4A — Recover the survey vessel's black box
+- **Prompt:** Mysterious cinematic exploration music, objective 4a — recover the survey vessel's black box in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### objective_4b_defend_pelagor__164 — Objective 4B — Defend Pelagor's central platform
+- **File:** `godot-world-fracture/audio/score/m164/objective_4b_defend_pelagor__164.ogg`
+- **Direction (your script):** Objective 4B — Defend Pelagor's central platform
+- **Prompt:** Mysterious cinematic exploration music, objective 4b — defend pelagor's central platform in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### visit_the_fourth_city_veyra_164 — Visit the Fourth City: Veyra
+- **File:** `godot-world-fracture/audio/score/m164/visit_the_fourth_city_veyra_164.ogg`
+- **Direction (your script):** Visit the Fourth City: Veyra
+- **Prompt:** Mysterious cinematic exploration music, visit the fourth city: veyra in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### objective_5a_recover_the_ori_164 — Objective 5A — Recover the original memory records
+- **File:** `godot-world-fracture/audio/score/m164/objective_5a_recover_the_ori_164.ogg`
+- **Direction (your script):** Objective 5A — Recover the original memory records
+- **Prompt:** Mysterious cinematic exploration music, objective 5a — recover the original memory records in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### objective_5b_defeat_the_memo_164 — Objective 5B — Defeat the Memory Harvester
+- **File:** `godot-world-fracture/audio/score/m164/objective_5b_defeat_the_memo_164.ogg`
+- **Direction (your script):** Objective 5B — Defeat the Memory Harvester
+- **Prompt:** Mysterious cinematic exploration music, objective 5b — defeat the memory harvester in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### reconstruct_the_four_city_ev_164 — Reconstruct the Four-City Event
+- **File:** `godot-world-fracture/audio/score/m164/reconstruct_the_four_city_ev_164.ogg`
+- **Direction (your script):** Reconstruct the Four-City Event
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the four-city event in The Cities in Motion, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_convergence_coord_164 — Defend the Convergence Coordinates
+- **File:** `godot-world-fracture/audio/score/m164/defend_the_convergence_coord_164.ogg`
+- **Direction (your script):** Defend the Convergence Coordinates
+- **Prompt:** Driving hybrid orchestral combat music, defend the convergence coordinates in The Cities in Motion, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### convergence_marshal_164 — Convergence Marshal
+- **File:** `godot-world-fracture/audio/score/m164/convergence_marshal_164.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Convergence Marshal
+- **Prompt:** Epic cinematic boss battle music, convergence marshal in The Cities in Motion, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_cities_in_motion_afterma_164 — The Cities in Motion: Aftermath
+- **File:** `godot-world-fracture/audio/score/m164/the_cities_in_motion_afterma_164.ogg`
+- **Direction (your script):** The Cities in Motion: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the cities in motion: aftermath in The Cities in Motion, soft strings and piano, slow, loopable
+
+## Mission 165 — The Original Habitat
+
+### the_original_habitat_165 — The Original Habitat
+- **File:** `godot-world-fracture/audio/score/m165/the_original_habitat_165.ogg`
+- **Direction (your script):** The Original Habitat
+- **Prompt:** Mysterious cinematic exploration music, the original habitat in The Original Habitat, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_original_habitat_165 — Enter the Original Habitat
+- **File:** `godot-world-fracture/audio/score/m165/enter_the_original_habitat_165.ogg`
+- **Direction (your script):** Enter the Original Habitat
+- **Prompt:** Cinematic tension, enter the original habitat in The Original Habitat, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_six_independent__165 — Restore the Six Independent Channels
+- **File:** `godot-world-fracture/audio/score/m165/restore_the_six_independent__165.ogg`
+- **Direction (your script):** Restore the Six Independent Channels
+- **Prompt:** Mysterious cinematic exploration music, restore the six independent channels in The Original Habitat, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_the_habitat_s_origi_165 — Discover the Habitat's Original Population
+- **File:** `godot-world-fracture/audio/score/m165/discover_the_habitat_s_origi_165.ogg`
+- **Direction (your script):** Discover the Habitat's Original Population
+- **Prompt:** Mysterious cinematic exploration music, discover the habitat's original population in The Original Habitat, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_original_habitat_165 — Recover the Original Habitat's Council Record
+- **File:** `godot-world-fracture/audio/score/m165/recover_the_original_habitat_165.ogg`
+- **Direction (your script):** Recover the Original Habitat's Council Record
+- **Prompt:** Mysterious cinematic exploration music, recover the original habitat's council record in The Original Habitat, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_central_chamber_165 — Defend the Central Chamber
+- **File:** `godot-world-fracture/audio/score/m165/defend_the_central_chamber_165.ogg`
+- **Direction (your script):** Defend the Central Chamber
+- **Prompt:** Driving hybrid orchestral combat music, defend the central chamber in The Original Habitat, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_habitat_sovereign_165 — The Habitat Sovereign
+- **File:** `godot-world-fracture/audio/score/m165/the_habitat_sovereign_165.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Habitat Sovereign
+- **Prompt:** Epic cinematic boss battle music, the habitat sovereign in The Original Habitat, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### discover_the_missing_populat_165 — Discover the Missing Population
+- **File:** `godot-world-fracture/audio/score/m165/discover_the_missing_populat_165.ogg`
+- **Direction (your script):** Discover the Missing Population
+- **Prompt:** Mysterious cinematic exploration music, discover the missing population in The Original Habitat, glassy synth textures, low strings, slow, curious, loopable
+
+### the_original_habitat_afterma_165 — The Original Habitat: Aftermath
+- **File:** `godot-world-fracture/audio/score/m165/the_original_habitat_afterma_165.ogg`
+- **Direction (your script):** The Original Habitat: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the original habitat: aftermath in The Original Habitat, soft strings and piano, slow, loopable
+
+## Mission 166 — The Ninth Haven
+
+### the_ninth_haven_166 — The Ninth Haven
+- **File:** `godot-world-fracture/audio/score/m166/the_ninth_haven_166.ogg`
+- **Direction (your script):** The Ninth Haven
+- **Prompt:** Mysterious cinematic exploration music, the ninth haven in The Ninth Haven, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_ninth_haven_166 — Reach the Ninth Haven
+- **File:** `godot-world-fracture/audio/score/m166/reach_the_ninth_haven_166.ogg`
+- **Direction (your script):** Reach the Ninth Haven
+- **Prompt:** Cinematic tension, reach the ninth haven in The Ninth Haven, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### discover_why_the_haven_went__166 — Discover Why the Haven Went Silent
+- **File:** `godot-world-fracture/audio/score/m166/discover_why_the_haven_went__166.ogg`
+- **Direction (your script):** Discover Why the Haven Went Silent
+- **Prompt:** Mysterious cinematic exploration music, discover why the haven went silent in The Ninth Haven, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_missing_research_166 — Recover the Missing Research Records
+- **File:** `godot-world-fracture/audio/score/m166/recover_the_missing_research_166.ogg`
+- **Direction (your script):** Recover the Missing Research Records
+- **Prompt:** Mysterious cinematic exploration music, recover the missing research records in The Ninth Haven, glassy synth textures, low strings, slow, curious, loopable
+
+### find_mara_voss_166 — Find Mara Voss
+- **File:** `godot-world-fracture/audio/score/m166/find_mara_voss_166.ogg`
+- **Direction (your script):** Find Mara Voss
+- **Prompt:** Mysterious cinematic exploration music, find mara voss in The Ninth Haven, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_silent_resea_166 — Investigate the Silent Research Chamber
+- **File:** `godot-world-fracture/audio/score/m166/investigate_the_silent_resea_166.ogg`
+- **Direction (your script):** Investigate the Silent Research Chamber
+- **Prompt:** Mysterious cinematic exploration music, investigate the silent research chamber in The Ninth Haven, glassy synth textures, low strings, slow, curious, loopable
+
+### stop_the_silent_chamber_166 — Stop the Silent Chamber
+- **File:** `godot-world-fracture/audio/score/m166/stop_the_silent_chamber_166.ogg`
+- **Direction (your script):** Stop the Silent Chamber
+- **Prompt:** Driving hybrid orchestral combat music, stop the silent chamber in The Ninth Haven, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_silent_witness_166 — The Silent Witness
+- **File:** `godot-world-fracture/audio/score/m166/the_silent_witness_166.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Silent Witness
+- **Prompt:** Epic cinematic boss battle music, the silent witness in The Ninth Haven, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### discover_the_first_unobserve_166 — Discover the First Unobserved Record
+- **File:** `godot-world-fracture/audio/score/m166/discover_the_first_unobserve_166.ogg`
+- **Direction (your script):** Discover the First Unobserved Record
+- **Prompt:** Mysterious cinematic exploration music, discover the first unobserved record in The Ninth Haven, glassy synth textures, low strings, slow, curious, loopable
+
+### the_ninth_haven_aftermath_166 — The Ninth Haven: Aftermath
+- **File:** `godot-world-fracture/audio/score/m166/the_ninth_haven_aftermath_166.ogg`
+- **Direction (your script):** The Ninth Haven: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the ninth haven: aftermath in The Ninth Haven, soft strings and piano, slow, loopable
+
+## Mission 167 — The Unseparated
+
+### the_unseparated_167 — The Unseparated
+- **File:** `godot-world-fracture/audio/score/m167/the_unseparated_167.ogg`
+- **Direction (your script):** The Unseparated
+- **Prompt:** Mysterious cinematic exploration music, the unseparated in The Unseparated, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_unseparated_signa_167 — Follow the Unseparated Signal
+- **File:** `godot-world-fracture/audio/score/m167/follow_the_unseparated_signa_167.ogg`
+- **Direction (your script):** Follow the Unseparated Signal
+- **Prompt:** Cinematic tension, follow the unseparated signal in The Unseparated, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_living_territory_167 — Enter the Living Territory
+- **File:** `godot-world-fracture/audio/score/m167/enter_the_living_territory_167.ogg`
+- **Direction (your script):** Enter the Living Territory
+- **Prompt:** Cinematic tension, enter the living territory in The Unseparated, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### discover_the_unseparated_s_h_167 — Discover the Unseparated's History
+- **File:** `godot-world-fracture/audio/score/m167/discover_the_unseparated_s_h_167.ogg`
+- **Direction (your script):** Discover the Unseparated's History
+- **Prompt:** Mysterious cinematic exploration music, discover the unseparated's history in The Unseparated, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_three_recognitio_167 — Recover the Three Recognition Records
+- **File:** `godot-world-fracture/audio/score/m167/recover_the_three_recognitio_167.ogg`
+- **Direction (your script):** Recover the Three Recognition Records
+- **Prompt:** Mysterious cinematic exploration music, recover the three recognition records in The Unseparated, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_missing_comm_167 — Investigate the Missing Communities
+- **File:** `godot-world-fracture/audio/score/m167/investigate_the_missing_comm_167.ogg`
+- **Direction (your script):** Investigate the Missing Communities
+- **Prompt:** Mysterious cinematic exploration music, investigate the missing communities in The Unseparated, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_abandoned_observ_167 — Restore the Abandoned Observation Network
+- **File:** `godot-world-fracture/audio/score/m167/restore_the_abandoned_observ_167.ogg`
+- **Direction (your script):** Restore the Abandoned Observation Network
+- **Prompt:** Mysterious cinematic exploration music, restore the abandoned observation network in The Unseparated, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_observation_netwo_167 — Defend the Observation Network
+- **File:** `godot-world-fracture/audio/score/m167/defend_the_observation_netwo_167.ogg`
+- **Direction (your script):** Defend the Observation Network
+- **Prompt:** Driving hybrid orchestral combat music, defend the observation network in The Unseparated, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_first_recognizer_167 — The First Recognizer
+- **File:** `godot-world-fracture/audio/score/m167/the_first_recognizer_167.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The First Recognizer
+- **Prompt:** Epic cinematic boss battle music, the first recognizer in The Unseparated, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### discover_the_original_separa_167 — Discover the Original Separation's True Purpose
+- **File:** `godot-world-fracture/audio/score/m167/discover_the_original_separa_167.ogg`
+- **Direction (your script):** Discover the Original Separation's True Purpose
+- **Prompt:** Mysterious cinematic exploration music, discover the original separation's true purpose in The Unseparated, glassy synth textures, low strings, slow, curious, loopable
+
+### the_unseparated_aftermath_167 — The Unseparated: Aftermath
+- **File:** `godot-world-fracture/audio/score/m167/the_unseparated_aftermath_167.ogg`
+- **Direction (your script):** The Unseparated: Aftermath
+- **Prompt:** Restrained emotional cinematic underscore, the unseparated: aftermath in The Unseparated, soft strings and piano, slow, loopable
+
+## Mission 168 — The World That Separated Itself
+
+### a_world_before_its_name_168 — A world before its name
+- **File:** `godot-world-fracture/audio/score/m168/a_world_before_its_name_168.ogg`
+- **Direction (your script):** A world before its name
+- **Prompt:** Mysterious cinematic exploration music, a world before its name in The World That Separated Itself, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_first_landscape_168 — Reach the First Landscape
+- **File:** `godot-world-fracture/audio/score/m168/reach_the_first_landscape_168.ogg`
+- **Direction (your script):** Reach the First Landscape
+- **Prompt:** Cinematic tension, reach the first landscape in The World That Separated Itself, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_three_original_r_168 — Recover the Three Original Records
+- **File:** `godot-world-fracture/audio/score/m168/recover_the_three_original_r_168.ogg`
+- **Direction (your script):** Recover the Three Original Records
+- **Prompt:** Mysterious cinematic exploration music, recover the three original records in The World That Separated Itself, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_folded_landscape_168 — Enter the Folded Landscape
+- **File:** `godot-world-fracture/audio/score/m168/enter_the_folded_landscape_168.ogg`
+- **Direction (your script):** Enter the Folded Landscape
+- **Prompt:** Cinematic tension, enter the folded landscape in The World That Separated Itself, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### defend_the_first_settlement_168 — Defend the First Settlement
+- **File:** `godot-world-fracture/audio/score/m168/defend_the_first_settlement_168.ogg`
+- **Direction (your script):** Defend the First Settlement
+- **Prompt:** Driving hybrid orchestral combat music, defend the first settlement in The World That Separated Itself, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_first_separation_168 — The First Separation
+- **File:** `godot-world-fracture/audio/score/m168/the_first_separation_168.ogg`
+- **Direction (your script):** The First Separation
+- **Prompt:** Mysterious cinematic exploration music, the first separation in The World That Separated Itself, glassy synth textures, low strings, slow, curious, loopable
+
+### the_world_rememberer_168 — The World Rememberer
+- **File:** `godot-world-fracture/audio/score/m168/the_world_rememberer_168.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The World Rememberer
+- **Prompt:** Epic cinematic boss battle music, the world rememberer in The World That Separated Itself, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### discover_the_first_world_s_d_168 — Discover the First World's Decision
+- **File:** `godot-world-fracture/audio/score/m168/discover_the_first_world_s_d_168.ogg`
+- **Direction (your script):** Discover the First World's Decision
+- **Prompt:** Mysterious cinematic exploration music, discover the first world's decision in The World That Separated Itself, glassy synth textures, low strings, slow, curious, loopable
+
+### the_first_world_speaks_168 — The First World Speaks
+- **File:** `godot-world-fracture/audio/score/m168/the_first_world_speaks_168.ogg`
+- **Direction (your script):** The First World Speaks
+- **Prompt:** Mysterious cinematic exploration music, the first world speaks in The World That Separated Itself, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 169 — The World Council
+
+### the_invitation_169 — The invitation
+- **File:** `godot-world-fracture/audio/score/m169/the_invitation_169.ogg`
+- **Direction (your script):** The invitation
+- **Prompt:** Mysterious cinematic exploration music, the invitation in The World Council, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_twelve_paths_169 — Cross the Twelve Paths
+- **File:** `godot-world-fracture/audio/score/m169/cross_the_twelve_paths_169.ogg`
+- **Direction (your script):** Cross the Twelve Paths
+- **Prompt:** Cinematic tension, cross the twelve paths in The World Council, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_council_chamber_169 — Enter the Council Chamber
+- **File:** `godot-world-fracture/audio/score/m169/enter_the_council_chamber_169.ogg`
+- **Direction (your script):** Enter the Council Chamber
+- **Prompt:** Cinematic tension, enter the council chamber in The World Council, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_six_silent_posit_169 — Restore the Six Silent Positions
+- **File:** `godot-world-fracture/audio/score/m169/restore_the_six_silent_posit_169.ogg`
+- **Direction (your script):** Restore the Six Silent Positions
+- **Prompt:** Mysterious cinematic exploration music, restore the six silent positions in The World Council, glassy synth textures, low strings, slow, curious, loopable
+
+### the_council_s_forgotten_deci_169 — The Council's Forgotten Decision
+- **File:** `godot-world-fracture/audio/score/m169/the_council_s_forgotten_deci_169.ogg`
+- **Direction (your script):** The Council's Forgotten Decision
+- **Prompt:** Mysterious cinematic exploration music, the council's forgotten decision in The World Council, glassy synth textures, low strings, slow, curious, loopable
+
+### stop_the_council_purge_169 — Stop the Council Purge
+- **File:** `godot-world-fracture/audio/score/m169/stop_the_council_purge_169.ogg`
+- **Direction (your script):** Stop the Council Purge
+- **Prompt:** Driving hybrid orchestral combat music, stop the council purge in The World Council, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_unanimous_pretender_169 — The Unanimous Pretender
+- **File:** `godot-world-fracture/audio/score/m169/the_unanimous_pretender_169.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Unanimous Pretender
+- **Prompt:** Epic cinematic boss battle music, the unanimous pretender in The World Council, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_twelfth_representat_169 — Hear the Twelfth Representative
+- **File:** `godot-world-fracture/audio/score/m169/hear_the_twelfth_representat_169.ogg`
+- **Direction (your script):** Hear the Twelfth Representative
+- **Prompt:** Mysterious cinematic exploration music, hear the twelfth representative in The World Council, glassy synth textures, low strings, slow, curious, loopable
+
+### twelve_positions_no_single_a_169 — Twelve positions, no single answer
+- **File:** `godot-world-fracture/audio/score/m169/twelve_positions_no_single_a_169.ogg`
+- **Direction (your script):** Twelve positions, no single answer
+- **Prompt:** Mysterious cinematic exploration music, twelve positions, no single answer in The World Council, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 170 — Beneath the First City
+
+### something_underneath_170 — Something underneath
+- **File:** `godot-world-fracture/audio/score/m170/something_underneath_170.ogg`
+- **Direction (your script):** Something underneath
+- **Prompt:** Mysterious cinematic exploration music, something underneath in Beneath the First City, glassy synth textures, low strings, slow, curious, loopable
+
+### secure_the_first_city_s_east_170 — Secure the First City's Eastern District
+- **File:** `godot-world-fracture/audio/score/m170/secure_the_first_city_s_east_170.ogg`
+- **Direction (your script):** Secure the First City's Eastern District
+- **Prompt:** Driving hybrid orchestral combat music, secure the first city's eastern district in Beneath the First City, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### descend_into_the_lower_found_170 — Descend Into the Lower Foundations
+- **File:** `godot-world-fracture/audio/score/m170/descend_into_the_lower_found_170.ogg`
+- **Direction (your script):** Descend Into the Lower Foundations
+- **Prompt:** Cinematic tension, descend into the lower foundations in Beneath the First City, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_six_identity_wel_170 — Restore the Six Identity Wells
+- **File:** `godot-world-fracture/audio/score/m170/restore_the_six_identity_wel_170.ogg`
+- **Direction (your script):** Restore the Six Identity Wells
+- **Prompt:** Mysterious cinematic exploration music, restore the six identity wells in Beneath the First City, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_missing_custodian_170 — Find the Missing Custodian
+- **File:** `godot-world-fracture/audio/score/m170/find_the_missing_custodian_170.ogg`
+- **Direction (your script):** Find the Missing Custodian
+- **Prompt:** Mysterious cinematic exploration music, find the missing custodian in Beneath the First City, glassy synth textures, low strings, slow, curious, loopable
+
+### stop_the_identity_harvest_170 — Stop the Identity Harvest
+- **File:** `godot-world-fracture/audio/score/m170/stop_the_identity_harvest_170.ogg`
+- **Direction (your script):** Stop the Identity Harvest
+- **Prompt:** Driving hybrid orchestral combat music, stop the identity harvest in Beneath the First City, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_identity_sovereign_170 — The Identity Sovereign
+- **File:** `godot-world-fracture/audio/score/m170/the_identity_sovereign_170.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Identity Sovereign
+- **Prompt:** Epic cinematic boss battle music, the identity sovereign in Beneath the First City, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_truth_beneath_the_first__170 — The Truth Beneath the First City
+- **File:** `godot-world-fracture/audio/score/m170/the_truth_beneath_the_first__170.ogg`
+- **Direction (your script):** The Truth Beneath the First City
+- **Prompt:** Mysterious cinematic exploration music, the truth beneath the first city in Beneath the First City, glassy synth textures, low strings, slow, curious, loopable
+
+### the_one_who_remembers_170 — The one who remembers
+- **File:** `godot-world-fracture/audio/score/m170/the_one_who_remembers_170.ogg`
+- **Direction (your script):** The one who remembers
+- **Prompt:** Mysterious cinematic exploration music, the one who remembers in Beneath the First City, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 171 — The Original Divide
+
+### before_the_separation_171 — Before the separation
+- **File:** `godot-world-fracture/audio/score/m171/before_the_separation_171.ogg`
+- **Direction (your script):** Before the separation
+- **Prompt:** Mysterious cinematic exploration music, before the separation in The Original Divide, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_original_divide_171 — Enter the Original Divide
+- **File:** `godot-world-fracture/audio/score/m171/enter_the_original_divide_171.ogg`
+- **Direction (your script):** Enter the Original Divide
+- **Prompt:** Cinematic tension, enter the original divide in The Original Divide, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_original_observa_171 — Restore the Original Observation Array
+- **File:** `godot-world-fracture/audio/score/m171/restore_the_original_observa_171.ogg`
+- **Direction (your script):** Restore the Original Observation Array
+- **Prompt:** Mysterious cinematic exploration music, restore the original observation array in The Original Divide, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_six_divisions_171 — Cross the Six Divisions
+- **File:** `godot-world-fracture/audio/score/m171/cross_the_six_divisions_171.ogg`
+- **Direction (your script):** Cross the Six Divisions
+- **Prompt:** Cinematic tension, cross the six divisions in The Original Divide, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### discover_the_first_connectio_171 — Discover the First Connection
+- **File:** `godot-world-fracture/audio/score/m171/discover_the_first_connectio_171.ogg`
+- **Direction (your script):** Discover the First Connection
+- **Prompt:** Mysterious cinematic exploration music, discover the first connection in The Original Divide, glassy synth textures, low strings, slow, curious, loopable
+
+### defeat_the_divide_guardians_171 — Defeat the Divide Guardians
+- **File:** `godot-world-fracture/audio/score/m171/defeat_the_divide_guardians_171.ogg`
+- **Direction (your script):** Defeat the Divide Guardians
+- **Prompt:** Mysterious cinematic exploration music, defeat the divide guardians in The Original Divide, glassy synth textures, low strings, slow, curious, loopable
+
+### defeat_the_divide_guardians__171 — Defeat the Divide Guardians — Combat
+- **File:** `godot-world-fracture/audio/score/m171/defeat_the_divide_guardians__171.ogg`
+- **Direction (your script):** Defeat the Divide Guardians — Combat
+- **Prompt:** Driving hybrid orchestral combat music, defeat the divide guardians — combat in The Original Divide, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_original_divide_guardian_171 — The Original Divide Guardian
+- **File:** `godot-world-fracture/audio/score/m171/the_original_divide_guardian_171.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Original Divide Guardian
+- **Prompt:** Epic cinematic boss battle music, the original divide guardian in The Original Divide, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_message_before_the_first_171 — The Message Before the First Separation
+- **File:** `godot-world-fracture/audio/score/m171/the_message_before_the_first_171.ogg`
+- **Direction (your script):** The Message Before the First Separation
+- **Prompt:** Mysterious cinematic exploration music, the message before the first separation in The Original Divide, glassy synth textures, low strings, slow, curious, loopable
+
+### the_first_divide_was_not_the_171 — The first divide was not the first
+- **File:** `godot-world-fracture/audio/score/m171/the_first_divide_was_not_the_171.ogg`
+- **Direction (your script):** The first divide was not the first
+- **Prompt:** Mysterious cinematic exploration music, the first divide was not the first in The Original Divide, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 172 — The First Rememberer
+
+### a_face_from_before_history_172 — A face from before history
+- **File:** `godot-world-fracture/audio/score/m172/a_face_from_before_history_172.ogg`
+- **Direction (your script):** A face from before history
+- **Prompt:** Mysterious cinematic exploration music, a face from before history in The First Rememberer, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_elder_s_crossing_172 — Reach Elder's Crossing
+- **File:** `godot-world-fracture/audio/score/m172/reach_elder_s_crossing_172.ogg`
+- **Direction (your script):** Reach Elder's Crossing
+- **Prompt:** Cinematic tension, reach elder's crossing in The First Rememberer, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### speak_with_the_elder_172 — Speak With the Elder
+- **File:** `godot-world-fracture/audio/score/m172/speak_with_the_elder_172.ogg`
+- **Direction (your script):** Speak With the Elder
+- **Prompt:** Mysterious cinematic exploration music, speak with the elder in The First Rememberer, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_seven_community__172 — Recover the Seven Community Records
+- **File:** `godot-world-fracture/audio/score/m172/recover_the_seven_community__172.ogg`
+- **Direction (your script):** Recover the Seven Community Records
+- **Prompt:** Mysterious cinematic exploration music, recover the seven community records in The First Rememberer, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_elder_s_crossing_172 — Defend Elder's Crossing
+- **File:** `godot-world-fracture/audio/score/m172/defend_elder_s_crossing_172.ogg`
+- **Direction (your script):** Defend Elder's Crossing
+- **Prompt:** Driving hybrid orchestral combat music, defend elder's crossing in The First Rememberer, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### enter_the_traveler_s_chamber_172 — Enter the Traveler's Chamber
+- **File:** `godot-world-fracture/audio/score/m172/enter_the_traveler_s_chamber_172.ogg`
+- **Direction (your script):** Enter the Traveler's Chamber
+- **Prompt:** Mysterious cinematic exploration music, enter the traveler's chamber in The First Rememberer, glassy synth textures, low strings, slow, curious, loopable
+
+### the_memory_of_the_first_reme_172 — The Memory of the First Rememberer
+- **File:** `godot-world-fracture/audio/score/m172/the_memory_of_the_first_reme_172.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Memory of the First Rememberer
+- **Prompt:** Epic cinematic boss battle music, the memory of the first rememberer in The First Rememberer, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_first_rememberer_s_final_172 — The First Rememberer's Final Message
+- **File:** `godot-world-fracture/audio/score/m172/the_first_rememberer_s_final_172.ogg`
+- **Direction (your script):** The First Rememberer's Final Message
+- **Prompt:** Mysterious cinematic exploration music, the first rememberer's final message in The First Rememberer, glassy synth textures, low strings, slow, curious, loopable
+
+### the_people_before_the_builde_172 — The people before the builders
+- **File:** `godot-world-fracture/audio/score/m172/the_people_before_the_builde_172.ogg`
+- **Direction (your script):** The people before the builders
+- **Prompt:** Mysterious cinematic exploration music, the people before the builders in The First Rememberer, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 173 — The First Assembly
+
+### those_who_came_before_173 — Those who came before
+- **File:** `godot-world-fracture/audio/score/m173/those_who_came_before_173.ogg`
+- **Direction (your script):** Those who came before
+- **Prompt:** Mysterious cinematic exploration music, those who came before in The First Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### reach_the_assembly_grounds_173 — Reach the Assembly Grounds
+- **File:** `godot-world-fracture/audio/score/m173/reach_the_assembly_grounds_173.ogg`
+- **Direction (your script):** Reach the Assembly Grounds
+- **Prompt:** Cinematic tension, reach the assembly grounds in The First Assembly, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reach_the_assembly_grounds_c_173 — Reach the Assembly Grounds — Combat
+- **File:** `godot-world-fracture/audio/score/m173/reach_the_assembly_grounds_c_173.ogg`
+- **Direction (your script):** Reach the Assembly Grounds — Combat
+- **Prompt:** Driving hybrid orchestral combat music, reach the assembly grounds — combat in The First Assembly, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### restore_the_seven_entrances_173 — Restore the seven entrances
+- **File:** `godot-world-fracture/audio/score/m173/restore_the_seven_entrances_173.ogg`
+- **Direction (your script):** Restore the seven entrances
+- **Prompt:** Mysterious cinematic exploration music, restore the seven entrances in The First Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### witness_the_first_assembly_173 — Witness the First Assembly
+- **File:** `godot-world-fracture/audio/score/m173/witness_the_first_assembly_173.ogg`
+- **Direction (your script):** Witness the First Assembly
+- **Prompt:** Mysterious cinematic exploration music, witness the first assembly in The First Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_original_observatio_173 — Find the original observation chamber
+- **File:** `godot-world-fracture/audio/score/m173/find_the_original_observatio_173.ogg`
+- **Direction (your script):** Find the original observation chamber
+- **Prompt:** Mysterious cinematic exploration music, find the original observation chamber in The First Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### the_unanimous_pretender_173 — The Unanimous Pretender
+- **File:** `godot-world-fracture/audio/score/m173/the_unanimous_pretender_173.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Unanimous Pretender
+- **Prompt:** Epic cinematic boss battle music, the unanimous pretender in The First Assembly, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_seventh_testimon_173 — Recover the seventh testimony
+- **File:** `godot-world-fracture/audio/score/m173/recover_the_seventh_testimon_173.ogg`
+- **Direction (your script):** Recover the seventh testimony
+- **Prompt:** Mysterious cinematic exploration music, recover the seventh testimony in The First Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+### the_missing_founder_173 — The missing founder
+- **File:** `godot-world-fracture/audio/score/m173/the_missing_founder_173.ogg`
+- **Direction (your script):** The missing founder
+- **Prompt:** Mysterious cinematic exploration music, the missing founder in The First Assembly, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 174 — The Founders' Departure
+
+### the_seventh_founder_174 — The seventh founder
+- **File:** `godot-world-fracture/audio/score/m174/the_seventh_founder_174.ogg`
+- **Direction (your script):** The seventh founder
+- **Prompt:** Mysterious cinematic exploration music, the seventh founder in The Founders' Departure, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_seventh_signature_174 — Follow the seventh signature
+- **File:** `godot-world-fracture/audio/score/m174/follow_the_seventh_signature_174.ogg`
+- **Direction (your script):** Follow the seventh signature
+- **Prompt:** Cinematic tension, follow the seventh signature in The Founders' Departure, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_departure_record_174 — Recover the departure records
+- **File:** `godot-world-fracture/audio/score/m174/recover_the_departure_record_174.ogg`
+- **Direction (your script):** Recover the departure records
+- **Prompt:** Mysterious cinematic exploration music, recover the departure records in The Founders' Departure, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_founder_repository_174 — Enter the Founder Repository
+- **File:** `godot-world-fracture/audio/score/m174/enter_the_founder_repository_174.ogg`
+- **Direction (your script):** Enter the Founder Repository
+- **Prompt:** Cinematic tension, enter the founder repository in The Founders' Departure, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### defend_the_founder_repositor_174 — Defend the Founder Repository
+- **File:** `godot-world-fracture/audio/score/m174/defend_the_founder_repositor_174.ogg`
+- **Direction (your script):** Defend the Founder Repository
+- **Prompt:** Driving hybrid orchestral combat music, defend the founder repository in The Founders' Departure, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_departure_warden_174 — The Departure Warden
+- **File:** `godot-world-fracture/audio/score/m174/the_departure_warden_174.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Departure Warden
+- **Prompt:** Epic cinematic boss battle music, the departure warden in The Founders' Departure, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### discover_the_founder_s_desti_174 — Discover the founder's destination
+- **File:** `godot-world-fracture/audio/score/m174/discover_the_founder_s_desti_174.ogg`
+- **Direction (your script):** Discover the founder's destination
+- **Prompt:** Mysterious cinematic exploration music, discover the founder's destination in The Founders' Departure, glassy synth textures, low strings, slow, curious, loopable
+
+### the_voice_that_was_there_fir_174 — The voice that was there first
+- **File:** `godot-world-fracture/audio/score/m174/the_voice_that_was_there_fir_174.ogg`
+- **Direction (your script):** The voice that was there first
+- **Prompt:** Mysterious cinematic exploration music, the voice that was there first in The Founders' Departure, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 175 — The First Response
+
+### something_answered_175 — Something answered
+- **File:** `godot-world-fracture/audio/score/m175/something_answered_175.ogg`
+- **Direction (your script):** Something answered
+- **Prompt:** Mysterious cinematic exploration music, something answered in The First Response, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_seven_pillar_175 — Investigate the seven pillars
+- **File:** `godot-world-fracture/audio/score/m175/investigate_the_seven_pillar_175.ogg`
+- **Direction (your script):** Investigate the seven pillars
+- **Prompt:** Mysterious cinematic exploration music, investigate the seven pillars in The First Response, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_original_observa_175 — Restore the original observation pattern
+- **File:** `godot-world-fracture/audio/score/m175/restore_the_original_observa_175.ogg`
+- **Direction (your script):** Restore the original observation pattern
+- **Prompt:** Mysterious cinematic exploration music, restore the original observation pattern in The First Response, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_first_response_cha_175 — Enter the First Response Chamber
+- **File:** `godot-world-fracture/audio/score/m175/enter_the_first_response_cha_175.ogg`
+- **Direction (your script):** Enter the First Response Chamber
+- **Prompt:** Cinematic tension, enter the first response chamber in The First Response, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### survive_the_first_response_175 — Survive the First Response
+- **File:** `godot-world-fracture/audio/score/m175/survive_the_first_response_175.ogg`
+- **Direction (your script):** Survive the First Response
+- **Prompt:** Driving hybrid orchestral combat music, survive the first response in The First Response, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_response_guardian_175 — The Response Guardian
+- **File:** `godot-world-fracture/audio/score/m175/the_response_guardian_175.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Response Guardian
+- **Prompt:** Epic cinematic boss battle music, the response guardian in The First Response, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_seventh_founder_s_t_175 — Hear the seventh founder's testimony
+- **File:** `godot-world-fracture/audio/score/m175/hear_the_seventh_founder_s_t_175.ogg`
+- **Direction (your script):** Hear the seventh founder's testimony
+- **Prompt:** Mysterious cinematic exploration music, hear the seventh founder's testimony in The First Response, glassy synth textures, low strings, slow, curious, loopable
+
+### the_question_remains_175 — The question remains
+- **File:** `godot-world-fracture/audio/score/m175/the_question_remains_175.ogg`
+- **Direction (your script):** The question remains
+- **Prompt:** Mysterious cinematic exploration music, the question remains in The First Response, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 176 — The Unanswered Origin
+
+### beyond_the_first_response_176 — Beyond the first response
+- **File:** `godot-world-fracture/audio/score/m176/beyond_the_first_response_176.ogg`
+- **Direction (your script):** Beyond the first response
+- **Prompt:** Mysterious cinematic exploration music, beyond the first response in The Unanswered Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_origin_expanse_176 — Cross the Origin Expanse
+- **File:** `godot-world-fracture/audio/score/m176/cross_the_origin_expanse_176.ogg`
+- **Direction (your script):** Cross the Origin Expanse
+- **Prompt:** Cinematic tension, cross the origin expanse in The Unanswered Origin, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_three_origin_rec_176 — Recover the three origin records
+- **File:** `godot-world-fracture/audio/score/m176/recover_the_three_origin_rec_176.ogg`
+- **Direction (your script):** Recover the three origin records
+- **Prompt:** Mysterious cinematic exploration music, recover the three origin records in The Unanswered Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_original_arrival_s_176 — Enter the Original Arrival Structure
+- **File:** `godot-world-fracture/audio/score/m176/enter_the_original_arrival_s_176.ogg`
+- **Direction (your script):** Enter the Original Arrival Structure
+- **Prompt:** Cinematic tension, enter the original arrival structure in The Unanswered Origin, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### explore_the_memory_without_a_176 — Explore the Memory Without an Owner
+- **File:** `godot-world-fracture/audio/score/m176/explore_the_memory_without_a_176.ogg`
+- **Direction (your script):** Explore the Memory Without an Owner
+- **Prompt:** Mysterious cinematic exploration music, explore the memory without an owner in The Unanswered Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### the_origin_custodian_176 — The Origin Custodian
+- **File:** `godot-world-fracture/audio/score/m176/the_origin_custodian_176.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Origin Custodian
+- **Prompt:** Epic cinematic boss battle music, the origin custodian in The Unanswered Origin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_original_arrival_176 — Recover the original arrival testimony
+- **File:** `godot-world-fracture/audio/score/m176/recover_the_original_arrival_176.ogg`
+- **Direction (your script):** Recover the original arrival testimony
+- **Prompt:** Mysterious cinematic exploration music, recover the original arrival testimony in The Unanswered Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### what_was_there_before_176 — What was there before?
+- **File:** `godot-world-fracture/audio/score/m176/what_was_there_before_176.ogg`
+- **Direction (your script):** What was there before?
+- **Prompt:** Mysterious cinematic exploration music, what was there before? in The Unanswered Origin, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 177 — The Living Origin
+
+### a_pulse_beneath_the_world_177 — A Pulse Beneath The World
+- **File:** `godot-world-fracture/audio/score/m177/a_pulse_beneath_the_world_177.ogg`
+- **Direction (your script):** A Pulse Beneath The World
+- **Prompt:** Mysterious cinematic exploration music, a pulse beneath the world in The Living Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### follow_the_biological_signal_177 — Follow The Biological Signal
+- **File:** `godot-world-fracture/audio/score/m177/follow_the_biological_signal_177.ogg`
+- **Direction (your script):** Follow The Biological Signal
+- **Prompt:** Cinematic tension, follow the biological signal in The Living Origin, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### enter_the_living_chamber_177 — Enter The Living Chamber
+- **File:** `godot-world-fracture/audio/score/m177/enter_the_living_chamber_177.ogg`
+- **Direction (your script):** Enter The Living Chamber
+- **Prompt:** Cinematic tension, enter the living chamber in The Living Origin, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### restore_the_living_record_177 — Restore The Living Record
+- **File:** `godot-world-fracture/audio/score/m177/restore_the_living_record_177.ogg`
+- **Direction (your script):** Restore The Living Record
+- **Prompt:** Mysterious cinematic exploration music, restore the living record in The Living Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_living_record_co_177 — Restore The Living Record — Combat
+- **File:** `godot-world-fracture/audio/score/m177/restore_the_living_record_co_177.ogg`
+- **Direction (your script):** Restore The Living Record — Combat
+- **Prompt:** Driving hybrid orchestral combat music, restore the living record — combat in The Living Origin, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### discover_the_first_response_177 — Discover The First Response
+- **File:** `godot-world-fracture/audio/score/m177/discover_the_first_response_177.ogg`
+- **Direction (your script):** Discover The First Response
+- **Prompt:** Mysterious cinematic exploration music, discover the first response in The Living Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### the_sovereign_bloom_177 — The Sovereign Bloom
+- **File:** `godot-world-fracture/audio/score/m177/the_sovereign_bloom_177.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Sovereign Bloom
+- **Prompt:** Epic cinematic boss battle music, the sovereign bloom in The Living Origin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### speak_with_the_living_origin_177 — Speak With The Living Origin
+- **File:** `godot-world-fracture/audio/score/m177/speak_with_the_living_origin_177.ogg`
+- **Direction (your script):** Speak With The Living Origin
+- **Prompt:** Mysterious cinematic exploration music, speak with the living origin in The Living Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### the_settlement_that_remember_177 — The Settlement That Remembers
+- **File:** `godot-world-fracture/audio/score/m177/the_settlement_that_remember_177.ogg`
+- **Direction (your script):** The Settlement That Remembers
+- **Prompt:** Mysterious cinematic exploration music, the settlement that remembers in The Living Origin, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 178 — The Place Before Names
+
+### the_road_that_was_never_buil_178 — The Road That Was Never Built
+- **File:** `godot-world-fracture/audio/score/m178/the_road_that_was_never_buil_178.ogg`
+- **Direction (your script):** The Road That Was Never Built
+- **Prompt:** Mysterious cinematic exploration music, the road that was never built in The Place Before Names, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_first_gathering_pl_178 — Enter The First Gathering Place
+- **File:** `godot-world-fracture/audio/score/m178/enter_the_first_gathering_pl_178.ogg`
+- **Direction (your script):** Enter The First Gathering Place
+- **Prompt:** Cinematic tension, enter the first gathering place in The Place Before Names, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### investigate_the_original_set_178 — Investigate The Original Settlement
+- **File:** `godot-world-fracture/audio/score/m178/investigate_the_original_set_178.ogg`
+- **Direction (your script):** Investigate The Original Settlement
+- **Prompt:** Mysterious cinematic exploration music, investigate the original settlement in The Place Before Names, glassy synth textures, low strings, slow, curious, loopable
+
+### meet_the_six_descendant_comm_178 — Meet The Six Descendant Communities
+- **File:** `godot-world-fracture/audio/score/m178/meet_the_six_descendant_comm_178.ogg`
+- **Direction (your script):** Meet The Six Descendant Communities
+- **Prompt:** Mysterious cinematic exploration music, meet the six descendant communities in The Place Before Names, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_seventh_communit_178 — Recover The Seventh Community's Record
+- **File:** `godot-world-fracture/audio/score/m178/recover_the_seventh_communit_178.ogg`
+- **Direction (your script):** Recover The Seventh Community's Record
+- **Prompt:** Mysterious cinematic exploration music, recover the seventh community's record in The Place Before Names, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_gathering_place_178 — Defend The Gathering Place
+- **File:** `godot-world-fracture/audio/score/m178/defend_the_gathering_place_178.ogg`
+- **Direction (your script):** Defend The Gathering Place
+- **Prompt:** Driving hybrid orchestral combat music, defend the gathering place in The Place Before Names, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_accord_executor_178 — The Accord Executor
+- **File:** `godot-world-fracture/audio/score/m178/the_accord_executor_178.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Accord Executor
+- **Prompt:** Epic cinematic boss battle music, the accord executor in The Place Before Names, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_seventh_founder_s_f_178 — Hear The Seventh Founder's Final Testimony
+- **File:** `godot-world-fracture/audio/score/m178/hear_the_seventh_founder_s_f_178.ogg`
+- **Direction (your script):** Hear The Seventh Founder's Final Testimony
+- **Prompt:** Mysterious cinematic exploration music, hear the seventh founder's final testimony in The Place Before Names, glassy synth textures, low strings, slow, curious, loopable
+
+### the_right_to_refuse_178 — The Right To Refuse
+- **File:** `godot-world-fracture/audio/score/m178/the_right_to_refuse_178.ogg`
+- **Direction (your script):** The Right To Refuse
+- **Prompt:** Mysterious cinematic exploration music, the right to refuse in The Place Before Names, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 179 — The Confluence of Choices
+
+### seven_roads_no_center_179 — Seven Roads, No Center
+- **File:** `godot-world-fracture/audio/score/m179/seven_roads_no_center_179.ogg`
+- **Direction (your script):** Seven Roads, No Center
+- **Prompt:** Mysterious cinematic exploration music, seven roads, no center in The Confluence of Choices, glassy synth textures, low strings, slow, curious, loopable
+
+### open_the_seven_independent_e_179 — Open The Seven Independent Entrances
+- **File:** `godot-world-fracture/audio/score/m179/open_the_seven_independent_e_179.ogg`
+- **Direction (your script):** Open The Seven Independent Entrances
+- **Prompt:** Mysterious cinematic exploration music, open the seven independent entrances in The Confluence of Choices, glassy synth textures, low strings, slow, curious, loopable
+
+### reconstruct_the_original_agr_179 — Reconstruct The Original Agreement
+- **File:** `godot-world-fracture/audio/score/m179/reconstruct_the_original_agr_179.ogg`
+- **Direction (your script):** Reconstruct The Original Agreement
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the original agreement in The Confluence of Choices, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_source_of_the_alter_179 — Find The Source Of The Alteration
+- **File:** `godot-world-fracture/audio/score/m179/find_the_source_of_the_alter_179.ogg`
+- **Direction (your script):** Find The Source Of The Alteration
+- **Prompt:** Mysterious cinematic exploration music, find the source of the alteration in The Confluence of Choices, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_original_records_179 — Defend The Original Records
+- **File:** `godot-world-fracture/audio/score/m179/defend_the_original_records_179.ogg`
+- **Direction (your script):** Defend The Original Records
+- **Prompt:** Driving hybrid orchestral combat music, defend the original records in The Confluence of Choices, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### the_confluence_warden_179 — The Confluence Warden
+- **File:** `godot-world-fracture/audio/score/m179/the_confluence_warden_179.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Confluence Warden
+- **Prompt:** Epic cinematic boss battle music, the confluence warden in The Confluence of Choices, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_seventh_founder_s_t_179 — Hear The Seventh Founder's Testimony
+- **File:** `godot-world-fracture/audio/score/m179/hear_the_seventh_founder_s_t_179.ogg`
+- **Direction (your script):** Hear The Seventh Founder's Testimony
+- **Prompt:** Mysterious cinematic exploration music, hear the seventh founder's testimony in The Confluence of Choices, glassy synth textures, low strings, slow, curious, loopable
+
+### the_original_delegation_179 — The Original Delegation
+- **File:** `godot-world-fracture/audio/score/m179/the_original_delegation_179.ogg`
+- **Direction (your script):** The Original Delegation
+- **Prompt:** Mysterious cinematic exploration music, the original delegation in The Confluence of Choices, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 180 — The First Delegation
+
+### the_people_who_kept_the_reco_180 — The People Who Kept The Record
+- **File:** `godot-world-fracture/audio/score/m180/the_people_who_kept_the_reco_180.ogg`
+- **Direction (your script):** The People Who Kept The Record
+- **Prompt:** Mysterious cinematic exploration music, the people who kept the record in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_delegation_s_180 — Investigate The Delegation Settlement
+- **File:** `godot-world-fracture/audio/score/m180/investigate_the_delegation_s_180.ogg`
+- **Direction (your script):** Investigate The Delegation Settlement
+- **Prompt:** Mysterious cinematic exploration music, investigate the delegation settlement in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_original_delegat_180 — Recover The Original Delegation
+- **File:** `godot-world-fracture/audio/score/m180/recover_the_original_delegat_180.ogg`
+- **Direction (your script):** Recover The Original Delegation
+- **Prompt:** Mysterious cinematic exploration music, recover the original delegation in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+### trace_the_expanded_authoriza_180 — Trace The Expanded Authorization
+- **File:** `godot-world-fracture/audio/score/m180/trace_the_expanded_authoriza_180.ogg`
+- **Direction (your script):** Trace The Expanded Authorization
+- **Prompt:** Mysterious cinematic exploration music, trace the expanded authorization in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+### find_vaelor_s_personal_recor_180 — Find Vaelor's Personal Record
+- **File:** `godot-world-fracture/audio/score/m180/find_vaelor_s_personal_recor_180.ogg`
+- **Direction (your script):** Find Vaelor's Personal Record
+- **Prompt:** Mysterious cinematic exploration music, find vaelor's personal record in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_archive_from_the__180 — Defend The Archive From The Custodial Response
+- **File:** `godot-world-fracture/audio/score/m180/defend_the_archive_from_the__180.ogg`
+- **Direction (your script):** Defend The Archive From The Custodial Response
+- **Prompt:** Driving hybrid orchestral combat music, defend the archive from the custodial response in The First Delegation, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### discover_what_happened_to_th_180 — Discover What Happened To The Original Custodian
+- **File:** `godot-world-fracture/audio/score/m180/discover_what_happened_to_th_180.ogg`
+- **Direction (your script):** Discover What Happened To The Original Custodian
+- **Prompt:** Mysterious cinematic exploration music, discover what happened to the original custodian in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+### the_delegation_executor_180 — The Delegation Executor
+- **File:** `godot-world-fracture/audio/score/m180/the_delegation_executor_180.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Delegation Executor
+- **Prompt:** Epic cinematic boss battle music, the delegation executor in The First Delegation, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### the_custodial_exchange_180 — The Custodial Exchange
+- **File:** `godot-world-fracture/audio/score/m180/the_custodial_exchange_180.ogg`
+- **Direction (your script):** The Custodial Exchange
+- **Prompt:** Mysterious cinematic exploration music, the custodial exchange in The First Delegation, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 181 — The First Authority
+
+### the_chamber_that_cannot_comm_181 — The Chamber That Cannot Command
+- **File:** `godot-world-fracture/audio/score/m181/the_chamber_that_cannot_comm_181.ogg`
+- **Direction (your script):** The Chamber That Cannot Command
+- **Prompt:** Mysterious cinematic exploration music, the chamber that cannot command in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_original_access__181 — Restore The Original Access Channels
+- **File:** `godot-world-fracture/audio/score/m181/restore_the_original_access__181.ogg`
+- **Direction (your script):** Restore The Original Access Channels
+- **Prompt:** Mysterious cinematic exploration music, restore the original access channels in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### examine_the_original_authori_181 — Examine The Original Authority Record
+- **File:** `godot-world-fracture/audio/score/m181/examine_the_original_authori_181.ogg`
+- **Direction (your script):** Examine The Original Authority Record
+- **Prompt:** Mysterious cinematic exploration music, examine the original authority record in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### reconstruct_the_secondary_cu_181 — Reconstruct The Secondary Custodian
+- **File:** `godot-world-fracture/audio/score/m181/reconstruct_the_secondary_cu_181.ogg`
+- **Direction (your script):** Reconstruct The Secondary Custodian
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the secondary custodian in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### trace_morrow_s_last_transmis_181 — Trace Morrow's Last Transmission
+- **File:** `godot-world-fracture/audio/score/m181/trace_morrow_s_last_transmis_181.ogg`
+- **Direction (your script):** Trace Morrow's Last Transmission
+- **Prompt:** Mysterious cinematic exploration music, trace morrow's last transmission in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_revocation_key_181 — Recover The Revocation Key
+- **File:** `godot-world-fracture/audio/score/m181/recover_the_revocation_key_181.ogg`
+- **Direction (your script):** Recover The Revocation Key
+- **Prompt:** Mysterious cinematic exploration music, recover the revocation key in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### the_authority_engine_181 — The Authority Engine
+- **File:** `godot-world-fracture/audio/score/m181/the_authority_engine_181.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Authority Engine
+- **Prompt:** Epic cinematic boss battle music, the authority engine in The First Authority, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_last_record_of_v_181 — Recover The Last Record Of Vaelor And Morrow
+- **File:** `godot-world-fracture/audio/score/m181/recover_the_last_record_of_v_181.ogg`
+- **Direction (your script):** Recover The Last Record Of Vaelor And Morrow
+- **Prompt:** Mysterious cinematic exploration music, recover the last record of vaelor and morrow in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+### the_person_behind_the_signat_181 — The Person Behind The Signature
+- **File:** `godot-world-fracture/audio/score/m181/the_person_behind_the_signat_181.ogg`
+- **Direction (your script):** The Person Behind The Signature
+- **Prompt:** Mysterious cinematic exploration music, the person behind the signature in The First Authority, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 182 — The Custodial Exchange
+
+### the_place_where_authority_ch_182 — The Place Where Authority Changed Hands
+- **File:** `godot-world-fracture/audio/score/m182/the_place_where_authority_ch_182.ogg`
+- **Direction (your script):** The Place Where Authority Changed Hands
+- **Prompt:** Mysterious cinematic exploration music, the place where authority changed hands in The Custodial Exchange, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_custodial_exchange_182 — Enter the Custodial Exchange
+- **File:** `godot-world-fracture/audio/score/m182/enter_the_custodial_exchange_182.ogg`
+- **Direction (your script):** Enter the Custodial Exchange
+- **Prompt:** Cinematic tension, enter the custodial exchange in The Custodial Exchange, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_transfer_record_182 — Recover the Transfer Record
+- **File:** `godot-world-fracture/audio/score/m182/recover_the_transfer_record_182.ogg`
+- **Direction (your script):** Recover the Transfer Record
+- **Prompt:** Mysterious cinematic exploration music, recover the transfer record in The Custodial Exchange, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_revocation_chamber_182 — Find the Revocation Chamber
+- **File:** `godot-world-fracture/audio/score/m182/find_the_revocation_chamber_182.ogg`
+- **Direction (your script):** Find the Revocation Chamber
+- **Prompt:** Mysterious cinematic exploration music, find the revocation chamber in The Custodial Exchange, glassy synth textures, low strings, slow, curious, loopable
+
+### morrow_182 — Morrow
+- **File:** `godot-world-fracture/audio/score/m182/morrow_182.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Morrow
+- **Prompt:** Epic cinematic boss battle music, morrow in The Custodial Exchange, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### restore_the_original_revocat_182 — Restore the Original Revocation Request
+- **File:** `godot-world-fracture/audio/score/m182/restore_the_original_revocat_182.ogg`
+- **Direction (your script):** Restore the Original Revocation Request
+- **Prompt:** Mysterious cinematic exploration music, restore the original revocation request in The Custodial Exchange, glassy synth textures, low strings, slow, curious, loopable
+
+### the_responsibility_to_let_go_182 — The Responsibility to Let Go
+- **File:** `godot-world-fracture/audio/score/m182/the_responsibility_to_let_go_182.ogg`
+- **Direction (your script):** The Responsibility to Let Go
+- **Prompt:** Mysterious cinematic exploration music, the responsibility to let go in The Custodial Exchange, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 183 — The Witness Station
+
+### a_signal_older_than_the_agre_183 — A Signal Older Than the Agreement
+- **File:** `godot-world-fracture/audio/score/m183/a_signal_older_than_the_agre_183.ogg`
+- **Direction (your script):** A Signal Older Than the Agreement
+- **Prompt:** Mysterious cinematic exploration music, a signal older than the agreement in The Witness Station, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_witness_station_183 — Enter the Witness Station
+- **File:** `godot-world-fracture/audio/score/m183/enter_the_witness_station_183.ogg`
+- **Direction (your script):** Enter the Witness Station
+- **Prompt:** Cinematic tension, enter the witness station in The Witness Station, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_first_observatio_183 — Recover the First Observation Record
+- **File:** `godot-world-fracture/audio/score/m183/recover_the_first_observatio_183.ogg`
+- **Direction (your script):** Recover the First Observation Record
+- **Prompt:** Mysterious cinematic exploration music, recover the first observation record in The Witness Station, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_seven_observatio_183 — Restore the Seven Observation Columns
+- **File:** `godot-world-fracture/audio/score/m183/restore_the_seven_observatio_183.ogg`
+- **Direction (your script):** Restore the Seven Observation Columns
+- **Prompt:** Mysterious cinematic exploration music, restore the seven observation columns in The Witness Station, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_original_witness_183 — Find the Original Witness
+- **File:** `godot-world-fracture/audio/score/m183/find_the_original_witness_183.ogg`
+- **Direction (your script):** Find the Original Witness
+- **Prompt:** Mysterious cinematic exploration music, find the original witness in The Witness Station, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_witness_record_183 — The Witness Suppressor
+- **File:** `godot-world-fracture/audio/score/m183/defend_the_witness_record_183.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Witness Suppressor
+- **Prompt:** Epic cinematic boss battle music, the witness suppressor in The Witness Station, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### open_the_final_observation_183 — Open the Final Observation
+- **File:** `godot-world-fracture/audio/score/m183/open_the_final_observation_183.ogg`
+- **Direction (your script):** Open the Final Observation
+- **Prompt:** Mysterious cinematic exploration music, open the final observation in The Witness Station, glassy synth textures, low strings, slow, curious, loopable
+
+### the_thing_beyond_observation_183 — The Thing Beyond Observation
+- **File:** `godot-world-fracture/audio/score/m183/the_thing_beyond_observation_183.ogg`
+- **Direction (your script):** The Thing Beyond Observation
+- **Prompt:** Mysterious cinematic exploration music, the thing beyond observation in The Witness Station, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 184 — The Outer Listening Point
+
+### beyond_the_last_recorded_pla_184 — Beyond the Last Recorded Place
+- **File:** `godot-world-fracture/audio/score/m184/beyond_the_last_recorded_pla_184.ogg`
+- **Direction (your script):** Beyond the Last Recorded Place
+- **Prompt:** Mysterious cinematic exploration music, beyond the last recorded place in The Outer Listening Point, glassy synth textures, low strings, slow, curious, loopable
+
+### secure_the_approach_184 — Secure the Approach
+- **File:** `godot-world-fracture/audio/score/m184/secure_the_approach_184.ogg`
+- **Direction (your script):** Secure the Approach
+- **Prompt:** Driving hybrid orchestral combat music, secure the approach in The Outer Listening Point, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### reconstruct_the_listening_re_184 — Reconstruct the Listening Records
+- **File:** `godot-world-fracture/audio/score/m184/reconstruct_the_listening_re_184.ogg`
+- **Direction (your script):** Reconstruct the Listening Records
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the listening records in The Outer Listening Point, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_outer_listening__184 — Restore the Outer Listening Array
+- **File:** `godot-world-fracture/audio/score/m184/restore_the_outer_listening__184.ogg`
+- **Direction (your script):** Restore the Outer Listening Array
+- **Prompt:** Mysterious cinematic exploration music, restore the outer listening array in The Outer Listening Point, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_unsent_messa_184 — Investigate the Unsent Message
+- **File:** `godot-world-fracture/audio/score/m184/investigate_the_unsent_messa_184.ogg`
+- **Direction (your script):** Investigate the Unsent Message
+- **Prompt:** Mysterious cinematic exploration music, investigate the unsent message in The Outer Listening Point, glassy synth textures, low strings, slow, curious, loopable
+
+### the_listening_array_from_mer_184 — The Echo Assembler
+- **File:** `godot-world-fracture/audio/score/m184/the_listening_array_from_mer_184.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Echo Assembler
+- **Prompt:** Epic cinematic boss battle music, the echo assembler in The Outer Listening Point, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### receive_the_first_direct_res_184 — Receive the First Direct Response
+- **File:** `godot-world-fracture/audio/score/m184/receive_the_first_direct_res_184.ogg`
+- **Direction (your script):** Receive the First Direct Response
+- **Prompt:** Mysterious cinematic exploration music, receive the first direct response in The Outer Listening Point, glassy synth textures, low strings, slow, curious, loopable
+
+### the_difference_between_near__184 — The Difference Between Near and Beyond
+- **File:** `godot-world-fracture/audio/score/m184/the_difference_between_near__184.ogg`
+- **Direction (your script):** The Difference Between Near and Beyond
+- **Prompt:** Mysterious cinematic exploration music, the difference between near and beyond in The Outer Listening Point, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 185 — The Far Boundary
+
+### the_distance_between_worlds_185 — The Distance Between Worlds
+- **File:** `godot-world-fracture/audio/score/m185/the_distance_between_worlds_185.ogg`
+- **Direction (your script):** The Distance Between Worlds
+- **Prompt:** Mysterious cinematic exploration music, the distance between worlds in The Far Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### cross_the_far_boundary_185 — Cross the Far Boundary
+- **File:** `godot-world-fracture/audio/score/m185/cross_the_far_boundary_185.ogg`
+- **Direction (your script):** Cross the Far Boundary
+- **Prompt:** Cinematic tension, cross the far boundary in The Far Boundary, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### investigate_the_twelve_fragm_185 — Investigate the Twelve Fragments
+- **File:** `godot-world-fracture/audio/score/m185/investigate_the_twelve_fragm_185.ogg`
+- **Direction (your script):** Investigate the Twelve Fragments
+- **Prompt:** Mysterious cinematic exploration music, investigate the twelve fragments in The Far Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_central_survey_p_185 — Restore the Central Survey Platform
+- **File:** `godot-world-fracture/audio/score/m185/restore_the_central_survey_p_185.ogg`
+- **Direction (your script):** Restore the Central Survey Platform
+- **Prompt:** Mysterious cinematic exploration music, restore the central survey platform in The Far Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_the_original_purpos_185 — Discover the Original Purpose of the Far Boundary
+- **File:** `godot-world-fracture/audio/score/m185/discover_the_original_purpos_185.ogg`
+- **Direction (your script):** Discover the Original Purpose of the Far Boundary
+- **Prompt:** Mysterious cinematic exploration music, discover the original purpose of the far boundary in The Far Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_transfer_archive_185 — Enter the Transfer Archive
+- **File:** `godot-world-fracture/audio/score/m185/enter_the_transfer_archive_185.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** Enter the Transfer Archive
+- **Prompt:** Epic cinematic boss battle music, enter the transfer archive in The Far Boundary, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_original_transfe_185 — Recover the Original Transfer Archive
+- **File:** `godot-world-fracture/audio/score/m185/recover_the_original_transfe_185.ogg`
+- **Direction (your script):** Recover the Original Transfer Archive
+- **Prompt:** Mysterious cinematic exploration music, recover the original transfer archive in The Far Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+### forty_seven_unanswered_choic_185 — Forty-Seven Unanswered Choices
+- **File:** `godot-world-fracture/audio/score/m185/forty_seven_unanswered_choic_185.ogg`
+- **Direction (your script):** Forty-Seven Unanswered Choices
+- **Prompt:** Mysterious cinematic exploration music, forty-seven unanswered choices in The Far Boundary, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 186 — The Settlement Beneath the White Garden
+
+### the_people_who_kept_the_reco_186 — The People Who Kept the Record
+- **File:** `godot-world-fracture/audio/score/m186/the_people_who_kept_the_reco_186.ogg`
+- **Direction (your script):** The People Who Kept the Record
+- **Prompt:** Mysterious cinematic exploration music, the people who kept the record in The Settlement Beneath the White Garden, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_settlement_186 — Enter the Settlement
+- **File:** `godot-world-fracture/audio/score/m186/enter_the_settlement_186.ogg`
+- **Direction (your script):** Enter the Settlement
+- **Prompt:** Cinematic tension, enter the settlement in The Settlement Beneath the White Garden, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### examine_the_settlement_s_his_186 — Examine the Settlement's Historical Records
+- **File:** `godot-world-fracture/audio/score/m186/examine_the_settlement_s_his_186.ogg`
+- **Direction (your script):** Examine the Settlement's Historical Records
+- **Prompt:** Mysterious cinematic exploration music, examine the settlement's historical records in The Settlement Beneath the White Garden, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_founders_artifac_186 — Recover the Founders' Artifact
+- **File:** `godot-world-fracture/audio/score/m186/recover_the_founders_artifac_186.ogg`
+- **Direction (your script):** Recover the Founders' Artifact
+- **Prompt:** Mysterious cinematic exploration music, recover the founders' artifact in The Settlement Beneath the White Garden, glassy synth textures, low strings, slow, curious, loopable
+
+### reconstruct_the_first_contac_186 — Reconstruct the First Contact Record
+- **File:** `godot-world-fracture/audio/score/m186/reconstruct_the_first_contac_186.ogg`
+- **Direction (your script):** Reconstruct the First Contact Record
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the first contact record in The Settlement Beneath the White Garden, glassy synth textures, low strings, slow, curious, loopable
+
+### the_archive_reclamation_186 — The Archive Reclamation
+- **File:** `godot-world-fracture/audio/score/m186/the_archive_reclamation_186.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Archive Reclamation
+- **Prompt:** Epic cinematic boss battle music, the archive reclamation in The Settlement Beneath the White Garden, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_original_warning_186 — Hear the Original Warning
+- **File:** `godot-world-fracture/audio/score/m186/hear_the_original_warning_186.ogg`
+- **Direction (your script):** Hear the Original Warning
+- **Prompt:** Mysterious cinematic exploration music, hear the original warning in The Settlement Beneath the White Garden, glassy synth textures, low strings, slow, curious, loopable
+
+### the_people_before_the_bounda_186 — The People Before the Boundary
+- **File:** `godot-world-fracture/audio/score/m186/the_people_before_the_bounda_186.ogg`
+- **Direction (your script):** The People Before the Boundary
+- **Prompt:** Mysterious cinematic exploration music, the people before the boundary in The Settlement Beneath the White Garden, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 187 — The Place of First Listening
+
+### before_anyone_had_authority_187 — Before Anyone Had Authority
+- **File:** `godot-world-fracture/audio/score/m187/before_anyone_had_authority_187.ogg`
+- **Direction (your script):** Before Anyone Had Authority
+- **Prompt:** Mysterious cinematic exploration music, before anyone had authority in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### restore_the_seven_gathering__187 — Restore the Seven Gathering Paths
+- **File:** `godot-world-fracture/audio/score/m187/restore_the_seven_gathering__187.ogg`
+- **Direction (your script):** Restore the Seven Gathering Paths
+- **Prompt:** Mysterious cinematic exploration music, restore the seven gathering paths in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### hear_the_six_accounts_187 — Hear the Six Accounts
+- **File:** `godot-world-fracture/audio/score/m187/hear_the_six_accounts_187.ogg`
+- **Direction (your script):** Hear the Six Accounts
+- **Prompt:** Mysterious cinematic exploration music, hear the six accounts in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### open_the_seventh_path_187 — Open the Seventh Path
+- **File:** `godot-world-fracture/audio/score/m187/open_the_seventh_path_187.ogg`
+- **Direction (your script):** Open the Seventh Path
+- **Prompt:** Mysterious cinematic exploration music, open the seventh path in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### discover_the_original_decisi_187 — Discover the Original Decision
+- **File:** `godot-world-fracture/audio/score/m187/discover_the_original_decisi_187.ogg`
+- **Direction (your script):** Discover the Original Decision
+- **Prompt:** Mysterious cinematic exploration music, discover the original decision in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_original_decision_187 — The Assembly Judicator
+- **File:** `godot-world-fracture/audio/score/m187/defend_the_original_decision_187.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Assembly Judicator
+- **Prompt:** Epic cinematic boss battle music, the assembly judicator in The Place of First Listening, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### meet_the_last_original_witne_187 — Meet the Last Original Witness
+- **File:** `godot-world-fracture/audio/score/m187/meet_the_last_original_witne_187.ogg`
+- **Direction (your script):** Meet the Last Original Witness
+- **Prompt:** Mysterious cinematic exploration music, meet the last original witness in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+### the_warning_without_evidence_187 — The Warning Without Evidence
+- **File:** `godot-world-fracture/audio/score/m187/the_warning_without_evidence_187.ogg`
+- **Direction (your script):** The Warning Without Evidence
+- **Prompt:** Mysterious cinematic exploration music, the warning without evidence in The Place of First Listening, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 188 — The First Instruction Vault
+
+### a_message_without_an_author_188 — A Message Without an Author
+- **File:** `godot-world-fracture/audio/score/m188/a_message_without_an_author_188.ogg`
+- **Direction (your script):** A Message Without an Author
+- **Prompt:** Mysterious cinematic exploration music, a message without an author in The First Instruction Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_sixfold_vault_188 — Enter the Sixfold Vault
+- **File:** `godot-world-fracture/audio/score/m188/enter_the_sixfold_vault_188.ogg`
+- **Direction (your script):** Enter the Sixfold Vault
+- **Prompt:** Cinematic tension, enter the sixfold vault in The First Instruction Vault, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### reconstruct_the_first_recept_188 — Reconstruct the First Reception
+- **File:** `godot-world-fracture/audio/score/m188/reconstruct_the_first_recept_188.ogg`
+- **Direction (your script):** Reconstruct the First Reception
+- **Prompt:** Mysterious cinematic exploration music, reconstruct the first reception in The First Instruction Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_original_instructio_188 — Find the Original Instruction
+- **File:** `godot-world-fracture/audio/score/m188/find_the_original_instructio_188.ogg`
+- **Direction (your script):** Find the Original Instruction
+- **Prompt:** Mysterious cinematic exploration music, find the original instruction in The First Instruction Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### identify_the_first_receiver_188 — Identify the First Receiver
+- **File:** `godot-world-fracture/audio/score/m188/identify_the_first_receiver_188.ogg`
+- **Direction (your script):** Identify the First Receiver
+- **Prompt:** Mysterious cinematic exploration music, identify the first receiver in The First Instruction Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### the_receiver_s_warden_188 — The Instruction Warden
+- **File:** `godot-world-fracture/audio/score/m188/the_receiver_s_warden_188.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Instruction Warden
+- **Prompt:** Epic cinematic boss battle music, the instruction warden in The First Instruction Vault, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_amendment_s_orig_188 — Recover the Amendment's Origin
+- **File:** `godot-world-fracture/audio/score/m188/recover_the_amendment_s_orig_188.ogg`
+- **Direction (your script):** Recover the Amendment's Origin
+- **Prompt:** Mysterious cinematic exploration music, recover the amendment's origin in The First Instruction Vault, glassy synth textures, low strings, slow, curious, loopable
+
+### the_difference_between_a_war_188 — The Difference Between a Warning and a Command
+- **File:** `godot-world-fracture/audio/score/m188/the_difference_between_a_war_188.ogg`
+- **Direction (your script):** The Difference Between a Warning and a Command
+- **Prompt:** Mysterious cinematic exploration music, the difference between a warning and a command in The First Instruction Vault, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 189 — The Chamber of Unfinished Answers
+
+### the_people_who_needed_an_ans_189 — The People Who Needed an Answer
+- **File:** `godot-world-fracture/audio/score/m189/the_people_who_needed_an_ans_189.ogg`
+- **Direction (your script):** The People Who Needed an Answer
+- **Prompt:** Mysterious cinematic exploration music, the people who needed an answer in The Chamber of Unfinished Answers, glassy synth textures, low strings, slow, curious, loopable
+
+### establish_contact_with_the_c_189 — Establish Contact with the Chamber's Residents
+- **File:** `godot-world-fracture/audio/score/m189/establish_contact_with_the_c_189.ogg`
+- **Direction (your script):** Establish Contact with the Chamber's Residents
+- **Prompt:** Cinematic tension, establish contact with the chamber's residents in The Chamber of Unfinished Answers, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### recover_the_original_settlem_189 — Recover the Original Settlement Agreement
+- **File:** `godot-world-fracture/audio/score/m189/recover_the_original_settlem_189.ogg`
+- **Direction (your script):** Recover the Original Settlement Agreement
+- **Prompt:** Mysterious cinematic exploration music, recover the original settlement agreement in The Chamber of Unfinished Answers, glassy synth textures, low strings, slow, curious, loopable
+
+### enter_the_interpretation_win_189 — Enter the Interpretation Wing
+- **File:** `godot-world-fracture/audio/score/m189/enter_the_interpretation_win_189.ogg`
+- **Direction (your script):** Enter the Interpretation Wing
+- **Prompt:** Cinematic tension, enter the interpretation wing in The Chamber of Unfinished Answers, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### locate_selene_arct_s_final_t_189 — Locate Selene Arct's Final Testimony
+- **File:** `godot-world-fracture/audio/score/m189/locate_selene_arct_s_final_t_189.ogg`
+- **Direction (your script):** Locate Selene Arct's Final Testimony
+- **Prompt:** Mysterious cinematic exploration music, locate selene arct's final testimony in The Chamber of Unfinished Answers, glassy synth textures, low strings, slow, curious, loopable
+
+### descend_into_the_lower_chamb_189 — Descend into the Lower Chamber
+- **File:** `godot-world-fracture/audio/score/m189/descend_into_the_lower_chamb_189.ogg`
+- **Direction (your script):** Descend into the Lower Chamber
+- **Prompt:** Cinematic tension, descend into the lower chamber in The Chamber of Unfinished Answers, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### the_continuance_interpreter_189 — The Continuance Interpreter
+- **File:** `godot-world-fracture/audio/score/m189/the_continuance_interpreter_189.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Continuance Interpreter
+- **Prompt:** Epic cinematic boss battle music, the continuance interpreter in The Chamber of Unfinished Answers, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### hear_the_second_transmission_189 — Hear the Second Transmission
+- **File:** `godot-world-fracture/audio/score/m189/hear_the_second_transmission_189.ogg`
+- **Direction (your script):** Hear the Second Transmission
+- **Prompt:** Mysterious cinematic exploration music, hear the second transmission in The Chamber of Unfinished Answers, glassy synth textures, low strings, slow, curious, loopable
+
+### the_question_that_was_never__189 — The Question That Was Never Answered
+- **File:** `godot-world-fracture/audio/score/m189/the_question_that_was_never__189.ogg`
+- **Direction (your script):** The Question That Was Never Answered
+- **Prompt:** Mysterious cinematic exploration music, the question that was never answered in The Chamber of Unfinished Answers, glassy synth textures, low strings, slow, curious, loopable
+
+## Mission 190 — The Unrecorded Origin
+
+### before_the_first_record_190 — Before the First Record
+- **File:** `godot-world-fracture/audio/score/m190/before_the_first_record_190.ogg`
+- **Direction (your script):** Before the First Record
+- **Prompt:** Mysterious cinematic exploration music, before the first record in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### establish_a_landing_zone_190 — Establish a Landing Zone
+- **File:** `godot-world-fracture/audio/score/m190/establish_a_landing_zone_190.ogg`
+- **Direction (your script):** Establish a Landing Zone
+- **Prompt:** Cinematic tension, establish a landing zone in The Unrecorded Origin, low pulse, sparse percussion, distant drones, 84 bpm, uneasy, loopable
+
+### explore_the_first_landscape_190 — Explore the First Landscape
+- **File:** `godot-world-fracture/audio/score/m190/explore_the_first_landscape_190.ogg`
+- **Direction (your script):** Explore the First Landscape
+- **Prompt:** Mysterious cinematic exploration music, explore the first landscape in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### find_the_first_inhabitants_190 — Find the First Inhabitants
+- **File:** `godot-world-fracture/audio/score/m190/find_the_first_inhabitants_190.ogg`
+- **Direction (your script):** Find the First Inhabitants
+- **Prompt:** Mysterious cinematic exploration music, find the first inhabitants in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### recover_the_first_inhabitant_190 — Recover the First Inhabitant Records
+- **File:** `godot-world-fracture/audio/score/m190/recover_the_first_inhabitant_190.ogg`
+- **Direction (your script):** Recover the First Inhabitant Records
+- **Prompt:** Mysterious cinematic exploration music, recover the first inhabitant records in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### investigate_the_first_observ_190 — Investigate the First Observation
+- **File:** `godot-world-fracture/audio/score/m190/investigate_the_first_observ_190.ogg`
+- **Direction (your script):** Investigate the First Observation
+- **Prompt:** Mysterious cinematic exploration music, investigate the first observation in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### defend_the_living_settlement_190 — Defend the Living Settlement
+- **File:** `godot-world-fracture/audio/score/m190/defend_the_living_settlement_190.ogg`
+- **Direction (your script):** Defend the Living Settlement
+- **Prompt:** Driving hybrid orchestral combat music, defend the living settlement in The Unrecorded Origin, taiko and snare, urgent strings, brass hits, 132 bpm, loopable
+
+### enter_the_first_origin_chamb_190 — The Origin Custodian
+- **File:** `godot-world-fracture/audio/score/m190/enter_the_first_origin_chamb_190.ogg`  (+ `_p2`, `_p3` for the boss phases)
+- **Direction (your script):** The Origin Custodian
+- **Prompt:** Epic cinematic boss battle music, the origin custodian in The Unrecorded Origin, massive hybrid percussion, distorted brass, choir rising in later phases, 140 bpm, loopable
+
+### recover_the_first_account_190 — Recover the First Account
+- **File:** `godot-world-fracture/audio/score/m190/recover_the_first_account_190.ogg`
+- **Direction (your script):** Recover the First Account
+- **Prompt:** Mysterious cinematic exploration music, recover the first account in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+
+### the_people_before_the_resear_190 — The People Before the Researchers
+- **File:** `godot-world-fracture/audio/score/m190/the_people_before_the_resear_190.ogg`
+- **Direction (your script):** The People Before the Researchers
+- **Prompt:** Mysterious cinematic exploration music, the people before the researchers in The Unrecorded Origin, glassy synth textures, low strings, slow, curious, loopable
+

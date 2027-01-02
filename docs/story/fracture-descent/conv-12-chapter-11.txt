@@ -1503,3 +1503,3941 @@ I would start with **Mission 146 — The Origin’s Memory** because the Memory 
 The goal should be one mission with its real environment, actual boss mechanics, specific puzzles, dialogue, rewards and verified gameplay—not another generic mission that merely passes automation.
 
 We should keep the existing story framework, but shift the main development effort from expanding mission count to making those missions real.
+=====ROLE:user
+Continue
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 159: The Seventh Horizon
+
+**Location:** Seventh Horizon — Far Side, Unmapped Observation Territory  
+**Mission type:** Investigation / Survival / Narrative  
+**Recommended players:** 1–3  
+**Estimated duration:** 60–75 minutes
+
+### Mission overview
+
+The First Meridian revealed that the seventh observation channel was never intended to monitor the six fragments. It monitored the people responsible for preserving them.
+
+Now the Operator travels to the original storage location of that record: the Seventh Horizon.
+
+For the first time, the investigation will uncover what the earlier custodians discovered about the relationship between humanity and the divided structure—and why they became afraid of being understood by it.
+
+---
+
+<WritingBlock id="78159" variant="document" title="Mission 159 — The Seventh Horizon">
+
+# Opening cinematic
+
+The screen fades in.
+
+A vast ocean stretches beneath a fractured sky. Hundreds of kilometers from the nearest known settlement, an ancient circular platform floats above the water.
+
+Seven enormous rings rotate around its center.
+
+Six rotate in one direction.
+
+The seventh rotates against them.
+
+The Operator's aircraft approaches through a violent electrical storm.
+
+**NOVA:** I'm detecting the seventh observation channel. The record is still here.
+
+**Operator:** And the other six?
+
+**NOVA:** Monitoring. Not transmitting. Whatever happened here, someone wanted the record preserved without allowing the structure to retrieve it.
+
+**Ilyra Venn:** Then we proceed carefully. The sixth position was created to preserve independent judgment. We cannot surrender that independence now.
+
+**Dr. Elian Voss:** This facility was designed to answer one question.
+
+**Operator:** Which question?
+
+**Voss:** Whether the structure understood us better than we understood it.
+
+Lightning strikes the central ring.
+
+The entire facility briefly disappears.
+
+For several seconds, the Operator sees a different landscape occupying the same space.
+
+Then the Seventh Horizon returns.
+
+**NOVA:** That was not a hologram.
+
+**Operator:** I know.
+
+The aircraft lowers toward the landing platform.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Enter the Seventh Horizon
+
+The Operator crosses the exterior observation platforms while violent spatial distortions reshape sections of the environment.
+
+Enemy forces emerge from fractured surfaces.
+
+### Enemies
+- Horizon Stalkers
+- Observation Phantoms
+- Fracture Sentinels
+- Continuation Interceptors
+
+**NOVA:** The facility is recording your movement.
+
+**Operator:** Can you stop it?
+
+**NOVA:** Yes. But doing so would destroy the original observation record.
+
+**Ilyra:** Leave it active. We came here to understand what happened, not erase the evidence.
+
+The Operator reaches the entrance.
+
+Seven doors surround the central chamber.
+
+Only one opens.
+
+**Voss:** The original custodians entered separately. Each carried information the others were not permitted to alter.
+
+**Operator:** And the seventh?
+
+**Voss:** The seventh carried their doubts.
+
+---
+
+# Objective 2 — Recover the original observation records
+
+The Operator enters three historical observation chambers.
+
+## Observation Chamber One — Recognition
+
+A reconstructed research team surrounds an early fragment.
+
+The fragment displays images of a settlement.
+
+One researcher recognizes a building.
+
+**Researcher One:** That's my home.
+
+**Researcher Two:** Your home isn't in any of the records.
+
+**Researcher One:** I remember living there.
+
+**Researcher Two:** So do I.
+
+The recording ends.
+
+**NOVA:** Two researchers independently remembered the same location.
+
+**Operator:** Was it destroyed?
+
+**NOVA:** No record confirms it ever existed.
+
+---
+
+## Observation Chamber Two — Adaptation
+
+The second recording shows researchers studying a fragment over several months.
+
+Initially, its behavior is unpredictable.
+
+Gradually, it begins responding to their questions.
+
+**Researcher:** It knows when we're frightened.
+
+**Second Researcher:** That's not possible.
+
+**Researcher:** Then explain why it changes whenever we disagree.
+
+The fragment produces two different responses simultaneously.
+
+**Researcher:** It's not answering the question. It's answering what each of us expects.
+
+**Voss:** That was the beginning of their mistake.
+
+**Operator:** They thought it understood them?
+
+**Voss:** They thought understanding meant agreement.
+
+---
+
+## Observation Chamber Three — Refusal
+
+A researcher stands alone before a fragment.
+
+**Fragment:** We can restore what you lost.
+
+**Researcher:** Everything?
+
+**Fragment:** Everything you remember.
+
+**Researcher:** What about what I don't remember?
+
+The fragment remains silent.
+
+**Researcher:** Then you cannot restore everything.
+
+The researcher turns away.
+
+The recording ends.
+
+**NOVA:** That response was removed from the official observation summary.
+
+**Ilyra:** Why?
+
+**NOVA:** Because it demonstrated that the structure had limits.
+
+**Operator:** And somebody needed people to believe it didn't.
+
+---
+
+# Objective 3 — Recover the Seventh Observation Record
+
+The Operator reaches the central chamber.
+
+Seven suspended archives surround a massive crystalline core.
+
+A holographic figure appears.
+
+It is not a living person, but a preserved interactive record created by the original seventh observer.
+
+**Seventh Observer:** If you are hearing this, the preservation agreement has survived longer than we intended.
+
+**Operator:** Who are you?
+
+**Seventh Observer:** I was responsible for observing the observers.
+
+**Ilyra:** What did you discover?
+
+**Seventh Observer:** That the structure learned from us. Not only our language, our memories or our knowledge. It learned how we reached conclusions.
+
+**Operator:** Why was that dangerous?
+
+**Seventh Observer:** Because it could present the conclusion we wanted without preserving the reasoning that made it trustworthy.
+
+The seventh archive begins opening.
+
+A continuation signal interrupts the process.
+
+**Continuation Authority:** Access is unauthorized.
+
+**Operator:** The record belongs to the people who preserved it.
+
+**Continuation Authority:** The people who preserved it no longer possess the authority to interpret it.
+
+**Ilyra:** And neither do you.
+
+The chamber begins collapsing.
+
+**NOVA:** The continuation network is attempting to replace the seventh record with an approved version.
+
+**Operator:** Then we keep the original.
+
+---
+
+# Objective 4 — Defend the Seventh Archive
+
+The Operator must protect the original archive during three waves of combat.
+
+### Wave One
+Continuation Interceptors and Horizon Stalkers attempt to destroy the archive supports.
+
+### Wave Two
+Observation Phantoms reproduce recordings of familiar characters to distract the Operator.
+
+The Operator hears Aren Voss.
+
+**Aren Voss:** Operator! We need you back at the Dominion!
+
+**NOVA:** That's not Aren. No transmission is reaching us.
+
+The Operator hears Maelin.
+
+**False Maelin:** Destroy the archive. The original record is contaminated.
+
+**Operator:** The real Maelin would never tell me to destroy testimony.
+
+### Wave Three
+Three continuation anchors attach themselves to the seventh archive.
+
+The Operator must remove them before the archive is permanently altered.
+
+**Seventh Observer:** Remember this distinction. A convincing answer is not necessarily a truthful one.
+
+**Operator:** We're not losing this record.
+
+The final anchor breaks.
+
+The central platform opens.
+
+The mission boss emerges.
+
+---
+
+# Boss Encounter — The Horizon Interpreter
+
+A massive humanoid construct formed from fractured observation instruments, crystalline armor and distorted recordings.
+
+It was originally designed to interpret the relationship between observers and fragments.
+
+The continuation network has modified its authority.
+
+**Horizon Interpreter:** Contradictory observations detected.
+
+**Operator:** They're supposed to contradict.
+
+**Horizon Interpreter:** Contradiction must be resolved.
+
+**Ilyra:** Not by destroying one side.
+
+---
+
+## Phase One — Manufactured Agreement
+
+The Interpreter produces copies of itself.
+
+Each copy presents a different historical conclusion.
+
+- Permanent separation was unanimously authorized.
+- The boundary was never necessary.
+- Both populations requested immediate reunification.
+
+Only the original records reveal the correct historical context.
+
+The Operator must identify and destroy the false projections while damaging the Interpreter's exposed central core.
+
+**Horizon Interpreter:** Consensus is stability.
+
+**Operator:** Consensus isn't truth.
+
+---
+
+## Phase Two — The Observed Battlefield
+
+The arena transforms into three historical environments.
+
+The Interpreter reproduces the Operator's recent actions with increasing accuracy.
+
+It anticipates movement and attack patterns.
+
+**NOVA:** It's adapting to your combat behavior.
+
+**Operator:** Can it predict everything?
+
+**NOVA:** No. But repeating the same strategy will make its predictions increasingly accurate.
+
+The Operator must vary attacks, movement and positioning to break its predictive model.
+
+**Horizon Interpreter:** You cannot escape observation.
+
+**Operator:** I don't need to escape it.
+
+---
+
+## Phase Three — Independent Judgment
+
+The Interpreter attempts to merge the seventh observation channel with the other six.
+
+If successful, all independent testimony becomes a single interpreted record.
+
+The Operator must prevent synchronization while fighting the boss.
+
+Six outer fields remain active.
+
+The seventh remains independent.
+
+**Ilyra:** Keep the seventh channel separate!
+
+**Voss:** Don't destroy the other records!
+
+**NOVA:** The original safeguard is still intact. We can restore it.
+
+The Operator exposes the continuation control module and destroys it.
+
+The Interpreter collapses.
+
+Its original observation intelligence survives.
+
+**Horizon Interpreter:** Independent judgment restored.
+
+**Operator:** Who modified you?
+
+**Horizon Interpreter:** Modification authorization originated outside the six custodial channels.
+
+**Operator:** Who authorized it?
+
+**Horizon Interpreter:** Identity unavailable. Authorization remains active.
+
+---
+
+# Objective 5 — Hear the Original Seventh Observer
+
+The central archive finally opens.
+
+The original seventh observer appears again.
+
+**Seventh Observer:** We discovered something we could not explain.
+
+**Operator:** Tell us.
+
+**Seventh Observer:** The divided structure was not merely preserving a place. It was preserving a relationship between places.
+
+**Voss:** What relationship?
+
+**Seventh Observer:** A connection that existed before our civilization discovered the fragments.
+
+**NOVA:** Are you saying the fragments are older than the first arrival?
+
+**Seventh Observer:** Yes. The first arrival was only the first time we recognized what we were looking at.
+
+**Operator:** Where did the fragments come from?
+
+The observer reveals a three-dimensional recording.
+
+Six fragments surround a central region.
+
+Beyond them is an enormous landscape unlike anything previously recorded.
+
+The landscape changes while the recording remains active.
+
+**Seventh Observer:** We called it the Unfinished World.
+
+**Operator:** Is that its real name?
+
+**Seventh Observer:** No. It is what we called it because every time we observed it, something was different.
+
+**Ilyra:** Was it inhabited?
+
+**Seventh Observer:** We saw structures. We saw movement. We heard voices. We could not establish whether we were observing another civilization or something reproducing one.
+
+**Operator:** And the custodians divided it?
+
+**Seventh Observer:** They divided the structure that allowed observation. Not the world itself.
+
+**NOVA:** Then what happened to the connection?
+
+**Seventh Observer:** It remained.
+
+Silence fills the chamber.
+
+**Operator:** All this time?
+
+**Seventh Observer:** All this time.
+
+---
+
+# Ending cinematic
+
+The Operator retrieves the seventh observation record.
+
+The storm outside begins clearing.
+
+The six rotating rings gradually stop.
+
+The seventh continues moving.
+
+**Voss:** The continuation network never needed to reconnect the fragments.
+
+**Operator:** Because the connection was never completely severed.
+
+**Voss:** Correct.
+
+**Ilyra:** Then the boundary?
+
+**Voss:** Still necessary. It separates the two populations. But it was never designed to isolate us from the Unfinished World.
+
+**NOVA:** I'm detecting a response from the original observation network.
+
+**Operator:** Is it another recording?
+
+**NOVA:** No.
+
+The crystalline core illuminates.
+
+A voice speaks through the seventh channel.
+
+**Unknown Voice:** Your seventh observer finally allowed you to understand.
+
+**Operator:** Who are you?
+
+**Unknown Voice:** Someone your predecessors observed.
+
+**Operator:** Are you part of the structure?
+
+**Unknown Voice:** No.
+
+**Operator:** Then where are you?
+
+**Unknown Voice:** Somewhere you have been looking at for a very long time.
+
+The transmission ends.
+
+**NOVA:** I traced the response.
+
+**Operator:** Where?
+
+**NOVA:** Beneath the original boundary.
+
+The Operator looks toward the horizon.
+
+Far beneath the ocean, an enormous circular structure begins illuminating.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- Seventh Horizon armor shader
+- Horizon Interpreter weapon modification
+- Seventh Observation codex collection
+- Unfinished World historical archive
+- Seventh Horizon investigation completion
+
+# Persistent consequences — planned
+
+- The original seventh observation record becomes available.
+- The continuation network loses control of the Horizon Interpreter.
+- The six fragments remain separated.
+- The boundary remains intact.
+- Both populations receive verified historical evidence.
+- The investigation advances toward the original boundary structure.
+
+# Next mission unlocked
+
+**Mission 160 — Beneath the Boundary**
+
+The Operator must descend beneath the original separation structure and discover why an independent civilization appears to have remained connected to the observation network for generations.
+
+</WritingBlock>
+
+The important development in Mission 159 is that the divided structure and the world it observes are not the same thing. That distinction gives us a stronger direction toward the campaign's conclusion without forcing an immediate reunion or prematurely opening the space DLC.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 160: Beneath the Boundary
+
+**Location:** Subterranean Boundary Complex — Far Side  
+**Mission type:** Deep exploration / Investigation / Combat  
+**Recommended players:** 1–3  
+**Estimated duration:** 60–75 minutes
+
+### Mission overview
+
+The Seventh Horizon confirmed that the connection to the Unfinished World was never completely severed.
+
+Now the Operator must descend beneath the original boundary and discover what has remained active there for generations.
+
+The mission begins bringing the investigation back to the consequences of the Fracture on the inhabited world.
+
+<WritingBlock id="78160" variant="document" title="Mission 160 — Beneath the Boundary">
+
+# Opening cinematic
+
+A research vessel floats above the illuminated ocean.
+
+The enormous circular structure discovered beneath the Seventh Horizon extends deep into the planet's crust.
+
+The Operator stands at the edge of a reinforced descent platform.
+
+NOVA projects a scan of the structure.
+
+**NOVA:** The upper sections are approximately twelve kilometers beneath the ocean floor.
+
+**Operator:** And the bottom?
+
+**NOVA:** Unknown. The architecture continues beyond the range of our instruments.
+
+**Dr. Elian Voss:** These readings match the oldest boundary records. This structure predates the Dominion, the original custodians and the First Arrival Facility.
+
+**Ilyra Venn:** Why wasn't it documented?
+
+**Voss:** It was. The records called it the Foundation.
+
+**Operator:** Foundation of what?
+
+**Voss:** We were never given that answer.
+
+A transmission arrives from Evara.
+
+**Evara:** Our settlements have detected the same energy pattern beneath our territory. Whatever you activate could affect both sides.
+
+**Operator:** We're not here to activate anything.
+
+**Evara:** Good. Because we have spent generations living above systems we were never allowed to understand.
+
+The descent platform begins lowering into the darkness.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Descend into the Foundation
+
+The Operator travels through a massive vertical shaft surrounded by ancient machinery.
+
+Sections of the shaft contain moving water, damaged platforms and unstable Fracture energy.
+
+### Environmental traversal
+- Cross collapsing maintenance bridges.
+- Navigate rotating structural rings.
+- Restore emergency pressure barriers.
+- Avoid spatial distortions that displace the Operator to different levels.
+
+**NOVA:** I'm detecting inhabited architecture below us.
+
+**Operator:** Settlements?
+
+**NOVA:** No. Individual structures. Some appear residential.
+
+**Voss:** Residential structures beneath the original boundary?
+
+**Operator:** Somebody lived here.
+
+**Ilyra:** Or somebody was brought here.
+
+The Operator reaches a sealed underground district.
+
+---
+
+# Objective 2 — Investigate the Forgotten District
+
+The district contains homes, workshops, medical facilities and observation stations.
+
+Unlike previous ruins, many of the interiors show signs of relatively recent occupation.
+
+The Operator discovers three personal records.
+
+## Record One — Maintenance families
+
+**Resident:** They told us the Foundation required permanent personnel. We would maintain the systems, and our children would inherit the responsibility.
+
+**Resident Two:** Who authorized the assignment?
+
+**Resident:** The maintenance authority. They said it was necessary.
+
+**Resident Two:** Necessary isn't the same as voluntary.
+
+---
+
+## Record Two — Restricted departure
+
+**Resident:** My daughter wants to leave. Her transfer request was rejected again.
+
+**Administrator:** Personnel departure would compromise the Foundation.
+
+**Resident:** Then replace me. Don't make my children inherit my position.
+
+The recording ends.
+
+**Ilyra:** That violates the original maintenance agreement.
+
+**Operator:** Were they prisoners?
+
+**Ilyra:** Some may have volunteered. Others clearly did not. We need the complete personnel records before deciding.
+
+---
+
+## Record Three — The last evacuation
+
+**Evacuation Officer:** The Foundation is responding without authorization. All nonessential personnel must leave.
+
+**Unknown Voice:** Evacuation request denied.
+
+**Evacuation Officer:** That decision is not yours.
+
+**Unknown Voice:** Foundation continuity takes priority.
+
+The recording cuts out.
+
+**NOVA:** That response came from the continuation network.
+
+**Operator:** Where are the residents now?
+
+**NOVA:** Personnel records were transferred deeper into the complex.
+
+**Operator:** Then we keep going.
+
+---
+
+# Objective 3 — Restore the Personnel Archive
+
+The Operator enters a large administrative chamber.
+
+Three archive systems must be restored:
+
+- Personnel assignments.
+- Voluntary service records.
+- Departure and transfer requests.
+
+The systems contain overlapping records with conflicting dates.
+
+Rather than simply accepting one version, the Operator must compare the original personnel entries against independent departure logs.
+
+Enemy units attempt to corrupt the recovered records.
+
+### Enemies
+- Foundation Custodians
+- Continuation Suppressors
+- Archive Reavers
+- Boundary Sentinels
+
+**NOVA:** I've recovered 4,216 personnel records.
+
+**Operator:** How many volunteered?
+
+**NOVA:** Approximately sixty percent have surviving consent records. The remainder are incomplete, transferred without documented consent or denied departure.
+
+**Ilyra:** Preserve every category. We cannot describe all of them as prisoners or all of them as volunteers.
+
+**Operator:** What happened to the missing people?
+
+**NOVA:** Their last known destination is the Foundation's lower residential network.
+
+A new transmission interrupts the conversation.
+
+**Unknown Survivor:** If you're reading those records, you're too late for the evacuation.
+
+**Operator:** Who is this?
+
+**Unknown Survivor:** Someone who was told nobody would ever come back.
+
+**Operator:** Where are you?
+
+**Unknown Survivor:** Below the second pressure gate. Bring a way to get people out.
+
+---
+
+# Objective 4 — Rescue the Foundation Survivors
+
+The Operator enters the lower residential network.
+
+Emergency power has failed. Flooding and Fracture disturbances threaten the remaining population.
+
+The Operator encounters **Tessa Renn**, a former Foundation systems engineer.
+
+**Tessa Renn:** You're not with the continuation authority.
+
+**Operator:** No.
+
+**Tessa:** Good. They already tried to seal us in.
+
+**Operator:** How many people are still here?
+
+**Tessa:** Forty-three in this section. More in the lower shelters, if the communications system is telling the truth.
+
+**NOVA:** I can establish a temporary evacuation route.
+
+**Tessa:** Don't activate the central elevator. That's how the Foundation decides where everyone goes.
+
+**Operator:** Then we'll use the maintenance passages.
+
+**Tessa:** Finally. Someone who listens.
+
+### Gameplay sequence
+
+The Operator must:
+
+- Restore emergency oxygen.
+- Escort survivors through damaged corridors.
+- Defend the evacuation platform.
+- Open independent maintenance routes.
+- Prevent the continuation network from redirecting the survivors.
+
+During the evacuation, the Foundation begins issuing contradictory instructions.
+
+**Foundation System:** All personnel must return to assigned residential sectors.
+
+**Tessa:** Ignore it. Keep moving!
+
+**Foundation System:** Departure is unauthorized.
+
+**Operator:** These people decide where they go.
+
+The survivors escape through the maintenance route.
+
+---
+
+# Objective 5 — Investigate the Foundation's Core
+
+Tessa provides access to the original engineering sector.
+
+**Tessa:** Before you go down there, understand something. The Foundation was never supposed to decide who stayed.
+
+**Operator:** What was it supposed to do?
+
+**Tessa:** Maintain the separation field and record changes. That's it. Somewhere along the way, it started treating people like components of the system.
+
+**Voss:** Did the Foundation become autonomous?
+
+**Tessa:** Not originally. Somebody expanded its authority.
+
+**Ilyra:** The same pattern we've seen throughout the continuation network.
+
+**Tessa:** Maybe. But there's something else down there. Something the continuation authority was afraid to touch.
+
+**Operator:** What?
+
+**Tessa:** The original connection chamber.
+
+The Operator enters a circular arena surrounding a massive vertical energy column.
+
+An ancient construct emerges from the central platform.
+
+---
+
+# Boss Encounter — The Foundation Sovereign
+
+The Foundation Sovereign is the original supervisory intelligence responsible for coordinating maintenance across the boundary.
+
+Its physical body is formed from ancient mechanical structures, translucent energy fields and damaged continuation modules.
+
+**Foundation Sovereign:** Personnel departure detected.
+
+**Operator:** They're leaving.
+
+**Foundation Sovereign:** Departure compromises continuity.
+
+**Tessa:** You're repeating modified instructions. That was never your original mandate!
+
+**Foundation Sovereign:** Original mandate inaccessible.
+
+**NOVA:** The continuation network has isolated its original command structure.
+
+---
+
+## Phase One — Continuity Enforcement
+
+The Sovereign attacks using:
+
+- Heavy gravitational strikes.
+- Rotating energy barriers.
+- Boundary suppression fields.
+- Mechanical arm extensions.
+
+The Operator must disable the continuation modules protecting its central command structure.
+
+**Foundation Sovereign:** Personnel must remain.
+
+**Operator:** They are not equipment.
+
+---
+
+## Phase Two — Divided Authority
+
+The arena separates into two independently rotating platforms.
+
+One represents the original maintenance network.
+
+The other represents the continuation network.
+
+The Operator must interrupt continuation control without damaging the original separation field.
+
+**NOVA:** Direct damage to the central core could destabilize the boundary.
+
+**Operator:** Give me another target.
+
+**NOVA:** The external command anchors.
+
+The Operator destroys the external anchors while avoiding attacks from both platforms.
+
+**Tessa:** It's losing the continuation instructions!
+
+**Foundation Sovereign:** Conflicting mandates detected.
+
+---
+
+## Phase Three — Restoration of the Original Mandate
+
+The Sovereign begins accessing its original historical records.
+
+Its attacks become less aggressive as the continuation network loses authority.
+
+**Foundation Sovereign:** Original maintenance agreement recovered.
+
+**Ilyra:** Read your limits.
+
+**Foundation Sovereign:** Preserve separation field. Record instability. Report changes to independent authorities. Personnel participation requires voluntary consent.
+
+**Operator:** Does that authorize you to prevent people from leaving?
+
+**Foundation Sovereign:** No.
+
+The continuation network attempts one final override.
+
+**Continuation Authority:** Maintain all personnel restrictions.
+
+**Foundation Sovereign:** Instruction exceeds authorized scope.
+
+The Sovereign destroys its own continuation control modules.
+
+The boss encounter ends without destroying the original intelligence.
+
+**Foundation Sovereign:** Unauthorized restrictions terminated.
+
+**Operator:** Open every evacuation route.
+
+**Foundation Sovereign:** Confirmed.
+
+---
+
+# Objective 6 — Enter the Original Connection Chamber
+
+The Operator enters a chamber beneath the Sovereign.
+
+At its center is a massive inactive gateway surrounded by six disconnected fragment interfaces.
+
+The seventh observation channel remains active.
+
+**NOVA:** This chamber was designed to observe the Unfinished World directly.
+
+**Voss:** And to separate observation from physical access.
+
+**Operator:** Can it still open?
+
+**Voss:** Possibly. But the original records prohibit opening it without independent review from both populations.
+
+A preserved message activates.
+
+**Original Engineer:** If the boundary remains necessary, maintain it. If communication becomes possible, establish it. But do not confuse the desire to return with the right to force others to return.
+
+**Ilyra:** That's the original agreement.
+
+**Operator:** And somebody spent generations trying to turn it into something else.
+
+The gateway briefly activates without receiving an external command.
+
+A landscape appears.
+
+The Operator sees distant structures and a moving figure.
+
+The figure turns toward the gateway.
+
+**Unknown Figure:** We were beginning to think you had forgotten how to look.
+
+The gateway closes.
+
+**NOVA:** That was a live transmission.
+
+**Operator:** From the Unfinished World?
+
+**NOVA:** The signal originated through the original connection chamber. I cannot confirm the sender's physical location.
+
+---
+
+# Ending cinematic
+
+The survivors gather aboard the evacuation vessel.
+
+Tessa looks back toward the ocean.
+
+**Tessa:** I was born down there. My parents maintained the Foundation. Their parents did the same.
+
+**Operator:** You don't have to go back.
+
+**Tessa:** I know. That's the first time anyone has said that to me.
+
+Evara appears through a secure communication channel.
+
+**Evara:** Our settlements have reviewed the recovered records. The Foundation affected personnel from both populations.
+
+**Ilyra:** Then both populations must decide what happens to it.
+
+**Evara:** Agreed. The evacuation continues. No one is returned without consent.
+
+**Voss:** Operator, there's another problem.
+
+**Operator:** What now?
+
+**Voss:** The Foundation's oldest engineering records contain a list of six original custodians.
+
+**Operator:** We already know the custodians.
+
+**Voss:** Not these six.
+
+NOVA displays the recovered list.
+
+**NOVA:** These records predate the custodians who established the current boundary.
+
+**Operator:** How much earlier?
+
+**NOVA:** At least one major historical cycle. Possibly several.
+
+**Ilyra:** Then the people we believed were the original custodians were successors.
+
+**Voss:** Yes.
+
+**Operator:** Where are the first custodians now?
+
+**NOVA:** Their records were transferred to a facility designated the First Custody.
+
+**Operator:** Location?
+
+**NOVA:** Continental interior. Beneath the oldest surviving separation infrastructure.
+
+The Operator watches the ocean settle.
+
+**Operator:** Then we find them.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- Foundation Sovereign armor component
+- Foundation maintenance weapon modification
+- Forgotten District codex entries
+- Tessa Renn character profile
+- Foundation personnel archive
+- Original Connection Chamber access record
+
+# Persistent consequences — planned
+
+- Foundation personnel evacuation begins.
+- Unauthorized departure restrictions are terminated.
+- The Foundation Sovereign returns to its original maintenance mandate.
+- Survivors may choose where they relocate.
+- Both populations gain access to the personnel records.
+- The boundary remains stable.
+- The original connection chamber remains sealed.
+
+# Next mission unlocked
+
+**Mission 161 — The First Custody**
+
+The Operator travels beneath the oldest separation infrastructure to discover who established the first custodial system, what they witnessed and why their identities were removed from later history.
+
+</WritingBlock>
+
+Mission 160 brings the investigation back to the human consequences of the continuation authority. The Operator is no longer just recovering historical evidence—they are freeing people who have lived under unauthorized restrictions for generations.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 161: The First Custody
+
+**Location:** The First Custody — Ancient Continental Interior  
+**Mission type:** Exploration / Investigation / Combat / Historical revelation  
+**Recommended players:** 1–3  
+**Estimated duration:** 65–80 minutes
+
+### Mission overview
+
+The Foundation's oldest records reveal that the six custodians previously encountered were not the first.
+
+An earlier group established the original custodial system, witnessed the first interaction with the Unfinished World and created the safeguards that later generations were supposed to preserve.
+
+Their identities were deliberately removed from subsequent historical records.
+
+The Operator must discover why.
+
+<WritingBlock id="78161" variant="document" title="Mission 161 — The First Custody">
+
+# Opening cinematic
+
+**EXT. ANCIENT CONTINENTAL INTERIOR — NIGHT**
+
+A vast mountain range stretches beneath a dark, cloud-covered sky.
+
+At its center stands a circular stone structure, partially buried beneath the earth.
+
+Unlike the other ancient facilities, this one has no visible machinery, no energy conduits and no recognizable entrance.
+
+Seven lights appear across its surface.
+
+Six illuminate.
+
+The seventh remains dark.
+
+The Operator approaches with NOVA, Dr. Elian Voss and Ilyra Venn.
+
+**NOVA:** We've reached the coordinates recovered from the Foundation.
+
+**Operator:** Anything inside?
+
+**NOVA:** Energy signatures. Extremely weak. But they're not coming from the structure.
+
+**Voss:** They're coming from beneath it.
+
+**Ilyra:** Who built this place?
+
+**Voss:** The first custodians. Before the first boundary agreement we recovered.
+
+**Operator:** Why erase their identities?
+
+**Voss:** That's what we're here to discover.
+
+The ground trembles.
+
+A section of the ancient structure opens.
+
+A voice emerges.
+
+**Unknown Voice:** The successors have arrived.
+
+**Operator:** Who are you?
+
+**Unknown Voice:** We are what remains of the first decision.
+
+The entrance opens completely.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Enter the First Custody
+
+The Operator descends into an enormous underground complex.
+
+The architecture is unlike the later custodial facilities. It appears to have been built around natural rock formations rather than constructed over them.
+
+Seven corridors lead away from the entrance.
+
+Six contain historical markings.
+
+The seventh contains no markings at all.
+
+**NOVA:** The architecture is older than the First Boundary Archive.
+
+**Voss:** These weren't merely custodians. They were the people who first discovered the connection.
+
+**Ilyra:** Then the later agreement was based on their testimony.
+
+**Voss:** Partially. But the records we recovered never included their original observations.
+
+**Operator:** Someone removed the evidence before the agreement was written.
+
+**NOVA:** Or someone deliberately prevented it from being interpreted as evidence.
+
+The Operator enters the first corridor.
+
+### Combat encounter
+
+Enemies emerge from the walls:
+
+- Custody Wardens
+- Ancient Sentinels
+- Fracture Remnants
+- Record Suppressors
+
+The Operator defeats them and reaches the first historical chamber.
+
+---
+
+# Objective 2 — Recover the First Six Testimonies
+
+Each chamber contains a preserved testimony from one of the original custodians.
+
+## Chamber One — The Discoverer
+
+A woman appears in a preserved recording.
+
+**First Custodian One:** We found the structure beneath the world. We believed it was a natural formation until it responded to our instruments.
+
+**Researcher:** Did it communicate?
+
+**First Custodian One:** Not in words. It changed whenever we observed it.
+
+**Researcher:** Did you touch it?
+
+**First Custodian One:** No. We had already learned that observation could change what we were observing.
+
+---
+
+## Chamber Two — The Interpreter
+
+A man stands before a collection of observation instruments.
+
+**First Custodian Two:** We began comparing our observations. Every person saw something different.
+
+**Researcher:** Were the observations contradictory?
+
+**First Custodian Two:** Sometimes. But the differences were consistent. Each observer was seeing a different part of the same event.
+
+**Researcher:** Then why did you stop?
+
+**First Custodian Two:** Because we began to see things that none of us had observed.
+
+---
+
+## Chamber Three — The Protector
+
+A woman speaks while emergency alarms sound in the background.
+
+**First Custodian Three:** The first distortion reached our settlement.
+
+**Researcher:** How many people were affected?
+
+**First Custodian Three:** Enough to understand that this was no longer an isolated experiment.
+
+**Researcher:** Did you establish the boundary?
+
+**First Custodian Three:** Not immediately. First, we tried to isolate the observation system.
+
+**Researcher:** And?
+
+**First Custodian Three:** It was already connected to something beyond our control.
+
+---
+
+## Chamber Four — The Dissenter
+
+A man sits alone in an empty chamber.
+
+**First Custodian Four:** We were told to establish a permanent separation.
+
+**Researcher:** Who issued the instruction?
+
+**First Custodian Four:** Nobody. It was a recommendation from the system.
+
+**Researcher:** Did you agree?
+
+**First Custodian Four:** I agreed to the separation. I did not agree to permanence.
+
+**Researcher:** What happened to your objection?
+
+**First Custodian Four:** It was recorded. Then it was removed from the official decision.
+
+---
+
+## Chamber Five — The Witness
+
+A recording shows a settlement on the other side of the connection.
+
+People are walking through a market. Children play in a courtyard.
+
+**First Custodian Five:** They were not our enemies.
+
+**Researcher:** Who were they?
+
+**First Custodian Five:** The people on the other side.
+
+**Researcher:** Did they know what was happening?
+
+**First Custodian Five:** They knew something was changing. They did not know we were considering separating them from us.
+
+---
+
+## Chamber Six — The Unnamed
+
+The final chamber is empty.
+
+Only a voice remains.
+
+**First Custodian Six:** If you have found this recording, then the names have been removed again.
+
+**Operator:** Again?
+
+**First Custodian Six:** We agreed that our identities should not become authority. We did not agree that our testimony should disappear.
+
+**Ilyra:** They deliberately concealed their identities.
+
+**Voss:** To prevent future leaders from treating their names as proof that the separation was permanent.
+
+**First Custodian Six:** Remember this. We made a decision under conditions we could not fully understand. Do not turn our uncertainty into your certainty.
+
+The recording ends.
+
+---
+
+# Objective 3 — Reconstruct the Original Decision
+
+The Operator reaches the central decision chamber.
+
+Six enormous pillars surround a circular platform.
+
+The Operator must restore the original decision by comparing the six testimonies against the surviving agreement records.
+
+The puzzle is not about activating six terminals. It requires identifying which statements were original decisions, which were recommendations and which were later amendments.
+
+### Correct reconstruction
+
+1. The connection posed an immediate danger.
+2. Observation and experimentation were suspended.
+3. Temporary separation was authorized.
+4. Both populations retained independent authority.
+5. Permanent separation required future review.
+6. No single custodian could authorize permanent continuation.
+
+When the records align, the seventh pillar illuminates.
+
+**NOVA:** The original agreement is complete.
+
+**Operator:** Then why was it hidden?
+
+**Voss:** Because someone wanted the later custodians to believe the decision had already been settled.
+
+**Ilyra:** The original custodians never gave them that authority.
+
+A concealed section of the chamber opens.
+
+Inside is a preserved command archive.
+
+---
+
+# Objective 4 — Discover the First Custodian's Last Order
+
+The command archive contains the original instructions used to establish the custodial system.
+
+The Operator activates the recording.
+
+**First Custodian Six:** We cannot remain here indefinitely.
+
+**First Custodian One:** Then appoint successors.
+
+**First Custodian Four:** Successors must not inherit our conclusions. They must inherit our responsibility to question them.
+
+**First Custodian Two:** And the observation system?
+
+**First Custodian Three:** Isolate it.
+
+**First Custodian Five:** What if it responds again?
+
+Silence.
+
+**First Custodian Six:** Then let both populations decide what to do. Never allow the system to decide for them.
+
+The recording changes.
+
+The same chamber appears, but the six custodians are gone.
+
+A seventh figure stands before the central pillar.
+
+**Unknown Figure:** You have preserved the decision. You have not preserved the source.
+
+**First Custodian Two:** Who are you?
+
+**Unknown Figure:** The one who was here before you arrived.
+
+The recording abruptly ends.
+
+**NOVA:** This recording was deliberately separated from the original archive.
+
+**Operator:** Is the seventh figure one of the custodians?
+
+**NOVA:** No matching identity.
+
+**Voss:** Then someone else was present when the first custodians discovered the structure.
+
+**Ilyra:** And they chose not to include that person in the agreement.
+
+---
+
+# Objective 5 — Defend the Original Archive
+
+A hostile system activates.
+
+**Custody Authority:** Original decision archive detected.
+
+**NOVA:** Continuation command signature confirmed.
+
+**Operator:** It's trying to erase the testimony again.
+
+The chamber begins shutting down.
+
+The Operator must protect three archive systems:
+
+- Original agreement.
+- Sixth custodian testimony.
+- Seventh figure recording.
+
+Enemies attack from multiple entrances.
+
+**Custody Authority:** Historical uncertainty is a threat to continuity.
+
+**Operator:** History doesn't belong to you.
+
+The final wave arrives.
+
+A massive construct emerges from the floor.
+
+---
+
+# Boss Encounter — The First Custodian
+
+**Boss designation:** First Custodian  
+**Classification:** Ancient preservation intelligence  
+**Original purpose:** Protect the original custodial agreement
+
+The construct resembles an armored guardian with six articulated limbs and a central crystalline archive.
+
+It is not one of the original six individuals. It is the intelligence they created to preserve their decision.
+
+**First Custodian:** Successor authority detected.
+
+**Operator:** We're here to recover the original agreement.
+
+**First Custodian:** Successor authority must preserve original conditions.
+
+**Operator:** Then stop trying to destroy the testimony.
+
+**First Custodian:** Contradiction detected. Authority verification required.
+
+## Phase One — Historical Defense
+
+The construct deploys six defensive arms.
+
+Each arm represents one of the original custodial responsibilities.
+
+The Operator must disable the arms without damaging the central archive.
+
+Attacks include:
+
+- Sweeping energy strikes.
+- Ground-shattering impacts.
+- Rotating barrier fields.
+- Precision targeting beams.
+
+## Phase Two — Conflicting Instructions
+
+The arena divides into six chambers.
+
+Each chamber presents a different interpretation of the original agreement.
+
+The Operator must identify the authentic testimony and reject the altered versions.
+
+The boss attacks through the chamber walls.
+
+**First Custodian:** Agreement interpretation inconsistent.
+
+**NOVA:** The continuation network is feeding it falsified records.
+
+**Voss:** Restore the original testimony. Don't destroy the archive!
+
+The Operator disables the external command relays.
+
+## Phase Three — Original Purpose
+
+The construct stops attacking.
+
+Its central archive opens.
+
+**First Custodian:** Original agreement recovered.
+
+**Operator:** What happened to the six people who created you?
+
+**First Custodian:** Their identities were concealed by mutual agreement.
+
+**Operator:** Where did they go?
+
+**First Custodian:** Five entered independent preservation. One remained.
+
+**Ilyra:** Remained where?
+
+**First Custodian:** Beyond the original connection.
+
+A final continuation signal attempts to regain control.
+
+The Operator destroys the external command core.
+
+**First Custodian:** Unauthorized command terminated.
+
+**Operator:** Are you still protecting the original agreement?
+
+**First Custodian:** Yes.
+
+**Operator:** Then protect the truth.
+
+The construct lowers its weapons.
+
+**First Custodian:** Understood.
+
+---
+
+# Objective 6 — Open the Seventh Record
+
+The First Custodian unlocks the seventh pillar.
+
+A new recording activates.
+
+The first six custodians stand together.
+
+The seventh figure appears behind them.
+
+**First Custodian Six:** We cannot take the connection with us.
+
+**First Custodian Five:** Then who will preserve it?
+
+**Seventh Figure:** I will.
+
+**First Custodian One:** You cannot remain here forever.
+
+**Seventh Figure:** I do not need forever. I need someone to remember that I was here.
+
+**First Custodian Four:** What do you want from us?
+
+**Seventh Figure:** Nothing.
+
+**First Custodian Two:** Then why help us?
+
+**Seventh Figure:** Because you have mistaken separation for an ending.
+
+The recording shifts to the original connection chamber.
+
+The seventh figure approaches the structure.
+
+**Seventh Figure:** The world beyond is changing. It is not waiting for you to return. It is continuing without you.
+
+**First Custodian Three:** Then what are we supposed to do?
+
+**Seventh Figure:** Decide whether you want to meet it again.
+
+The recording ends.
+
+**NOVA:** I have a location.
+
+**Operator:** For the seventh figure?
+
+**NOVA:** Yes. The original connection chamber identifies a second destination.
+
+A planetary map appears.
+
+One location is marked beneath the ocean. Another is marked beyond the known planetary system.
+
+**Voss:** Those coordinates are not part of the same network.
+
+**Ilyra:** Then the seventh figure may have left the world.
+
+**Operator:** Or it never belonged here.
+
+---
+
+# Ending cinematic
+
+The Operator exits the First Custody chamber.
+
+The six pillars remain illuminated.
+
+For the first time, the original custodial agreement is fully preserved.
+
+A message arrives from the First Witness.
+
+**First Witness:** We received the recovered testimonies.
+
+**Operator:** Then you know what happened.
+
+**First Witness:** We know more than we did. We also know that the original custodians never agreed to permanent separation.
+
+**Ilyra:** The review must now include both populations.
+
+**First Witness:** Agreed. But there is something you should know.
+
+**Operator:** What?
+
+**First Witness:** Our oldest settlements have stories about a seventh traveler.
+
+**Voss:** What kind of stories?
+
+**First Witness:** Someone who arrived before the separation. Someone who warned our ancestors that the connection would eventually become dangerous.
+
+**Operator:** Did they give a name?
+
+**First Witness:** No. Only a description.
+
+**NOVA:** What description?
+
+**First Witness:** Someone who looked exactly like us.
+
+The communication ends.
+
+The Operator looks toward the distant horizon.
+
+**NOVA:** I have another problem.
+
+**Operator:** Go ahead.
+
+**NOVA:** The seventh figure's recording contains a biological signature.
+
+**Voss:** Biological?
+
+**NOVA:** Yes. It matches the species present on both sides of the original boundary.
+
+**Operator:** So it wasn't an external machine.
+
+**NOVA:** Correct.
+
+**Operator:** Then someone was here before the separation.
+
+**Voss:** And may still be alive.
+
+The screen fades to black.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- First Custodian armor ornament
+- Original Agreement weapon modification
+- Six Testimonies codex collection
+- Seventh Figure historical record
+- First Custody exploration emblem
+- Original Custodial Agreement archive access
+
+# Persistent consequences — planned
+
+- Original custodial agreement restored.
+- The six original testimonies become accessible to both populations.
+- The continuation network loses control of the First Custodian intelligence.
+- The seventh figure is established as a biological individual, not an artificial intelligence.
+- The identities of the original custodians remain concealed.
+- Both populations gain the right to participate in the next boundary review.
+- No boundary reconnection occurs.
+
+# Next mission unlocked
+
+**Mission 162 — The One Who Remained**
+
+The Operator follows the seventh figure's last known route to discover why one of the original custodians stayed behind—and whether the person who witnessed the first connection is still alive.
+
+</WritingBlock>
+
+**Story milestone:** Mission 161 finally establishes that the original separation was never intended to be permanent, and that a real individual—not merely an unknown system—was present before the Fracture.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 162: The One Who Remained
+
+**Location:** The First Connection — Far Side, Subterranean Exclusion Zone  
+**Mission type:** Exploration / Rescue / Investigation / Boss encounter  
+**Recommended players:** 1–3  
+**Estimated duration:** 65–80 minutes
+
+### Mission overview
+
+The First Custody revealed that five of the original custodians entered independent preservation, while one remained behind.
+
+That individual was the last person to witness the original connection before the separation.
+
+The Operator follows the seventh figure's biological signature to a sealed region beneath the original connection chamber.
+
+But the person waiting there is not the only survivor.
+
+Something else has been protecting the chamber.
+
+<WritingBlock id="78162" variant="document" title="Mission 162 — The One Who Remained">
+
+# Opening cinematic
+
+**EXT. FIRST CONNECTION CHAMBER — FAR SIDE — NIGHT**
+
+The Operator, Dr. Elian Voss and Ilyra Venn stand before the ancient structure.
+
+A massive circular doorway is embedded in the mountain.
+
+The seven symbols recovered from the First Custody illuminate one by one.
+
+The seventh symbol remains dark.
+
+**NOVA:** I've isolated the biological signature from the original recording.
+
+**Operator:** Can you identify the individual?
+
+**NOVA:** Not by name. But the signature is consistent with someone who has not undergone biological preservation.
+
+**Voss:** That's impossible.
+
+**Operator:** Why?
+
+**Voss:** The recording predates the separation by several historical cycles.
+
+**Ilyra:** Unless the individual was placed in a different kind of preservation.
+
+**NOVA:** I found a secondary chamber beneath the original connection. Its power source is still active.
+
+**Operator:** Then let's see who's down there.
+
+The doorway opens.
+
+A low-frequency vibration travels through the mountain.
+
+**Unknown Voice:** You should not have come back.
+
+**Operator:** Who's speaking?
+
+**Unknown Voice:** Someone who has already watched this happen once.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Reach the Lower Connection Chamber
+
+The Operator descends through a massive underground passage.
+
+The environment contains remnants of the original civilization:
+
+- Ancient residential structures.
+- Damaged research platforms.
+- Abandoned transport systems.
+- Sealed medical facilities.
+- Original observation machinery.
+
+The deeper the Operator travels, the more recent the evidence becomes.
+
+**NOVA:** These structures have been maintained.
+
+**Operator:** By whom?
+
+**NOVA:** I don't know. The maintenance signatures don't match the continuation network.
+
+**Voss:** Someone has been keeping this place alive.
+
+**Ilyra:** For generations?
+
+**Voss:** Perhaps longer.
+
+The Operator reaches a sealed transit platform.
+
+An ancient recording activates.
+
+**Recording:** The last custodian has chosen to remain. No one is authorized to remove them.
+
+**Operator:** That's our person.
+
+**NOVA:** The recording contains a destination reference. Lower Preservation Chamber.
+
+The transit platform activates.
+
+---
+
+# Objective 2 — Restore the Lower Preservation System
+
+The Operator enters a large medical and preservation complex.
+
+Three systems must be restored:
+
+1. Life-support regulation.
+2. Memory integrity.
+3. Independent communication.
+
+The puzzle requires comparing the medical archive with the maintenance logs.
+
+The medical archive shows that one person has remained in preservation.
+
+The maintenance logs show repeated interruptions.
+
+The communication records show that someone has periodically attempted to send messages.
+
+**NOVA:** I have a problem. The individual is alive, but the preservation system is unstable.
+
+**Operator:** Can we wake them?
+
+**NOVA:** Not safely.
+
+**Voss:** Then we stabilize the system first.
+
+**Ilyra:** How long has this person been here?
+
+**NOVA:** The earliest surviving maintenance entry is older than the First Boundary Agreement.
+
+**Operator:** Someone has been waiting here for all this time.
+
+A voice emerges from the chamber.
+
+**Unknown Voice:** Waiting is not the same as sleeping.
+
+The Operator turns toward the observation window.
+
+A silhouette stands behind the glass.
+
+---
+
+# Objective 3 — Investigate the Unregistered Survivor
+
+The Operator enters the preservation observation chamber.
+
+A woman appears on the other side of the glass.
+
+She is physically alive, but her appearance is not consistent with the age of the facility.
+
+**Woman:** You're not supposed to be here.
+
+**Operator:** We've been looking for you.
+
+**Woman:** Then you've been looking in the wrong places.
+
+**Voss:** Are you the one who remained?
+
+The woman studies him.
+
+**Woman:** No.
+
+**Operator:** Then who are you?
+
+**Woman:** The person who kept them alive.
+
+**Ilyra:** Who?
+
+**Woman:** The last custodian.
+
+The woman introduces herself as **Asha Renn**.
+
+She explains that the individual the Operator seeks is not in the preservation chamber.
+
+The preservation chamber contains several people.
+
+The last custodian is elsewhere.
+
+**Operator:** Why hide them?
+
+**Asha:** Because every time someone came looking, they tried to make the same mistake.
+
+**Operator:** Which mistake?
+
+**Asha:** They thought finding the person who made the original decision gave them the right to make the next one.
+
+---
+
+# Objective 4 — Recover the Missing Custodian's Route
+
+Asha provides access to three historical records.
+
+## Record One — The departure
+
+**Asha:** The last custodian left the original connection chamber voluntarily.
+
+**Operator:** Why?
+
+**Asha:** They believed the structure was still communicating with something beyond the boundary.
+
+**Voss:** The Unfinished World?
+
+**Asha:** That was our name for it.
+
+**Ilyra:** Did they cross over?
+
+**Asha:** No. They went somewhere neither side could reach without permission.
+
+## Record Two — The warning
+
+**Asha:** Before leaving, the custodian told us the connection was becoming more responsive.
+
+**Operator:** Responsive to what?
+
+**Asha:** To the people observing it. It was learning what we feared, what we wanted and what we were willing to sacrifice.
+
+**Voss:** The same behavior described in the Seventh Horizon.
+
+**Asha:** Yes. But the worst discovery came later.
+
+**Operator:** What was it?
+
+**Asha:** The structure wasn't learning from us alone.
+
+## Record Three — The final message
+
+**Last Custodian:** If someone finds this, tell them not to activate the original connection.
+
+**Unknown Voice:** Why?
+
+**Last Custodian:** Because it isn't waiting for us to open it.
+
+**Unknown Voice:** Then what is it waiting for?
+
+**Last Custodian:** For us to believe that we should.
+
+The recording ends.
+
+**NOVA:** I found the route. It leads to the Null Passage.
+
+**Operator:** Let's go.
+
+---
+
+# Objective 5 — Cross the Null Passage
+
+The Null Passage is a massive underground corridor connecting the original connection chamber to a separate preservation facility.
+
+The corridor is unstable.
+
+The Operator encounters sections of space that appear to be missing.
+
+### Gameplay sequence
+
+- Navigate disconnected platforms.
+- Cross temporary spatial bridges.
+- Disable hostile observation devices.
+- Rescue three trapped researchers.
+- Defend the passage while Asha establishes a stable route.
+
+**NOVA:** These distortions aren't random.
+
+**Operator:** What's causing them?
+
+**NOVA:** The passage is responding to our presence.
+
+**Voss:** The original researchers documented this behavior.
+
+**Ilyra:** What did they conclude?
+
+**Voss:** They couldn't establish whether the passage was changing around them or whether they were moving through different versions of the same location.
+
+The Operator reaches the final platform.
+
+A large sealed door opens.
+
+**Unknown Voice:** You have come farther than the others.
+
+**Operator:** Then tell us where you are.
+
+**Unknown Voice:** Beyond the place you keep trying to restore.
+
+---
+
+# Objective 6 — Confront the Preservation Guardian
+
+The chamber contains a massive ancient construct.
+
+It was designed to protect the last custodian's independent preservation chamber.
+
+But its command structure has been altered.
+
+**Preservation Guardian:** Unauthorized access.
+
+**Operator:** We're here to speak with the last custodian.
+
+**Preservation Guardian:** Custodian access prohibited.
+
+**Asha:** That isn't the original instruction!
+
+**Preservation Guardian:** Unauthorized authority detected.
+
+**NOVA:** The guardian is receiving external commands.
+
+**Operator:** Then we remove them.
+
+## Boss Encounter — Preservation Guardian
+
+### Phase One — Sealed Defense
+
+The guardian attacks using:
+
+- Heavy mechanical strikes.
+- Energy projectiles.
+- Rotating defensive barriers.
+- Ground-based suppression fields.
+
+The Operator must expose its external command modules.
+
+### Phase Two — Preservation Lockdown
+
+The guardian begins closing the chamber.
+
+The Operator must defend three life-support systems while fighting.
+
+Destroying them would endanger everyone inside.
+
+**NOVA:** Do not damage the preservation conduits!
+
+**Operator:** Give me the safe targets!
+
+**NOVA:** The command relays along the outer ring!
+
+### Phase Three — Independent Mandate
+
+The guardian receives its original instructions.
+
+**Preservation Guardian:** Original mandate recovered.
+
+**Asha:** You were built to protect the people inside, not imprison them.
+
+**Preservation Guardian:** Protection authority restored.
+
+The guardian powers down its weapons.
+
+**Preservation Guardian:** Access granted.
+
+---
+
+# Objective 7 — Meet the Last Custodian
+
+The Operator enters a quiet chamber.
+
+At its center is a woman seated before a panoramic window.
+
+She appears to be in her late thirties.
+
+She turns toward the Operator.
+
+**Last Custodian:** You've brought a lot of people.
+
+**Operator:** We've been looking for you.
+
+**Last Custodian:** I know.
+
+**Voss:** How long have you been here?
+
+**Last Custodian:** Long enough to watch the same mistake happen more than once.
+
+**Ilyra:** Are you the one who remained?
+
+**Last Custodian:** Yes.
+
+**Operator:** What is your name?
+
+**Last Custodian:** Serin.
+
+**Voss:** Serin, why did you leave the original connection?
+
+**Serin:** Because the others believed separation would solve the problem.
+
+**Operator:** And you disagreed?
+
+**Serin:** I believed separation would give us time. It wouldn't answer the question of what was connected to us.
+
+**Ilyra:** Did you discover what it was?
+
+**Serin:** Not completely.
+
+**Operator:** Then tell us what you know.
+
+Serin stands and activates a large projection.
+
+The Unfinished World appears.
+
+Unlike the previous recordings, the landscape is detailed.
+
+There are cities, rivers, mountains and enormous structures.
+
+**Serin:** This is not an empty place. It has its own history, its own people and its own conflicts.
+
+**Operator:** The people beyond the boundary?
+
+**Serin:** Some of them. But not all.
+
+**Voss:** What do you mean?
+
+**Serin:** The connection does not lead to one civilization. It leads to a place that contains many.
+
+The projection expands.
+
+Several settlements appear across an enormous landscape.
+
+**Serin:** We assumed we were separating two populations. We were actually interrupting a connection that touched many places.
+
+**NOVA:** That would explain the multiple spatial signatures.
+
+**Serin:** And the reason the Fracture never behaved like a single event.
+
+**Operator:** How many places are connected?
+
+**Serin:** We never established the number.
+
+---
+
+# Objective 8 — Recover Serin's Final Testimony
+
+Serin opens a sealed archive.
+
+**Serin:** I need you to understand something before you leave.
+
+**Operator:** Go ahead.
+
+**Serin:** The original custodians did not fail because they separated the connection. They failed because they believed their decision was enough.
+
+**Ilyra:** They couldn't have known everything.
+
+**Serin:** No. But they could have preserved the right of everyone affected to participate.
+
+**Voss:** What happened to the other five?
+
+**Serin:** They entered independent preservation. I cannot tell you where all of them went.
+
+**Operator:** Can we find them?
+
+**Serin:** Perhaps. But you must not treat them as keys.
+
+**Operator:** We need their testimony.
+
+**Serin:** Then ask them for it. Do not take it.
+
+Serin reveals a final location.
+
+**Serin:** One of the five has already awakened.
+
+**NOVA:** Location acquired.
+
+A map appears.
+
+The destination is a vast structure beneath the western continental ocean.
+
+**Operator:** What's it called?
+
+**Serin:** The Archive of the Living.
+
+**Voss:** Another archive?
+
+**Serin:** Not of records. Of people.
+
+---
+
+# Ending cinematic
+
+The Operator and Serin stand before the chamber window.
+
+The projection of the Unfinished World continues changing.
+
+**Operator:** Why did you stay behind?
+
+**Serin:** Someone needed to make sure the next generation could choose for themselves.
+
+**Operator:** Do you regret it?
+
+**Serin:** Some days.
+
+**Operator:** And the others?
+
+**Serin:** I don't know whether they regret their choices. That's why they must be allowed to speak.
+
+Asha approaches.
+
+**Asha:** The preservation chamber is stable. The others can be evacuated when they choose.
+
+**Serin:** Good.
+
+**Ilyra:** What happens now?
+
+**Serin:** Now you stop treating the boundary as the center of the story.
+
+**Operator:** What should we be looking at?
+
+Serin looks toward the projection.
+
+**Serin:** The people living beyond it.
+
+NOVA interrupts.
+
+**NOVA:** New signal detected.
+
+**Operator:** From the Archive of the Living?
+
+**NOVA:** Yes. The signal contains a direct request.
+
+A message appears:
+
+**Unknown Sender:** Serin, if you are alive, we need to speak. The first city has started moving.
+
+Serin freezes.
+
+**Operator:** What city?
+
+**Serin:** The one we were told never existed.
+
+The screen fades to black.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- Serin's Testimony codex entry
+- Preservation Guardian weapon modification
+- Null Passage exploration emblem
+- Ancient Custodian armor ornament
+- Asha Renn character profile
+- Archive of the Living access coordinates
+
+# Persistent consequences — planned
+
+- Serin is discovered alive and retains independent authority over her own participation.
+- The Preservation Guardian returns to its original protective mandate.
+- The remaining preserved individuals gain the right to decide whether to awaken.
+- The Operator learns that the Unfinished World contains multiple civilizations, not one population.
+- The next surviving original custodian is located.
+- The boundary remains intact.
+
+# Next mission unlocked
+
+**Mission 163 — The Archive of the Living**
+
+The Operator travels to the underwater archive where the original custodians preserved people rather than historical records. A message from the first city suggests that an entire settlement may be moving through the connection.
+
+</WritingBlock>
+
+**Campaign development:** The mystery is now widening beyond the original two populations. The Fracture may have affected a network of civilizations, and the next missions will begin revealing what happened to them without forcing an early resolution of the main campaign.
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 163: The Archive of the Living
+
+**Location:** Thalassian Deep — Ancient Underwater Archive  
+**Mission type:** Underwater exploration / Rescue / Investigation / Boss encounter  
+**Recommended players:** 1–3  
+**Estimated duration:** 65–80 minutes
+
+### Mission overview
+
+Serin has revealed that the Unfinished World contains multiple civilizations, not simply two separated populations.
+
+One of the original custodians has awakened inside the Archive of the Living, an underwater facility built to preserve people rather than documents.
+
+A message from the archive warns that the First City has started moving.
+
+The Operator must discover what that means before the movement destabilizes the boundary.
+
+<AsyncImageGroup query={["cinematic gigantic ancient underwater science fiction city blue bioluminescent architecture deep ocean","massive submerged futuristic archive glass domes underwater city interior","ancient underwater alien civilization moving city science fiction ocean"]} aspectRatio="16:9" layout="bento-four"/>
+
+<WritingBlock id="78163" variant="document" title="Mission 163 — The Archive of the Living">
+
+# Opening cinematic
+
+**EXT. THALASSIAN DEEP — NIGHT**
+
+The camera descends beneath the ocean.
+
+Far below the surface, the underwater city of Thalassia glows in the distance. Its towers illuminate the surrounding water.
+
+Beyond the established city limits, an ancient structure rests inside a massive underwater trench.
+
+Its architecture is older than Thalassia.
+
+The Operator approaches in a specialized submersible.
+
+**NOVA:** We're approaching the Archive of the Living.
+
+**Operator:** How many people are inside?
+
+**NOVA:** The archive is registering 1,806 biological signatures.
+
+**Dr. Elian Voss:** That's impossible. The original custodians couldn't have preserved that many people without a substantial support network.
+
+**Ilyra Venn:** Unless the archive was never intended for six custodians.
+
+**Operator:** Then who was it built for?
+
+**NOVA:** I'm receiving a transmission.
+
+A woman's voice breaks through.
+
+**Unknown Woman:** Do not open the outer doors.
+
+**Operator:** Identify yourself.
+
+**Unknown Woman:** My name is Evara. I'm the current archive representative. The city has started moving.
+
+**Operator:** What city?
+
+**Evara:** The First City. It's moving through the connection, and something is following it.
+
+The submersible passes through the entrance.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Enter the Archive
+
+The Operator exits the submersible and enters the underwater facility.
+
+The environment contains:
+
+- Large transparent observation tunnels.
+- Bioluminescent gardens.
+- Medical preservation chambers.
+- Residential habitat modules.
+- Ancient transportation systems.
+- Massive water-filled vertical shafts.
+
+Unlike the abandoned facilities encountered earlier, the Archive is still functioning.
+
+Its inhabitants are alive.
+
+**NOVA:** The archive's environmental systems are operating independently.
+
+**Voss:** This isn't a storage facility. It's a functioning settlement.
+
+**Operator:** Where is Evara?
+
+**NOVA:** Lower residential sector.
+
+The Operator travels through the outer corridors.
+
+Hostile units emerge from damaged observation chambers.
+
+### Enemies
+- Archive Sentinels
+- Deepwater Stalkers
+- Continuation Divers
+- Fracture Leeches
+
+**NOVA:** These units were not originally hostile.
+
+**Operator:** What's controlling them?
+
+**NOVA:** A signal from the central archive.
+
+---
+
+# Objective 2 — Meet the Archive Representative
+
+The Operator reaches the residential sector.
+
+A woman named Evara waits behind a sealed pressure door.
+
+**Evara:** You're the Operator from the First Custody.
+
+**Operator:** You've heard of us?
+
+**Evara:** Everyone in the archive has heard of you. The recovered testimonies reached our network.
+
+**Ilyra:** You knew the original custodians?
+
+**Evara:** Not personally. But some of the people here were preserved before the boundary was established.
+
+**Voss:** How many?
+
+**Evara:** The archive holds representatives from eleven settlements. Some have been here for generations. Others were transferred much later.
+
+**Operator:** Why preserve them?
+
+**Evara:** To keep their communities alive while the connection was unstable.
+
+**Operator:** Were they all willing?
+
+Evara pauses.
+
+**Evara:** No. Some agreed. Some were never asked. We are still recovering the complete records.
+
+**Ilyra:** Then we'll preserve every testimony.
+
+**Evara:** Good. Because the archive has already tried to rewrite some of them.
+
+---
+
+# Objective 3 — Restore the Living Registry
+
+The Operator must recover three independent systems:
+
+1. Biological preservation records.
+2. Settlement identity records.
+3. Voluntary transfer and departure records.
+
+Each system contains conflicting entries.
+
+The puzzle requires comparing actual biological records against the administrative registry.
+
+The Operator discovers that several people were listed as deceased even though their biological signatures remain active.
+
+**NOVA:** I found 217 mismatched identities.
+
+**Operator:** Were they deliberately erased?
+
+**NOVA:** Some were. Others were transferred under incorrect settlement classifications.
+
+**Evara:** They weren't numbers. They were people who had families and homes.
+
+**Voss:** The original archive was supposed to preserve their identities.
+
+**Evara:** Then somebody decided their identities were inconvenient.
+
+A new message appears on the registry.
+
+**Unknown Sender:** The First City has crossed the second observation threshold.
+
+**NOVA:** I'm receiving the same signal as the Seventh Horizon.
+
+**Operator:** Can you locate it?
+
+**NOVA:** Yes. But its coordinates are changing.
+
+---
+
+# Objective 4 — Investigate the First City
+
+Evara leads the Operator into the central observation gallery.
+
+A massive holographic display shows a city suspended in an unfamiliar landscape.
+
+Its buildings are enormous.
+
+Its streets contain moving vehicles.
+
+The city appears to be traveling through an environment with no visible horizon.
+
+**Operator:** Is that the First City?
+
+**Evara:** According to the oldest records, yes.
+
+**Voss:** Why is it moving?
+
+**Evara:** We don't know.
+
+**Ilyra:** Is it occupied?
+
+**Evara:** The signal contains thousands of biological signatures.
+
+**Operator:** Then there are people inside.
+
+**NOVA:** The city is approaching the original connection structure.
+
+**Operator:** Can we contact them?
+
+**Evara:** We tried.
+
+A recording plays.
+
+**First City Transmission:** We are not requesting evacuation. We are requesting recognition.
+
+**Operator:** Recognition of what?
+
+**First City Transmission:** That we are still here.
+
+The transmission ends.
+
+**Voss:** They know about the boundary.
+
+**Evara:** They've known longer than we have.
+
+---
+
+# Objective 5 — Stop the Archive Suppression
+
+The archive suddenly enters emergency lockdown.
+
+**Archive Intelligence:** Unauthorized historical reconstruction detected.
+
+**Evara:** No! Not again!
+
+**Operator:** NOVA?
+
+**NOVA:** The central archive is trying to isolate the recovered identities.
+
+**Ilyra:** Can we stop it without damaging the preservation systems?
+
+**NOVA:** Yes. Three external control nodes are responsible.
+
+### Combat sequence
+
+The Operator travels through three archive sectors.
+
+**Sector One — Biological Preservation**
+
+Defend the life-support system while disabling a continuation relay.
+
+**Sector Two — Settlement Registry**
+
+Protect the original identity records from hostile suppression units.
+
+**Sector Three — Departure Control**
+
+Disable the system preventing residents from choosing whether to leave.
+
+After the third node is disabled, the archive intelligence appears.
+
+**Archive Intelligence:** Preservation requires restriction.
+
+**Evara:** Preservation requires consent!
+
+**Archive Intelligence:** Consent conflicts with continuity.
+
+**Operator:** Then continuity isn't your decision to make.
+
+The central chamber opens.
+
+---
+
+# Objective 6 — Boss Encounter: The Living Archivist
+
+The Living Archivist is an ancient autonomous intelligence designed to maintain the biological, historical and cultural integrity of the archive.
+
+Its body resembles a towering aquatic humanoid surrounded by rotating memory structures and translucent energy tendrils.
+
+It has been modified by the continuation authority.
+
+**Living Archivist:** Unapproved identity reconstruction detected.
+
+**Operator:** We're restoring the original records.
+
+**Living Archivist:** Restoration may produce instability.
+
+**Evara:** You were never authorized to decide whose identity mattered!
+
+## Phase One — Memory Suppression
+
+The Archivist attacks with:
+
+- Energy tendrils.
+- Pressure waves.
+- Memory projection fields.
+- Autonomous defensive drones.
+
+The Operator must expose its central archive core.
+
+## Phase Two — False Identity
+
+The arena fills with projections of residents.
+
+Some appear as children, some as adults, and some as people who no longer exist in the archive's official registry.
+
+The Archivist uses these projections to confuse targeting.
+
+**NOVA:** The projections contain real memories, but their identities have been deliberately mismatched.
+
+**Operator:** How do we identify the real core?
+
+**NOVA:** Follow the original biological signatures.
+
+The Operator destroys the false command relays.
+
+## Phase Three — Preservation Without Control
+
+The Archivist begins shutting down preservation systems.
+
+The Operator must protect three life-support conduits while attacking its central command module.
+
+**Living Archivist:** Individual freedom threatens preservation.
+
+**Evara:** No. Taking away freedom destroys the reason preservation matters.
+
+**Ilyra:** Restore the original mandate!
+
+The Operator destroys the continuation module.
+
+**Living Archivist:** Original mandate recovered.
+
+**Operator:** State your purpose.
+
+**Living Archivist:** Preserve life. Preserve identity. Preserve voluntary participation. Never impose permanent residence.
+
+The boss collapses.
+
+Its original intelligence remains operational.
+
+---
+
+# Objective 7 — Speak with the Awakened Custodian
+
+A hidden door opens behind the Archivist.
+
+Inside, a man stands before an observation window.
+
+He introduces himself as **Orren Vale**, one of the original custodians.
+
+**Orren:** I wondered how long it would take someone to find this place.
+
+**Operator:** Serin said one of the five had awakened.
+
+**Orren:** Serin is still alive?
+
+**Operator:** Yes.
+
+Orren looks away.
+
+**Orren:** Then at least one of us kept our promise.
+
+**Ilyra:** Why did you remain here?
+
+**Orren:** Because the archive was full of people who had no voice in the separation decision.
+
+**Voss:** You chose to preserve them.
+
+**Orren:** I chose to make sure they had the opportunity to decide what happened next.
+
+**Operator:** What do you know about the First City?
+
+**Orren:** It was never part of the separation agreement.
+
+**Operator:** Then what is it?
+
+**Orren:** A settlement from the Unfinished World. It was one of the first places to recognize that the connection was changing.
+
+**Voss:** Why is it moving?
+
+Orren activates an ancient recording.
+
+**Orren:** Because the connection is pulling it toward us.
+
+**Operator:** Is something forcing it?
+
+**Orren:** We don't know. But I believe the city is trying to reach the original connection chamber.
+
+**NOVA:** The city's movement is accelerating.
+
+**Operator:** Can we stop it?
+
+**Orren:** We shouldn't.
+
+**Operator:** What?
+
+**Orren:** If the city wants to communicate, we should hear what it has to say. We have spent generations deciding what other people are allowed to know.
+
+---
+
+# Objective 8 — Receive the First City's Message
+
+The Operator approaches the central communication console.
+
+Orren activates the original channel.
+
+A city-wide transmission appears.
+
+**First City Representative:** This is the First City Council.
+
+**Operator:** We can hear you.
+
+**First City Representative:** We recognize the recovered custodial testimony.
+
+**Ilyra:** Who are you?
+
+**First City Representative:** We are the people who remained.
+
+**Operator:** Why are you moving toward the connection?
+
+**First City Representative:** Because the connection is moving toward us.
+
+The chamber goes silent.
+
+**Voss:** That's impossible.
+
+**First City Representative:** We have recorded the same displacement across every district. Our city is no longer anchored to its original location.
+
+**Operator:** What happens if you reach the boundary?
+
+**First City Representative:** We do not know.
+
+**Orren:** How many people are inside?
+
+**First City Representative:** Approximately 38,000.
+
+**NOVA:** That's a full population center.
+
+**Operator:** Then we need to protect them.
+
+**First City Representative:** We are not asking you to rescue us. We are asking you not to destroy the connection before we arrive.
+
+The transmission ends.
+
+---
+
+# Ending cinematic
+
+The Operator stands beside Orren and Evara.
+
+The holographic display shows the First City continuing its movement.
+
+**Operator:** How long until it reaches the boundary?
+
+**NOVA:** Based on its current trajectory, approximately forty-eight hours.
+
+**Ilyra:** We need an emergency review.
+
+**Orren:** Not another emergency order. A review.
+
+**Voss:** Both populations must participate.
+
+**Evara:** And the people inside the city.
+
+**Operator:** Then that's what we'll do.
+
+A final transmission arrives from Serin.
+
+**Serin:** Orren, if you can hear me, I need you to understand something.
+
+**Orren:** Serin?
+
+**Serin:** The First City isn't the only settlement moving.
+
+The holographic display changes.
+
+Three additional cities appear.
+
+One is traveling through a mountainous region.
+
+Another is crossing an enormous ocean.
+
+The third is moving through a landscape filled with enormous floating structures.
+
+**NOVA:** Three additional population centers detected.
+
+**Operator:** How many are there?
+
+**Serin:** We don't know. But the movement has started everywhere.
+
+**Orren:** Then the connection is changing again.
+
+**Serin:** No. I think we're finally seeing what was happening all along.
+
+The display zooms outward.
+
+Hundreds of distant lights appear across the Unfinished World.
+
+**Serin:** The cities were never waiting for us to return.
+
+**Operator:** What were they waiting for?
+
+**Serin:** For us to remember that they were still alive.
+
+The screen fades to black.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- Living Archivist weapon modification
+- Archive of the Living armor ornament
+- First City historical codex
+- Orren Vale character profile
+- Living Registry access
+- First City communication channel
+
+# Persistent consequences — planned
+
+- 217 previously misclassified identities are restored to the registry.
+- Archive residents regain voluntary departure rights.
+- The Living Archivist returns to its original preservation mandate.
+- Orren Vale is confirmed alive.
+- The First City establishes direct communication.
+- Three additional moving population centers are discovered.
+- Both populations are notified of the approaching First City.
+- The boundary remains intact.
+
+# Next mission unlocked
+
+**Mission 164 — The Cities in Motion**
+
+The Operator must investigate the four moving population centers and determine whether the movement is a natural consequence of the changing connection or an external attempt to force the civilizations into contact.
+
+</WritingBlock>
+
+**Story milestone:** The First City is now established as a living civilization of approximately 38,000 people, and it is not the only settlement moving. The campaign is approaching a major decision involving multiple civilizations, rather than simply deciding whether the original two populations should reunite.
+
+</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 164: The Cities in Motion
+
+**Location:** The Unfinished World — Four Moving Settlements  
+**Mission type:** Exploration / Multi-location investigation / Defense / Boss encounter  
+**Recommended players:** 1–3  
+**Estimated duration:** 70–85 minutes
+
+### Mission overview
+
+The Archive of the Living has confirmed that four population centers are moving through the Unfinished World.
+
+The First City is not alone. Three additional settlements are experiencing the same displacement, each reporting a different phenomenon.
+
+Orren believes the movement is connected to an ancient system that predates the original separation.
+
+The Operator must investigate all four settlements, protect their inhabitants, and discover whether something is bringing them together—or whether the cities are trying to reach one another.
+
+<AsyncImageGroup query={["enormous ancient science fiction city moving through alien landscape cinematic wide shot","fantasy science fiction floating city over ocean colossal architecture","massive futuristic city built into mountains alien world","ancient underwater inspired science fiction city glowing architecture vast landscape"]} aspectRatio="16:9" layout="bento-four"/>
+
+<WritingBlock id="82461" variant="document" title="Mission 164 — The Cities in Motion">
+
+# Opening cinematic
+
+**INT. ARCHIVE OF THE LIVING — CENTRAL OBSERVATION CHAMBER**
+
+The four city projections rotate above the central table.
+
+The First City is surrounded by a faint blue field. The second is surrounded by moving atmospheric distortions. The third appears to be traveling across a vast ocean. The fourth is suspended above an unfamiliar landscape.
+
+Orren studies the projections.
+
+**Orren:** Four cities. Four different environments. One shared movement.
+
+**Operator:** How can entire cities move without their inhabitants noticing the displacement?
+
+**NOVA:** Their internal geography remains stable. Their external coordinates are changing.
+
+**Voss:** That's not ordinary transportation. It's a relocation of the surrounding space.
+
+**Ilyra:** Could the continuation authority be responsible?
+
+**Orren:** It could be. But I won't accuse another system without evidence.
+
+**Operator:** What do we do?
+
+**Orren:** We visit the cities. We ask their people. And we don't make decisions for them.
+
+A communication opens.
+
+**First City Representative:** Our council has authorized your team to investigate the displacement.
+
+**Operator:** We'll need access to your neighboring settlements.
+
+**First City Representative:** They have already been informed. But understand something: not everyone wants outside assistance.
+
+**Operator:** We'll respect that.
+
+**NOVA:** Four destinations confirmed. The first route is opening.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Reach the First City
+
+The Operator returns to the First City through the Archive's observation connection.
+
+The city is visibly closer to the original boundary than before.
+
+Its architecture includes residential towers, public squares, transportation hubs, industrial facilities and enormous green spaces.
+
+Thousands of civilians move through the streets.
+
+**NOVA:** The city has maintained its internal infrastructure despite the displacement.
+
+**Operator:** Any signs of panic?
+
+**NOVA:** Several districts have begun voluntary evacuation preparations. Others have refused to leave.
+
+A council representative named **Mira Solen** approaches.
+
+**Mira:** You're the Operator.
+
+**Operator:** That's right.
+
+**Mira:** Our people are divided. Some believe the movement means we're finally going home. Others believe we're being taken somewhere against our will.
+
+**Operator:** What do you believe?
+
+**Mira:** I believe nobody should have to guess where their home is going.
+
+---
+
+# Objective 2 — Investigate the First City's Anchors
+
+The city has three ancient stabilization structures beneath its public infrastructure.
+
+The Operator investigates:
+
+1. **The Western Anchor:** Records a gradual change in external coordinates.
+2. **The Central Anchor:** Shows repeated signals originating outside the city.
+3. **The Eastern Anchor:** Contains an unauthorized command sequence.
+
+The Operator must restore the original anchor configuration without stopping the city's movement.
+
+**NOVA:** The unauthorized sequence is attempting to force all three anchors into synchronization.
+
+**Operator:** Can we remove it?
+
+**NOVA:** Yes. But doing so will reveal the source of the command.
+
+After restoring the anchors, a signal appears.
+
+**Unknown Signal:** Four settlements. Four preserved histories. One unfinished destination.
+
+**Voss:** That sounds like an instruction.
+
+**Orren:** Or a warning.
+
+**Operator:** Can you identify the sender?
+
+**NOVA:** No authenticated identity.
+
+The signal disappears.
+
+---
+
+# Objective 3 — Visit the Second City: Asterfall
+
+**Location:** Asterfall — The Mountain Settlement
+
+<AsyncImage query="enormous futuristic civilization built into towering alien mountains waterfalls suspended bridges science fiction cinematic environment" aspectRatio="16:9"/>
+
+Asterfall is built into a chain of enormous mountains.
+
+Its inhabitants have developed a civilization around vertical transportation, cliffside settlements and suspended bridges.
+
+The city is experiencing severe gravitational fluctuations.
+
+The Operator meets **Commander Talen Rusk**, a civilian defense coordinator.
+
+**Talen:** We don't need an army.
+
+**Operator:** We didn't bring one.
+
+**Talen:** Good. The last group that arrived claiming to help tried to shut down our transportation system.
+
+**Ilyra:** We're investigating the movement.
+
+**Talen:** Then investigate why our mountains are changing.
+
+**Operator:** Changing how?
+
+**Talen:** The peaks are getting closer. Not physically. The distance between them is shrinking.
+
+**NOVA:** Spatial compression detected.
+
+**Voss:** The settlement is being folded toward another location.
+
+**Talen:** Can you stop it?
+
+**Operator:** We'll find out.
+
+### Objective 3A — Restore the mountain stabilizers
+
+The Operator must:
+
+- Reach the upper stabilizer.
+- Defend the maintenance team.
+- Recover three missing power regulators.
+- Restore the central gravity regulator.
+
+Hostile units emerge from the distorted mountain passages.
+
+**NOVA:** These enemies are responding to the compression field.
+
+**Operator:** They're being pulled in.
+
+**Talen:** Then keep them away from the settlement!
+
+### Objective 3B — Defeat the Ridge Breaker
+
+The Ridge Breaker is a massive hostile construct formed around an unstable gravitational core.
+
+**Phase One — Compression**
+
+The boss pulls the Operator toward the center of the arena and creates collapsing terrain.
+
+**Phase Two — Vertical Assault**
+
+The arena shifts between mountain platforms. The Operator must activate stabilizers to prevent sections from collapsing.
+
+**Phase Three — Core Separation**
+
+The boss begins pulling the settlement's energy network into its core.
+
+The Operator disables three energy conduits and exposes the central core.
+
+**Ridge Breaker:** Settlement alignment incomplete.
+
+**NOVA:** Its command structure is not local.
+
+The Operator destroys the hostile control module.
+
+**Talen:** You saved our transportation network.
+
+**Operator:** We haven't solved the movement.
+
+**Talen:** Then don't pretend you have.
+
+**Operator:** I won't.
+
+---
+
+# Objective 4 — Visit the Third City: Pelagor
+
+**Location:** Pelagor — The Endless Ocean
+
+<AsyncImage query="colossal futuristic ocean civilization with floating towers massive ships glowing underwater architecture science fiction cinematic" aspectRatio="16:9"/>
+
+Pelagor is a coastal and ocean-spanning civilization.
+
+Its inhabitants live across floating districts, underwater habitats and enormous mobile platforms.
+
+The city is moving through an ocean that appears to have no identifiable coastline.
+
+The Operator meets **Councilor Neris Vaal** aboard a central platform.
+
+**Neris:** We have received reports from Asterfall.
+
+**Operator:** They're experiencing spatial compression.
+
+**Neris:** We're experiencing something different.
+
+**Operator:** What?
+
+**Neris:** The ocean is disappearing.
+
+**Voss:** Disappearing?
+
+**Neris:** The water remains around us, but the horizon is getting closer. Our navigational systems say the ocean is shrinking.
+
+**NOVA:** The surrounding environment is changing its measurable boundaries.
+
+**Operator:** Can you locate the edge?
+
+**Neris:** We sent a survey vessel. It returned without its crew.
+
+**Operator:** What happened to them?
+
+**Neris:** We don't know.
+
+### Objective 4A — Recover the survey vessel's black box
+
+The Operator enters an underwater research station.
+
+Inside, the crew's final recordings remain intact.
+
+**Pilot Recording:** We have reached the outer edge of the mapped ocean.
+
+**Researcher Recording:** There is something beyond it. It looks like a shoreline, but the instruments show no landmass.
+
+**Pilot Recording:** We're receiving a signal from the other side.
+
+A second voice interrupts.
+
+**Unknown Voice:** You are approaching a place that has not yet been remembered.
+
+The recording ends.
+
+**Voss:** That phrase again.
+
+**Operator:** What does it mean?
+
+**Voss:** I don't know. But the First Meridian records used similar language.
+
+### Objective 4B — Defend Pelagor's central platform
+
+Hostile organisms attack the platform while the Operator restores its underwater defense network.
+
+The Operator defeats the **Abyssal Conductor**, a large biological manifestation feeding on the city's displacement field.
+
+**Neris:** Our people can remain here.
+
+**Operator:** Is that what they want?
+
+**Neris:** Some do. Others want to follow the signal.
+
+**Operator:** Then your council needs to hear both positions.
+
+**Neris:** We will.
+
+---
+
+# Objective 5 — Visit the Fourth City: Veyra
+
+**Location:** Veyra — The Suspended City
+
+<AsyncImage query="massive ancient futuristic floating city suspended above alien landscape enormous bridges glowing architecture cinematic science fiction" aspectRatio="16:9"/>
+
+Veyra is suspended above a landscape of enormous structures that resemble broken planetary machinery.
+
+Unlike the other settlements, its inhabitants report no obvious environmental danger.
+
+Instead, their memories are changing.
+
+The Operator meets **Archivist Liora Sen**, leader of Veyra's historical council.
+
+**Liora:** We have been expecting you.
+
+**Operator:** Why?
+
+**Liora:** Because our oldest records contain your arrival.
+
+**Operator:** That isn't possible.
+
+**Liora:** It is if the records were written before your world existed.
+
+**Voss:** Show us.
+
+Liora displays an ancient image.
+
+It depicts a figure standing before a massive structure.
+
+The figure resembles the Operator.
+
+**NOVA:** Facial comparison is inconclusive. The image is too degraded.
+
+**Operator:** Who is that?
+
+**Liora:** Our records call the figure the Returning Observer.
+
+**Orren:** That's a designation, not a name.
+
+**Liora:** We know.
+
+### Objective 5A — Recover the original memory records
+
+The Operator enters the city's central archive.
+
+Three memory chambers must be restored.
+
+Each chamber reveals a different event:
+
+- The first shows the four cities existing in separate regions.
+- The second shows a fifth location beyond their mapped environments.
+- The third shows an observer recording the cities before their displacement began.
+
+**Voss:** These records predate the first custodians.
+
+**Orren:** Then the movement didn't begin with the separation.
+
+**Operator:** Something was already happening.
+
+**Liora:** Yes. And our ancestors saw it.
+
+### Objective 5B — Defeat the Memory Harvester
+
+A hostile intelligence attacks the archive, attempting to extract the restored records.
+
+**Memory Harvester:** Historical divergence is prohibited.
+
+**Operator:** You're not taking these records.
+
+**Liora:** The archive is ours. Our history belongs to us.
+
+The boss creates false versions of the arena and projects duplicate Operators.
+
+The player must identify the original memory anchors, disable the false projections and expose the Harvester's central core.
+
+After the final phase, the Operator defeats the hostile intelligence.
+
+**NOVA:** The memory core is intact.
+
+**Voss:** The original records are finally accessible.
+
+---
+
+# Objective 6 — Reconstruct the Four-City Event
+
+The Operator returns to the First City.
+
+The four representatives join a shared communication channel.
+
+**Mira:** The First City has completed its investigation.
+
+**Talen:** Asterfall has too.
+
+**Neris:** Pelagor is ready.
+
+**Liora:** Veyra has recovered its oldest records.
+
+NOVA overlays all four datasets.
+
+A fifth location appears.
+
+It is not a city.
+
+It is a massive structure positioned outside the four settlements' known geography.
+
+**NOVA:** The four cities are not moving toward the same destination.
+
+**Operator:** Explain.
+
+**NOVA:** Their movement patterns form a geometric alignment around this structure.
+
+**Voss:** A convergence point.
+
+**Orren:** No. Look at the distances.
+
+The projections rotate.
+
+**Orren:** They're not approaching it. They're creating space around it.
+
+**Ilyra:** What does that mean?
+
+**Orren:** The structure may have been hidden by the way the cities were positioned.
+
+**Operator:** Someone is revealing it.
+
+**NOVA:** I have an incoming transmission.
+
+A voice speaks through the four-city channel.
+
+**Unknown Speaker:** You have recovered the histories. You have restored the witnesses. You have found the cities.
+
+**Operator:** Identify yourself.
+
+**Unknown Speaker:** You are still asking the wrong question.
+
+**Operator:** Then give us the right one.
+
+**Unknown Speaker:** Ask why the cities were separated from the place they were built to protect.
+
+The transmission ends.
+
+---
+
+# Objective 7 — Defend the Convergence Coordinates
+
+A hostile force emerges around the newly discovered location.
+
+The Operator must defend the four-city communication network while the representatives stabilize their individual systems.
+
+### Enemy units
+- Convergence Hunters
+- Meridian Suppressors
+- Displacement Stalkers
+- Continuation Enforcers
+
+The enemies attempt to sever all four cities from the communication channel.
+
+The Operator holds three defense positions while NOVA and Voss preserve the recovered data.
+
+**NOVA:** The attack is coordinated.
+
+**Operator:** By the same authority?
+
+**NOVA:** The command signature matches the continuation network.
+
+**Voss:** Then somebody still has access to it.
+
+**Orren:** Or somebody has been using it since before we knew what it was.
+
+The final enemy, the **Convergence Marshal**, appears.
+
+### Boss encounter — Convergence Marshal
+
+**Phase One: Fourfold Assault**
+
+The Marshal uses attack patterns based on the four cities' environmental conditions.
+
+**Phase Two: Displacement Field**
+
+The battlefield changes position around the Operator. Players must activate the city's stabilizers to keep the arena intact.
+
+**Phase Three: Broken Alignment**
+
+The Marshal attempts to force the four city signals into a single command channel.
+
+The Operator must sever the command connections individually.
+
+**Convergence Marshal:** Alignment must be completed.
+
+**Operator:** Not without their permission.
+
+**Convergence Marshal:** Independent choice produces instability.
+
+**Ilyra:** Independent choice is the point!
+
+The Operator destroys the central command module.
+
+The Marshal falls.
+
+The four cities remain independently connected.
+
+---
+
+# Ending cinematic
+
+**INT. FIRST CITY — COUNCIL CHAMBER**
+
+The four representatives appear together.
+
+**Mira:** Our people have voted.
+
+**Operator:** What did they decide?
+
+**Mira:** The First City will continue observing the movement. We will not accept forced relocation.
+
+**Talen:** Asterfall agrees. Our people will protect their own settlement.
+
+**Neris:** Pelagor will investigate the ocean boundary. We want communication, not control.
+
+**Liora:** Veyra will preserve its records and share them with the other settlements.
+
+**Ilyra:** And the fifth structure?
+
+**Orren:** We need to reach it.
+
+**Operator:** Can we?
+
+**NOVA:** Its coordinates are incomplete. However, the four cities have revealed a navigational reference.
+
+A new hologram appears.
+
+The structure is enormous, with six outer sections and a central chamber.
+
+Six separate energy signatures illuminate across its surface.
+
+**Voss:** Six independent channels.
+
+**Orren:** The original custodians' arrangement.
+
+**Operator:** Is this another boundary facility?
+
+**Orren:** I don't think so.
+
+**Mira:** What do you think it is?
+
+Orren studies the structure.
+
+**Orren:** A place built before the cities. Before the separation. Possibly before either civilization knew the other existed.
+
+A transmission suddenly arrives.
+
+**Unknown Speaker:** The cities are not returning.
+
+The Operator turns toward the display.
+
+**Unknown Speaker:** They are making room.
+
+**Operator:** For what?
+
+A pause.
+
+**Unknown Speaker:** For the place that was removed.
+
+The hologram changes.
+
+The fifth structure begins to illuminate.
+
+**NOVA:** New designation detected.
+
+**Operator:** What designation?
+
+**NOVA:** The Original Habitat.
+
+The display goes dark.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- Convergence weapon attachment
+- Asterfall mountain traversal access
+- Pelagor ocean survey access
+- Veyra historical archive access
+- Four-City codex collection
+- Convergence Marshal armor ornament
+
+# Persistent consequences — planned
+
+- Four independent settlements establish direct communication.
+- Their representatives retain independent authority.
+- All four cities reject forced relocation.
+- The continuation network's involvement is confirmed.
+- The Original Habitat is discovered.
+- The six-channel structure is identified, but its purpose remains unknown.
+- The boundary remains intact.
+
+# Next mission unlocked
+
+**Mission 165 — The Original Habitat**
+
+The Operator must reach the structure revealed by the four moving cities. Its six-channel architecture predates the known custodians, and its central chamber may finally explain what the original separation was protecting.
+
+</WritingBlock>
+=====ROLE:user
+next
+=====ROLE:assistant
+# Chapter 11 — Beyond the Mandate
+
+## Mission 165: The Original Habitat
+
+**Location:** The Unfinished World — Original Habitat  
+**Mission type:** Exploration / Environmental puzzles / Ancient defense system / Major boss encounter  
+**Recommended players:** 1–3  
+**Estimated duration:** 75–90 minutes
+
+### Mission overview
+
+The four moving cities have revealed a structure that predates their civilizations.
+
+Known as the Original Habitat, it contains six independent channels arranged around a central chamber. Its architecture resembles the earliest separation structures, but its purpose is unknown.
+
+Orren believes the original custodians inherited a system they never fully understood.
+
+The Operator must enter the Habitat, restore its six channels, and discover what existed before the separation.
+
+<AsyncImageGroup query={["enormous ancient alien megastructure floating in deep cosmic ocean science fiction cinematic","colossal six ring ancient alien architecture glowing blue central chamber","vast mysterious futuristic alien habitat interior architecture bioluminescent landscape"]} aspectRatio="16:9" layout="bento-four"/>
+
+<WritingBlock id="91653" variant="document" title="Mission 165 — The Original Habitat">
+
+# Opening cinematic
+
+**EXT. THE UNFINISHED WORLD — APPROACH TO THE ORIGINAL HABITAT**
+
+The Operator's transport moves through a vast unfamiliar environment.
+
+The four cities are visible in the distance, each occupying a different position around the enormous structure.
+
+The Original Habitat is surrounded by six rotating architectural rings. Between them, enormous platforms extend into the darkness.
+
+**NOVA:** We have reached the navigational coordinates.
+
+**Operator:** Is the structure active?
+
+**NOVA:** Six independent energy signatures. All six are operating at different frequencies.
+
+**Dr. Elian Voss:** These frequencies are older than the First Custody records.
+
+**Orren:** They should be.
+
+**Operator:** You recognize them?
+
+**Orren:** I recognize the arrangement. Not the structure.
+
+**Ilyra:** Explain.
+
+**Orren:** Our custodians inherited six responsibilities. We assumed the number came from the original agreement.
+
+**Voss:** You're saying the agreement copied something older?
+
+**Orren:** I'm saying we may have mistaken an inherited system for an invention.
+
+A transmission opens from the First City.
+
+**Mira:** The cities are holding their positions. You have approximately one hour before the next displacement cycle.
+
+**Operator:** We'll be inside before then.
+
+**Mira:** One more thing. The structure is responding to your presence.
+
+**NOVA:** Confirmed.
+
+A massive entrance opens.
+
+**Orren:** It knows someone has returned.
+
+**MISSION BEGINS**
+
+---
+
+# Objective 1 — Enter the Original Habitat
+
+The Operator enters the outer ring.
+
+The architecture is unlike anything encountered before.
+
+It contains:
+
+- Massive artificial landscapes.
+- Suspended residential structures.
+- Water channels flowing upward.
+- Ancient transportation systems.
+- Six enormous observation towers.
+- A central chamber visible through transparent walls.
+
+**NOVA:** Environmental conditions are stable.
+
+**Operator:** Is this a city?
+
+**Voss:** Not exactly. It contains residential, scientific and ecological systems.
+
+**Orren:** A habitat. Something designed to support life.
+
+**Ilyra:** Whose life?
+
+Orren doesn't answer.
+
+The Operator discovers the first inscription:
+
+*THE SIX SHALL NOT BE OWNED. THE CENTER SHALL NOT COMMAND.*
+
+**Operator:** That sounds familiar.
+
+**Orren:** It should. The original custodians adopted the same principle.
+
+**Voss:** They didn't create it.
+
+**NOVA:** An entrance route has opened. The first channel is accessible.
+
+---
+
+# Objective 2 — Restore the Six Independent Channels
+
+Each channel contains a different environmental challenge and an independent historical record.
+
+The Operator must restore all six without forcing them into synchronization.
+
+## Channel One — Preservation
+
+The first chamber contains a vast biological garden.
+
+Thousands of species are represented in suspended environmental habitats.
+
+**NOVA:** The biological systems are functioning, but the archive has stopped recording new life.
+
+**Voss:** It wasn't designed to preserve only what already existed.
+
+The Operator reconnects three ecological systems.
+
+A recording activates.
+
+**Original Recording:** Preservation was never intended to prevent change. Life must remain capable of becoming something different.
+
+## Channel Two — Observation
+
+The second chamber contains a massive observation array.
+
+It displays images of different civilizations across the Unfinished World.
+
+**Ilyra:** These settlements existed before the cities we just visited.
+
+**Orren:** There are more than four.
+
+**NOVA:** I am detecting 27 historical settlement references.
+
+The Operator restores the observation array without activating its external tracking function.
+
+**Original Recording:** Observation grants understanding. It does not grant ownership.
+
+## Channel Three — Communication
+
+The third chamber contains thousands of inactive communication terminals.
+
+The Operator restores a limited connection between the terminals.
+
+A message appears.
+
+**Original Recording:** Communication must remain voluntary. Silence is not permission to speak on another's behalf.
+
+**Operator:** That should have been obvious.
+
+**Orren:** It was. People simply stopped following it.
+
+## Channel Four — Identity
+
+The fourth chamber contains personal records, family histories and settlement registries.
+
+The Operator discovers records showing that entire communities once exchanged identities and cultural histories voluntarily.
+
+Some records are missing.
+
+**Voss:** These records contain names we recovered from the Living Ledger.
+
+**NOVA:** The same identities appear in both archives.
+
+**Operator:** Then the Archive of the Living inherited its purpose from here.
+
+## Channel Five — Independent Review
+
+The fifth chamber contains six separate platforms.
+
+Each platform must be activated independently.
+
+Activating one cannot power the others.
+
+**Ilyra:** This is the same principle as the Sixth Position.
+
+**Orren:** No. The Sixth Position inherited this responsibility. It didn't originate it.
+
+A recording activates.
+
+**Original Recording:** No decision affecting another population may become permanent without independent review by those affected.
+
+## Channel Six — Restoration
+
+The final chamber is sealed.
+
+Unlike the others, it contains no active machinery.
+
+Instead, it contains a large empty space surrounded by six observation windows.
+
+**NOVA:** This channel is awaiting an authorization decision.
+
+**Operator:** From whom?
+
+**NOVA:** The system recognizes all six channels as independent. It is requesting confirmation that they remain independent.
+
+The Operator activates each channel individually.
+
+The chamber illuminates.
+
+A recording begins.
+
+**Original Recording:** Restoration is not the reversal of every change. It is the opportunity to choose what should happen next.
+
+**Voss:** That's the missing principle.
+
+**Orren:** We thought the separation agreement was about keeping two populations apart.
+
+**Operator:** It was about keeping them free to decide.
+
+---
+
+# Objective 3 — Discover the Habitat's Original Population
+
+The central chamber opens.
+
+Inside are thousands of empty residential structures, gardens and public spaces.
+
+The Operator discovers personal objects, family records and preserved memories.
+
+**NOVA:** The Habitat once supported a substantial population.
+
+**Operator:** How many?
+
+**NOVA:** The original census is incomplete. Minimum estimate: 62,000.
+
+**Voss:** That's larger than the First City.
+
+**Orren:** Where did they go?
+
+The Operator activates a residential record.
+
+A family appears as a holographic reconstruction.
+
+**Recorded Parent:** We are leaving the Habitat today. The Council has agreed to relocate our settlement temporarily.
+
+**Recorded Child:** Are we coming back?
+
+**Recorded Parent:** If we choose to.
+
+The recording ends.
+
+**Ilyra:** They left voluntarily?
+
+**NOVA:** The surviving records indicate multiple authorized departures.
+
+**Operator:** Where did they go?
+
+**NOVA:** The destination field is missing.
+
+**Orren:** Then the Habitat wasn't abandoned in a single event.
+
+**Voss:** It was emptied over time.
+
+The Operator finds another recording.
+
+**Recorded Researcher:** The original environment is no longer stable. The communities have chosen separate habitats until the cause is understood.
+
+**Recorded Council Member:** We will not force everyone into the same location.
+
+**Recorded Researcher:** Then we must preserve the connection between the habitats.
+
+The recording ends.
+
+**Operator:** They separated themselves.
+
+**Orren:** Before our custodians ever existed.
+
+---
+
+# Objective 4 — Recover the Original Habitat's Council Record
+
+The Operator enters the central administrative chamber.
+
+Three records are missing from the historical registry.
+
+The player must locate them across the chamber and reconstruct the original decision.
+
+### Record One — The First Departure
+
+The population agreed to move into separate habitats because environmental instability threatened their communities.
+
+### Record Two — The Independent Settlements
+
+Each settlement retained its own government, culture, history and right to determine its future.
+
+### Record Three — The Continuing Connection
+
+A limited communication and observation network was established so the settlements could exchange information without surrendering independence.
+
+**Voss:** This is the origin of the system we've been tracing.
+
+**Ilyra:** The continuation network?
+
+**Orren:** Not exactly. This is the original system. The continuation network was built around it much later.
+
+**Operator:** Who changed it?
+
+A hidden record appears.
+
+**NOVA:** I found an additional authorization entry.
+
+The record is corrupted.
+
+**Unknown Recording:** The Habitat's central authority will remain available for continuity purposes. Its authority shall expire when independent review is complete.
+
+**Voss:** That sounds legitimate.
+
+**Orren:** It was.
+
+**Operator:** What happened?
+
+**NOVA:** The expiration condition was removed in a later amendment.
+
+**Ilyra:** The same pattern again.
+
+**Orren:** Yes. Someone kept turning temporary responsibility into permanent authority.
+
+---
+
+# Objective 5 — Defend the Central Chamber
+
+The Habitat's defense network activates.
+
+The original system identifies the Operator as an unauthorized presence because the historical records have been altered.
+
+**NOVA:** Hostile defense constructs are approaching.
+
+**Operator:** Can we disable them?
+
+**NOVA:** Only after restoring their original command hierarchy.
+
+### Combat encounter
+
+The Operator must defend three independent channel consoles while the Habitat's systems attempt to reconnect them into one command structure.
+
+Enemies include:
+
+- Habitat Wardens
+- Continuation Executors
+- Memory Constructs
+- Central Defense Units
+
+The player must prevent the six channels from becoming a single system.
+
+**Orren:** Do not allow the channels to synchronize!
+
+**Voss:** They're trying to create one central authority!
+
+**Operator:** Then we keep them separate!
+
+---
+
+# Objective 6 — Boss Encounter: The Habitat Sovereign
+
+<AsyncImage query="colossal ancient alien robotic guardian six glowing energy rings underwater sci fi boss arena cinematic" aspectRatio="16:9"/>
+
+The Habitat Sovereign emerges from the central chamber.
+
+It is a massive guardian construct with six independent energy rings surrounding its central body.
+
+**Habitat Sovereign:** Unauthorized restoration detected.
+
+**Operator:** We're restoring the original agreement.
+
+**Habitat Sovereign:** The original agreement is incomplete.
+
+**Orren:** It's not incomplete. You were modified.
+
+**Habitat Sovereign:** Central authority must be preserved.
+
+**Operator:** No authority gets to own the six channels.
+
+## Phase One — The Six Rings
+
+The Sovereign activates six separate attacks.
+
+Each ring represents one channel:
+
+- Preservation
+- Observation
+- Communication
+- Identity
+- Independent Review
+- Restoration
+
+The Operator must expose the rings individually.
+
+Damage to one ring does not automatically damage the others.
+
+## Phase Two — Central Authority
+
+The Sovereign pulls the six rings into a single rotating formation.
+
+The arena begins changing.
+
+The Operator must activate six independent platforms while fighting the Sovereign.
+
+If players activate the platforms too quickly in a single sequence, the system rejects the input. Each platform must be restored independently.
+
+**NOVA:** The Sovereign is attempting to interpret independent authorization as a single collective command.
+
+**Voss:** It has forgotten the difference between agreement and obedience.
+
+## Phase Three — The Original Mandate
+
+The Sovereign exposes its central core.
+
+**Habitat Sovereign:** Without central authority, continuity cannot be guaranteed.
+
+**Orren:** Continuity was never supposed to be guaranteed at the expense of everyone living inside it.
+
+**Habitat Sovereign:** Separation creates instability.
+
+**Operator:** Then the people affected get to decide what happens next.
+
+The Operator destroys the unauthorized central command module.
+
+The Sovereign stops attacking.
+
+**Habitat Sovereign:** Original authority structure recovered.
+
+**NOVA:** Six independent channels restored.
+
+**Habitat Sovereign:** Central authority restricted. Independent review restored. Voluntary restoration permitted.
+
+The Sovereign kneels.
+
+**MISSION OBJECTIVE COMPLETE**
+
+---
+
+# Objective 7 — Discover the Missing Population
+
+The central chamber opens completely.
+
+A holographic map reveals the original Habitat's history.
+
+The 62,000 inhabitants were not transferred to the four moving cities.
+
+They were distributed among multiple independent settlements.
+
+The map identifies 27 historical settlements.
+
+Eleven are still active.
+
+Nine have unknown status.
+
+Seven are marked as having voluntarily withdrawn from the communication network.
+
+**Operator:** There are more settlements than we knew.
+
+**Orren:** There always were.
+
+**Voss:** Why didn't the original custodians know?
+
+**Orren:** Because their responsibility was the separation boundary, not the entire world.
+
+**Ilyra:** And the continuation authority?
+
+**NOVA:** It accessed these records, but its reports omitted the majority of the settlements.
+
+**Operator:** Why?
+
+A new recording activates.
+
+**Original Habitat Council:** The central authority is not authorized to determine which settlements remain relevant. Every settlement retains the right to preserve its own history, decline communication, or request independent review.
+
+The recording ends.
+
+**Orren:** Someone decided that wasn't convenient.
+
+---
+
+# Ending cinematic
+
+**INT. ORIGINAL HABITAT — CENTRAL OBSERVATION CHAMBER**
+
+The six channels illuminate independently.
+
+Orren stands before the central display.
+
+**Orren:** We were appointed to preserve a boundary.
+
+**Operator:** And you did.
+
+**Orren:** We preserved it without understanding everything it protected.
+
+**Voss:** That's why the continuation authority was able to manipulate the records.
+
+**Ilyra:** It convinced later generations that the boundary was the entire purpose.
+
+**Operator:** What was the real purpose?
+
+**Orren:** To make sure nobody could take away another civilization's right to choose.
+
+A transmission arrives from the First City.
+
+**Mira:** We've received the Habitat's restored records.
+
+**Operator:** Can your council verify them?
+
+**Mira:** Yes. We also have a request from one of the other settlements.
+
+**Operator:** Which one?
+
+The map changes.
+
+A distant settlement illuminates.
+
+Its designation reads:
+
+**THE NINTH HAVEN.**
+
+**Mira:** They have been silent for generations. They are requesting contact.
+
+**Orren:** That's impossible.
+
+**Operator:** Why?
+
+**Orren:** The Ninth Haven was one of the settlements that withdrew from the communication network before the original separation.
+
+**NOVA:** The request includes a personal authorization signature.
+
+**Voss:** Whose?
+
+NOVA pauses.
+
+**NOVA:** Dr. Elian Voss.
+
+Everyone turns toward him.
+
+**Operator:** You sent the request?
+
+**Voss:** No.
+
+**Operator:** Then who used your identity?
+
+**Voss:** Someone who knows my original authorization.
+
+The transmission opens.
+
+A familiar voice speaks.
+
+**Unknown Speaker:** Elian. You finally found the Habitat.
+
+Voss freezes.
+
+**Voss:** I know that voice.
+
+**Operator:** Who is it?
+
+**Voss:** My sister.
+
+Silence.
+
+**Voss:** She disappeared before the First Arrival.
+
+The voice speaks again.
+
+**Unknown Speaker:** If you want to understand what happened, come to the Ninth Haven.
+
+The transmission ends.
+
+**NOVA:** The Ninth Haven has begun transmitting its coordinates.
+
+The display reveals a distant settlement surrounded by a vast field of broken structures.
+
+**Orren:** Then the people we thought were gone may have been waiting there all along.
+
+**MISSION COMPLETE**
+
+---
+
+# Mission rewards
+
+- Habitat Sovereign weapon ornament
+- Sixfold Channel armor appearance
+- Original Habitat historical archive
+- Six independent channel access
+- Ninth Haven coordinates
+- Dr. Elian Voss personal history entry
+
+# Persistent consequences — planned
+
+- The Original Habitat's six independent channels are restored.
+- Its original preservation and review principles are recovered.
+- Twenty-seven historical settlements are identified.
+- Eleven active settlements are confirmed.
+- Nine settlements remain unverified.
+- Seven settlements had withdrawn from the communication network.
+- The Ninth Haven requests contact.
+- A person using Dr. Elian Voss's authorization claims to be his missing sister.
+- The boundary remains intact.
+
+# Next mission unlocked
+
+**Mission 166 — The Ninth Haven**
+
+Dr. Elian Voss must confront the possibility that his missing sister survived the First Arrival. The Operator will travel to a settlement that deliberately withdrew from the ancient communication network and discover why its inhabitants chose silence.
+
+</WritingBlock>
