@@ -387,6 +387,12 @@ func _ready() -> void:
 	(m._picker.find_child("ConsUse_field-ration", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	check("a Field Ration bought and used: %s" % m._col_said, int((Gear.profile_load().get("boosts", {}) as Dictionary).get("xp", 0)) > int(Time.get_unix_time_from_system()))
+	var crow := m._picker.find_child("CompanionRow", true, false) as Button
+	check("the sheet shows the companion (%s)" % (crow.text.get_slice("\n", 0) if crow else "none"), crow != null and crow.text.begins_with("VANGUARD HOUND"))
+	if crow:
+		crow.pressed.emit()
+		await get_tree().process_frame
+		check("a tap moves to the next opened companion (%s)" % m._col_said, String(Gear.profile_load().get("companion", "hound")) != "hound")
 	var slot0 := m._picker.find_child("StrikeSlot_0", true, false) as Button
 	check("the sheet lists the four call-down strikes", slot0 != null and m._picker.find_child("StrikeSlot_3", true, false) != null)
 	if slot0:

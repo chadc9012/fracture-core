@@ -50,6 +50,9 @@ func _run() -> void:
 	st.controls.scripted = true
 	var gp = st.gunplay
 	var en = st.enemies
+	if gp.companion:          # no companion here (Jan 2): its kills would count in the cover check
+		gp.companion.queue_free()
+		gp.companion = null
 
 	# the operator's shield, then the hull, then the recharge
 	en.shield = en.shield_max

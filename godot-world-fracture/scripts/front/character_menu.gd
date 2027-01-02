@@ -39,6 +39,7 @@ const Artifact := preload("res://scripts/progress/artifact.gd")
 const Collections := preload("res://scripts/progress/collections.gd")   # emblems, transmats, consumables (Jan 2)
 const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down strikes carried (Jan 2)
+const Companion := preload("res://scripts/combat/companion.gd")  # the companion at your side (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1056,6 +1057,22 @@ func _collections_panel(body: VBoxContainer) -> void:
 			buy.name = "ColBuy_" + kind
 			buy.size_flags_horizontal = Control.SIZE_FILL
 			buy.custom_minimum_size.x = 64
+	_heading("COMPANION", body)
+	var cid := Companion.worn(profile)
+	var ctext := "None — you fight alone"
+	var ccol := Color(0.7, 0.7, 0.75)
+	if cid != "none":
+		var cd: Dictionary = Companion.COMPANIONS[cid]
+		ctext = "%s   ·   RANK %d / %d\n%s" % [String(cd.name).to_upper(), Companion.rank(profile, cid), Companion.RANK_MAX, cd.text]
+		ccol = Color(0.55, 0.85, 1.0)
+	var locked: Array = []
+	for k in Companion.COMPANIONS:
+		if not Companion.unlocked(profile, k):
+			locked.append("%s at level %d" % [Companion.COMPANIONS[k].name, int(Companion.COMPANIONS[k].level)])
+	if not locked.is_empty():
+		ctext += "\nNext: " + ", ".join(locked)
+	var cb := _row(ctext, false, ccol, companion_next, 52, body)
+	cb.name = "CompanionRow"
 	_heading("CALL-DOWN STRIKES  ·  T + ARROWS (CALL ON THE PHONE)", body)
 	var carried := Strikes.carried_in(profile)
 	for i in carried.size():
@@ -1098,6 +1115,14 @@ func _collections_panel(body: VBoxContainer) -> void:
 		note.add_theme_font_size_override("font_size", 11)
 		note.text = _col_said
 		body.add_child(note)
+
+## a tap on the companion row: the next one you've opened (or none)
+func companion_next() -> void:
+	var nid := Companion.cycle(profile)
+	_col_said = "Companion: %s" % ("none" if nid == "none" else String(Companion.COMPANIONS[nid].name))
+	Gear.profile_save(profile)
+	gear_dirty = true
+	_refresh()
 
 ## a tap on a strike slot swaps it to the next strike not carried
 func strike_slot(i: int) -> void:
