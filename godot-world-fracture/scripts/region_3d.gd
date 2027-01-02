@@ -6,6 +6,7 @@ const Weather := preload("res://scripts/region_weather.gd")
 const WeatherRules := preload("res://scripts/world/weather.gd")
 const TerrainBake := preload("res://scripts/world/terrain_bake.gd")
 const Chunks := preload("res://scripts/world/terrain_chunks.gd")
+const T3DGround := preload("res://scripts/world/t3d_ground.gd")   # Terrain3D ground under ULTRA on computers (Jan 1)
 const CoastWater := preload("res://scripts/world/coast_water.gd")
 const Barks := preload("res://scripts/cinema/barks.gd")
 ## A region in 3D (owner's map packs: "3D City" and "Street View"), built from the same data as its map: the ground from the
@@ -54,6 +55,7 @@ const EVERGREEN := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-ree
 var _season_btn: Button
 var _ground_mat: ShaderMaterial
 var _chunks: Node3D   # the chunked ground (terrain_chunks.gd), when the grid allows
+var _t3d: Node3D      # the Terrain3D ground (t3d_ground.gd) in its place under ULTRA
 var _base_pal := PackedVector3Array()
 var _tree_mats: Array[ShaderMaterial] = []
 var _weather: Node3D
@@ -1081,7 +1083,19 @@ func _build_ground() -> void:
 			["i_urban", "urban"], ["i_paved", "paved"], ["i_town", "town"], ["i_snow", "snow"], ["i_ice", "ice"], ["i_crystal", "crystal"], ["i_rift", "rift"],
 			["i_ash", "ash"], ["i_basalt", "basalt"], ["i_dirt", "dirt"], ["i_crop", "crop"]]:
 		mat.set_shader_parameter(pair[0], covers.find(pair[1]))
-	if chunked:
+	_t3d = null
+	if T3DGround.available():
+		# Terrain3D clipmap ground with our own look (t3d_ground.gd); the chunks / single mesh are the fallback
+		var tg := T3DGround.new()
+		tg.name = "GroundT3D"
+		_world.add_child(tg)
+		if tg.setup(_heights, n, _span, mat, _cam):
+			_t3d = tg
+		else:
+			tg.queue_free()
+	if _t3d:
+		pass
+	elif chunked:
 		# chunked level-of-detail ground (scripts/world/terrain_chunks.gd): full detail near the camera, coarser out to the horizon
 		var ch := Chunks.new()
 		ch.name = "GroundChunks"
