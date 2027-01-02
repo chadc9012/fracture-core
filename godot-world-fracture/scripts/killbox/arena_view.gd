@@ -241,6 +241,7 @@ func _start() -> void:
 	# the operator on the home roof, the two teams of bots
 	controls = TouchControls.new()
 	add_child(controls)
+	controls.no_hints = true    # owner, Jan 2: "No hint needed" — no "Click to aim" line in the Killbox
 	operator = Player.new()
 	world.add_child(operator)
 	var b := arena.bounds()
