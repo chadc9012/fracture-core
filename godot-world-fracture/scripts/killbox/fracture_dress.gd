@@ -69,6 +69,8 @@ void fragment() {
 	NORMAL_MAP_DEPTH = 1.6;
 	// polished slabs catch the violet light, raw rock and ash stay dull
 	ROUGHNESS = mix(0.92, 0.62 + 0.2 * vn(p * 0.6), paved * slab);
+	AO = mix(0.55, 1.0, slab * paved + (1.0 - paved)) * (1.0 - 0.4 * (1.0 - smoothstep(0.0, 0.12, c1)));
+	AO_LIGHT_AFFECT = 0.5;
 	SPECULAR = 0.5;
 	EMISSION = glow * fis * 1.2 * pulse;
 }
@@ -83,6 +85,7 @@ uniform sampler2D rock_n : hint_normal, filter_linear_mipmap_anisotropic, repeat
 uniform vec3 glow : source_color = vec3(0.62, 0.22, 1.0);
 uniform float leak = 1.0;
 uniform float top = 20.0;
+uniform float floor_y = 20.0;
 varying vec3 wp;
 varying vec3 wn;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -103,7 +106,12 @@ void fragment() {
 	float strata = vn(vec2(wp.y * 0.6, (wp.x + wp.z) * 0.02));
 	col *= 0.8 + 0.35 * strata;
 	float vein = (1.0 - smoothstep(0.0, 0.025, abs(vn(vec2((wp.x + wp.z) * 0.35, wp.y * 0.25)) - 0.5))) * smoothstep(top - 2.0, top - 12.0, wp.y);
-	ALBEDO = col * (1.0 - vein * 0.7);
+	// contact shadow: rock darkens toward where it meets a floor (platforms at 20 m), and in its crevices
+	float contact = mix(0.45, 1.0, smoothstep(floor_y, floor_y + 1.4, wp.y)) * step(floor_y - 0.5, wp.y) + (1.0 - step(floor_y - 0.5, wp.y));
+	float crevice = mix(0.6, 1.0, smoothstep(0.2, 0.75, tri(rock_d, wp / 5.0, n).g * 1.6));
+	AO = contact * crevice;
+	AO_LIGHT_AFFECT = 0.6;
+	ALBEDO = col * (1.0 - vein * 0.7) * mix(0.75, 1.0, contact);
 	NORMAL_MAP = tri(rock_n, wp / 5.0, n);
 	NORMAL_MAP_DEPTH = 1.5;
 	ROUGHNESS = 0.92;
@@ -754,6 +762,17 @@ static func _effects(view: Node, world: Node3D) -> void:
 	pm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
 	pm.albedo_color = Color(1.0, 0.55, 1.0)
 	pm.disable_fog = true
+	pm.vertex_color_use_as_albedo = true
+	var dot := GradientTexture2D.new()
+	dot.fill = GradientTexture2D.FILL_RADIAL
+	dot.fill_from = Vector2(0.5, 0.5)
+	dot.fill_to = Vector2(1.0, 0.5)
+	var dg := Gradient.new()
+	dg.set_color(0, Color(1, 1, 1, 1))
+	dg.set_color(1, Color(1, 1, 1, 0))
+	dot.gradient = dg
+	pm.albedo_texture = dot
+	pm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	qm.material = pm
 	em.mesh = qm
 	var ramp := Gradient.new()
@@ -910,7 +929,7 @@ static func _spires(world: Node3D) -> void:
 		var mi := MeshInstance3D.new()
 		mi.mesh = mesh
 		mi.material_override = _rock(base.y + h * 0.35, 0.7)
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if near else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		world.add_child(mi)
 		mi.position = base
 		mi.rotation = Vector3(rng.randf_range(-0.06, 0.06), rng.randf() * TAU, rng.randf_range(-0.06, 0.06))

@@ -14,7 +14,7 @@ const SCENES := {
 	"neon-yard": { "kind": "city", "ground": Color(0.04, 0.04, 0.06), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5 },
 	"glass-spire": { "kind": "city", "ground": Color(0.03, 0.04, 0.07), "sun": Color(0.55, 0.65, 0.95), "sun_e": 0.8, "amb": Color(0.2, 0.24, 0.42), "amb_e": 1.3, "stars": 0.9, "far": true },
 	"riverfront": { "kind": "city", "ground": Color(0.02, 0.05, 0.09), "sun": Color(0.5, 0.55, 0.9), "sun_e": 0.7, "amb": Color(0.25, 0.2, 0.4), "amb_e": 1.3, "stars": 0.5, "water": true },
-	"shattered-expanse": { "kind": "fracture", "dress": "fracture", "grade": { "exposure": 1.05, "haze": Color(0.34, 0.17, 0.52), "haze_density": 0.0026, "saturation": 1.02, "contrast": 1.16, "glow": 0.85 }, "ground": Color(0.06, 0.05, 0.08), "sun": Color(0.92, 0.78, 1.0), "sun_e": 1.3, "amb": Color(0.52, 0.4, 0.68), "amb_e": 1.1, "stars": 0.2, "clouds": 1.0, "sky_glow": Color(0.75, 0.35, 1.0) },
+	"shattered-expanse": { "kind": "fracture", "dress": "fracture", "grade": { "exposure": 1.05, "haze": Color(0.34, 0.17, 0.52), "haze_density": 0.0026, "saturation": 1.02, "contrast": 1.16, "glow": 0.85 }, "ground": Color(0.06, 0.05, 0.08), "sun": Color(0.92, 0.78, 1.0), "sun_e": 1.3, "amb": Color(0.52, 0.4, 0.68), "amb_e": 1.1, "stars": 0.2, "clouds": 1.0, "sky_glow": Color(0.75, 0.35, 1.0), "amb_sky": 0.55, "rim": Color(0.75, 0.45, 1.0), "rim_e": 0.7, "sun_dir": Vector3(-38, 35, 0) },
 	"azure-isles": { "kind": "tropic", "dress": "azure", "grade": { "exposure": 0.95, "haze": Color(0.78, 0.86, 0.94), "haze_density": 0.0012, "saturation": 0.98, "contrast": 1.06, "glow": 0.3 }, "day": true, "ground": Color(0.9, 0.86, 0.76), "sun": Color(1.0, 0.95, 0.86), "sun_e": 1.6, "amb": Color(0.55, 0.66, 0.8), "amb_e": 0.5, "stars": 0.0 },
 	"frost-spire": { "kind": "arctic", "dress": "frost", "grade": { "exposure": 0.9, "haze": Color(0.8, 0.86, 0.94), "haze_density": 0.0022, "saturation": 0.86, "contrast": 1.06, "glow": 0.35 }, "day": true, "ground": Color(0.85, 0.88, 0.94), "sun": Color(1.0, 0.86, 0.68), "sun_e": 1.5, "amb": Color(0.5, 0.6, 0.78), "amb_e": 0.5, "stars": 0.0 },
 	"verdant-ruins": { "kind": "forest", "dress": "forest", "grade": { "exposure": 0.95, "haze": Color(0.7, 0.74, 0.72), "haze_density": 0.004, "saturation": 0.9, "contrast": 1.1, "glow": 0.5 }, "day": true, "ground": Color(0.16, 0.19, 0.11), "sun": Color(1.0, 0.9, 0.72), "sun_e": 1.5, "amb": Color(0.46, 0.54, 0.56), "amb_e": 0.45, "stars": 0.0 },
@@ -185,6 +185,22 @@ static func environment(world: Node3D, look_id: String, look: Dictionary) -> Env
 		env.adjustment_enabled = true
 		env.adjustment_saturation = float(g.get("saturation", 0.88))
 		env.adjustment_contrast = float(g.get("contrast", 1.08))
+		# light that comes from the sky, not a flat fill: the sky's colours wrap the rock from every side and polished
+		# stone catches the sky in its reflections
+		if sc.has("amb_sky"):
+			env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+			env.ambient_light_sky_contribution = float(sc.amb_sky)
+			env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+		# on the ULTRA (Forward+) renderer: ambient occlusion in the corners and under cover, bounced light, sharper
+		# reflections; the compatibility renderer the Mac uses has none of these and keeps the shader shading
+		if RenderingServer.get_current_rendering_method() == "forward_plus":
+			env.ssao_enabled = true
+			env.ssao_radius = 1.6
+			env.ssao_intensity = 2.2
+			env.ssao_power = 1.6
+			env.ssil_enabled = true
+			env.ssil_intensity = 0.8
+			env.ssr_enabled = true
 	var we := WorldEnvironment.new()
 	we.environment = env
 	world.add_child(we)
@@ -194,7 +210,28 @@ static func environment(world: Node3D, look_id: String, look: Dictionary) -> Env
 	key.rotation_degrees = Vector3(-42, 28, 0) if day else Vector3(-55, 20, 0)
 	key.shadow_enabled = true
 	key.directional_shadow_max_distance = 140.0
+	if sc.has("grade"):
+		# crisp near shadows that still reach the far platforms: four cascades, a soft edge, no acne on the rock
+		key.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+		key.directional_shadow_max_distance = 180.0
+		key.directional_shadow_split_1 = 0.06
+		key.directional_shadow_split_2 = 0.18
+		key.directional_shadow_split_3 = 0.45
+		key.shadow_blur = 1.4
+		key.shadow_normal_bias = 1.2
+		key.shadow_bias = 0.04
+		if sc.has("sun_dir"):
+			key.rotation_degrees = sc.sun_dir
 	world.add_child(key)
+	if sc.has("rim"):
+		# a back light from the storm: lights the silhouettes of rock, cover and players against the sky, no shadows
+		var rim := DirectionalLight3D.new()
+		rim.light_color = sc.rim
+		rim.light_energy = float(sc.get("rim_e", 0.6))
+		rim.rotation_degrees = key.rotation_degrees + Vector3(10, 180, 0)
+		rim.shadow_enabled = false
+		rim.light_specular = 1.2
+		world.add_child(rim)
 	return env
 
 # ------------------------------------------------------------------------------------------------ surfaces
