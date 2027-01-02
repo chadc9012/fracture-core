@@ -21,6 +21,7 @@ const ArenaView := preload("res://scripts/killbox/arena_view.gd")
 const RoyaleView := preload("res://scripts/killbox/royale_view.gd")
 const Arena := preload("res://scripts/killbox/arena.gd")
 const Crucible := preload("res://scripts/killbox/crucible.gd")
+const Trials := preload("res://scripts/killbox/trials.gd")     # ranked play (Jan 2)
 const Gear := preload("res://scripts/gear/gear_store.gd")
 const RaceView := preload("res://scripts/racing/race_view.gd")
 const Track := preload("res://scripts/racing/track.gd")
@@ -339,7 +340,7 @@ var pvp_bots := false
 ## the Killbox page's private-match arena list is open
 var _private := false
 ## each playlist's tile wears one of the arenas' pictures
-const PLAYLIST_PICS := { "quickplay": "pvp-kaiju-complex", "rumble": "pvp-neon-yard", "competitive": "pvp-fracture-floor",
+const PLAYLIST_PICS := { "quickplay": "pvp-kaiju-complex", "rumble": "pvp-neon-yard", "competitive": "pvp-fracture-floor", "trials": "pvp-glass-spire",
 	"rotator": "pvp-skydock", "banner": "pvp-celestial-span", "private": "pvp-killbox-prime" }
 
 func _pvp() -> void:
@@ -384,6 +385,13 @@ func _pvp() -> void:
 		if not pvp_bots and not bool(pl.online):
 			on = false
 			sub = "VS BOTS for now · online soon"
+		if id == "trials":
+			var tp := Gear.profile_load()
+			if not Trials.open(tp):
+				on = false
+				sub = "Opens at level %d" % Trials.LEVEL_GATE
+			else:
+				sub = "%s · %d SR · next: %s" % [Trials.rank_name(int(Trials.state(tp, now).sr)), int(Trials.state(tp, now).sr), String(Arena.mode(Trials.next_mode(tp, now)).get("name", ""))]
 		var t := _tile(String(PLAYLIST_PICS.get(id, "pvp")), String(pl.name), sub, "", Color(1.0, 0.3, 0.7) if on else Color(0.45, 0.4, 0.5), func(): _queue(id), on, 22)
 		t.custom_minimum_size = Vector2(0, 118)
 		grid.add_child(t)
@@ -424,6 +432,23 @@ func _ranks_panel(now: int) -> Control:
 		bar.custom_minimum_size = Vector2(0, 10)
 		bar.modulate = r[3]
 		sv.add_child(bar)
+	# Trials: SR, the division and the tier, the season (trials.gd)
+	var tr := Trials.state(p, now)
+	for line in Trials.take_pending(p, now):
+		sv.add_child(text(String(line), 12, Color(1.0, 0.85, 0.4), false))
+		Gear.profile_save(p)
+	sv.add_child(text("TRIALS  ·  %s  ·  %d SR" % [Trials.rank_name(int(tr.sr)).to_upper(), int(tr.sr)], 16, Trials.color(int(tr.sr))))
+	var tbar := ProgressBar.new()
+	tbar.name = "TrialsBar"
+	tbar.max_value = 1.0
+	tbar.step = 0.001
+	tbar.value = Trials.progress(int(tr.sr))
+	tbar.show_percentage = false
+	tbar.custom_minimum_size = Vector2(0, 10)
+	tbar.modulate = Trials.color(int(tr.sr))
+	sv.add_child(tbar)
+	var days := Trials.season_ends_in(now) / 86400
+	sv.add_child(text("Season %d · ends in %d day%s · %d – %d · streak %d · best %s" % [int(tr.season) + 1, days, "" if days == 1 else "s", int(tr.wins), int(tr.losses), int(tr.streak), Trials.rank_name(int(tr.best))], 12, Color(0.75, 0.82, 0.92), false))
 	sv.add_child(text("Record %d – %d   ·   streak %d   ·   %d eliminations%s" % [int(k.wins), int(k.losses), int(k.streak), int(k.kills), ("   ·   resets %d" % int(k.resets)) if int(k.resets) > 0 else ""], 12, Color(0.75, 0.82, 0.92), false))
 	if Crucible.can_reset(p):
 		var rb := Data.button("RESET VALOR · LEGEND", true)
@@ -447,6 +472,16 @@ func _queue(id: String) -> void:
 		open_mode("pvp")
 		return
 	var pick := Crucible.pick_match(id, Arena.data().get("arenas", []), int(Time.get_unix_time_from_system()), randf(), not pvp_bots)
+	if id == "trials":
+		# ranked (trials.gd): from level 10, the mode the rotation is on, always against bots for now
+		var tp := Gear.profile_load()
+		if not Trials.open(tp):
+			return
+		var tm := Trials.next_mode(tp, int(Time.get_unix_time_from_system()))
+		var ids := Crucible.arenas_for([tm], Arena.data().get("arenas", []))
+		if ids.is_empty():
+			return
+		pick = [ids[randi() % ids.size()], tm]
 	if pick.is_empty():
 		return
 	var av := ArenaView.new()

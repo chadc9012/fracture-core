@@ -137,6 +137,17 @@ var strikes: Node3D
 var companion: Node3D
 ## the flight suit (skywing.gd), once it's built
 var skywing: Node3D
+## Trials' ranked ruleset (killbox/trials.gd): no heavy weapon, no relic perks, no strikes, companion or Skywing
+var ranked_rules := false:
+	set(v):
+		ranked_rules = v
+		if v:
+			for n in [strikes, companion, skywing]:
+				if n:
+					n.queue_free()
+			strikes = null
+			companion = null
+			skywing = null
 ## melee, dodge, block and parry (close_combat.gd), stepped here so every combat view has them with no wiring
 var close: Node3D
 ## the worn hidden class and the known techniques (feats.gd mods), read once at setup
@@ -841,6 +852,8 @@ func set_holstered(on: bool) -> void:
 
 ## the worn weapons from the gear (gear_store.gd loadout): one gun per worn slot, its item's name and power multiplier
 func set_loadout(list: Array) -> void:
+	if ranked_rules:
+		list = list.filter(func(w) -> bool: return String(w.get("slot", "")) != "heavy")     # Trials: no heavy weapon
 	if list.is_empty():
 		return
 	_from_gear = true     # every caller passes gear_store.gd loadout (reload_gear)
@@ -889,6 +902,9 @@ func set_loadout(list: Array) -> void:
 		g.runes = (w.get("runes", []) as Array).duplicate()
 		g.evo = int(w.get("evo", 0))
 		guns.append(g)
+	if ranked_rules:
+		for g in guns:
+			g.perks = (g.perks as Array).filter(func(x) -> bool: return not bool(Weapons.PERKS.get(x, {}).get("exotic", false)))
 	# the worn melee weapon rides the back (gear_store.gd model_for); the save is read here so every view gets it
 	var mw := Gear.worn(Gear.load_save(), "melee")
 	melee_model = Gear.model_for(mw)

@@ -1,5 +1,6 @@
 extends Control
 const Crucible := preload("res://scripts/killbox/crucible.gd")
+const Trials := preload("res://scripts/killbox/trials.gd")     # ranked play (Jan 2)
 const Progression := preload("res://scripts/progress/progression.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 const Phone := preload("res://scripts/phone.gd")
@@ -87,6 +88,17 @@ var _respawn_t := 0.0
 var _rng := RandomNumberGenerator.new()
 var _done_panel: Control
 var _paid := false
+## Trials (trials.gd): the last match's SR result (tests)
+var trials_result: Dictionary = {}
+
+## leaving a Trials match before it's over is a forfeit: a loss and more SR off
+func _forfeit() -> void:
+	if playlist != "trials" or _paid or match_state == null or match_state.over:
+		return
+	_paid = true
+	var p := Gear.profile_load()
+	trials_result = Trials.record(p, false, int(match_state.player_kills), int(match_state.player_deaths), int(Time.get_unix_time_from_system()), true)
+	Gear.profile_save(p)
 var _rank_lines: Array = []
 var look: Dictionary = LOOKS["neon-rooftops"]
 var _shifted := false
@@ -198,7 +210,11 @@ func _start() -> void:
 	_rng.seed = 31
 	arena = Arena.new(arena_id)
 	look = LOOKS.get(String(arena.def.look), LOOKS["neon-rooftops"])
-	match_state = Match.new(Arena.mode(mode_id), arena.def.get("zones", []))
+	var md := Arena.mode(mode_id)
+	if playlist == "trials":
+		md = md.duplicate(true)
+		md.teamSize = Trials.TEAM_SIZE      # ranked is 4 v 4 (trials.gd)
+	match_state = Match.new(md, arena.def.get("zones", []))
 	if match_state.kind == "extract":
 		# the core drops at the arena's objective, each team extracts at the middle of its own spawns (killbox-arenas.ts)
 		var obj: Array = arena.def.get("objective", [0, 0])
@@ -264,6 +280,8 @@ func _start() -> void:
 	gunplay = Gunplay.new()
 	world.add_child(gunplay)
 	gunplay.setup(operator, operator.obstacles)
+	if playlist == "trials":
+		gunplay.ranked_rules = true         # the ranked ruleset (trials.gd): no relic perks, heavies, strikes, companion, Skywing
 	gunplay.killed.connect(_on_prop_killed)
 	if vox:
 		gunplay.struck.connect(func(at: Vector3, nrm: Vector3) -> void: vox.chip(at, nrm))
@@ -331,9 +349,13 @@ func _start() -> void:
 	var back := Button.new()
 	back.text = "← LEAVE"
 	back.position = Vector2(250, 8)   # right of the hull bar: the top left is the bar, the weapon line and the ammo
-	back.pressed.connect(func(): closed.emit())
+	back.pressed.connect(func():
+		_forfeit()
+		closed.emit())
 	add_child(back)
 	controls.toast("%s · %s — %s" % [String(arena.def.name), String(match_state.mode.name), String(match_state.mode.brief)])
+	if playlist == "trials":
+		controls.toast("TRIALS · %s · %s — leaving is a forfeit" % [Trials.rank_name(int(Trials.state(Gear.profile_load(), int(Time.get_unix_time_from_system())).sr)).to_upper(), String(match_state.mode.name)])
 	# Destiny's Crucible screen (owner, Jan 1: "remove HUD display and make it look and run like destiny")
 	if controls.hud:
 		controls.hud.crucible = true
@@ -1127,6 +1149,11 @@ func _finish() -> void:
 	var rank := Crucible.record(p, playlist, won, kills, int(Time.get_unix_time_from_system()))
 	nex += int(rank.nex)
 	xp += int(rank.xp)
+	# Trials' SR (trials.gd): the win or the loss, how you played, the streak, the floors
+	if playlist == "trials":
+		trials_result = Trials.record(p, won, int(match_state.player_kills), int(match_state.player_deaths), int(Time.get_unix_time_from_system()))
+		for l in trials_result.lines:
+			(rank.lines as Array).append(String(l))
 	var res := Progression.grant(p, "killbox_win" if won else "killbox", nex, xp, "Killbox · %s" % String(match_state.mode.name))
 	Gear.profile_save(p)
 	# loot: a win rolls the elite pool, a loss the common one; a new rank adds an elite drop; it lands in the inventory

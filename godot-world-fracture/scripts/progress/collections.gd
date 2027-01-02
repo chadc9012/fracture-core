@@ -26,6 +26,10 @@ const EMBLEMS := {
 	"spearhead-seal": { "name": "Spearhead Seal", "bg": Color(0.3, 0.1, 0.04), "fg": Color(1.0, 0.55, 0.25), "glyph": "spear", "how": "seal:vanguard" },
 	"pathfinder-seal": { "name": "Pathfinder Seal", "bg": Color(0.04, 0.2, 0.12), "fg": Color(0.4, 0.9, 0.6), "glyph": "compass", "how": "seal:pathfinder" },
 	"curator-seal": { "name": "Curator Seal", "bg": Color(0.14, 0.06, 0.26), "fg": Color(0.72, 0.45, 1.0), "glyph": "gem", "how": "seal:curator" },
+	"trials-gold": { "name": "Trials · Gold", "bg": Color(0.22, 0.16, 0.04), "fg": Color(1.0, 0.8, 0.3), "glyph": "shield", "how": "trials:2" },
+	"trials-diamond": { "name": "Trials · Diamond", "bg": Color(0.04, 0.1, 0.24), "fg": Color(0.45, 0.7, 1.0), "glyph": "gem", "how": "trials:4" },
+	"trials-crimson": { "name": "Trials · Crimson", "bg": Color(0.22, 0.02, 0.06), "fg": Color(0.95, 0.2, 0.3), "glyph": "star", "how": "trials:5" },
+	"trials-iridescent": { "name": "Trials · Iridescent", "bg": Color(0.14, 0.06, 0.24), "fg": Color(0.85, 0.6, 1.0), "glyph": "crown", "how": "trials:6" },
 	"conqueror-seal": { "name": "Conqueror Seal", "bg": Color(0.26, 0.2, 0.04), "fg": Color(1.0, 0.82, 0.3), "glyph": "crown", "how": "seal:conqueror" },
 }
 
@@ -70,7 +74,14 @@ static func _earned(p: Dictionary, how: String) -> bool:
 		return _level(p) >= int(how.trim_prefix("level:"))
 	if how.begins_with("seal:"):
 		return Triumphs.seal_done(p, how.trim_prefix("seal:"))
+	if how.begins_with("trials:"):
+		# the best Trials division ever reached (killbox/trials.gd): 0 Bronze … 6 Iridescent
+		var tr: Dictionary = p.get("trials", {})
+		return maxi(int(tr.get("ever", -1)), _trials_div(int(tr.get("best", -1)))) >= int(how.trim_prefix("trials:"))
 	return false
+
+static func _trials_div(sr: int) -> int:
+	return -1 if sr < 0 else int(load("res://scripts/killbox/trials.gd").division_index(sr))
 
 static func _table(kind: String) -> Dictionary:
 	return EMBLEMS if kind == "emblem" else TRANSMATS
@@ -96,6 +107,8 @@ static func how_to_get(p: Dictionary, kind: String, id: String) -> String:
 		return "LEVEL " + how.trim_prefix("level:")
 	if how.begins_with("seal:"):
 		return "%s honors" % String(Triumphs.seal(how.trim_prefix("seal:")).get("name", how))
+	if how.begins_with("trials:"):
+		return "reach %s in Trials" % String(load("res://scripts/killbox/trials.gd").DIVISIONS[int(how.trim_prefix("trials:"))][0])
 	return ""
 
 ## buys one with Nex: "" or why not

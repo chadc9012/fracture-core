@@ -39,6 +39,8 @@ const PLAYLISTS := [
 	  "sub": "Free-for-all · Freefall", "blurb": "No team, no friends. Top three on the board win. Grit." },
 	{ "id": "competitive", "name": "COMPETITIVE", "modes": ["lockdown", "ranked"], "rank": "glory", "online": true,
 	  "sub": "Lockdown · Ranked zones · Renown", "blurb": "Rounds and zones for keeps. Win to climb, lose and you fall back. Renown." },
+	{ "id": "trials", "name": "TRIALS", "modes": ["lockdown", "ranked", "dominion"], "rank": "sr", "online": false,
+	  "sub": "Ranked · 4 v 4 · SR and divisions", "blurb": "Call of Duty's ranked play: win to climb, lose and drop. Bronze to Iridescent. No relics, no heavies, no strikes." },
 	{ "id": "rotator", "name": "WEEKLY ROTATOR", "modes": [], "rank": "valor", "online": false,
 	  "sub": "A new mode every week", "blurb": "This week's mode from the Killbox's own rotation. Grit." },
 	{ "id": "banner", "name": "FRACTURE BANNER", "modes": ["dominion"], "rank": "valor", "online": false,
@@ -181,7 +183,9 @@ static func record(p: Dictionary, playlist_id: String, won: bool, kills: int, un
 		k.losses = int(k.losses) + 1
 		k.streak = 0
 	var bonus := STREAK_STEP * mini(maxi(int(k.streak) - 1, 0), STREAK_MAX) if won else 0
-	if String(pl.rank) == "valor":
+	if String(pl.rank) == "sr":
+		pass      # Trials' SR: trials.gd (arena_view.gd records it there)
+	elif String(pl.rank) == "valor":
 		var before := rank_of(int(k.valor), VALOR_TIER, VALOR_RANKS)
 		var gain := (VALOR_WIN + bonus) if won else VALOR_LOSS
 		if playlist_id == "banner":
