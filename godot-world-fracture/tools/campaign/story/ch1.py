@@ -1201,3 +1201,16 @@ STAGES = {
 }
 ACTS = {}
 BOSSES = {"watcher-sentinel": "watcher-sentinel", "fracture-guardian": "fracture-guardian", "research-guardian": "research-guardian", "relay-guardian": "relay-guardian", "outer-seal-guardian": "outer-seal-guardian"}
+
+# ------------------------------------------------------------------------------------------------ Destiny pass (Jan 2 2027)
+# The owner: "make sure all the missions are like Destiny's game play". Mission 05 was the one early mission with no
+# closing fight: the road's defence now ends on its assault leader, a warded boss (the mission layer's ward, a damage
+# phase, a final stand). No new lines, so no line id moves; the chapter id is a free letter, placed after 05K.
+for _m in MISSIONS:
+    if _m["id"] == "05":
+        _i = next(i for i, c in enumerate(_m["chapters"]) if c["id"] == "05K")
+        _m["chapters"].insert(_i + 1, {"id": "05O", "title": "The Assault Leader", "location": "THE WESTERN CHECKPOINT ROAD",
+                                       "kind": "boss", "boss": "harbingers-vanguard", "boss_name": "The Ascendancy Vanguard",
+                                       "label": "Break the Ascendancy Vanguard leading the assault", "music": "vanguard",
+                                       "open": [], "close": []})
+STAGES["05O"] = "street_battle"

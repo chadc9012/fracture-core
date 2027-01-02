@@ -1,4 +1,3 @@
-<!-- Source of truth for the story: the Canon Bible doc, https://claude.ai/artifact/GX9SvrdE9XfzBaqVMKxcPm (owner approved the direction Jan 2 2027). This copy is exported from it; the game's data form is godot-world-fracture/tools/campaign/canon.py. -->
 # World Fracture — Canon Bible
 
 Jan 2, 2027 · @nexgen
@@ -91,7 +90,7 @@ The main story keeps 68 missions already written and built, in their current ord
 | 9 | The Dominion of the Unnamed | 59–64 | The Dominion’s Edge \[113\], The Null Expanse \[116\], The Sixth Position \[119\], The Silent Mandate \[120\], The Last Unnamed \[123\], The Dominion’s Choice \[124\] | Break the Dominion’s grip: the Nameless Regent and the Pale Architect | The Dominion falls; the road to the Engine is open |
 | 10 | The Convergence | 65–70 | The Convergence Site \[128\], Project Return \[129\], The Arrival Vault \[130\], The Authorization Origin \[137\], **The Harbinger’s Return** (new), **The Last Boundary** (new) | Into the Engine with Mara, Rook, Kade and NOVA; the Harbinger’s final fight | The player chooses Rebuild, Break or Merge |
 
-The two new missions: **The Harbinger’s Return** is the final boss fight in the Engine’s core, where the Harbinger speaks in every voice the player has met. **The Last Boundary** is the choice, then an epilogue that shows the chosen world.
+The two new missions (written Jan 2, game ids 199 and 200): **The Harbinger’s Return** is the final boss fight in the Engine’s core, where the Harbinger speaks in every voice the player has met. **The Last Boundary** is the choice, then an epilogue that shows the chosen world.
 
 ## Where the other 129 missions go
 
@@ -130,6 +129,43 @@ Fifteen problems were found across the three stories and the 198 written mission
 | 13 | NOVA loses its memory twice: “The Memory NOVA Lost” and “The Memory NOVA Forgot” | Missions 38 and 49 | One arc: 38 is the first gap NOVA notices; 49 is what is behind it (NOVA is part of the Engine) |
 | 14 | Dozens of near-identical “witness”, “first ...” and “origin” missions, each revealing a deeper beginning beneath the last | Missions 71–198 | The origin is told once, in Chapter 7. Later “origins beneath origins” move to the Origin Archive chain or the DLC |
 | 15 | The First Keeper’s fate is never settled; the Keeper shows up only as recordings from 101 | Missions 101–112 | Chapter 8 settles it in “The First Keeper”; the Keeper hands the player the boundary before the finale |
+
+## The space DLC: Beyond the Mandate
+
+After the main story ends, the galaxy notices. The Meridian Compact, an alliance of worlds ruled from the planet Aurelis, says humanity has become too advanced too fast: “You should never have had this technology.” Its law, the Mandate, forbids any young species from using Threshold energy, what humanity calls the Signal. Humanity must give up the Convergence Engine and every Resonant power within 30 days, or the Compact’s fleets will quarantine Earth by force. The DLC is about whether that fear is wisdom or tyranny, and it plays in about 25 missions in four acts.
+
+**Why the Compact is afraid:** its founders used Threshold energy once. It tore one of their own worlds out of reality, the world the old scripts call “The World That Separated Itself”. The Mandate was written so no one would ever repeat it. Humanity just did, at smaller scale.
+
+**DLC cast** (names reused from the existing DLC scripts, so their voices carry over):
+
+| Character | Who they are | Side |
+| --- | --- | --- |
+| Envoy Evara | The Compact’s envoy to Earth; believes humanity can be trusted if it proves it | Peace |
+| Hegemon Vaelor | Leads the Compact’s war council; “They should never have had this” | War |
+| Admiral Theron | Commands the quarantine fleet; loyal to Vaelor | War |
+| Orren | Compact archivist, the last survivor line of the lost world | Truth |
+| Lyra | Speaks for the Independent Settlements, worlds that never signed the Mandate | Free worlds |
+| Serin | Human navigator at the Horizon Gate; gets the squad off-world | Haven |
+| Mara, Rook, Kade, NOVA, Ilyra Sen | The core cast, as in the main story | Haven |
+
+**The four acts** (current mission numbers; 4 missions are new):
+
+| Act | Missions | What happens | Turning point |
+| --- | --- | --- | --- |
+| I. The Signal That Answered Back | The Signal That Answered Back \[89\], The Signal Beyond \[143\], The First Arrival \[144\], The Quiet Station \[131\], The Far Meridian \[132\], **The Ultimatum** (new) | The Engine’s final order lights up across the galaxy; a Compact ship arrives; Envoy Evara delivers the Mandate | 30 days: give it up, or war |
+| II. The Road to Aurelis | The First Threshold \[157\], The Far Side \[142\], The Silent Meridian \[96\], The Last Observatory \[154\], The World That Separated Itself \[168\], The Unmoored Gate \[155\] | Through the Horizon Gate to plead humanity’s case; learn why the Compact fears the Signal | Orren shows the lost world: the Compact’s fear is real |
+| III. The World Council | The World Council \[169\], The Independent Settlement Council \[149\], The First Meeting Ground \[150\], The First Delegation \[180\], The First Authority \[181\], **Vaelor’s Gambit** (new) | Argue before the Compact on Aurelis; win the free worlds; Vaelor sabotages the vote | The fleet launches before the vote ends |
+| IV. The Quarantine War | The Outer Listening Point \[184\], The Far Boundary \[185\], The Authority Between Decisions \[93\], The External Authority Station \[198\], **The Mandate Ark** (new, a raid-style assault on the flagship), **Beyond the Mandate** (new) | Defend Earth’s orbit, strike the Compact’s station, board Vaelor’s flagship | The final choice |
+
+**The DLC’s ending choice**, shaped by the main story’s ending:
+
+- **Surrender:** hand the Engine to the Compact. War is avoided, Earth joins the Compact as a protected world, and the powers end. After a Rebuild ending this is the Compact’s easiest win; after Break it means a hunt for every Resonant.
+- **Share** (the true ending): prove the Mandate wrong by teaching balance, not control. Evara and the free worlds join Earth; the Mandate is rewritten. After a Merge ending the player and NOVA become the galaxy’s first shared boundary.
+- **Defy:** break Vaelor’s fleet and stand alone. Earth keeps its power; the galaxy stays afraid of it. This leaves the door open for more.
+
+**Built like Destiny:** Aurelis and the Far Meridian are open patrol zones with public events; Acts II and III each end on a strike-style mission; The Mandate Ark is a six-player raid with a Vaelor final boss.
+
+**Everything else in the old DLC scripts** (the roughly 56 “witness”, “first ...” and “origin” missions) becomes optional Compact lore or is cut. Dr. Elian Voss becomes Dr. Elian Marr, Mara Venn becomes Nia Venn, and Sera Nahl becomes just Nahl (no second Sera), when the DLC’s scripts are rebuilt.
 
 ## Rules for writing new story
 

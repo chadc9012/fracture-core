@@ -140,3 +140,16 @@ STAGES = {'104A': 'command_post', '104B': 'chamber', '104C': 'chamber', '104D': 
 ACTS = {}
 # the bosses on the build's campaign hulls (boss.gd BOSSES; never a unique encounter's), under their script names
 BOSSES = {'101-the-route-custodian': 'outer-seal-guardian', '102-the-observatory-watcher': 'relay-guardian', '103-the-succession-arbiter': 'archive-warden', '104-the-continuance-guardian': 'outer-seal-guardian', '105-the-receiver-warden': 'relay-guardian', '106-the-council-adjudicator': 'archive-warden', '108-the-regency-marshal': 'fracture-guardian', '109-the-identity-enforcer': 'ascendant-construct', '110-the-credential-collector': 'colossus', '111-the-custody-executor': 'watcher-sentinel'}
+
+# ------------------------------------------------------------------------------------------------ Destiny pass (Jan 2 2027)
+# The owner: "make sure all the missions are like Destiny's game play". Mission 112, the close of Chapter 8, had no
+# boss: the Final Station's defence now ends on its warden, a warded boss. No new lines; a free chapter letter after 112D.
+for _m in MISSIONS:
+    if _m["id"] == "112":
+        _i = next(i for i, c in enumerate(_m["chapters"]) if c["id"] == "112D")
+        _m["chapters"].insert(_i + 1, {"id": "112F", "title": "The Succession Warden",
+                                       "location": "FARTHER REACH — THE FIRST KEEPER’S FINAL STATION", "kind": "boss",
+                                       "boss": "original-warden", "boss_name": "The Succession Warden",
+                                       "label": "Defeat the Succession Warden", "music": "original_warden",
+                                       "open": [], "close": []})
+STAGES["112F"] = "vault"

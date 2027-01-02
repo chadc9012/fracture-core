@@ -186,6 +186,9 @@ const PLATES := 3
 const PLATE_HOLD := 2.5
 const PLATE_RING := 14.0      # metres from the boss's ground
 const DAMAGE_PHASE := 25.0
+const CRYSTALS := 3
+const CRYSTAL_RING := 11.0    # metres from the boss, floating over the arena
+const CRYSTAL_HP := 180.0
 const WARD_FLOOR := 0.2       # under this hull fraction the ward stays down: the final stand
 static func plates_for(approach: String) -> int:
 	return PLATES - 1 if approach == "netrun" else PLATES
@@ -256,8 +259,11 @@ static func recommended_power(mission: String) -> int:
 ## which encounter mechanic a boss's ward uses
 const MOTES := 3
 const MOTE_CHANCE := 0.6      # an add drops a mote of Light while the ward is up
+## the boss ward's mechanic, fixed by the mission: PLATES (stand on them in order), MOTES (bank the adds' Spark) or
+## CRYSTALS (shoot out the three crystals that feed it — Destiny's oldest; added Jan 2 2027 so the story's bosses
+## don't all break the same way)
 static func boss_mechanic(mission: String) -> String:
-	return "plates" if _hash(mission + ":ward") % 2 == 0 else "motes"
+	return ["plates", "motes", "crystals"][_hash(mission + ":ward") % 3]
 
 # --------------------------------------------------------------------------------------------- the job
 ## everything a chapter's job is, fixed by its ids so a reload plays the same job

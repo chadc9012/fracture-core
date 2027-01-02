@@ -82,8 +82,8 @@ func _init() -> void:
 	ok(Ops.engram("minor", 0.5) == "" and Ops.engram("champion", 0.9) == "legendary" and Ops.engram("boss", 0.1) == "exotic", "ciphers by rank: minors rarely, primes always, a boss maybe Relic")
 	ok(Ops.recommended_power("fd-07") == 135 and Ops.recommended_power("42") == 310, "the recommended Power climbs with the story")
 	var mechs := {}
-	for m in ["01", "02", "03", "04", "05", "06", "07", "08", "fd-07", "U03"]:
+	for m in ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "fd-07", "U03"]:
 		mechs[Ops.boss_mechanic(m)] = true
-	ok(mechs.has("plates") and mechs.has("motes"), "bosses break their ward by plates or by banking motes")
+	ok(mechs.has("plates") and mechs.has("motes") and mechs.has("crystals"), "bosses break their ward three ways: plates, banked motes, shot-out crystals (%s)" % str(mechs.keys()))
 	print("ops: %d failed" % fails)
 	quit(1 if fails else 0)

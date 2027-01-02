@@ -219,6 +219,28 @@ func _ready() -> void:
 	await _frames(3)
 	ok(o.hud.banner_text().contains("COMPLETE"), "the boss down: the encounter's banner (%s)" % o.hud.banner_text())
 
+	# the crystals mechanic (Jan 2 2027): three crystals feed the ward; shot out, the damage phase
+	o.mechanic = "crystals"
+	o.phase_t = 0.0
+	if d.boss:
+		d.boss.queue_free()
+		d.boss = null
+	d._summon_warden()
+	await _frames(3)
+	ok(d.boss != null and o.crystals.size() == Ops.CRYSTALS and d.boss.rules.warded, "a ward fed by crystals: %d float round the arena" % o.crystals.size())
+	var shootable := true
+	for cr in o.crystals:
+		shootable = shootable and d.gunplay.targets.has(cr.t)
+	ok(shootable, "each crystal is a target the guns can hit")
+	for cr in o.crystals.duplicate():
+		d.gunplay.grenade_hit(cr.t, 1e6, cr.t.box.get_center())
+	await _frames(3)
+	ok(o.crystals.is_empty() and o.phase_t > 0.0 and not d.boss.rules.warded, "all three shot out: DAMAGE PHASE")
+	d.boss.rules.hit(1e9)
+	await _frames(3)
+	await _no_scene()
+	await _frames(3)
+
 	# a Unique Scenario plays as a job when no story job runs
 	o.abort()
 	var row: Dictionary = {}
