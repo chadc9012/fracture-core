@@ -72,8 +72,12 @@ func _begin(id: String) -> void:
 			else:
 				_chapter_card(was, now, id)
 			return
+	if SiteRunner.has_site(def) and region and String(def.get("world", world_id)) == world_id:
+		# the mission's own place is up before the chapter's waypoint, terminal and boss are put down (site_runner.gd)
+		_sites().begin(def)
 	super(id)
 	_slice_sync()
+	_site_sync()
 
 # --------------------------------------------------------------------------------------------- Mission 146, played for real
 ## Mission 146 — The Origin's Memory — is played in its own place on its own mechanics (m146/memory_slice.gd, owner Jan 1):
@@ -107,8 +111,11 @@ func _slice_sync() -> void:
 		if line != "":
 			controls.toast(line)
 
-## the opening of a Mission 146 chapter plays in the vault: it is built (and the operator put in it) first
+## the opening of a Mission 146 chapter plays in the vault: it is built (and the operator put in it) first; so does a
+## chapter of a mission with its own place (site_runner.gd)
 func _opening(id: String) -> void:
+	if not _in_begin and SiteRunner.has_site(_quest_def(id)):
+		_sites().begin(_quest_def(id))
 	if not _in_begin and MemorySlice.wants(_quest_def(id)):
 		if slice == null:
 			slice = MemorySlice.new(self)
@@ -121,6 +128,8 @@ func _process(dt: float) -> void:
 	if slice:
 		# the vault's look for everyone in it; its mechanics on the fireteam's leader only
 		slice.step(dt, authority())
+	if sites:
+		sites.step(dt)
 
 func _refresh() -> void:
 	if slice and not quest.is_empty() and String(quest.kind) == "slice":
@@ -131,7 +140,72 @@ func _refresh() -> void:
 func _respawn_point() -> Vector3:
 	if slice and slice.vault:
 		return slice.respawn_point()
+	if sites and sites.active() and not quest.is_empty():
+		return sites.respawn_point(String(quest.id))
 	return super()
+
+# --------------------------------------------------------------------------------------------- the missions' own places
+## (owner, Jan 2 06:01: "we have a big ol planet why reuse existing places if main storyline is asking for then give
+## it"): a mission in site_runner.gd's REGISTRY plays in its own place, built where it lands in its region
+const SiteRunner := preload("res://scripts/mission/sites/site_runner.gd")
+var sites: Node
+
+func _sites() -> Node:
+	if sites == null:
+		sites = SiteRunner.new(self)
+		add_child(sites)
+	return sites
+
+func _site_sync() -> void:
+	if quest.is_empty() or not SiteRunner.has_site(quest):
+		if sites and sites.active():
+			sites.teardown()
+		return
+	_sites().begin(quest)
+	if not sites.active():
+		return
+	var id := String(quest.id)
+	match String(quest.kind):
+		"trace":
+			_relays.clear()
+			for p in sites.relays(id):
+				_relays.append(p)
+			_set_waypoint(_relays[mini(int(progress.relay), 2)], true)
+		"reach":
+			_set_waypoint(sites.point(id), true)
+		"hack", "core", "survive":
+			if waypoint_on() or String(quest.kind) != "survive":
+				_set_waypoint(sites.point(id), true)
+			if _terminal:
+				_terminal.position = waypoint
+		"boss":
+			if boss and is_instance_valid(boss) and not (boss.rules and boss.rules.dead):
+				boss.position = sites.site.arena_center
+			_set_waypoint(sites.site.arena_center, false)
+
+func waypoint_on() -> bool:
+	return waypoint_node != null and waypoint_node.visible
+
+## a chapter's scene in a mission with its own place is shot in the place itself, not on a shared set (stage.gd lays its
+## sets on the region's ground, under the place)
+func _scene(def: Dictionary, ids: Array, deg0: float) -> Array:
+	if sites and sites.active() and SiteRunner.has_site(def):
+		return _beats(ids, operator.position, deg0)
+	return super(def, ids, deg0)
+
+## a spot on the ground: on the mission's own place when it falls inside it
+func _on_ground(p: Vector3) -> Vector3:
+	if sites and sites.active():
+		var q: Vector3 = sites.on_floor(p)
+		if q != Vector3.INF:
+			return q
+	return super(p)
+
+## the chapter's site (a terminal, a survive stand): the place's own point for the chapter
+func _site(dist: float) -> Vector3:
+	if sites and sites.active() and not quest.is_empty() and SiteRunner.has_site(quest):
+		return sites.point(String(quest.id))
+	return super(dist)
 
 const DescentRun := preload("res://scripts/mission/descent.gd")
 
