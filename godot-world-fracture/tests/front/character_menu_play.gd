@@ -387,6 +387,12 @@ func _ready() -> void:
 	(m._picker.find_child("ConsUse_field-ration", true, false) as Button).pressed.emit()
 	await get_tree().process_frame
 	check("a Field Ration bought and used: %s" % m._col_said, int((Gear.profile_load().get("boosts", {}) as Dictionary).get("xp", 0)) > int(Time.get_unix_time_from_system()))
+	var slot0 := m._picker.find_child("StrikeSlot_0", true, false) as Button
+	check("the sheet lists the four call-down strikes", slot0 != null and m._picker.find_child("StrikeSlot_3", true, false) != null)
+	if slot0:
+		slot0.pressed.emit()
+		await get_tree().process_frame
+		check("a tap swaps slot 1 and it's kept (%s)" % m._col_said, (Gear.profile_load().get("strikes", []) as Array).size() == 4 and String(Gear.profile_load().strikes[0]) != "sky_lance")
 	if OS.has_environment("OUT"):
 		var sc := m._picker.find_child("ColNext_emblem", true, false) as Control
 		var scroll := sc.get_parent()

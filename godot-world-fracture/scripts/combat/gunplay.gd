@@ -1,6 +1,7 @@
 extends Node3D
 const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
-const Collections := preload("res://scripts/progress/collections.gd")   # ammo synthesis (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
+const Collections := preload("res://scripts/progress/collections.gd")   # ammo synthesis (Jan 2)
+const Strikes := preload("res://scripts/combat/strikes.gd")   # call-down strikes (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -122,6 +123,8 @@ var player: Node3D            # operator_player.gd
 ## the Operator's grenades (grenades.gd), stepped here so every combat view has them; `roster` is enemies.gd (set by its
 ## setup) for the operator's hull, which the Rift Well heals
 var grenades: Node3D
+## the call-down strikes (strikes.gd): T + arrows on the desk, CALL and the pad on the phone
+var strikes: Node3D
 ## melee, dodge, block and parry (close_combat.gd), stepped here so every combat view has them with no wiring
 var close: Node3D
 ## the worn hidden class and the known techniques (feats.gd mods), read once at setup
@@ -327,6 +330,9 @@ func setup(p: Node3D, boxes: Array[AABB]) -> void:
 	grenades = Grenades.new()
 	add_child(grenades)
 	grenades.setup(self)
+	strikes = Strikes.new()
+	add_child(strikes)
+	strikes.setup(self, Feats.profile())
 	close = CloseCombat.new()
 	add_child(close)
 	close.setup(self)
@@ -1563,6 +1569,8 @@ func _step_grenades(dt: float, cam: Camera3D) -> void:
 		throw = c.take_grenade() and grenades_on and not holstered
 		cyc = c.take_cycle_grenade()
 	grenades.step(dt, cam, throw, cyc)
+	if strikes and not holstered:
+		strikes.step(dt)
 	if c:
 		c.show_grenade(grenades.hud() if grenades_on and not holstered else {})
 

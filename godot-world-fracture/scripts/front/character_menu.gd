@@ -38,6 +38,7 @@ const Season := preload("res://scripts/progress/season.gd")
 const Artifact := preload("res://scripts/progress/artifact.gd")
 const Collections := preload("res://scripts/progress/collections.gd")   # emblems, transmats, consumables (Jan 2)
 const BoardHud := preload("res://scripts/player/board_hud.gd")
+const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down strikes carried (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1055,6 +1056,14 @@ func _collections_panel(body: VBoxContainer) -> void:
 			buy.name = "ColBuy_" + kind
 			buy.size_flags_horizontal = Control.SIZE_FILL
 			buy.custom_minimum_size.x = 64
+	_heading("CALL-DOWN STRIKES  ·  T + ARROWS (CALL ON THE PHONE)", body)
+	var carried := Strikes.carried_in(profile)
+	for i in carried.size():
+		var sid: String = carried[i]
+		var sd: Dictionary = Strikes.STRIKES[sid]
+		var b := _row("%s   %s   ·   %ds\n%s" % [sd.name.to_upper(), Strikes.code_text(sid), int(sd.cooldown), sd.text], false, sd.color,
+			func() -> void: strike_slot(i), 52, body)
+		b.name = "StrikeSlot_%d" % i
 	_heading("CONSUMABLES", body)
 	for id in Collections.CONSUMABLES:
 		var c: Dictionary = Collections.CONSUMABLES[id]
@@ -1089,6 +1098,13 @@ func _collections_panel(body: VBoxContainer) -> void:
 		note.add_theme_font_size_override("font_size", 11)
 		note.text = _col_said
 		body.add_child(note)
+
+## a tap on a strike slot swaps it to the next strike not carried
+func strike_slot(i: int) -> void:
+	var nid := Strikes.cycle_slot(profile, i)
+	_col_said = "Slot %d: %s — %s" % [i + 1, Strikes.STRIKES[nid].name, Strikes.code_text(nid)]
+	Gear.profile_save(profile)
+	_refresh()
 
 func collection_step(kind: String, dir: int) -> void:
 	var ids: Array = (Collections.EMBLEMS if kind == "emblem" else Collections.TRANSMATS).keys()
