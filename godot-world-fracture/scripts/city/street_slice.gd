@@ -199,10 +199,12 @@ var _missiles_left := 4
 const CANNON_RELOAD := 1.7
 const MISSILE_RELOAD := 7.0
 const StreetLife = preload("res://scripts/racing/street_life.gd")
+const DriftMeter = preload("res://scripts/driving/drift_meter.gd")
 const OnlineWorld = preload("res://scripts/net/online_world.gd")
 const SquadPanel = preload("res://scripts/front/squad_panel.gd")
 const Online = preload("res://scripts/net/online.gd")
 var life: Node
+var drift_meter: Control         # free driving's drift counter (driving/drift_meter.gd, the owner's Oversteer reel, Jan 2)
 var wanted_view: Node          # world/wanted_view.gd: the street's wanted level (the racing police's heat too)
 var range_spots: Array = []    # the practice dummies: shooting at them is no crime
 var street_events: Node        # world/street_events_view.gd: muggings, robberies, fights, crashes, someone down
@@ -634,7 +636,9 @@ func _cover(half: float) -> void:
 		node.add_child(trim)
 		var box := AABB(at - Vector3(size.x * 0.5, 0, size.z * 0.5), size)
 		operator.obstacles.append(box)
-		gunplay.add_cover(box, node, 90.0 if crate else 220.0, operator.obstacles.size() - 1, Color(0.42, 0.3, 0.18) if crate else Color(0.5, 0.5, 0.48))
+		var tg = gunplay.add_cover(box, node, 90.0 if crate else 220.0, operator.obstacles.size() - 1, Color(0.42, 0.3, 0.18) if crate else Color(0.5, 0.5, 0.48), "wood" if crate else "concrete")
+		# the trim row the chunks keep when the cover comes apart (fx/fracture.gd): [height, half band, colour]
+		tg.set_meta("bands", [[size.y * 0.5, 0.1, Color(0.3, 0.2, 0.12)]] if crate else [[size.y * 0.72, 0.12, Color(0.95, 0.7, 0.1)]])
 
 ## Mission 01 has reached the Surge (the operator's powers and the rifle): from then on the street is walked armed
 static func story_armed() -> bool:
@@ -1095,6 +1099,8 @@ func _process(dt: float) -> void:
 		heavy.step(minf(dt, 0.05))
 	if online:
 		online.step(minf(dt, 0.05))
+	if drift_meter and not driving_car and drift_meter.visible:
+		drift_meter.visible = false
 	if driving_car:
 		_drive(minf(dt, 0.05))
 		if life:
@@ -4296,6 +4302,15 @@ func _drive(dt: float) -> void:
 	var roll := clampf(sp / 40.0, 0.0, 1.0)
 	var skid := smoothstep(0.15, 0.55, car.slip_angle()) * clampf((sp - 4.0) / 10.0, 0.0, 1.0)
 	_skid = move_toward(_skid, skid, dt * 6.0)       # eased, so a twitch of the wheel doesn't chirp
+	# the drift counter (driving/drift_meter.gd): free driving only; a race keeps its own battle score, a gunner none
+	if drift_meter == null:
+		drift_meter = DriftMeter.new()
+		controls.add_child(drift_meter)
+	var free_drive: bool = not gunner and not (life != null and life.busy()) and not bool(car.profile.get("hover", false))
+	if drift_meter.drive(dt, car.slip_angle(), float(car.speed), int(car.hits), free_drive) == "banked":
+		Sound.sfx("confirm", -14.0)
+	# snow on the road (weather): the tyres throw it up (street_car.gd drive_fx)
+	car.snow = road_snow
 	# what the tyres are on: the asphalt hums and squeals; the coast's sand hisses and crunches, and never squeals
 	tyre_ground = tyre_ground_at(c.position)
 	var paved := tyre_ground == "asphalt"

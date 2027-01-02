@@ -43,6 +43,7 @@ const MODEL_FRAMES := { "rifle.glb": "AUTO", "bullpup.glb": "AUTO", "pulse-rifle
 	"minigun.glb": "MINIGUN", "heavy.glb": "HEAVY", "rifle-fusion.glb": "FUSION", "fusion-rifle.glb": "FUSION", "trace-rifle.glb": "TRACE" }
 const Weapons := preload("res://scripts/combat/weapons.gd")
 const DebrisRules := preload("res://scripts/fx/debris_rules.gd")
+const Fracture := preload("res://scripts/fx/fracture.gd")
 const Grenades := preload("res://scripts/combat/grenades.gd")
 const CloseCombat := preload("res://scripts/combat/close_combat.gd")
 const HeavyWeapons := preload("res://scripts/combat/heavy_weapons.gd")
@@ -1292,8 +1293,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 	# destructible cover: the street's (`cover_box`, gunplay.add_cover) and Killbox's props (`prop`, arena_view.gd)
 	var cover := hit_t != null and (hit_t.has_meta("cover_box") or hit_t.has_meta("prop"))
 	if cover:
-		spark(end, false)
-		_debris(end, 2, hit_t.get_meta("cover_color", Color(0.5, 0.5, 0.5)), 0.05)
+		material_hit(cover_material(hit_t), end, _hit_normal, hit_t.get_meta("cover_color", hit_t.get_meta("blood", Color(0.5, 0.5, 0.5))))
+		_mark(hit_t, end, _hit_normal)
 	elif hit_t == null or hit_t.shield <= 0.0:
 		spark(end, hit_t != null, Color(hit_t.get_meta("blood", Color(0.85, 0.1, 0.08))) if hit_t != null else Color.WHITE)
 	if hit_t == null and dist < 399.0:
@@ -1353,6 +1354,8 @@ func _fire_one(cam: Camera3D, moving_speed: float) -> void:
 			if bool(res.broke) and matched:
 				shield_burst(hit_t, g.element)
 		if cover:
+			if hit_t.alive() and hit_t.has_meta("cover_box"):
+				fracture_hit(hit_t, end, dmg, Fracture.SPLASH, dir)
 			if not hit_t.alive():
 				if hit_t.has_meta("cover_box"):
 					_break_cover(hit_t)
@@ -2426,10 +2429,12 @@ func _shield_flash(t: Target, broke: bool) -> void:
 
 ## a piece of destructible cover (asset catalog §5): a solid box in the shared obstacle list (at `box_index`) that bolts
 ## chip and finally break — what shows it hides, the box is parked out of the world, and it falls into debris
-func add_cover(box: AABB, node: Node3D, hp: float, box_index: int, col := Color(0.45, 0.45, 0.45)) -> Target:
+## `material`: wood, concrete, metal or glass (fx/fracture.gd MATERIALS): how it breaks, what it throws, how it sounds
+func add_cover(box: AABB, node: Node3D, hp: float, box_index: int, col := Color(0.45, 0.45, 0.45), material := "concrete") -> Target:
 	var t := Target.new(box, hp, node)
 	t.set_meta("cover_box", box_index)
 	t.set_meta("cover_color", col)
+	t.set_meta("material", material)
 	targets.append(t)
 	return t
 
@@ -2442,9 +2447,277 @@ func _break_cover(t: Target, origin := Vector3.INF) -> void:
 	if t.node:
 		t.node.visible = false
 	var c := t.box.get_center()
-	_chunks(t.box, t.get_meta("cover_color", Color(0.45, 0.45, 0.45)), origin)
+	if t.has_meta("fracture"):
+		# pre-fractured: what is left of its own chunks comes down, then the material's dust and bits
+		var f = t.get_meta("fracture")
+		var rest := PackedInt32Array()
+		for i in f.total:
+			if f.alive(i):
+				rest.append(i)
+				f.hp[i] = 0.0
+		for i in rest:
+			_throw_cell(t, f, i, origin if origin != Vector3.INF else c + Vector3(0, -0.5, 0), origin != Vector3.INF)
+		if t.has_meta("chunks_mm"):
+			(t.get_meta("chunks_mm") as Node3D).visible = false
+	else:
+		_chunks(t.box, t.get_meta("cover_color", Color(0.45, 0.45, 0.45)), origin)
+	material_hit(cover_material(t), c, Vector3.UP, t.get_meta("cover_color", Color(0.45, 0.45, 0.45)), 2.5)
+	_clear_marks(t)
 	Sound.sfx_at("debris", c, player.position, -2.0)
 	cover_broken.emit(t)
+
+## the cover's material: its own `material` meta, else a Killbox prop's kind read as one, else concrete
+static func cover_material(t: Target) -> String:
+	if t.has_meta("material"):
+		return String(t.get_meta("material"))
+	if t.has_meta("prop"):
+		var k := String(t.get_meta("prop"))
+		if k in ["crate", "pallet", "door", "table", "shelf"]:
+			return "wood"
+		if k in ["car", "container", "drum", "barrel", "locker", "sign", "vending"]:
+			return "metal"
+		if k in ["window", "screen", "glass"]:
+			return "glass"
+	return "concrete"
+
+## Control's layered break on one hit (fx/fracture.gd): the first hit cuts the cover into its chunks (the data; the look
+## swaps to the chunks once one comes loose), the damage round `at` breaks chunks loose, then the chunks left with no
+## support fall. The cover's box, and the movers' and bolts' copy of it, shrink to what is left; too little left and the
+## rest gives way. `dir`: the round's line, so loose chunks are knocked along it.
+func fracture_hit(t: Target, at: Vector3, dmg: float, radius := Fracture.SPLASH, dir := Vector3.ZERO) -> void:
+	if not t.has_meta("fracture"):
+		t.set_meta("fracture", Fracture.new(t.box, t.max_hp, cover_material(t)))
+	var f = t.get_meta("fracture")
+	var broke: PackedInt32Array = f.hit(at, dmg, radius)
+	var fell: PackedInt32Array = f.unsupported()
+	if broke.is_empty() and fell.is_empty():
+		return
+	_chunk_look(t, f)
+	var push := at - dir * 0.8 if dir != Vector3.ZERO else at
+	for i in broke:
+		_throw_cell(t, f, i, push, true)
+	for i in fell:
+		_throw_cell(t, f, i, at, false)
+	_drop_marks(t, f)
+	if f.gone():
+		_break_cover(t, at)
+		return
+	var left: AABB = f.bounds()
+	t.box = left
+	var idx := int(t.get_meta("cover_box"))
+	if idx >= 0 and idx < obstacles.size():
+		obstacles[idx] = left
+
+## the cover drawn as its chunks: one multimesh of the chunks, each tinted off the cover's colour (the hazard band or
+## slat row where `bands` says), hairline gaps between them so the cracks read; the cover's own node hides
+func _chunk_look(t: Target, f) -> void:
+	var mm_node: MultiMeshInstance3D = t.get_meta("chunks_mm") if t.has_meta("chunks_mm") else null
+	if mm_node == null:
+		var col: Color = t.get_meta("cover_color", Color(0.45, 0.45, 0.45))
+		var bands: Array = t.get_meta("bands", [])
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		var bm := BoxMesh.new()
+		bm.size = f.cell_size() * 0.985
+		mm.mesh = bm
+		mm.instance_count = f.total
+		var m := StandardMaterial3D.new()
+		m.vertex_color_use_as_albedo = true
+		m.roughness = 0.6 if f.material == "metal" else 0.9
+		m.metallic = 0.6 if f.material == "metal" else 0.0
+		if f.material == "glass":
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(t.box.position)
+		for i in f.total:
+			mm.set_instance_color(i, col.darkened(rng.randf() * 0.12))
+			mm.set_instance_transform(i, Transform3D(Basis(), f.centre(i)))
+		mm_node = MultiMeshInstance3D.new()
+		mm_node.multimesh = mm
+		mm_node.material_override = m
+		add_child(mm_node)
+		t.set_meta("chunks_mm", mm_node)
+		# the trim (a barrier's hazard band, a crate's slat row) as a stripe on each chunk it crosses: [chunk, stripe]
+		var cs: Vector3 = f.cell_size()
+		var stripes: Array = []
+		for bd in bands:
+			var y0: float = t.box.position.y + float(bd[0]) - float(bd[1])
+			var y1: float = t.box.position.y + float(bd[0]) + float(bd[1])
+			for i in f.total:
+				var cb: AABB = f.cell_box(i)
+				var lo := maxf(y0, cb.position.y)
+				var hi := minf(y1, cb.end.y)
+				if hi - lo < 0.01:
+					continue
+				# only the chunks on the cover's skin carry it
+				var c3: Vector3i = f.coords(i)
+				if not (c3.x == 0 or c3.z == 0 or c3.x == f.n.x - 1 or c3.z == f.n.z - 1):
+					continue
+				stripes.append([i, Vector3(cb.get_center().x, (lo + hi) * 0.5, cb.get_center().z), hi - lo, bd[2]])
+		if not stripes.is_empty():
+			var sm := MultiMesh.new()
+			sm.transform_format = MultiMesh.TRANSFORM_3D
+			sm.use_colors = true
+			var sb := BoxMesh.new()
+			sb.size = Vector3(cs.x * 0.985 + 0.02, 1.0, cs.z * 0.985 + 0.02)
+			sm.mesh = sb
+			sm.instance_count = stripes.size()
+			for k in stripes.size():
+				var st: Array = stripes[k]
+				sm.set_instance_color(k, st[3])
+				sm.set_instance_transform(k, Transform3D(Basis().scaled(Vector3(1, float(st[2]), 1)), st[1]))
+			var sn := MultiMeshInstance3D.new()
+			sn.multimesh = sm
+			var smat := StandardMaterial3D.new()
+			smat.vertex_color_use_as_albedo = true
+			smat.roughness = 0.6
+			sn.material_override = smat
+			mm_node.add_child(sn)
+			sn.set_meta("stripes", stripes)
+			t.set_meta("stripes_mm", sn)
+		if t.node:
+			t.node.visible = false
+	var mmr: MultiMesh = mm_node.multimesh
+	for i in f.total:
+		if not f.alive(i):
+			mmr.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ZERO), f.centre(i)))
+	if t.has_meta("stripes_mm"):
+		var sn: MultiMeshInstance3D = t.get_meta("stripes_mm")
+		var stripes: Array = sn.get_meta("stripes")
+		for k in stripes.size():
+			if not f.alive(int(stripes[k][0])):
+				sn.multimesh.set_instance_transform(k, Transform3D(Basis().scaled(Vector3.ZERO), stripes[k][1]))
+
+## one chunk thrown: knocked away from `from` when the hit broke it, or dropping with a nudge when it lost its support
+func _throw_cell(t: Target, f, i: int, from: Vector3, knocked: bool) -> void:
+	if _debris_n >= DEBRIS_MAX:
+		return
+	var mi := MeshInstance3D.new()
+	var bx := BoxMesh.new()
+	bx.size = f.cell_size() * 0.95
+	mi.mesh = bx
+	var m := StandardMaterial3D.new()
+	var col: Color = t.get_meta("cover_color", Color(0.45, 0.45, 0.45))
+	if t.has_meta("chunks_mm"):
+		col = (t.get_meta("chunks_mm") as MultiMeshInstance3D).multimesh.get_instance_color(i)
+	m.albedo_color = col
+	m.roughness = 0.9
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	var at: Vector3 = f.centre(i)
+	mi.global_position = at
+	var rnd := Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 2.0
+	var v: Vector3
+	if knocked:
+		v = DebrisRules.launch(at, f.box.get_center(), from, 3.0, rnd) * 0.6
+	else:
+		v = Vector3(rnd.x * 0.5, 0.2, rnd.z * 0.5)
+	var floor_y: float = f.box.position.y
+	_debris_n += 1
+	_tracers.append({ "node": mi, "t": 6.0, "vel": v, "life": 6.0, "spin": rnd * (8.0 if knocked else 3.0), "floor": floor_y, "debris": true })
+
+## the small layer of a hit (the reel's particles): the material's bits thrown off the surface (wood as splinters),
+## metal's sparks, concrete's dust; `big` scales it for a break
+func material_hit(mname: String, at: Vector3, normal: Vector3, col: Color, big := 1.0) -> void:
+	var md: Dictionary = Fracture.mat(mname)
+	var nrm := normal if normal != Vector3.ZERO else Vector3.UP
+	if int(md.sparks) > 0:
+		spark(at, false)
+		for i in int(round(float(md.sparks) * big)):
+			var sv := (nrm + Vector3(randf() - 0.5, randf() * 0.6, randf() - 0.5)).normalized() * (5.0 + randf() * 6.0)
+			_dot(at, Color(1.0, 0.75 + randf() * 0.2, 0.35), 0.015 + randf() * 0.012, 0.18 + randf() * 0.15, sv)
+	else:
+		CombatFx.impact(self, at, nrm, false, Color.WHITE)
+	var bit_col: Color = md.bit_col if md.bit_col != null else col
+	var bits := int(round(float(md.bits) * big))
+	for i in bits:
+		if _debris_n >= DEBRIS_MAX:
+			break
+		var mi := MeshInstance3D.new()
+		var bx := BoxMesh.new()
+		var k: float = float(md.bit) * (0.6 + randf() * 0.8)
+		bx.size = Vector3(k, k, k * float(md.long) * (0.6 + randf() * 0.8))
+		mi.mesh = bx
+		var m := StandardMaterial3D.new()
+		m.albedo_color = bit_col.darkened(randf() * 0.25)
+		m.roughness = 0.3 if mname in ["metal", "glass"] else 0.9
+		if bit_col.a < 1.0:
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mi.material_override = m
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+		mi.global_position = at + nrm * 0.03
+		var v := (nrm * 1.2 + Vector3(randf() - 0.5, randf() * 0.9, randf() - 0.5)).normalized() * (2.0 + randf() * 3.5)
+		var fy: float = at.y - 2.0
+		if player and player.ground_at.is_valid():
+			fy = float(player.ground_at.call(at.x, at.z))
+		_debris_n += 1
+		_tracers.append({ "node": mi, "t": 1.6, "vel": v, "life": 1.6, "spin": Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * 20.0, "floor": fy, "debris": true })
+	var dust: float = float(md.dust) * minf(big, 2.0)
+	if dust > 0.0:
+		var dc: Color = md.dust_col
+		for i in int(ceil(dust * 3.0)):
+			_dot(at + nrm * 0.15 + Vector3(randf() - 0.5, randf() * 0.3, randf() - 0.5) * 0.25 * big, dc,
+				0.12 + dust * 0.22 * (0.7 + randf() * 0.6) * big, 0.7 + dust * 0.8, nrm * 0.4 + Vector3(0, 0.35, 0))
+
+## the surface layer: a round's mark stays on the cover (its material's colour: a splintered hole, a chipped pit, a
+## bright scrape on metal, a starred chip on glass) until the chunk under it breaks away; 20 a cover at most
+const MARKS_MAX := 20
+func _mark(t: Target, at: Vector3, normal: Vector3) -> void:
+	if not is_inside_tree() or normal == Vector3.ZERO:
+		return
+	var md: Dictionary = Fracture.mat(cover_material(t))
+	var mi := MeshInstance3D.new()
+	var q := QuadMesh.new()
+	var r := 0.07 + randf() * 0.05
+	q.size = Vector2(r, r)
+	mi.mesh = q
+	var m := StandardMaterial3D.new()
+	m.albedo_color = md.mark
+	m.roughness = 0.95
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color.a = 0.85
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	var up := Vector3.UP if absf(normal.y) < 0.9 else Vector3.FORWARD
+	mi.global_transform = Transform3D(Basis.looking_at(-normal, up).rotated(normal, randf() * TAU), at + normal * 0.006)
+	var marks: Array = t.get_meta("marks", [])
+	marks.append(mi)
+	if marks.size() > MARKS_MAX:
+		var old: Node = marks.pop_front()
+		if is_instance_valid(old):
+			old.queue_free()
+	t.set_meta("marks", marks)
+
+## marks whose chunk came away go with it
+func _drop_marks(t: Target, f) -> void:
+	var marks: Array = t.get_meta("marks", [])
+	var keep: Array = []
+	for mk in marks:
+		if not is_instance_valid(mk):
+			continue
+		var p: Vector3 = (mk as Node3D).global_position
+		var on := -1
+		var best := INF
+		for i in f.total:
+			var d: float = f.cell_box(i).grow(0.02).get_center().distance_to(p)
+			if f.cell_box(i).grow(0.02).has_point(p) and d < best:
+				best = d
+				on = i
+		if on >= 0 and not f.alive(on):
+			(mk as Node).queue_free()
+		else:
+			keep.append(mk)
+	t.set_meta("marks", keep)
+
+func _clear_marks(t: Target) -> void:
+	for mk in t.get_meta("marks", []):
+		if is_instance_valid(mk):
+			(mk as Node).queue_free()
+	t.set_meta("marks", [])
 
 ## a box coming apart (fx/debris_rules.gd): as many chunks as its size says, starting where they were in it, thrown away
 ## from a blast (`origin`) or slumping out of its heart when it just gives way
@@ -2490,6 +2763,9 @@ func blast_cover(at: Vector3, radius: float, dmg: float) -> void:
 			continue
 		t.take(dmg * (1.0 - 0.6 * d / radius), true, 1.0)
 		if t.hp > 0.0:
+			if t.has_meta("cover_box"):
+				# a blast that leaves it standing still tears a bite out of the near side
+				fracture_hit(t, q, dmg * (1.0 - 0.6 * d / radius), minf(radius * 0.35, 1.4))
 			continue
 		if t.has_meta("cover_box"):
 			_break_cover(t, at)

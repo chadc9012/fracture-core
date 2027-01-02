@@ -417,6 +417,10 @@ var _skid_i := 0
 var _skid_last := Vector3.INF
 var _skidding := false
 var _bonnet: CPUParticles3D
+## settled snow on the road (0..1, street_slice.gd road_snow): the wheels throw it up behind (the owner's Oversteer reel,
+## Jan 2: a slide in the snow raising a white wake); a slide in it swaps the tyre smoke for powder
+var snow := 0.0
+var _spray: Array = []
 
 func drive_fx(dt: float) -> void:
 	var c: Node3D = node
@@ -437,6 +441,16 @@ func drive_fx(dt: float) -> void:
 	var skidding := (slide or hard) and not hover
 	for s in _smoke:
 		(s as CPUParticles3D).emitting = skidding
+		# in snow a slide throws powder, not rubber smoke
+		var sc: Color = Color(0.95, 0.97, 1.0) if snow > 0.2 else (s as CPUParticles3D).get_meta("smoke", Color(0.85, 0.85, 0.85))
+		(s as CPUParticles3D).color_ramp.set_color(0, Color(sc.r, sc.g, sc.b, 0.55))
+	# the snow wake: any driving through settled snow kicks a spray off the rear wheels, much more in a slide
+	var wake := 0.0 if hover or snow < 0.15 else clampf((sp - 4.0) / 12.0, 0.0, 1.0) * (1.0 + (1.5 if slide else 0.0))
+	for w in _spray:
+		var sp_p := w as CPUParticles3D
+		sp_p.emitting = wake > 0.05
+		sp_p.speed_scale = 0.8 + wake * 0.5
+		sp_p.scale_amount_max = 0.35 + wake * 0.35 * snow
 	# a badly damaged hull (the garage's repair state past 60) smokes from the bonnet
 	if _bonnet:
 		_bonnet.emitting = int(c.get_meta("damage", 0)) >= 60
@@ -505,6 +519,34 @@ func _build_fx() -> void:
 		p.local_coords = false
 		c.add_child(p)
 		_smoke.append(p)
+	# the snow wake: white clods and powder thrown back and up off the rear tyres, falling again
+	var snow_m := StandardMaterial3D.new()
+	snow_m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	snow_m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	snow_m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	snow_m.vertex_color_use_as_albedo = true
+	var snow_q := QuadMesh.new()
+	snow_q.size = Vector2(0.35, 0.35)
+	snow_q.material = snow_m
+	for sx: float in [-0.8, 0.8]:
+		var p := CPUParticles3D.new()
+		p.name = "SnowSpray"
+		p.mesh = snow_q
+		p.amount = 40
+		p.lifetime = 0.9
+		p.emitting = false
+		p.direction = Vector3(signf(sx) * 0.25, 0.55, 1.0)
+		p.spread = 22.0
+		p.initial_velocity_min = 2.5
+		p.initial_velocity_max = 6.0
+		p.gravity = Vector3(0, -7.0, 0)
+		p.scale_amount_min = 0.25
+		p.scale_amount_max = 0.6
+		p.color_ramp = _fade_ramp(Color(0.97, 0.98, 1.0, 0.85), Color(0.95, 0.96, 1.0, 0.0))
+		p.position = Vector3(sx, 0.12, HALF_LENGTH * 0.72)
+		p.local_coords = false
+		c.add_child(p)
+		_spray.append(p)
 	_bonnet = CPUParticles3D.new()
 	_bonnet.name = "BonnetSmoke"
 	_bonnet.mesh = smoke_q

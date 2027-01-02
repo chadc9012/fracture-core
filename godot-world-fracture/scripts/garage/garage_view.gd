@@ -174,6 +174,9 @@ func _load_car() -> void:
 	var length: float = f.hl * 2.0
 	_dist = clampf(length * 2.0, 6.0, MAX_DIST)
 	_apply_preview()
+	_clear_carousel()
+	_focus = focus_for(group)
+	_target = _focus.target
 
 func _apply_preview() -> void:
 	if _car:
@@ -392,12 +395,174 @@ func _concrete_texture() -> Texture2D:
 
 # ------------------------------------------------------------------------------------------------ camera
 func _process(delta: float) -> void:
-	if _auto and not _drag:
-		_yaw += delta * 0.18
+	# the swoop (the owner's Oversteer reel, Jan 2): on a tab change the camera glides to that tab's framing, dipping
+	# low on the way so it sweeps under the car's line rather than cutting; the player's drag takes it back at once
+	if _swoop > 0.0 and not _drag:
+		_swoop = maxf(0.0, _swoop - delta)
+		var k := 1.0 - exp(-3.2 * delta)
+		_target = _target.lerp(_focus.target, k)
+		_dist = lerpf(_dist, float(_focus.dist), k)
+		var dip := sin(clampf(1.0 - _swoop / SWOOP_S, 0.0, 1.0) * PI) * 6.0
+		_pitch = lerpf(_pitch, float(_focus.pitch) - dip, k)
+		if _focus.has("yaw"):
+			_yaw = lerp_angle(_yaw, float(_focus.yaw), k)
+	elif _auto and not _drag:
+		_yaw += delta * (0.06 if group in ["WHEELS", "TUNING"] else 0.18)
 	var p := deg_to_rad(_pitch)
-	var target := Vector3(0, 0.55, 0)
-	_cam.position = target + Vector3(sin(_yaw) * cos(p), sin(p), cos(_yaw) * cos(p)) * _dist
-	_cam.look_at(target)
+	_cam.position = _target + Vector3(sin(_yaw) * cos(p), sin(p), cos(_yaw) * cos(p)) * _dist
+	_cam.look_at(_target)
+	_step_carousel(delta)
+
+# ------------------------------------------------------------------------------------- framing and the rim carousel
+const SWOOP_S := 1.4
+var _target := Vector3(0, 0.55, 0)
+var _focus := { "target": Vector3(0, 0.55, 0), "pitch": 17.0, "dist": 7.2 }
+var _swoop := 0.0
+
+## where each tab looks: the whole car for paint, low on the front wheel for rims, tyres and tuning, the nose for the
+## lights, the tail for the wing and exhaust (body kit), the side for armour and performance
+func focus_for(g: String) -> Dictionary:
+	var whole := clampf(_car_len() * 2.0, 6.0, MAX_DIST)
+	var wheel := _front_wheel()
+	match g:
+		"WHEELS", "TUNING":
+			if wheel != Vector3.INF:
+				# looking at the wheel from its own side, a little ahead of it
+				var side := 1.0 if wheel.x >= 0.0 else -1.0
+				return { "target": wheel + Vector3(0, 0.05, 0), "pitch": 7.0, "dist": 3.0 if g == "WHEELS" else 3.8,
+					"yaw": side * (PI * 0.5 - 0.45) }
+		"LIGHTS", "BODY KIT":
+			# the nose for the lights, a rear three-quarter for the kit (wing, diffuser, exhaust)
+			var fwd := _car_fwd()
+			var d := fwd if g == "LIGHTS" else -fwd
+			return { "target": Vector3(0, 0.6 if g == "LIGHTS" else 0.75, 0) + d * _car_len() * 0.3, "pitch": 9.0 if g == "LIGHTS" else 15.0,
+				"dist": whole * (0.7 if g == "LIGHTS" else 0.85), "yaw": atan2(d.x, d.z) + 0.55 }
+	return { "target": Vector3(0, 0.55, 0), "pitch": 17.0, "dist": whole }
+
+func _set_focus(g: String) -> void:
+	_focus = focus_for(g)
+	_swoop = SWOOP_S
+
+## the car's nose direction in the garage's world (the turntable's turn included)
+func _car_fwd() -> Vector3:
+	if _car == null:
+		return Vector3(0, 0, 1)
+	var f: Vector3 = Kit.frame(_car).fwd
+	var w: Vector3 = _turn.global_transform.basis * f if _turn else f
+	w.y = 0.0
+	return w.normalized() if w.length() > 0.01 else Vector3(0, 0, 1)
+
+func _car_len() -> float:
+	if _car == null:
+		return 4.4
+	return float(Kit.frame(_car).hl) * 2.0
+
+## the front wheel's centre in the garage's world (the turntable turns, so it is read each time), INF when the model
+## names no wheels
+func _front_wheel() -> Vector3:
+	var w := _wheel_node()
+	return w.global_position if w else Vector3.INF
+
+func _wheel_node() -> Node3D:
+	if _car == null:
+		return null
+	for n in _car.find_children("Wheel*", "Node3D", true, false):
+		if String(n.name).substr(5, 1) == "F":
+			return n as Node3D
+	var any := _car.find_children("Wheel*", "Node3D", true, false)
+	return any[0] as Node3D if any.size() > 0 else null
+
+## the rims in a row under the car, the reel's carousel: this car's own wheel in each finish the shop sells (the rims
+## recolour the car's wheels, so what spins here is what gets fitted), the picked one big in the middle, the row
+## sliding to it, every rim turning slowly on its axle. Only on the WHEELS tab.
+var _carousel: Node3D
+var _rims: Array = []           # [ { id, node } ]
+var _slide := 0.0
+
+const RIM_GAP := 0.5
+const RIM_SIZE := 0.4           # metres across, drawn
+func _build_carousel() -> void:
+	_clear_carousel()
+	var w := _wheel_node()
+	if w == null or _cam == null:
+		return
+	_carousel = Node3D.new()
+	_carousel.name = "RimCarousel"
+	_cam.add_child(_carousel)
+	_carousel.position = Vector3(0, -0.34, -2.2)
+	# its own soft key light from the camera side, so chrome and candy read against the dark bay (the reel's rims glow)
+	var key := OmniLight3D.new()
+	key.position = Vector3(0.3, 0.5, 0.9)
+	key.omni_range = 3.0
+	key.light_energy = 2.2
+	key.light_color = Color(1.0, 0.95, 0.88)
+	_carousel.add_child(key)
+	var rim_light := OmniLight3D.new()
+	rim_light.position = Vector3(-0.8, 0.3, -0.6)
+	rim_light.omni_range = 2.5
+	rim_light.light_energy = 1.2
+	rim_light.light_color = Color(0.7, 0.85, 1.0)
+	_carousel.add_child(rim_light)
+	var items: Array = []
+	for it in Catalog.items_for_slot("wheels"):
+		if order.block_reason(state, it.id) == "" or state.installed(_vehicle().id).get("wheels", "") == it.id:
+			items.append(it)
+	for it in items:
+		var pivot := Node3D.new()
+		_carousel.add_child(pivot)
+		var dup := w.duplicate() as Node3D
+		dup.transform = Transform3D.IDENTITY
+		var holder := Node3D.new()
+		holder.add_child(dup)
+		pivot.add_child(holder)
+		# centre it and size it: its meshes' box in its own space
+		var box := AABB()
+		var first := true
+		for mi in dup.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = (dup.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform) * (mi as MeshInstance3D).get_aabb() if dup.is_inside_tree() else (mi as MeshInstance3D).transform * (mi as MeshInstance3D).get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		if dup is MeshInstance3D:
+			var b0: AABB = (dup as MeshInstance3D).get_aabb()
+			box = b0 if first else box.merge(b0)
+		var across := maxf(box.size.y, maxf(box.size.x, box.size.z))
+		var k := RIM_SIZE / maxf(across, 0.01)
+		dup.position = -box.get_center()
+		holder.scale = Vector3.ONE * k
+		# the axle (the car's x) toward the camera
+		holder.rotation = Vector3(0, PI * 0.5 * (1.0 if _front_wheel().x >= 0.0 else -1.0), 0)
+		var look: Dictionary = it.look
+		Kit._recolor(dup, ["Rim", "WHEEL", "Wheel"], Color(look.color), float(look.metal), float(look.rough))
+		_rims.append({ "id": it.id, "node": pivot })
+
+func _clear_carousel() -> void:
+	if _carousel and is_instance_valid(_carousel):
+		_carousel.queue_free()
+	_carousel = null
+	_rims = []
+
+## which rim is in the middle: the one in the order, else the one fitted, else the first
+func carousel_pick() -> int:
+	var want: String = order.lines.get("wheels", state.installed(_vehicle().id).get("wheels", ""))
+	for i in _rims.size():
+		if _rims[i].id == want:
+			return i
+	return 0
+
+func _step_carousel(delta: float) -> void:
+	if _carousel == null or _rims.is_empty():
+		return
+	var pick := carousel_pick()
+	_slide = lerpf(_slide, float(pick), 1.0 - exp(-8.0 * delta))
+	for i in _rims.size():
+		var n: Node3D = _rims[i].node
+		var off := float(i) - _slide
+		var on := absf(off) < 0.5
+		n.position = Vector3(off * RIM_GAP, 0.0, -absf(off) * 0.18)
+		var sc := lerpf(1.0, 0.62, clampf(absf(off), 0.0, 1.0))
+		n.scale = Vector3.ONE * sc
+		n.visible = absf(off) < 3.6
+		n.rotate_object_local(Vector3(0, 0, 1), delta * (1.6 if on else 0.6))
 
 func _input_3d(e: InputEvent) -> void:
 	if e is InputEventMouseButton:
@@ -572,11 +737,17 @@ func _refresh() -> void:
 		var b := Data.button(g, g == group)
 		b.pressed.connect(func():
 			group = g
+			_set_focus(g)
 			_refresh())
 		_tabs.add_child(b)
 	# items in this group, by slot
 	_clear(_list)
 	_layout()
+	if group == "WHEELS":
+		if _carousel == null:
+			_build_carousel()
+	else:
+		_clear_carousel()
 	if group == "TUNING":
 		_tuning()
 	if group == "BODY KIT":
