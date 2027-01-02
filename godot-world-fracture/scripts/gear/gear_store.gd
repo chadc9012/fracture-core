@@ -185,6 +185,17 @@ static func clean(d: Dictionary) -> Dictionary:
 	# the helmet hidden on the body (character menu APPEARANCE: SHOW HELMET off), Destiny's helmet toggle
 	if bool(d.get("helmet_off", false)):
 		out.helmet_off = true
+	# the foundry's parts and its builds on the clock (gear/foundry.gd, Jan 2)
+	var parts: Variant = d.get("parts", {})
+	out.parts = {}
+	if parts is Dictionary:
+		for k in parts:
+			if int(parts[k]) > 0:
+				out.parts[str(k)] = int(parts[k])
+	out.foundry = []
+	for job in d.get("foundry", []):
+		if job is Dictionary and job.has("bp") and job.has("done"):
+			out.foundry.append({ "bp": str(job.bp), "start": int(job.get("start", 0)), "done": int(job.done) })
 	var lo: Variant = d.get("loadouts", [])
 	out.loadouts = []
 	if lo is Array:

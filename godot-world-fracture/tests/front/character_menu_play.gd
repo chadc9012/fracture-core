@@ -438,6 +438,31 @@ func _ready() -> void:
 		crow.pressed.emit()
 		await get_tree().process_frame
 		check("a tap moves to the next opened companion (%s)" % m._col_said, String(Gear.profile_load().get("companion", "hound")) != "hound")
+	# the foundry (Jan 2): a basic blueprint BUILD with its parts, RUSH, CLAIM
+	for k in ["alloy_plate", "circuit_braid"]:
+		var gp2: Dictionary = m.gear
+		if not (gp2.get("parts") is Dictionary):
+			gp2.parts = {}
+		gp2.parts[k] = 50
+	m._refresh()
+	await get_tree().process_frame
+	var fb := m._picker.find_child("FndBuild_bp-special-synth", true, false) as Button
+	check("the foundry lists the Special Ammo Synth with BUILD", fb != null and not fb.disabled)
+	if fb:
+		fb.pressed.emit()
+		await get_tree().process_frame
+	var rush := m._picker.find_child("FndRush_0", true, false) as Button
+	check("building: it's on the clock with RUSH (%s)" % m._col_said, rush != null and (Gear.load_save().get("foundry", []) as Array).size() == 1)
+	if rush:
+		rush.pressed.emit()
+		await get_tree().process_frame
+	var claim := m._picker.find_child("FndClaim_0", true, false) as Button
+	check("rushed: CLAIM", claim != null)
+	var syn0 := int((Gear.profile_load().get("consumables", {}) as Dictionary).get("special-synth", 0))
+	if claim:
+		claim.pressed.emit()
+		await get_tree().process_frame
+	check("claimed into the consumables (%s)" % m._col_said, int((Gear.profile_load().get("consumables", {}) as Dictionary).get("special-synth", 0)) == syn0 + 1)
 	# the strike armory: buy one at its level, upgrade it, swap it into a slot
 	check("the sheet carries the Supply Pod and the armory", m._picker.find_child("StrikeSlot_0", true, false) != null and m._picker.find_child("StrikeBuy_sky_lance", true, false) != null)
 	m.profile.xp = maxi(int(m.profile.get("xp", 0)), Progression.total_for_level(12))

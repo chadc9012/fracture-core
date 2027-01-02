@@ -3,7 +3,8 @@ const CombatFx := preload("res://scripts/vfx/combat_fx.gd")
 const Collections := preload("res://scripts/progress/collections.gd")   # ammo synthesis (Jan 2)
 const Strikes := preload("res://scripts/combat/strikes.gd")   # call-down strikes (Jan 2)
 const Companion := preload("res://scripts/combat/companion.gd")
-const Mastery := preload("res://scripts/gear/mastery.gd")      # weapon ranks 0-30, reforges, Mastery Rank (Jan 2)   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
+const Mastery := preload("res://scripts/gear/mastery.gd")      # weapon ranks 0-30, reforges, Mastery Rank (Jan 2)
+const Foundry := preload("res://scripts/gear/foundry.gd")      # the parts a kill drops (Jan 2)   # the hound / wolf / fox / drone at your side (Jan 2)   # the shots' flame, light, smoke, sparks (Dec 1)
 const Settings := preload("res://scripts/front/settings_store.gd")
 const Sound := preload("res://scripts/audio/sound.gd")
 ## Shooting on foot (the Dec 4 plan, phase 2): the operator's gun in the right hand (the web game's authored rifle GLBs —
@@ -1749,6 +1750,7 @@ var _cat_unsaved := 0
 
 ## a kill ranks the weapon that made it (mastery.gd); written with the catalysts' kills
 var _rank_kills := {}
+var _parts := {}           # foundry parts picked up, not yet in the save
 var _rank_melee := ""
 var rank_ups := 0          # (tests)
 func _rank_kill(kind: String) -> void:
@@ -1777,9 +1779,12 @@ func _catalyst_kill(kind: String) -> void:
 
 ## writes the pending catalyst kills to the gear save; a catalyst finished shows a toast and the gun reloads with it
 func flush_catalysts() -> void:
-	if _cat_kills.is_empty() and _rank_kills.is_empty():
+	if _cat_kills.is_empty() and _rank_kills.is_empty() and _parts.is_empty():
 		return
 	var d := Gear.load_save()
+	for k in _parts:
+		Foundry.add_part(d, String(k), int(_parts[k]))
+	_parts.clear()
 	var done: Array = []
 	for id in _cat_kills:
 		if Gear.add_catalyst_kills(d, String(id), int(_cat_kills[id])):
@@ -1821,6 +1826,9 @@ func flush_catalysts() -> void:
 
 func _feat_kill(t: Target, kind: String, head: bool) -> void:
 	if t.has_meta("enemy") or t.has_meta("boss"):
+		# the foundry's parts off the kill (foundry.gd), written with the ranks
+		for k in Foundry.kill_parts([randf(), randf()], t.has_meta("boss")).keys():
+			_parts[k] = int(_parts.get(k, 0)) + 1
 		_catalyst_kill(kind)
 		Feats.note_kill(kind, head, Feats.now_s(), randf())
 		# the kill confirmed (feel.gd, CoD): ELIMINATED <who> · HEADSHOT under the crosshair

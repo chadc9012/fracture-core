@@ -8,6 +8,7 @@ signal closed
 
 const Entrances := preload("res://scripts/dungeon/dungeon_entrances.gd")
 const LostSectors := preload("res://scripts/dungeon/lost_sectors.gd")     # the lands' lost sectors (Jan 2)
+const Foundry := preload("res://scripts/gear/foundry.gd")     # a boss's Neural Core, a clear's Fracture Shards (Jan 2)
 const Sets := preload("res://scripts/dungeon/dungeon_sets.gd")
 const Kit := preload("res://scripts/dungeon/dungeon_kit.gd")
 const Player := preload("res://scripts/player/operator_player.gd")
@@ -1397,6 +1398,12 @@ func _on_boss_killed(_id: String, _reward: Dictionary) -> void:
 			controls.toast("RELIC · %s" % Gear.drop_text(rel))
 	_learn()
 	_offer_bind(String(_st().title), "elite")
+	# the foundry's parts: the boss's Neural Core; the last boss's clear, Fracture Shards
+	var gp := Gear.load_save()
+	Foundry.add_part(gp, "neural_core", 1)
+	if stage + 1 >= _stages().size():
+		Foundry.add_part(gp, "fracture_shard", 1 if LostSectors.is_sector(dungeon_id) else 3)
+	Gear.save(gp)
 	if stage + 1 >= _stages().size():
 		Entrances.cleared(dungeon_id)
 	p = Gear.profile_load()

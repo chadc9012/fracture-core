@@ -41,6 +41,7 @@ const BoardHud := preload("res://scripts/player/board_hud.gd")
 const Strikes := preload("res://scripts/combat/strikes.gd")      # the call-down strikes carried (Jan 2)
 const Companion := preload("res://scripts/combat/companion.gd")  # the companion at your side (Jan 2)
 const Mastery := preload("res://scripts/gear/mastery.gd")        # weapon ranks, reforges, Mastery Rank (Jan 2)
+const Foundry := preload("res://scripts/gear/foundry.gd")        # blueprints, parts, builds on a clock (Jan 2)
 const StoreCatalog := preload("res://scripts/progress/store_catalog.gd")
 const IAP := preload("res://scripts/progress/iap.gd")
 
@@ -1135,6 +1136,7 @@ func _collections_panel(body: VBoxContainer) -> void:
 			ub.name = "StrikeUp_" + String(sid)
 			ub.size_flags_horizontal = Control.SIZE_FILL
 			ub.custom_minimum_size.x = 110
+	_foundry_panel(body)
 	_heading("CONSUMABLES", body)
 	for id in Collections.CONSUMABLES:
 		var c: Dictionary = Collections.CONSUMABLES[id]
@@ -1169,6 +1171,107 @@ func _collections_panel(body: VBoxContainer) -> void:
 		note.add_theme_font_size_override("font_size", 11)
 		note.text = _col_said
 		body.add_child(note)
+
+## the foundry (foundry.gd): the parts carried, the builds on the clock (CLAIM when ready, RUSH for Nex), the blueprints
+## (BUILD with their parts, BUY the ones not had)
+func _foundry_panel(body: VBoxContainer) -> void:
+	var q := Foundry.queue(gear)
+	_heading("FOUNDRY  ·  %d / %d BUILDING" % [q.size(), Foundry.QUEUE], body)
+	var pl := Label.new()
+	pl.name = "FoundryParts"
+	var bits: Array = []
+	for k in Foundry.PARTS:
+		bits.append("%s %d" % [Foundry.PARTS[k].name, Foundry.part(gear, k)])
+	bits.append("Reforge Core %d" % Foundry.part(gear, "reforge_core"))
+	pl.text = "   ·   ".join(bits)
+	pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pl.add_theme_font_size_override("font_size", 12)
+	body.add_child(pl)
+	for i in q.size():
+		var job: Dictionary = q[i]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "FndJob_%d" % i
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.add_theme_font_size_override("font_size", 13)
+		var lf := Foundry.left(job)
+		l.text = "%s   ·   %s" % [Foundry.BLUEPRINTS[job.bp].name, Foundry.time_text(lf)]
+		row.add_child(l)
+		if lf <= 0:
+			var cb := _small(row, "CLAIM", func() -> void: foundry_claim(i))
+			cb.name = "FndClaim_%d" % i
+			cb.size_flags_horizontal = Control.SIZE_FILL
+			cb.custom_minimum_size.x = 80
+		else:
+			var rb := _small(row, "RUSH %d" % Foundry.rush_cost(job), func() -> void: foundry_rush(i))
+			rb.name = "FndRush_%d" % i
+			rb.size_flags_horizontal = Control.SIZE_FILL
+			rb.custom_minimum_size.x = 100
+	for bp in Foundry.BLUEPRINTS:
+		var b: Dictionary = Foundry.BLUEPRINTS[bp]
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 6)
+		body.add_child(row)
+		var l := Label.new()
+		l.name = "FndBp_" + String(bp)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_font_size_override("font_size", 12)
+		var needs: Array = []
+		for k in b.needs:
+			needs.append("%d/%d %s" % [mini(Foundry.part(gear, k), int(b.needs[k])), int(b.needs[k]), Foundry.PARTS[k].name])
+		if int(b.nex) > 0:
+			needs.append("%d Nex" % int(b.nex))
+		var mins := int(b.mins)
+		l.text = "%s   ·   %s\n%s" % [b.name, ("%dh" % (mins / 60)) if mins >= 60 and mins % 60 == 0 else "%d min" % mins, ", ".join(needs)]
+		var own := Foundry.owns(profile, bp)
+		if not own:
+			l.modulate = Color(1, 1, 1, 0.6)
+		row.add_child(l)
+		if own:
+			var bb := _small(row, "BUILD", func() -> void: foundry_build(bp))
+			bb.name = "FndBuild_" + String(bp)
+			bb.size_flags_horizontal = Control.SIZE_FILL
+			bb.custom_minimum_size.x = 80
+			bb.disabled = not Foundry.missing(gear, profile, bp).is_empty() or q.size() >= Foundry.QUEUE
+		else:
+			var ub := _small(row, "BLUEPRINT %d" % int(b.price), func() -> void: foundry_buy(bp))
+			ub.name = "FndBuy_" + String(bp)
+			ub.size_flags_horizontal = Control.SIZE_FILL
+			ub.custom_minimum_size.x = 130
+
+func foundry_buy(bp: String) -> void:
+	var why := Foundry.buy(profile, bp)
+	_col_said = why if why != "" else "The %s blueprint is yours." % Foundry.BLUEPRINTS[bp].name
+	Gear.profile_save(profile)
+	_refresh()
+
+func foundry_build(bp: String) -> void:
+	var why := Foundry.build(gear, profile, bp)
+	_col_said = why if why != "" else "Building: %s." % Foundry.BLUEPRINTS[bp].name
+	if why == "":
+		Gear.save(gear)
+		Gear.profile_save(profile)
+	_refresh()
+
+func foundry_rush(i: int) -> void:
+	var why := Foundry.rush(gear, profile, i)
+	_col_said = why if why != "" else "Rushed."
+	if why == "":
+		Gear.save(gear)
+		Gear.profile_save(profile)
+	_refresh()
+
+func foundry_claim(i: int) -> void:
+	var got := Foundry.claim(gear, profile, i)
+	_col_said = ("Claimed: %s%s" % [got.name, " (in your engrams)" if String(got.kind) == "weapon" else ""]) if not got.is_empty() else "Not ready."
+	if not got.is_empty():
+		Gear.save(gear)
+		Gear.profile_save(profile)
+		gear_dirty = true
+	_refresh()
 
 ## reforges a rank-30 weapon (mastery.gd)
 var reforge_said := ""
