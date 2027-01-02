@@ -16,6 +16,8 @@ extends RefCounted
 ##   dash(parent, rig, dir, col, ui)                   afterimages, a streak, speed lines
 ## `ui` is a Control to draw the flash and speed lines on (null skips them); `shake` a Callable(strength).
 
+const EfkFx := preload("res://scripts/vfx/efk_fx.gd")
+
 const RIM := "shader_type spatial; render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
 uniform vec4 col : source_color = vec4(0.4, 0.9, 1.0, 1.0); uniform float power = 1.0; uniform float width = 2.0;
 void fragment() { float f = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), width);
@@ -297,6 +299,8 @@ static func _plane_fx(parent: Node3D, at: Vector3, size: float, mat: Material) -
 
 ## the burst itself, by element, on the ground point `ground` (`big`: a super's size, with a second wave and more of it)
 static func _elemental(parent: Node3D, ground: Vector3, radius: float, el: String, big: bool) -> void:
+	# on computers Effekseer's effect for the element plays in the burst too (vfx/efk_fx.gd; web and phones: this alone)
+	EfkFx.burst(parent, ground, radius, el, big)
 	var E: Dictionary = ELEMENTS[el]
 	var col: Color = E.col
 	var hot: Color = E.hot
