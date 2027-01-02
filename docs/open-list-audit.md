@@ -7,6 +7,7 @@ test are there, not that it feels right on a phone. Only the boss tests were re-
 ## Built since Dec 5 (do not redo; gap-audit.md still lists them as gaps)
 | Row | Evidence |
 | --- | --- |
+| 7 Weather that matters | `world/weather.gd` (ground wetness from the last day's rain, `grip`, `crosswind`, `sight`), `region_weather.gd`, cars and enemies read them; `weather_test` and `weather_effects_test` pass (re-run Jan 1) |
 | 4 Player cover | `combat/cover.gd`, `tests/combat/cover_test.gd`, `cover_wiring_test.gd`, used by `player/operator_player.gd` |
 | 5 Boss learning | `combat/player_habits.gd` + `boss.gd`; `boss_learning_test`, `boss_watch_test` pass |
 | 6 Free-flow combat | `combat/freeflow.gd`, `tests/combat/freeflow_test.gd`; `close_combat.gd` |
@@ -26,14 +27,13 @@ test are there, not that it feels right on a phone. Only the boss tests were re-
 - **1 Voices**: 15,848+ lines exist and the Dec casting moved them to Kokoro; the owner's opinion of them is not recorded since.
 
 ## Not found in the code (real gaps)
-- **7 Weather that matters**: `region_weather.gd` and `wet_night.gd` exist, but no rain memory, persistence between visits, or
-  handling/visibility effect (grep: none).
 - **9 Road grammar**: no dirt roads (grep: 0).
 - **11 Cave systems and underwater caves**: no cave-system code found.
 - **18 GTA-V-style vehicles**: another session's row (Blender vehicles, `docs/vehicles/blender-jan1`); not touched here.
 
 ## Suggested order
-1. Weather that matters (7): per-region rain state that lasts, wet-road grip, reduced visibility.
-2. Cave systems with secrets, above and below water (11).
-3. Dirt-road grammar (9).
-4. A shot-count audit of cinematics (14).
+1. Cave systems with secrets, above and below water (11).
+2. Dirt-road grammar (9).
+3. A shot-count audit of cinematics (14).
+
+**Correction, Jan 1 20:20:** the first version of this audit listed row 7 (weather) as a gap from a grep for "rain memory" and similar words. Reading `world/weather.gd` showed it is built; the grep missed it because the code says `wetness`, `grip` and `sight`. Other "not found" rows (caves, dirt roads) were found the same way, so read the code before building them.
