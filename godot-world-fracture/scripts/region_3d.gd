@@ -51,9 +51,11 @@ var m: Dictionary = {}
 static var season := -1
 const SEASONS := ["SPRING", "SUMMER", "AUTUMN", "WINTER"]
 ## the lands that stay as they are all year: the tropics, the deserts, the fire, the ice, the deep
-const NO_WINTER := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire", "neon-city", "nexus"]
+## (Jan 2 13:48: Eldergrove and Veridan join — their key art is high summer, and on the calendar's winter they rendered a
+## greyed meadow under bare brown oaks, nothing like the boards)
+const NO_WINTER := ["eldergrove", "veridan", "horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire", "neon-city", "nexus"]
 const SNOW_LANDS := ["frostspire", "frostveil"]
-const EVERGREEN := ["horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire"]
+const EVERGREEN := ["eldergrove", "veridan", "horizon-gate", "aurora-gate", "azure-isles", "shattered-reefs", "solara", "wastelands", "ember", "crystal-badlands", "thalassia", "frostveil", "frostspire"]
 var _season_btn: Button
 var _ground_mat: ShaderMaterial
 var _chunks: Node3D   # the chunked ground (terrain_chunks.gd), when the grid allows
@@ -885,9 +887,11 @@ func _style_for(id: String) -> Dictionary:
 			# the canopy, a green-gold haze down the valley, the falls' spray catching the light
 			# (Jan 2, against the Eldergrove key art in clear weather: the valley haze a little thinner and greener, the
 			# meadow's lime pulled back toward the art's deep, mossy greens)
-			s.merge({"top": "#4579ae", "hor": "#d8dcc0", "fog": "#9aae92", "fog_d": 0.0019, "sun": 1.3, "sun_col": "#ffdca4", "sun_el": 24.0, "sun_az": 140.0,
-				"amb": 0.55, "amb_col": "#5d7458", "sat": 1.02, "exp": 0.8, "sky": "day", "glow": "#ffd08a", "glow_amt": 0.2,
-				"tint": Vector3(0.72, 0.8, 0.6), "fill": "#a8c090", "fill_amt": 0.14}, true)
+			# (Jan 2 13:48, the look pass after the owner's lush fantasy clip — the key art's bright, soft light: a lighter
+			# sky into a warm pale horizon, more golden valley haze, the shade lifted (it read as a dim evening), more bloom)
+			s.merge({"top": "#4f88c4", "hor": "#ece6c8", "fog": "#bcc6a0", "fog_d": 0.0029, "sun": 1.42, "sun_col": "#ffdca4", "sun_el": 26.0, "sun_az": 140.0,
+				"amb": 0.72, "amb_col": "#6f8a62", "sat": 1.06, "exp": 0.95, "sky": "day", "glow": "#ffd08a", "glow_amt": 0.32,
+				"tint": Vector3(0.74, 0.84, 0.6), "fill": "#b4cc98", "fill_amt": 0.2}, true)
 		"skyhaven":
 			# the board's Skyhaven: bright high air over the Sea of Gales, cloud below the pinnacles' tops, a clean sun
 			s.merge({"top": "#2f6fc6", "hor": "#d6e8f6", "fog": "#c4d8ea", "fog_d": 0.0013, "sun": 1.35, "sun_col": "#fff4e0", "sun_el": 36.0, "sun_az": 140.0,
@@ -1703,9 +1707,46 @@ func _build_rings() -> void:
 				# weathered concrete: the pale grey deck blew out to white under the island sun (Azure Marina, Nov 21)
 				mat.albedo_color = Color("#6e7072")
 				mat.roughness = 0.95
+				# no grass through the deck (Jan 2: Eldergrove's helipad stood in the meadow as a bare khaki disc with blades
+				# through it), and a helipad wears its H and a painted ring
+				grass_holes.append(Vector3(p.x, p.y, maxf(2.0, rad) + 0.6))
+				if r[3] == "pad" or (r.size() > 4 and String(r[4]).to_lower().contains("helipad")):
+					mat.albedo_color = Color("#56585a")     # a darker deck under the paint (it read khaki in the warm lands)
+					_pad_marks(p, maxf(2.0, rad), y + 0.21)
 		mi.material_override = mat
 		mi.position = Vector3(p.x, y, p.y)
 		_world.add_child(mi)
+
+## a helipad's markings: a white H in the middle and a yellow ring near the edge, flat on the deck
+func _pad_marks(p: Vector2, rad: float, y: float) -> void:
+	var white := StandardMaterial3D.new()
+	white.albedo_color = Color(0.86, 0.86, 0.82)
+	white.roughness = 0.8
+	var yellow := StandardMaterial3D.new()
+	yellow.albedo_color = Color(0.95, 0.78, 0.2)
+	yellow.roughness = 0.8
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = rad * 0.78
+	tm.outer_radius = rad * 0.84
+	tm.rings = 48
+	tm.ring_segments = 4
+	ring.mesh = tm
+	ring.scale = Vector3(1.0, 0.02, 1.0)
+	ring.material_override = yellow
+	ring.position = Vector3(p.x, y, p.y)
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_world.add_child(ring)
+	var h := rad * 0.42
+	for bar in [[Vector3(h * 0.16, 0.02, h), Vector3(-h * 0.32, 0, 0)], [Vector3(h * 0.16, 0.02, h), Vector3(h * 0.32, 0, 0)], [Vector3(h * 0.5, 0.02, h * 0.16), Vector3.ZERO]]:
+		var b := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = bar[0]
+		b.mesh = bm
+		b.material_override = white
+		b.position = Vector3(p.x, y, p.y) + (bar[1] as Vector3)
+		b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_world.add_child(b)
 
 ## Houses, shops and small halls outside the big cities get a pitched roof (the board's town, farm and resort pictures):
 ## a gable along the long side in terracotta, slate or weathered timber
@@ -2196,7 +2237,7 @@ void fragment() {
 	mat.shader = sh
 	mat.set_shader_parameter("cold", 1.0 if cold else 0.0)
 	mat.set_shader_parameter("evergreen", 1.0 if map_id in EVERGREEN else 0.0)
-	mat.set_shader_parameter("season", current_season())
+	mat.set_shader_parameter("season", (0 if map_id in ["eldergrove", "veridan"] else 1) if map_id in EVERGREEN else current_season())
 	_tree_mats.append(mat)
 	return mat
 
@@ -2240,7 +2281,8 @@ func _apply_season() -> void:
 	if _season_btn:
 		_season_btn.text = SEASONS[sn]
 	for tm in _tree_mats:
-		tm.set_shader_parameter("season", sn)
+		# an evergreen land's trees stay in leaf; the lush ones in their spring (fresh green, cherries in full blossom)
+		tm.set_shader_parameter("season", (0 if map_id in ["eldergrove", "veridan"] else 1) if map_id in EVERGREEN else sn)
 	if _weather:
 		_weather.set_winter(sn == 3 and map_id not in NO_WINTER)
 	if not _ground_mat or _base_pal.is_empty():
@@ -3198,6 +3240,16 @@ func _build_grass_field() -> void:
 						if ii >= 0 and jj >= 0 and ii < _road_mask_n and jj < _road_mask_n:
 							_road_mask[jj * _road_mask_n + ii] = 1
 	var g := preload("res://scripts/vfx/grass_field.gd").new()
+	# the green lands' fuller fields and wildflower drifts (grass_field.gd lush / flowers; owner Jan 2 13:48)
+	var lf: Dictionary = LUSH.get(map_id, {})
+	var sn := current_season() if map_id not in EVERGREEN else 1
+	if not lf.is_empty() and sn != 3:
+		g.lush = float(lf.lush)
+		var fl: PackedColorArray = []
+		if sn != 2:      # autumn: the flowers are over
+			for h in lf.flowers:
+				fl.append(Color(String(h)))
+		g.flowers = fl
 	_world.add_child(g)
 	_grass_field = g
 	g.world_off = Vector2(_ox, _oz)
@@ -3206,8 +3258,20 @@ func _build_grass_field() -> void:
 	g.colours(col[0], col[1], col[2], col[3])
 	if _ground_mat and g.visible:
 		_ground_mat.set_shader_parameter("grass_near", g.radius)
+	if _ground_mat:
+		_ground_mat.set_shader_parameter("lush_amt", g.lush)
 
 var _grass_field: Node
+## the green lands: how much fuller the grass (0..1) and the wildflowers' colours (Jan 2 13:48, "Do what you can do":
+## the owner's lush fantasy clip and the Eldergrove key art — red and pink drifts, white, a glowing blue)
+const LUSH := {
+	"eldergrove": { "lush": 1.0, "flowers": ["#e0284a", "#ff5c9a", "#f4f0e6", "#5aa8ff", "#ff7a3a"] },
+	"veridan": { "lush": 0.8, "flowers": ["#ff6fa8", "#f6f2ea", "#ffd84a"] },
+	"riverdale": { "lush": 0.5, "flowers": ["#ffd84a", "#f6f2ea"] },
+	"old-harrow": { "lush": 0.6, "flowers": ["#a070d0", "#f6f2ea"] },
+	"goldenreach": { "lush": 0.6, "flowers": ["#ffc23a", "#ff8a2a", "#f6f2ea"] },
+	"skyhaven": { "lush": 0.5, "flowers": ["#f6f2ea", "#9ccaff"] },
+}
 ## the farmland plot's kind at a world point, as terrain3d.gdshader picks it (0..1: grain, green rows, ploughing, stubble)
 static func crop_plot(wx: float, wz: float) -> float:
 	var plot := (Vector2(wx, wz) / 55.0).floor()

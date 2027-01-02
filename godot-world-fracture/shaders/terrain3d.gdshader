@@ -35,6 +35,7 @@ varying float spec_v;
 // thatch between the blades (owner, Dec 25: "Give grass dark roots, dark ground"), fading back to the painted sward
 // where the blades melt away
 uniform float grass_near = 0.0;
+uniform float lush_amt = 0.0;   // the green lands' fuller sward (region_3d.gd LUSH, Jan 2): fewer dry swathes and bare spots
 // the beaches (scripts/world/beaches.gd, owner Dec 3: "think aruba Miami beach California Jamaica"): the sand mask over
 // the region (1 sand … 0 none), the land's sand colour, the sea's level for the wet tide line
 uniform sampler2D shore_tex : filter_linear, repeat_disable, hint_default_black;
@@ -202,13 +203,15 @@ void fragment() {
 		float streak = vnoise(vec2(w.x * 8.0, w.y * 2.0) + vnoise(w * 0.45) * 3.0);
 		vec3 lush = c * vec3(0.84, 1.04, 0.8);
 		vec3 dry = mix(c, vec3(0.6, 0.55, 0.36), 0.4);
-		c = mix(lush, dry, smoothstep(0.35, 0.85, patchy));
+		c = mix(lush, dry, smoothstep(0.35, 0.85, patchy) * (1.0 - 0.7 * lush_amt));
 		c *= 0.8 + 0.32 * tufts + 0.12 * (streak - 0.5);
 		float bare_g = smoothstep(0.66, 0.84, vnoise(w * 0.85 + 13.0) * 0.7 + patchy * 0.35 + (cover == i_scrub ? 0.18 : -0.08));
-		c = mix(c, vec3(0.34, 0.27, 0.19) * (0.8 + 0.4 * tufts), bare_g * 0.5);
+		c = mix(c, vec3(0.34, 0.27, 0.19) * (0.8 + 0.4 * tufts), bare_g * 0.5 * (1.0 - 0.8 * lush_amt));
 		if (grass_near > 0.0) {
+			// under the grass field's blades: the shaded sward among the roots — darker and still green (Jan 2: it was an
+			// olive-grey that read as a bare beige dome round the camera between the blades)
 			float under = 1.0 - smoothstep(grass_near * 0.65, grass_near * 1.05, length(ewpos - CAMERA_POSITION_WORLD.xz));
-			c = mix(c, c * vec3(0.48, 0.44, 0.4) * (0.8 + 0.4 * tufts), under);
+			c = mix(c, c * vec3(0.4, 0.52, 0.32) * (0.8 + 0.4 * tufts), under);
 		}
 		rough = 0.95;
 	} else if (cover == i_crop) {

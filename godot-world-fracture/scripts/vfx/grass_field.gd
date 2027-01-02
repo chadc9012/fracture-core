@@ -15,6 +15,13 @@ var world_off := Vector2.ZERO   # the host's local → world offset (the ground 
 var kind_at: Callable          # optional: (lx, lz) -> 1 grass / 2 crop (grain in rows) / 3 forest floor (sparser, darker)
 var radius := 26.0
 var spacing := 0.75
+## the green lands' fuller fields (owner, Jan 2 13:48 "Do what you can do", after a lush fantasy clip and against the
+## Eldergrove key art): `lush` 0..1 packs the clumps closer and grows them taller; `flowers` colours wildflowers that
+## grow in drifts through the grass (a second MultiMesh, FlowerField), none when empty
+var lush := 0.0
+var flowers: PackedColorArray = []
+var flower_field: MultiMeshInstance3D = null
+var flower_share := 0.5          # of the clumps inside a drift that carry a flower
 var _last := Vector3(INF, 0, INF)
 var _mat: ShaderMaterial
 
@@ -25,6 +32,7 @@ uniform vec3 base_col : source_color = vec3(0.12, 0.2, 0.06);
 uniform vec3 tip_col : source_color = vec3(0.55, 0.62, 0.28);
 uniform vec3 dry_col : source_color = vec3(0.62, 0.56, 0.3);
 uniform float radius = 26.0;
+uniform float dry_amt = 1.0;   // a green land's fuller field is greener (lush: fewer straw blades)
 uniform vec3 centre = vec3(0.0);
 global uniform vec4 wind;   // scripts/world/weather.gd: x, y = where it blows, z = strength, w = gust
 global uniform vec4 player_pos;   // where the player wades through (weather.gd body_push)
@@ -95,7 +103,7 @@ void fragment() {
 	c = mix(c, tt, smoothstep(0.2, 1.0, vh));
 	float dry_patch = smoothstep(0.8, 1.2, vtint);
 	float dry_blade = step(0.8 - dry_patch * 0.35, fract(vblade * 13.7));
-	c = mix(c, dry_col * mix(0.45, 1.05, vh), max(dry_patch * 0.45, dry_blade * 0.85) * (crop ? 0.2 : 1.0) * smoothstep(0.08, 0.35, vh));
+	c = mix(c, dry_col * mix(0.45, 1.05, vh), max(dry_patch * 0.45, dry_blade * 0.85) * (crop ? 0.2 : 1.0) * smoothstep(0.08, 0.35, vh) * dry_amt);
 	c *= 0.82 + 0.3 * fract(vtint * 7.3);
 	// a passing wave shows: the laid-over blades turn their paler undersides and the light runs across the field
 	c *= 1.0 + 0.16 * vwave * vh;
@@ -120,6 +128,9 @@ func setup(grow: Callable, ground_at: Callable, base: Color, tip: Color, dry := 
 		return
 	radius = 34.0 if tier in ["high", "ultra"] else 24.0
 	spacing = 0.55 if tier in ["high", "ultra"] else 0.72
+	if lush > 0.0:
+		spacing *= 1.0 - 0.22 * lush
+		radius += 4.0 * lush
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_mat = ShaderMaterial.new()
 	_mat.shader = Shader.new()
@@ -128,6 +139,7 @@ func setup(grow: Callable, ground_at: Callable, base: Color, tip: Color, dry := 
 	_mat.set_shader_parameter("tip_col", tip)
 	_mat.set_shader_parameter("dry_col", dry)
 	_mat.set_shader_parameter("radius", radius)
+	_mat.set_shader_parameter("dry_amt", 1.0 - 0.75 * lush)
 	material_override = _mat
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
@@ -135,6 +147,22 @@ func setup(grow: Callable, ground_at: Callable, base: Color, tip: Color, dry := 
 	multimesh.mesh = clump()
 	multimesh.instance_count = 0
 	name = "GrassField"
+	if not flowers.is_empty():
+		flower_field = MultiMeshInstance3D.new()
+		flower_field.name = "FlowerField"
+		flower_field.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var fm := ShaderMaterial.new()
+		fm.shader = Shader.new()
+		fm.shader.code = FLOWER_SHADER
+		fm.set_shader_parameter("radius", radius)
+		flower_field.material_override = fm
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = flower()
+		mm.instance_count = 0
+		flower_field.multimesh = mm
+		add_child(flower_field)
 
 ## the colours, when the season turns (region_3d.gd _apply_season)
 func colours(base: Color, tip: Color, crop_base: Color, crop_tip: Color) -> void:
@@ -176,9 +204,13 @@ func _process(_dt: float) -> void:
 	if c.y - g > 30.0:
 		if multimesh.instance_count > 0:
 			multimesh.instance_count = 0
+		if flower_field:
+			flower_field.multimesh.instance_count = 0
 		_last = Vector3(INF, 0, INF)
 		return
 	_mat.set_shader_parameter("centre", c)
+	if flower_field:
+		(flower_field.material_override as ShaderMaterial).set_shader_parameter("centre", c)
 	if Vector2(c.x - _last.x, c.z - _last.z).length() < radius * 0.18:
 		return
 	_last = c
@@ -187,6 +219,8 @@ func _process(_dt: float) -> void:
 func _fill(c: Vector3) -> void:
 	var xfs: Array[Transform3D] = []
 	var kinds: PackedFloat32Array = []
+	var fxf: Array[Transform3D] = []
+	var fcol: PackedColorArray = []
 	var i0 := floori((c.x - radius) / spacing)
 	var i1 := ceili((c.x + radius) / spacing)
 	var j0 := floori((c.z - radius) / spacing)
@@ -205,7 +239,7 @@ func _fill(c: Vector3) -> void:
 			if kd == 0:
 				continue   # bare (a ploughed field)
 			var s := 0.55 + fmod(hsh * 5.1, 1.0) * 0.65
-			var tall := 0.8 + fmod(hsh * 3.3, 1.0) * 0.5
+			var tall := (0.8 + fmod(hsh * 3.3, 1.0) * 0.5) * (1.0 + 0.45 * lush)
 			if kd in [2, 4, 5, 6] or kd == 7 or kd == 8:
 				# grain (2, 5) and stubble (4, 6) stand in the field's rows, on the ground's crests (terrain3d.gdshader i_crop:
 				# every 0.85 m, at a quarter period), across x (2, 4) or z (5, 6); a host world offset aligns them
@@ -224,14 +258,109 @@ func _fill(c: Vector3) -> void:
 			elif kd == 3 and fmod(hsh * 2.7, 1.0) < 0.5:
 				continue   # the forest floor: half as much, in the shade
 			var b := Basis(Vector3.UP, hsh * TAU).scaled(Vector3(s, s * tall, s))
-			xfs.append(Transform3D(b, Vector3(x, ground.call(x, z) - 0.02, z)))
+			var gy: float = ground.call(x, z)
+			xfs.append(Transform3D(b, Vector3(x, gy - 0.02, z)))
+			# a wildflower, where the drifts run (meadow grass only, not crops or the forest floor)
+			if not flowers.is_empty() and kd == 1:
+				var drift := _drift(x + world_off.x, z + world_off.y)
+				if drift > 0.5 and fmod(hsh * 17.3, 1.0) < flower_share * (drift - 0.5) * 2.0 + 0.02:
+					var fs := 0.9 + fmod(hsh * 23.1, 1.0) * 0.6
+					var fb := Basis(Vector3.UP, hsh * 91.0).scaled(Vector3(fs, fs * (0.85 + 0.5 * lush), fs))
+					fxf.append(Transform3D(fb, Vector3(x + 0.11, gy - 0.02, z - 0.07)))
+					fcol.append(flowers[int(fmod(hsh * 41.7 + drift * 3.0, 1.0) * flowers.size()) % flowers.size()])
 			kinds.append(0.5 if kd in [2, 4, 5, 6] else (0.8 if kd == 3 else (0.35 if kd == 7 or kd == 8 else 0.2)))
 	multimesh.instance_count = xfs.size()
 	for k in xfs.size():
 		multimesh.set_instance_transform(k, xfs[k])
 		multimesh.set_instance_custom_data(k, Color(kinds[k], 0, 0, 0))
+	if flower_field:
+		flower_field.multimesh.instance_count = fxf.size()
+		for k in fxf.size():
+			flower_field.multimesh.set_instance_transform(k, fxf[k])
+			flower_field.multimesh.set_instance_color(k, fcol[k])
+	flowers_drawn = fxf.size()
+	flower_points.resize(fxf.size())
+	for k in fxf.size():
+		flower_points[k] = fxf[k].origin
 
 static func _hash(i: int, j: int) -> float:
 	var h := (i * 73856093) ^ (j * 19349663)
 	h = (h ^ (h >> 13)) * 1274126177
 	return float((h ^ (h >> 16)) & 0xFFFFFF) / float(0x1000000)
+
+var flowers_drawn := 0      # (tests)
+var flower_points: PackedVector3Array = []     # (tests: the headless renderer keeps no MultiMesh transforms)
+
+## where the wildflower drifts run (0..1, over 0.5 inside one): a low, lumpy value noise in world metres, so the same
+## drifts lie in the same places every visit
+static func _drift(wx: float, wz: float) -> float:
+	var p := Vector2(wx, wz) / 23.0
+	var i := p.floor()
+	var f := p - i
+	f = f * f * (Vector2(3, 3) - 2.0 * f)
+	var a := _hash(int(i.x), int(i.y))
+	var b := _hash(int(i.x) + 1, int(i.y))
+	var c := _hash(int(i.x), int(i.y) + 1)
+	var d := _hash(int(i.x) + 1, int(i.y) + 1)
+	var n := lerpf(lerpf(a, b, f.x), lerpf(c, d, f.x), f.y)
+	return n
+
+## a wildflower: a thin stem and a flat head of five petals round a bright eye, ~0.66 m (UV.y: 0 root, 1 the head;
+## UV.x > 0.5 the head)
+static func flower() -> Mesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var h := 0.66          # above the lush grass's tips, so the heads show over the field
+	var w := 0.013
+	for q in [[Vector3(-w, 0, 0), Vector3(w, 0, 0), Vector3(w * 0.6, h, 0), Vector3(-w * 0.6, h, 0)], [Vector3(0, 0, -w), Vector3(0, 0, w), Vector3(0, h, w * 0.6), Vector3(0, h, -w * 0.6)]]:
+		for v in [[q[0], 0.0], [q[1], 0.0], [q[2], 1.0], [q[0], 0.0], [q[2], 1.0], [q[3], 1.0]]:
+			st.set_normal(Vector3(0, 0, 1))
+			st.set_uv(Vector2(0.0, float(v[1])))
+			st.add_vertex(v[0])
+	var top := Vector3(0, h, 0)
+	var r := 0.13
+	for k in 5:
+		var a0 := k * TAU / 5.0
+		var a1 := a0 + TAU / 10.0
+		var a2 := a0 + TAU / 5.0
+		var tip := top + Vector3(cos(a1) * r * 1.35, 0.012, sin(a1) * r * 1.35)
+		var e0 := top + Vector3(cos(a0) * r * 0.35, 0.0, sin(a0) * r * 0.35)
+		var e2 := top + Vector3(cos(a2) * r * 0.35, 0.0, sin(a2) * r * 0.35)
+		for v in [[top, 0.55], [e0, 0.75], [tip, 1.0], [top, 0.55], [tip, 1.0], [e2, 0.75]]:
+			st.set_normal(Vector3.UP)
+			st.set_uv(Vector2(float(v[1]), 1.0))
+			st.add_vertex(v[0])
+	return st.commit()
+
+const FLOWER_SHADER := """
+shader_type spatial;
+render_mode cull_disabled, shadows_disabled;
+uniform float radius = 26.0;
+uniform vec3 centre = vec3(0.0);
+global uniform vec4 wind;
+varying float vh;
+varying float vpet;
+void vertex() {
+	vec3 root = MODEL_MATRIX[3].xyz;
+	vh = UV.y;
+	vpet = UV.x;
+	float d = length(root.xz - centre.xz);
+	float grow = 1.0 - smoothstep(radius * 0.6, radius * 0.95, d);
+	VERTEX *= grow;
+	float w = wind.z;
+	vec2 wd = length(wind.xy) > 0.01 ? normalize(wind.xy) : vec2(1.0, 0.0);
+	float sway = sin(TIME * (1.6 + w * 2.5) + root.x * 0.9 + root.z * 0.6) * (0.04 + w * 0.12) * vh;
+	VERTEX.xz += (transpose(mat3(MODEL_MATRIX)) * vec3(wd.x, 0.0, wd.y)).xz * sway;
+}
+void fragment() {
+	vec3 stem = vec3(0.16, 0.3, 0.08);
+	vec3 petal = COLOR.rgb;
+	vec3 eye = vec3(1.0, 0.82, 0.25);
+	vec3 c = vpet > 0.5 ? (vpet < 0.65 ? eye : mix(petal * 0.8, petal, smoothstep(0.7, 1.0, vpet))) : stem * mix(0.4, 1.0, vh);
+	ALBEDO = c;
+	ROUGHNESS = 0.7;
+	SPECULAR = 0.2;
+	BACKLIGHT = vpet > 0.5 ? petal * 0.45 : vec3(0.1, 0.2, 0.05);
+	EMISSION = vpet > 0.65 ? petal * 0.06 : vec3(0.0);
+}
+"""

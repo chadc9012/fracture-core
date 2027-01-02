@@ -763,7 +763,9 @@ void fragment() {
 	BACKLIGHT = hy < 2.6 ? vec3(0.0) : leaf * 0.25;
 }"""
 	mat.shader = sh
-	mat.set_shader_parameter("season", r.current_season())
+	# the lush evergreen lands keep their cherries in full blossom (Jan 2: the summer mix of pink and green read as
+	# peach cotton balls against Eldergrove's key art, whose flowering trees are strong red and pink)
+	mat.set_shader_parameter("season", (0 if r.map_id in ["eldergrove", "veridan"] else 1) if r.map_id in r.EVERGREEN else r.current_season())
 	r._tree_mats.append(mat)
 	return mat
 
